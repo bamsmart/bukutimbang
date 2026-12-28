@@ -1,0 +1,786 @@
+{
+  "keterangan": "Semua angka contoh. Uang rupiah, berat gram, persen basis poin. Pakai sebagai uji untuk rumus di skema-data.md.",
+  "R2_R3_timbangan": [
+    {
+      "nama": "karet, timbangan 1",
+      "masukan": {
+        "bruto_gram": 52400,
+        "tara_gram": 0,
+        "jumlah_karung": 0,
+        "potongan": [
+          {
+            "nama": "Air",
+            "cara": "persen",
+            "nilai": 500
+          }
+        ],
+        "harga_per_kg": 14000,
+        "pembulatan_gram": 0
+      },
+      "hasil": {
+        "potongan_rinci_gram": [
+          2620
+        ],
+        "potongan_gram": 2620,
+        "netto_gram": 49780,
+        "nilai": 696920
+      }
+    },
+    {
+      "nama": "karet, timbangan 2",
+      "masukan": {
+        "bruto_gram": 47600,
+        "tara_gram": 0,
+        "jumlah_karung": 0,
+        "potongan": [
+          {
+            "nama": "Air",
+            "cara": "persen",
+            "nilai": 500
+          }
+        ],
+        "harga_per_kg": 14000,
+        "pembulatan_gram": 0
+      },
+      "hasil": {
+        "potongan_rinci_gram": [
+          2380
+        ],
+        "potongan_gram": 2380,
+        "netto_gram": 45220,
+        "nilai": 633080
+      }
+    },
+    {
+      "nama": "sawit dengan tara",
+      "masukan": {
+        "bruto_gram": 1850000,
+        "tara_gram": 650000,
+        "jumlah_karung": 0,
+        "potongan": [
+          {
+            "nama": "Sortasi",
+            "cara": "persen",
+            "nilai": 500
+          }
+        ],
+        "harga_per_kg": 2600,
+        "pembulatan_gram": 0
+      },
+      "hasil": {
+        "potongan_rinci_gram": [
+          60000
+        ],
+        "potongan_gram": 60000,
+        "netto_gram": 1140000,
+        "nilai": 2964000
+      }
+    },
+    {
+      "nama": "persen dan karung, tidak bertingkat",
+      "masukan": {
+        "bruto_gram": 100000,
+        "tara_gram": 0,
+        "jumlah_karung": 2,
+        "potongan": [
+          {
+            "nama": "Air",
+            "cara": "persen",
+            "nilai": 500
+          },
+          {
+            "nama": "Karung",
+            "cara": "kg_per_karung",
+            "nilai": 500
+          }
+        ],
+        "harga_per_kg": 14000,
+        "pembulatan_gram": 0
+      },
+      "hasil": {
+        "potongan_rinci_gram": [
+          5000,
+          1000
+        ],
+        "potongan_gram": 6000,
+        "netto_gram": 94000,
+        "nilai": 1316000
+      }
+    },
+    {
+      "nama": "pembulatan 0,1 kg",
+      "masukan": {
+        "bruto_gram": 52470,
+        "tara_gram": 0,
+        "jumlah_karung": 0,
+        "potongan": [
+          {
+            "nama": "Air",
+            "cara": "persen",
+            "nilai": 500
+          }
+        ],
+        "harga_per_kg": 14000,
+        "pembulatan_gram": 100
+      },
+      "hasil": {
+        "potongan_rinci_gram": [
+          2624
+        ],
+        "potongan_gram": 2600,
+        "netto_gram": 49870,
+        "nilai": 698180
+      }
+    },
+    {
+      "nama": "tanpa aturan potongan",
+      "masukan": {
+        "bruto_gram": 40000,
+        "tara_gram": 0,
+        "jumlah_karung": 0,
+        "potongan": [],
+        "harga_per_kg": 14000,
+        "pembulatan_gram": 0
+      },
+      "hasil": {
+        "potongan_rinci_gram": [],
+        "potongan_gram": 0,
+        "netto_gram": 40000,
+        "nilai": 560000
+      }
+    },
+    {
+      "nama": "dua kualitas, bagus",
+      "masukan": {
+        "bruto_gram": 30000,
+        "tara_gram": 0,
+        "jumlah_karung": 0,
+        "potongan": [
+          {
+            "nama": "Air",
+            "cara": "persen",
+            "nilai": 500
+          }
+        ],
+        "harga_per_kg": 14000,
+        "pembulatan_gram": 0
+      },
+      "hasil": {
+        "potongan_rinci_gram": [
+          1500
+        ],
+        "potongan_gram": 1500,
+        "netto_gram": 28500,
+        "nilai": 399000
+      }
+    },
+    {
+      "nama": "dua kualitas, biasa",
+      "masukan": {
+        "bruto_gram": 20000,
+        "tara_gram": 0,
+        "jumlah_karung": 0,
+        "potongan": [
+          {
+            "nama": "Air",
+            "cara": "persen",
+            "nilai": 800
+          }
+        ],
+        "harga_per_kg": 12500,
+        "pembulatan_gram": 0
+      },
+      "hasil": {
+        "potongan_rinci_gram": [
+          1600
+        ],
+        "potongan_gram": 1600,
+        "netto_gram": 18400,
+        "nilai": 230000
+      }
+    }
+  ],
+  "R3_total_nota": [
+    {
+      "nama": "karet dua timbangan",
+      "nilai": [
+        696920,
+        633080
+      ],
+      "total": 1330000
+    },
+    {
+      "nama": "dua kualitas",
+      "nilai": [
+        399000,
+        230000
+      ],
+      "total": 629000
+    },
+    {
+      "nama": "ongkos angkut Rp200 per kg",
+      "nilai": [
+        696920,
+        633080
+      ],
+      "penyesuaian": -19000,
+      "total": 1311000
+    }
+  ],
+  "R4_bagi_hasil": [
+    {
+      "masukan": {
+        "nilai": 1330000,
+        "bagian_pemilik_bp": 5000
+      },
+      "hasil": {
+        "bagian_pemilik": 665000,
+        "bagian_penggarap": 665000
+      }
+    },
+    {
+      "masukan": {
+        "nilai": 1330001,
+        "bagian_pemilik_bp": 5000
+      },
+      "hasil": {
+        "bagian_pemilik": 665001,
+        "bagian_penggarap": 665000
+      }
+    },
+    {
+      "masukan": {
+        "nilai": 1000000,
+        "bagian_pemilik_bp": 3333
+      },
+      "hasil": {
+        "bagian_pemilik": 333333,
+        "bagian_penggarap": 666667
+      }
+    },
+    {
+      "masukan": {
+        "nilai": 700000,
+        "bagian_pemilik_bp": 10000
+      },
+      "hasil": {
+        "bagian_pemilik": 700000,
+        "bagian_penggarap": 0
+      }
+    },
+    {
+      "masukan": {
+        "nilai": 1330000,
+        "bagian_pemilik_bp": 3333
+      },
+      "hasil": {
+        "bagian_pemilik": 443333,
+        "bagian_penggarap": 886667
+      }
+    },
+    {
+      "masukan": {
+        "nilai": 1330000,
+        "bagian_pemilik_bp": 6667
+      },
+      "hasil": {
+        "bagian_pemilik": 886667,
+        "bagian_penggarap": 443333
+      }
+    }
+  ],
+  "R5_dua_lahan": [
+    {
+      "masukan": {
+        "total_nilai": 1330000,
+        "gram_per_lahan": [
+          60000,
+          35000
+        ]
+      },
+      "hasil": {
+        "nilai_per_lahan": [
+          840000,
+          490000
+        ]
+      }
+    },
+    {
+      "masukan": {
+        "total_nilai": 1000000,
+        "gram_per_lahan": [
+          33333,
+          33333,
+          33334
+        ]
+      },
+      "hasil": {
+        "nilai_per_lahan": [
+          333330,
+          333330,
+          333340
+        ]
+      }
+    }
+  ],
+  "R6_batas_potong_utang": [
+    {
+      "masukan": {
+        "sisa_utang": 300000,
+        "sisa_tagihan": 1330000,
+        "total_nilai": 1330000,
+        "jumlah_bagian_pemilik": 665000
+      },
+      "hasil": {
+        "batas": 300000
+      }
+    },
+    {
+      "masukan": {
+        "sisa_utang": 1000000,
+        "sisa_tagihan": 1330000,
+        "total_nilai": 1330000,
+        "jumlah_bagian_pemilik": 665000
+      },
+      "hasil": {
+        "batas": 665000
+      }
+    },
+    {
+      "masukan": {
+        "sisa_utang": 1000000,
+        "sisa_tagihan": 1330000,
+        "total_nilai": 1330000,
+        "jumlah_bagian_pemilik": 0
+      },
+      "hasil": {
+        "batas": 1000000
+      }
+    },
+    {
+      "masukan": {
+        "sisa_utang": 1000000,
+        "sisa_tagihan": 200000,
+        "total_nilai": 1330000,
+        "jumlah_bagian_pemilik": 665000
+      },
+      "hasil": {
+        "batas": 200000
+      }
+    }
+  ],
+  "R9_penghasilan_bersih": [
+    {
+      "nama": "biaya ditanggung pemilik",
+      "masukan": {
+        "nilai_penjualan": 55440000,
+        "bagian_pemilik_bp": 5000,
+        "biaya": [
+          {
+            "jumlah": 3300000,
+            "porsi_pemilik_bp": 10000
+          },
+          {
+            "jumlah": 1200000,
+            "porsi_pemilik_bp": 10000
+          },
+          {
+            "jumlah": 300000,
+            "porsi_pemilik_bp": 10000
+          },
+          {
+            "jumlah": 250000,
+            "porsi_pemilik_bp": 10000
+          }
+        ]
+      },
+      "hasil": {
+        "bagian_pemilik": 27720000,
+        "biaya_pemilik": 5050000,
+        "bersih": 22670000
+      }
+    },
+    {
+      "nama": "biaya dipotong sebelum bagi hasil",
+      "masukan": {
+        "nilai_penjualan": 10000000,
+        "bagian_pemilik_bp": 5000,
+        "biaya": [
+          {
+            "jumlah": 1000000,
+            "porsi_pemilik_bp": 5000
+          }
+        ]
+      },
+      "hasil": {
+        "bagian_pemilik": 5000000,
+        "biaya_pemilik": 500000,
+        "bersih": 4500000
+      }
+    },
+    {
+      "nama": "rugi, tetap minus",
+      "masukan": {
+        "nilai_penjualan": 1000000,
+        "bagian_pemilik_bp": 5000,
+        "biaya": [
+          {
+            "jumlah": 800000,
+            "porsi_pemilik_bp": 10000
+          }
+        ]
+      },
+      "hasil": {
+        "bagian_pemilik": 500000,
+        "biaya_pemilik": 800000,
+        "bersih": -300000
+      }
+    }
+  ],
+  "R11_hasil_wajar": [
+    {
+      "masukan": {
+        "komoditas": "karet",
+        "luas_m2": 20000
+      },
+      "hasil": {
+        "wajar_gram": 330000
+      }
+    },
+    {
+      "masukan": {
+        "komoditas": "karet",
+        "luas_m2": 15000
+      },
+      "hasil": {
+        "wajar_gram": 247500
+      }
+    },
+    {
+      "masukan": {
+        "tiga_bulan_gram": [
+          318000,
+          290000,
+          325000
+        ]
+      },
+      "hasil": {
+        "wajar_gram": 318000
+      }
+    },
+    {
+      "masukan": {
+        "wajar_penuh_gram": 330000,
+        "hari_aktif": 10,
+        "hari_bulan": 30
+      },
+      "hasil": {
+        "wajar_gram": 110000
+      }
+    },
+    {
+      "masukan": {
+        "wajar_penuh_gram": 330000,
+        "hari_aktif": 11,
+        "hari_bulan": 30
+      },
+      "hasil": {
+        "wajar_gram": 121000
+      }
+    }
+  ],
+  "R12_capaian": [
+    {
+      "masukan": {
+        "realita_gram": 318000,
+        "wajar_gram": 330000
+      },
+      "hasil": {
+        "capaian": 96,
+        "status": "sesuai"
+      }
+    },
+    {
+      "masukan": {
+        "realita_gram": 195000,
+        "wajar_gram": 247500
+      },
+      "hasil": {
+        "capaian": 79,
+        "status": "perlu_ditanya"
+      }
+    },
+    {
+      "masukan": {
+        "realita_gram": 149000,
+        "wajar_gram": 330000
+      },
+      "hasil": {
+        "capaian": 45,
+        "status": "jauh_di_bawah"
+      }
+    },
+    {
+      "masukan": {
+        "realita_gram": 450000,
+        "wajar_gram": 330000
+      },
+      "hasil": {
+        "capaian": 136,
+        "status": "terlalu_tinggi"
+      }
+    },
+    {
+      "masukan": {
+        "realita_gram": 280500,
+        "wajar_gram": 330000
+      },
+      "hasil": {
+        "capaian": 85,
+        "status": "sesuai"
+      }
+    },
+    {
+      "masukan": {
+        "realita_gram": 214500,
+        "wajar_gram": 330000
+      },
+      "hasil": {
+        "capaian": 65,
+        "status": "perlu_ditanya"
+      }
+    },
+    {
+      "masukan": {
+        "realita_gram": 429000,
+        "wajar_gram": 330000
+      },
+      "hasil": {
+        "capaian": 130,
+        "status": "sesuai"
+      }
+    }
+  ],
+  "R14_penyelesaian": [
+    {
+      "masukan": {
+        "sisa_bagian": 665000,
+        "penggantian": 150000,
+        "potong_pinjaman": 200000
+      },
+      "hasil": {
+        "dibayar_pemilik": 615000
+      }
+    },
+    {
+      "masukan": {
+        "sisa_bagian": 100000,
+        "penggantian": 0,
+        "potong_pinjaman": 250000
+      },
+      "hasil": {
+        "dibayar_pemilik": -150000
+      }
+    }
+  ],
+  "R15_belum_dijual": [
+    {
+      "masukan": {
+        "realita_gram": 149000,
+        "belum_dijual_gram": 90000,
+        "wajar_gram": 330000
+      },
+      "hasil": {
+        "capaian": 45,
+        "capaian_dengan_panen": 72,
+        "status": "menunggu dijual"
+      }
+    },
+    {
+      "masukan": {
+        "realita_gram": 149000,
+        "belum_dijual_gram": 20000,
+        "wajar_gram": 330000
+      },
+      "hasil": {
+        "capaian": 45,
+        "capaian_dengan_panen": 51,
+        "status": "jauh di bawah"
+      }
+    }
+  ],
+  "R16_poin": [
+    {
+      "masukan": {
+        "kebiasaan": {
+          "kabar": {
+            "tepat": 4,
+            "wajib": 4
+          },
+          "panen": {
+            "tepat": 8,
+            "wajib": 8
+          },
+          "jual": {
+            "tepat": 4,
+            "wajib": 4
+          },
+          "setor": {
+            "tepat": 4,
+            "wajib": 4
+          },
+          "kerja": {
+            "tepat": 1,
+            "wajib": 1
+          },
+          "jawab": {
+            "tepat": 0,
+            "wajib": 0
+          }
+        },
+        "bonus_maks": 100000
+      },
+      "hasil": {
+        "nilai": 100,
+        "bonus": 100000
+      }
+    },
+    {
+      "masukan": {
+        "kebiasaan": {
+          "kabar": {
+            "tepat": 3,
+            "wajib": 4
+          },
+          "panen": {
+            "tepat": 6,
+            "wajib": 8
+          },
+          "jual": {
+            "tepat": 4,
+            "wajib": 4
+          },
+          "setor": {
+            "tepat": 3,
+            "wajib": 4
+          },
+          "kerja": {
+            "tepat": 0,
+            "wajib": 1
+          },
+          "jawab": {
+            "tepat": 1,
+            "wajib": 1
+          }
+        },
+        "bonus_maks": 100000
+      },
+      "hasil": {
+        "nilai": 75,
+        "bonus": 75000
+      }
+    },
+    {
+      "masukan": {
+        "kebiasaan": {
+          "kabar": {
+            "tepat": 4,
+            "wajib": 4
+          },
+          "panen": {
+            "tepat": 2,
+            "wajib": 3
+          },
+          "jual": {
+            "tepat": 2,
+            "wajib": 2
+          },
+          "setor": {
+            "tepat": 0,
+            "wajib": 0
+          },
+          "kerja": {
+            "tepat": 0,
+            "wajib": 0
+          },
+          "jawab": {
+            "tepat": 0,
+            "wajib": 0
+          }
+        },
+        "bonus_maks": 100000
+      },
+      "hasil": {
+        "nilai": 92,
+        "bonus": 92000
+      }
+    },
+    {
+      "masukan": {
+        "kebiasaan": {
+          "kabar": {
+            "tepat": 1,
+            "wajib": 1
+          },
+          "panen": {
+            "tepat": 2,
+            "wajib": 2
+          },
+          "jual": {
+            "tepat": 1,
+            "wajib": 1
+          },
+          "setor": {
+            "tepat": 1,
+            "wajib": 1
+          },
+          "kerja": {
+            "tepat": 0,
+            "wajib": 0
+          },
+          "jawab": {
+            "tepat": 0,
+            "wajib": 0
+          }
+        },
+        "bonus_maks": 100000
+      },
+      "hasil": {
+        "nilai": null,
+        "bonus": 0
+      }
+    }
+  ],
+  "R17_tawaran_cicilan": [
+    {
+      "masukan": {
+        "cicilan": 200000,
+        "sisa_kasbon": 500000,
+        "bagian_penggarap": 665000
+      },
+      "hasil": {
+        "tawaran": 200000
+      }
+    },
+    {
+      "masukan": {
+        "cicilan": 200000,
+        "sisa_kasbon": 150000,
+        "bagian_penggarap": 665000
+      },
+      "hasil": {
+        "tawaran": 150000
+      }
+    },
+    {
+      "masukan": {
+        "cicilan": 200000,
+        "sisa_kasbon": 500000,
+        "bagian_penggarap": 120000
+      },
+      "hasil": {
+        "tawaran": 120000
+      }
+    }
+  ]
+}
