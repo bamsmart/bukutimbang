@@ -52,16 +52,16 @@ Pengepul membuat bisnis dan tempat timbang, dan bisa mengubahnya kapan saja.
 
 ## Tasklist
 
-- [ ] **UC-04-T1** Buat model, validasi, dan repository bisnis, tempat, kualitas.
+- [x] **UC-04-T1** Buat model, validasi, dan repository bisnis, tempat, kualitas.
     - Tempat: `lib/fitur/bisnis/{domain,data}/`
     - Selesai bila: uji transaksi: semua tersimpan atau tidak sama sekali.
-- [ ] **UC-04-T2** Buat layar Buat bisnis.
+- [x] **UC-04-T2** Buat layar Buat bisnis.
     - Tempat: `lib/fitur/bisnis/ui/`
     - Selesai bila: uji widget: validasi nama dan alur sampai beranda.
-- [ ] **UC-04-T3** Buat kerangka Beranda pengepul.
+- [x] **UC-04-T3** Buat kerangka Beranda pengepul.
     - Tempat: `lib/fitur/beranda_pengepul/`
     - Selesai bila: angka hari ini dihitung dari SQLite.
-- [ ] **UC-04-T4** Buat Pengaturan bisnis dengan riwayat perubahan.
+- [x] **UC-04-T4** Buat Pengaturan bisnis dengan riwayat perubahan.
     - Tempat: `lib/fitur/bisnis/ui/`
     - Selesai bila: ada uji untuk ubah nama menulis `riwayat_perubahan`.
 - [ ] **UC-04-T5** Tulis aturan baris dan aturan sinkron untuk tabel use case ini.
@@ -73,4 +73,6 @@ Pengepul membuat bisnis dan tempat timbang, dan bisa mengubahnya kapan saja.
 
 ## Catatan pengerjaan
 
-Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.
+- Seluruh kode memakai penamaan bahasa Inggris universal di `lib/features/business/` dan `lib/features/collector_home/`. Kerangka `CollectorHomeScreen` mengikuti acuan `docs/desain/gambar/02-pengepul-BerandaPengepul.png`.
+- **UC-04-T5**: file migrasi RLS `supabase/migrations/20261228000002_uc04_business_rls.sql`, aturan sinkron di `powersync/sync-rules.yaml`, dan uji statis `test/supabase/uc04_business_rls_test.dart` sudah selesai. Pengujian SQL langsung menunggu Docker & Supabase CLI, sehingga T5 dan T6 akan dicentang penuh bersama tugas server lainnya.
+- Seluruh kriteria penerimaan aplikasi (K1–K3) sudah diuji dan lulus; prasyarat aplikasi untuk `UC-05`, `UC-06`, dan `UC-07` sudah terpenuhi.

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Bayar</title>
+<meta name="viewport" content="width=390">
+<link href="../huruf/huruf.css" rel="stylesheet">
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#0A6843}a:hover{opacity:.92}
+button:active,a:active{transform:scale(.985)}
+:focus-visible{outline:3px solid #7DB52B;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: #F1F5F2; color: #0C1F17; font-family: 'Geist', sans-serif; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column">
+<div style="padding: 40px 16px 0; flex: none"><div style="display: flex; align-items: center; gap: 12px; min-height: 48px"><a href="V2-BerandaPengepul.dc.html" aria-label="Kembali" style="text-decoration: none; box-sizing: border-box; width: 48px; height: 48px; flex: none; padding: 0; border-radius: 15px; background: #FFFFFF; color: #0C1F17; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none; display: block"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></a><div style="display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1"><h1 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; color: #0C1F17; letter-spacing: -0.015em">Bayar Darto</h1><div style="margin: 0; font-size: 15px; line-height: 1.35; font-weight: 400; color: #52655B; ">95 kg, Rp1.330.000</div></div></div></div>
+<div style="flex: 1; min-height: 0; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 6px 2px 4px"><h2 style="margin: 0; font-size: 29px; line-height: 1.2; font-weight: 600; color: #0C1F17; letter-spacing: -0.025em; text-wrap: balance; letter-spacing: -0.03em; line-height: 1.15">Potong utangnya berapa?</h2><div style="margin: 0; font-size: 16px; line-height: 1.35; font-weight: 400; color: #52655B; ">Utang Darto Rp800.000.</div></div><div style="display: flex; flex-direction: column; gap: 8px"><sc-for list="{{pilihan}}" as="p" hint-placeholder-count="3"><button type="button" aria-pressed="{{p.on}}" onClick="{{p.pilih}}" style="font-family: inherit; display: flex; align-items: center; gap: 14px; min-height: 66px; padding: 0 16px; border: 2px solid {{p.garis}}; border-radius: 18px; background: #FFFFFF; color: #0C1F17; text-align: left; cursor: pointer"><span style="width: 26px; height: 26px; box-sizing: border-box; flex: none; border-radius: 99px; border: {{p.bulat}}"></span><span style="flex: 1; font-size: 18px; font-weight: 600">{{p.a}}</span><span style="font-size: 15px; color: #52655B">{{p.b}}</span></button></sc-for></div><button type="button" style="font-family: inherit; border: 0; cursor: pointer; box-sizing: border-box; min-height: 52px; padding: 0 18px; border-radius: 16px; background: #E2F3E9; color: #0A6843; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; display: flex; align-items: center; justify-content: center; gap: 9px; "><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A6843" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; display: block"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg><span>Isi jumlah lain</span></button><section style="display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #07472F; border-radius: 24px; box-shadow: 0 12px 24px -12px rgba(7,59,41,.45); margin-top: auto"><div style="margin: 0; font-size: 16px; line-height: 1.35; font-weight: 500; color: #A9CDBB; ">Serahkan uang ke Darto</div><div style="font-size: 50px; line-height: 1.1; font-weight: 600; letter-spacing: -0.035em; color: #C8F169; white-space: nowrap; ">{{tunai}}</div><div style="margin: 0; font-size: 16px; line-height: 1.35; font-weight: 500; color: #FFFFFF; ">Utangnya jadi {{sisa}}</div></section>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 0 16px 20px; flex: none"><a href="V2-Selesai.dc.html" style="text-decoration: none; box-sizing: border-box; min-height: 58px; padding: 0 18px; border-radius: 16px; background: #0A6843; color: #FFFFFF; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; display: flex; align-items: center; justify-content: center; gap: 9px; "><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; display: block"><path d="M5 12.500l4.500 4.500L19 7"></path></svg><span>Uang sudah saya serahkan</span></a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { p: 300000 };
+renderVals() {
+  const rp = (x) => 'Rp' + x.toLocaleString('id-ID');
+  const d = [[0, 'Tidak dipotong', ''], [300000, 'Rp300.000', 'Seperti biasa'], [665000, 'Rp665.000', 'Paling banyak']];
+  return { tunai: rp(1330000 - this.state.p), sisa: rp(800000 - this.state.p),
+    pilihan: d.map(([v, a, b]) => ({ a, b, on: v === this.state.p, garis: v === this.state.p ? '#0A6843' : '#FFFFFF', bulat: v === this.state.p ? '8px solid #0A6843' : '2px solid #7C8F85', pilih: () => this.setState({ p: v }) })) };
+}
+}
+</script>
+</body>
+</html>

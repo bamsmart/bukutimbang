@@ -54,13 +54,13 @@ Harga diisi sekali untuk hari ini atau minimal 7 hari, lalu terisi sendiri saat 
 
 ## Tasklist
 
-- [ ] **UC-06-T1** Buat fungsi `cariHarga(tanggal, tempat, kualitas)`.
+- [x] **UC-06-T1** Buat fungsi `cariHarga(tanggal, tempat, kualitas)`.
     - Tempat: `lib/fitur/harga/domain/`
     - Selesai bila: ada uji untuk tempat, umum, bertabrakan, kosong.
-- [ ] **UC-06-T2** Buat repository harga.
+- [x] **UC-06-T2** Buat repository harga.
     - Tempat: `lib/fitur/harga/data/`
     - Selesai bila: uji tulis dan baca di SQLite.
-- [ ] **UC-06-T3** Buat layar kalender dan isi harga.
+- [x] **UC-06-T3** Buat layar kalender dan isi harga.
     - Tempat: `lib/fitur/harga/ui/`
     - Selesai bila: uji widget: rentang 5 hari ditolak, 7 hari diterima, dan harga yang berbeda jauh ditanyakan.
 - [ ] **UC-06-T4** Tulis aturan baris dan aturan sinkron untuk tabel use case ini.
@@ -72,4 +72,8 @@ Harga diisi sekali untuk hari ini atau minimal 7 hari, lalu terisi sendiri saat 
 
 ## Catatan pengerjaan
 
-Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.
+- Kode fitur harga mengikuti konvensi penamaan bahasa Inggris proyek di `lib/features/prices/` (nama tabel `harga` dan kolom SQL tetap bahasa Indonesia sesuai `docs/skema-data.md`).
+- **UC-06-T1**: model `PricePlan`, fungsi `findPrice` (`cariHarga`), validasi rentang tanggal (`validatePriceDateRange`: 1 hari atau ≥ 7 hari, menolak 2–6 hari), pengecekan deviasi harga > 20% berbasis bilangan bulat (`isPriceOutlier`), dan deteksi rentang bertabrakan (`findOverlappingPricePlans`) selesai beserta ujinya di `test/features/prices/domain/price_models_test.dart`.
+- **UC-06-T2**: `PriceRepository` di `lib/features/prices/data/price_repository.dart` (tulis transaksi batch per kualitas, baca & filter rentang, `findEffectivePrice` lewat `findPrice`, `findOverlaps`, dan `getLastPriceForQuality`) selesai beserta uji SQLite di `test/features/prices/data/price_repository_test.dart` (termasuk K1, K2, dan K3).
+- **UC-06-T3**: layar `PriceCalendarScreen` dan `PriceFormScreen` di `lib/features/prices/ui/` (terhubung dari Pengaturan bisnis dan rute `/collector/prices` & `/collector/prices/add`, seluruh teks di `lib/l10n/app_id.arb`, tanpa sinyal) selesai beserta uji widget di `test/features/prices/ui/prices_ui_test.dart` (menolak rentang 5 hari K2, menerima 7 hari, peringatan rentang bertabrakan, dialog konfirmasi harga lama vs baru saat beda > 20% K4, dan prioritas harga per tempat K1).
+- **UC-06-T4**: migrasi RLS `supabase/migrations/20261229000001_uc06_prices_rls.sql` (hanya pemilik bisnis yang bisa membaca/menulis, `harga_per_kg > 0`, tanpa DELETE), aturan sinkron `harga` di `powersync/sync-rules.yaml`, dan uji statis `test/supabase/uc06_prices_rls_test.dart` selesai. Pengujian SQL langsung menunggu Docker & Supabase CLI (sama seperti UC-01–UC-05), sehingga T4 dan T5 akan dicentang penuh bersama pengujian server; seluruh kriteria penerimaan aplikasi (K1–K4) sudah lulus.

@@ -59,25 +59,25 @@ Anggota bisa langsung ditimbang walau belum punya akun, lalu diundang lewat WA.
 
 ## Tasklist
 
-- [ ] **UC-05-T1** Buat model dan repository anggota, termasuk pencarian dan nama kembar.
+- [x] **UC-05-T1** Buat model dan repository anggota, termasuk pencarian dan nama kembar.
     - Tempat: `lib/fitur/anggota/{domain,data}/`
     - Selesai bila: uji nama kembar dan pencarian dengan julukan.
-- [ ] **UC-05-T2** Buat layar daftar, tambah, dan rincian; pemilih satu kontak.
+- [x] **UC-05-T2** Buat layar daftar, tambah, dan rincian; pemilih satu kontak.
     - Tempat: `lib/fitur/anggota/ui/`
     - Selesai bila: aplikasi tidak meminta izin membaca semua kontak.
-- [ ] **UC-05-T3** Buat undangan dan pembuka WA.
+- [x] **UC-05-T3** Buat undangan dan pembuka WA.
     - Tempat: `lib/fitur/anggota/domain/undangan.dart`
     - Selesai bila: ada uji untuk token tidak disimpan sebagai teks asli.
 - [ ] **UC-05-T4** Buat Edge Function `terima-undangan`.
     - Tempat: `supabase/functions/terima-undangan/`
     - Selesai bila: ada uji untuk sah, kedaluwarsa, dipakai dua kali.
-- [ ] **UC-05-T5** Buat halaman konfirmasi.
+- [x] **UC-05-T5** Buat halaman konfirmasi.
     - Tempat: `web_nota/`
     - Selesai bila: halaman berfungsi di layar 360 px.
 - [ ] **UC-05-T6** Tulis aturan baris dan aturan sinkron untuk tabel use case ini.
     - Tempat: `supabase/migrations/`, `powersync/`
     - Selesai bila: anggota bisnis lain tidak terbaca.
-- [ ] **UC-05-T7** Buat Lepaskan akun dan penonaktifan anggota yang masih punya saldo.
+- [x] **UC-05-T7** Buat Lepaskan akun dan penonaktifan anggota yang masih punya saldo.
     - Tempat: `lib/fitur/anggota/`, `supabase/migrations/`
     - Selesai bila: akses akun lama tertutup di server; saldo tidak berubah.
 - [ ] **UC-05-T8** Periksa seluruh use case.
@@ -86,4 +86,10 @@ Anggota bisa langsung ditimbang walau belum punya akun, lalu diundang lewat WA.
 
 ## Catatan pengerjaan
 
-Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.
+- Kode fitur anggota mengikuti konvensi penamaan bahasa Inggris proyek di `lib/features/members/{domain,data}/` (nama tabel dan kolom SQL tetap bahasa Indonesia sesuai `docs/skema-data.md`).
+- **UC-05-T1**: model `Member`, enum `InvitationStatus` & `DebtState`, validasi nama kembar, dan `MemberRepository` (pencarian nama/julukan/4 angka terakhir nomor WA, daftar pemilih timbang aktif, dan pembaruan nomor WA yang mematikan undangan tertunda + mencatat `riwayat_perubahan`) selesai beserta ujinya.
+- **UC-05-T2**: layar `MembersListScreen`, `AddMemberScreen`, dan `MemberDetailScreen` dibuat di `lib/features/members/ui/` dengan pemilih satu kontak tanpa izin `READ_CONTACTS` via `MethodChannel` + Android `Intent.ACTION_PICK` (`ContactsContract.CommonDataKinds.Phone.CONTENT_URI`) di `MainActivity.kt`.
+- **UC-05-T3**: pembuatan undangan 7 hari sekali pakai (`lib/features/members/domain/invitation.dart`), token acak 192-bit, hash SHA-256 via `crypto` (token asli tidak pernah disimpan di SQLite/server), serta pembuka tautan WhatsApp via `url_launcher`.
+- **UC-05-T4 & T5**: Edge Function `supabase/functions/terima-undangan/index.ts` (sah, kedaluwarsa 410, dipakai dua kali 409 dengan update kondisional `diterima_pada IS NULL`), halaman konfirmasi responsif 360px `web_nota/undangan.html`, dan uji kontrak `test/supabase/terima_undangan_function_test.dart` selesai.
+- **UC-05-T6 & T7**: migrasi RLS `supabase/migrations/20261228000003_uc05_members_rls.sql` (isolasi per bisnis, tanpa DELETE, pencabutan akses server otomatis saat `akun_id = NULL`), bucket `business_member_invitations` di `powersync/sync-rules.yaml`, fitur `unlinkAccount` (K4) dan `deactivateMember` dengan peringatan saldo dari `buku_kas` (K5) selesai beserta uji unit, repository, dan widget.
+- Eksekusi langsung Edge Function dan RLS SQL terhadap Supabase lokal/cloud menunggu Docker & Supabase CLI (sama seperti UC-01–UC-04), sehingga T4, T6, dan T8 akan dicentang penuh bersama pengujian server; seluruh prasyarat aplikasi untuk `UC-07`, `UC-08`, dan `UC-10` sudah terpenuhi.

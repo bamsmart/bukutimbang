@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>3. Timbang</title>
+<meta name="viewport" content="width=390">
+<link href="../huruf/huruf.css" rel="stylesheet">
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#0B5A3A}a:hover{color:#073D27}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #EEF2EF; color: #14211B; font-family: 'Plus Jakarta Sans', sans-serif; overflow: hidden">
+<div style="flex: 1; min-height: 0; box-sizing: border-box; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px"><div style="display: flex; align-items: center; justify-content: flex-start; gap: 2px; "><a href="BerandaPengepul.dc.html" aria-label="Kembali" style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; margin-left: -12px; color: #14211B"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M15 5l-7 7 7 7"></path></svg></a><div style="display: flex; flex-direction: column; gap: 1px; "><h1 style="margin: 0; font-size: 21px; font-weight: 800; color: #14211B; line-height: 1.35; ">Darto</h1><div style="margin: 0; font-size: 14px; font-weight: 500; color: #55635B; line-height: 1.35; ">Karet, Rp14.000 per kg</div></div></div><button type="button" aria-label="Foto timbangan, boleh dilewati" style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 0; border-radius: 12px; background: #FFFFFF"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4zM12 16.500a3.200 3.200 0 1 0 0-6.400 3.200 3.200 0 0 0 0 6.400z"></path></svg></button></div><div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; background: #14211B; border-radius: 16px; "><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; "><div style="margin: 0; font-size: 15px; font-weight: 600; color: #D8E8DF; line-height: 1.35; ">Timbangan ke-{{ke}}</div><div style="margin: 0; font-size: 14px; font-weight: 600; color: #D8E8DF; line-height: 1.35; ">{{catatan}}</div></div><div style="display: flex; align-items: baseline; justify-content: flex-end; gap: 10px; "><div style="font-family: 'Barlow Condensed', sans-serif; font-variant-numeric: tabular-nums; font-size: 104px; font-weight: 700; color: #FFC629; line-height: 1; white-space: nowrap; ">{{angka}}</div><div style="font-family: 'Barlow Condensed', sans-serif; font-variant-numeric: tabular-nums; font-size: 36px; font-weight: 700; color: #FFC629; line-height: 1; white-space: nowrap; ">kg</div></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #3C4C44; padding-top: 10px"><div style="margin: 0; font-size: 14px; font-weight: 500; color: #D8E8DF; line-height: 1.35; ">Berat total</div><div style="font-family: 'Barlow Condensed', sans-serif; font-variant-numeric: tabular-nums; font-size: 20px; font-weight: 700; color: #FFFFFF; line-height: 1; white-space: nowrap; ">{{bruto}} kg</div></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; "><div style="margin: 0; font-size: 14px; font-weight: 500; color: #D8E8DF; line-height: 1.35; ">Potongan air 5%</div><div style="font-family: 'Barlow Condensed', sans-serif; font-variant-numeric: tabular-nums; font-size: 20px; font-weight: 700; color: #FFFFFF; line-height: 1; white-space: nowrap; ">−{{pot}} kg</div></div></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; "><div style="display: flex; flex-direction: column; gap: 5px; "><div style="margin: 0; font-size: 14px; font-weight: 600; color: #55635B; line-height: 1.35; ">Dibayar untuk {{netto}} kg</div><div style="font-family: 'Barlow Condensed', sans-serif; font-variant-numeric: tabular-nums; font-size: 38px; font-weight: 700; color: #14211B; line-height: 1; white-space: nowrap; ">Rp{{nilai}}</div></div><button type="button" onClick="{{tambah}}" style="display: flex; align-items: center; gap: 6px; min-height: 52px; padding: 0 14px; border: 2px solid #0B5A3A; border-radius: 12px; background: #FFFFFF; color: #0B5A3A; font: 700 15px 'Plus Jakarta Sans', sans-serif; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B5A3A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 5v14M5 12h14"></path></svg>Timbang lagi</button></div><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: auto"><sc-for list="{{keys}}" as="k" hint-placeholder-count="12"><button type="button" aria-label="{{k.nama}}" onClick="{{k.tekan}}" style="min-height: 58px; border: 0; border-radius: 12px; background: #FFFFFF; color: #14211B; font-family: 'Barlow Condensed', sans-serif; font-variant-numeric: tabular-nums; font-size: 32px; font-weight: 600; cursor: pointer; padding: 0">{{k.t}}</button></sc-for></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 14px 18px 20px; background: #FFFFFF; border-top: 1px solid #D3DCD6"><a href="Nota.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; box-sizing: border-box; padding: 0 16px; border: 2px solid #FFC629; border-radius: 14px; background: #FFC629; color: #14211B; font: 700 17px 'Plus Jakarta Sans', sans-serif; text-decoration: none; cursor: pointer; "><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14211B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M6 3.500h8.500L18 7v13.500H6zM9 11h6M9 15h6"></path></svg><span>Periksa nota</span></a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { ketik: '47,6', lama: [52400] };
+tekan(k) {
+  let s = this.state.ketik;
+  if (k === 'Hapus') s = s.slice(0, -1);
+  else if (k === ',') { if (!s.includes(',')) s = (s || '0') + ','; }
+  else if (s.includes(',') ? s.split(',')[1].length < 1 : s.length < 3) s = s === '0' ? k : s + k;
+  this.setState({ ketik: s });
+}
+gram(s) { const p = (s || '0').split(','); return Number(p[0] || 0) * 1000 + Number(p[1] || 0) * 100; }
+kg(g) { return (g / 1000).toLocaleString('id-ID', { maximumFractionDigits: 2 }); }
+renderVals() {
+  const kini = this.gram(this.state.ketik), semua = [...this.state.lama, kini].filter((g) => g > 0);
+  const jumlah = (f) => semua.reduce((a, g) => a + f(g), 0);
+  const pot = (g) => Math.floor((g * 500 + 5000) / 10000), nilai = (g) => Math.floor(((g - pot(g)) * 14000 + 500) / 1000);
+  const l = this.state.lama;
+  return {
+    ke: l.length + 1, angka: this.state.ketik || '0', catatan: l.length ? 'Sebelumnya ' + this.kg(l[l.length - 1]) + ' kg' : '',
+    bruto: this.kg(jumlah((g) => g)), pot: this.kg(jumlah(pot)), netto: this.kg(jumlah((g) => g - pot(g))), nilai: jumlah(nilai).toLocaleString('id-ID'),
+    tambah: () => { if (kini > 0) this.setState({ lama: [...l, kini], ketik: '' }); },
+    keys: ['1','2','3','4','5','6','7','8','9',',','0','Hapus'].map((x) => ({ t: x, nama: x === ',' ? 'Koma' : x, tekan: () => this.tekan(x) })),
+  };
+}
+}
+</script>
+</body>
+</html>

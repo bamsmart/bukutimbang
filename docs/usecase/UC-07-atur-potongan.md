@@ -56,19 +56,19 @@ Pengepul mengatur sendiri potongan berat, tanpa ada angka yang ditanam di kode.
 
 ## Tasklist
 
-- [ ] **UC-07-T1** Buat `HitungPotongan` sebagai Dart murni untuk R1 dan R2.
+- [x] **UC-07-T1** Buat `HitungPotongan` sebagai Dart murni untuk R1 dan R2.
     - Tempat: `lib/fitur/potongan/domain/`
     - Selesai bila: semua baris `R2_R3_timbangan` di `docs/contoh-hitungan.json` lulus.
-- [ ] **UC-07-T2** Buat pemilih aturan yang paling khusus.
+- [x] **UC-07-T2** Buat pemilih aturan yang paling khusus.
     - Tempat: `lib/fitur/potongan/domain/`
     - Selesai bila: uji 4 tingkat, tanggal berlaku, dan aturan kembar.
-- [ ] **UC-07-T3** Buat repository, termasuk menutup aturan lama.
+- [x] **UC-07-T3** Buat repository, termasuk menutup aturan lama.
     - Tempat: `lib/fitur/potongan/data/`
     - Selesai bila: ada uji untuk aturan lama tidak terhapus.
-- [ ] **UC-07-T4** Buat layar daftar dan isi potongan dengan contoh hitungan.
+- [x] **UC-07-T4** Buat layar daftar dan isi potongan dengan contoh hitungan.
     - Tempat: `lib/fitur/potongan/ui/`
     - Selesai bila: contoh berubah saat angka diketik.
-- [ ] **UC-07-T5** Buat pengaturan pembulatan, izin ubah, dan batas.
+- [x] **UC-07-T5** Buat pengaturan pembulatan, izin ubah, dan batas.
     - Tempat: `lib/fitur/potongan/ui/`
     - Selesai bila: uji widget izin mati dan hidup.
 - [ ] **UC-07-T6** Tulis aturan baris dan aturan sinkron untuk tabel use case ini.
@@ -80,4 +80,8 @@ Pengepul mengatur sendiri potongan berat, tanpa ada angka yang ditanam di kode.
 
 ## Catatan pengerjaan
 
-Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.
+- Kode fitur potongan mengikuti konvensi penamaan bahasa Inggris di `lib/features/deductions/` (nama tabel `aturan_potongan` dan kolom SQL tetap bahasa Indonesia).
+- **UC-07-T1 & T2**: `calculateDeductions` (`HitungPotongan` R1 & R2), `exceedsMaxDeductionLimit`, dan `selectDeductionRules` (prioritas 4 tingkat: anggota > kualitas > tempat > bisnis, tanggal berlaku, dan aturan kembar) selesai di `lib/features/deductions/domain/deduction_models.dart`; seluruh baris `R2_R3_timbangan` di `docs/contoh-hitungan.json` lulus.
+- **UC-07-T3**: `DeductionRepository` di `lib/features/deductions/data/deduction_repository.dart` (menutup aturan lama sehari sebelumnya tanpa menghapus, menulis `riwayat_perubahan`, dan menyimpan pengaturan pembulatan/izin ubah/batas) selesai beserta uji SQLite.
+- **UC-07-T4 & T5**: `DeductionsScreen` dan `DeductionFormScreen` di `lib/features/deductions/ui/` dengan contoh hitungan 100 kg langsung berubah saat diketik serta pengaturan pembulatan dan izin ubah selesai beserta uji widget.
+- **UC-07-T6**: migrasi RLS `supabase/migrations/20261229000002_uc07_deductions_rls.sql` dan uji statis `test/supabase/uc07_deductions_rls_test.dart` selesai; eksekusi SQL langsung menunggu Docker & Supabase CLI. Seluruh prasyarat aplikasi untuk `UC-08` terpenuhi.

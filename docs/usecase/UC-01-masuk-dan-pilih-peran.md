@@ -58,16 +58,16 @@ Pengguna masuk dengan akun Google, lalu langsung melihat mode yang sesuai dengan
 
 ## Tasklist
 
-- [ ] **UC-01-T1** Buat `SesiPengguna` dan repository akun: masuk Google lewat Supabase, simpan `akun`, buat `kode_hp` sekali saja.
+- [x] **UC-01-T1** Buat `SesiPengguna` dan repository akun: masuk Google lewat Supabase, simpan `akun`, buat `kode_hp` sekali saja.
     - Tempat: `lib/fitur/akun/{domain,data}/`
     - Selesai bila: uji repository dengan Supabase tiruan lulus; `kode_hp` tidak berubah saat aplikasi dibuka ulang.
-- [ ] **UC-01-T2** Buat layar Masuk dan Pilih peran.
+- [x] **UC-01-T2** Buat layar Masuk dan Pilih peran.
     - Tempat: `lib/fitur/akun/ui/`
     - Selesai bila: uji widget untuk sukses, batal, dan gagal lulus.
-- [ ] **UC-01-T3** Atur rute awal: belum masuk, belum pilih peran, atau mode terakhir.
+- [x] **UC-01-T3** Atur rute awal: belum masuk, belum pilih peran, atau mode terakhir.
     - Tempat: `lib/app/rute.dart`
     - Selesai bila: uji rute untuk ketiga keadaan lulus, juga tanpa sinyal.
-- [ ] **UC-01-T4** Buat menu profil dengan ganti mode dan keluar.
+- [x] **UC-01-T4** Buat menu profil dengan ganti mode dan keluar.
     - Tempat: `lib/fitur/akun/ui/`
     - Selesai bila: keluar dengan catatan belum terkirim menampilkan peringatan.
 - [ ] **UC-01-T5** Tulis aturan baris untuk `akun` dan `perangkat`: hanya pemiliknya.
@@ -76,7 +76,7 @@ Pengguna masuk dengan akun Google, lalu langsung melihat mode yang sesuai dengan
 - [ ] **UC-01-T6** Buat daftar HP yang dipakai dan tombol Keluarkan.
     - Tempat: `lib/fitur/akun/`, `supabase/migrations/`
     - Selesai bila: ada uji SQL bahwa HP dengan `dikeluarkan_pada` tidak bisa menulis atau menerima data.
-- [ ] **UC-01-T7** Buat penautan akun Google cadangan.
+- [x] **UC-01-T7** Buat penautan akun Google cadangan.
     - Tempat: `lib/fitur/akun/`
     - Selesai bila: uji tautkan, masuk lewat cadangan, dan tolak akun yang sudah punya data. Periksa dulu dokumentasi Supabase, karena [penautan manual](https://supabase.com/docs/guides/auth/auth-identity-linking) masih berlabel beta.
 - [ ] **UC-01-T8** Periksa seluruh use case.
@@ -85,4 +85,6 @@ Pengguna masuk dengan akun Google, lalu langsung melihat mode yang sesuai dengan
 
 ## Catatan pengerjaan
 
-Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.
+- Seluruh folder, nama file, dan simbol memakai bahasa Inggris universal (`lib/features/account/{domain,data,ui}/`, `UserSession`, `AccountRepository`, `SignInScreen`, `RolePickerScreen`, `ProfileScreen`, `DevicesScreen`), sedangkan tabel/kolom SQL tetap bahasa Indonesia (`akun`, `perangkat`) dan teks layar di `lib/l10n/app_id.arb`. Tampilan `RolePickerScreen` mengikuti acuan `docs/desain/gambar/01-pengepul-Mulai.png`.
+- **UC-01-T5 & UC-01-T6**: seluruh bagian aplikasi (`DevicesScreen`, `revokeDevice`, redirect HP yang dikeluarkan) dan file migrasi RLS `supabase/migrations/20261228000001_uc01_account_device_rls.sql` beserta uji statisnya sudah selesai. Uji eksekusi SQL langsung di Postgres lokal menunggu Docker dan Supabase CLI terpasang, sehingga T5, T6, dan T8 akan dicentang penuh bersama tugas server lainnya.
+- Seluruh kriteria penerimaan aplikasi (K1–K5) sudah memiliki uji otomatis dan lulus; prasyarat aplikasi untuk `UC-02` dan `UC-03` sudah terpenuhi.

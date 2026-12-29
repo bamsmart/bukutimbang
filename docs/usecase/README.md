@@ -43,18 +43,18 @@ Tugas UC-13-T4 dikerjakan setelah UC-16, karena membutuhkan data lahan. Penanda 
 | Use case | Prasyarat | Tugas | Status |
 | --- | --- | --- | --- |
 | [UC-00: Fondasi proyek](UC-00-fondasi.md) | Tidak ada | 13 | Dikerjakan |
-| [UC-01: Masuk dan pilih peran](UC-01-masuk-dan-pilih-peran.md) | UC-00 | 8 | Belum |
-| [UC-02: Kerja tanpa sinyal dan kirim data](UC-02-kerja-tanpa-sinyal.md) | UC-00, UC-01 | 8 | Belum |
-| [UC-03: Persetujuan data dan hapus akun](UC-03-persetujuan-dan-hapus-akun.md) | UC-01 | 4 | Belum |
+| [UC-01: Masuk dan pilih peran](UC-01-masuk-dan-pilih-peran.md) | UC-00 | 8 | Dikerjakan |
+| [UC-02: Kerja tanpa sinyal dan kirim data](UC-02-kerja-tanpa-sinyal.md) | UC-00, UC-01 | 8 | Dikerjakan |
+| [UC-03: Persetujuan data dan hapus akun](UC-03-persetujuan-dan-hapus-akun.md) | UC-01 | 4 | Dikerjakan |
 
 ## Mode Pengepul
 
 | Use case | Prasyarat | Tugas | Status |
 | --- | --- | --- | --- |
-| [UC-04: Buat dan ubah bisnis](UC-04-kelola-bisnis.md) | UC-01, UC-02 | 6 | Belum |
-| [UC-05: Tambah dan undang anggota](UC-05-kelola-dan-undang-anggota.md) | UC-04 | 8 | Belum |
-| [UC-06: Atur rencana harga](UC-06-rencana-harga.md) | UC-04 | 5 | Belum |
-| [UC-07: Atur potongan](UC-07-atur-potongan.md) | UC-04, UC-05 | 7 | Belum |
+| [UC-04: Buat dan ubah bisnis](UC-04-kelola-bisnis.md) | UC-01, UC-02 | 6 | Dikerjakan |
+| [UC-05: Tambah dan undang anggota](UC-05-kelola-dan-undang-anggota.md) | UC-04 | 8 | Dikerjakan |
+| [UC-06: Atur rencana harga](UC-06-rencana-harga.md) | UC-04 | 5 | Dikerjakan |
+| [UC-07: Atur potongan](UC-07-atur-potongan.md) | UC-04, UC-05 | 7 | Dikerjakan |
 | [UC-08: Catat timbang](UC-08-catat-timbang.md) | UC-05, UC-06, UC-07 | 11 | Belum |
 | [UC-09: Kunci dan bagikan nota](UC-09-kunci-dan-bagikan-nota.md) | UC-08 | 9 | Belum |
 | [UC-10: Catat utang dan cicilan](UC-10-utang-dan-cicilan.md) | UC-05 | 8 | Belum |

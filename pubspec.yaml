@@ -38,6 +38,16 @@ dependencies:
   
     sdk: flutter
   intl: any
+  powersync: ^2.6.5
+  supabase_flutter: ^2.18.6
+  flutter_riverpod: ^3.3.2
+  go_router: ^17.5.0
+  uuid: ^4.7.0
+  path_provider: ^2.1.6
+  path: ^1.9.1
+  sqlite_async: ^0.14.8
+  crypto: ^3.0.8
+  url_launcher: ^6.3.2
 
 dev_dependencies:
   flutter_test:

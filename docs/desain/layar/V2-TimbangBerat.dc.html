@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Timbang 2: berapa kilo</title>
+<meta name="viewport" content="width=390">
+<link href="../huruf/huruf.css" rel="stylesheet">
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#0A6843}a:hover{opacity:.92}
+button:active,a:active{transform:scale(.985)}
+:focus-visible{outline:3px solid #7DB52B;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: #F1F5F2; color: #0C1F17; font-family: 'Geist', sans-serif; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column">
+<div style="padding: 40px 16px 0; flex: none"><div style="display: flex; align-items: center; gap: 12px; min-height: 48px"><a href="V2-TimbangSiapa.dc.html" aria-label="Kembali" style="text-decoration: none; box-sizing: border-box; width: 48px; height: 48px; flex: none; padding: 0; border-radius: 15px; background: #FFFFFF; color: #0C1F17; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none; display: block"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></a><div style="display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1"><h1 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; color: #0C1F17; letter-spacing: -0.015em">Darto</h1><div style="margin: 0; font-size: 15px; line-height: 1.35; font-weight: 400; color: #52655B; ">Getah karet</div></div></div></div>
+<div style="flex: 1; min-height: 0; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+<div role="img" aria-label="Langkah 2 dari 3" style="display: flex; gap: 5px"><span style="flex: 1; height: 6px; border-radius: 6px; background: #0A6843"></span><span style="flex: 1; height: 6px; border-radius: 6px; background: #0A6843"></span><span style="flex: 1; height: 6px; border-radius: 6px; background: #D3E0D8"></span></div><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 6px 2px 4px"><h2 style="margin: 0; font-size: 29px; line-height: 1.2; font-weight: 600; color: #0C1F17; letter-spacing: -0.025em; text-wrap: balance; letter-spacing: -0.03em; line-height: 1.15">Berapa kilo?</h2></div><section style="display: flex; flex-direction: column; gap: 10px; padding: 18px; background: #07472F; border-radius: 24px; box-shadow: 0 12px 24px -12px rgba(7,59,41,.45); padding: 12px 18px 14px"><div style="display: flex; align-items: baseline; gap: 8px; justify-content: center"><div style="font-size: 72px; line-height: 1.1; font-weight: 600; letter-spacing: -0.035em; color: #FFFFFF; white-space: nowrap; ">{{angka}}</div><div style="font-size: 30px; line-height: 1.1; font-weight: 600; letter-spacing: -0.035em; color: #A9CDBB; white-space: nowrap; ">kg</div></div><div style="display: flex; align-items: center; justify-content: space-between; min-height: 48px; border-top: 1px solid #21604A; padding-top: 12px"><div style="display: flex; flex-direction: column; gap: 1px; min-width: 0; "><div style="margin: 0; font-size: 15px; line-height: 1.35; font-weight: 400; color: #A9CDBB; ">Semua timbangan</div><div style="margin: 0; font-size: 18px; line-height: 1.35; font-weight: 600; color: #FFFFFF; ">{{jumlah}} kg</div></div><button type="button" onClick="{{tambah}}"  style="font-family: inherit; border: 0; cursor: pointer; box-sizing: border-box; min-height: 48px; padding: 0 18px; border-radius: 16px; background: #1B5A43; color: #FFFFFF; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; display: flex; align-items: center; justify-content: center; gap: 9px; font-size: 16px; padding: 0 14px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; display: block"><path d="M12 5v14M5 12h14"></path></svg><span>Karung lagi</span></button></div></section><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: auto"><sc-for list="{{keys}}" as="k" hint-placeholder-count="11"><button type="button" onClick="{{k.tekan}}" style="font-family: inherit; min-height: 60px; border: 0; border-radius: 16px; background: #FFFFFF; color: #0C1F17; font-size: 28px; font-weight: 500; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(12,31,23,.05)">{{k.t}}</button></sc-for><button type="button" aria-label="Hapus angka" onClick="{{hapus}}" style="font-family: inherit; min-height: 60px; border: 0; border-radius: 16px; background: #FFFFFF; color: #0C1F17; font-size: 28px; font-weight: 500; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 2px rgba(12,31,23,.05)"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none; display: block"><path d="M9 6h11v12H9l-6-6zM12.500 9.500l5 5M17.500 9.500l-5 5"></path></svg></button></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 0 16px 20px; flex: none"><a href="V2-TimbangCek.dc.html" style="text-decoration: none; box-sizing: border-box; min-height: 58px; padding: 0 18px; border-radius: 16px; background: #0A6843; color: #FFFFFF; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; display: flex; align-items: center; justify-content: center; gap: 9px; "><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; display: block"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><span>Lanjut</span></a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { ketik: '47,6', lama: [52400] };
+tekan(k) {
+  let s = this.state.ketik;
+  if (k === ',') { if (!s.includes(',')) s = (s || '0') + ','; }
+  else if (s.includes(',') ? s.split(',')[1].length < 1 : s.length < 3) s = s === '0' ? k : s + k;
+  this.setState({ ketik: s });
+}
+renderVals() {
+  const s = this.state.ketik, l = this.state.lama, p = (s || '0').split(',');
+  const kini = Number(p[0] || 0) * 1000 + Number(p[1] || 0) * 100;
+  const kg = (g) => (g / 1000).toLocaleString('id-ID', { maximumFractionDigits: 1 });
+  const semua = [...l, kini].filter((g) => g > 0), total = kg(semua.reduce((a, b) => a + b, 0));
+  return {
+    angka: s || '0', jumlah: semua.length > 1 ? semua.map(kg).slice(-3).join(' + ') + ' = ' + total : total,
+    tambah: () => { if (kini > 0) this.setState({ lama: l.length > 1 ? [l.reduce((a, b) => a + b, 0), kini] : [...l, kini], ketik: '' }); },
+    hapus: () => this.setState({ ketik: s.slice(0, -1) }),
+    keys: ['1','2','3','4','5','6','7','8','9',',','0'].map((x) => ({ t: x, tekan: () => this.tekan(x) })),
+  };
+}
+}
+</script>
+</body>
+</html>

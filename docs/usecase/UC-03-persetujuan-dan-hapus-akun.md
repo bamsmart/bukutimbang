@@ -51,13 +51,13 @@ Pengguna tahu data apa yang diambil dan bisa menghapus akunnya tanpa merusak buk
 
 ## Tasklist
 
-- [ ] **UC-03-T1** Buat layar persetujuan dan penyimpanan versinya.
+- [x] **UC-03-T1** Buat layar persetujuan dan penyimpanan versinya.
     - Tempat: `lib/fitur/akun/ui/`, `domain/`
     - Selesai bila: ada uji untuk versi sama dilewati, versi baru ditampilkan.
 - [ ] **UC-03-T2** Buat Edge Function `hapus-akun` yang menyamarkan data dan menutup akses.
     - Tempat: `supabase/functions/hapus-akun/`
     - Selesai bila: ada uji untuk nota pihak lain tidak terhapus; hanya pemilik akun yang bisa memanggil.
-- [ ] **UC-03-T3** Buat alur Hapus akun di profil.
+- [x] **UC-03-T3** Buat alur Hapus akun di profil.
     - Tempat: `lib/fitur/akun/ui/`
     - Selesai bila: uji widget: tombol aktif hanya setelah mengetik HAPUS.
 - [ ] **UC-03-T4** Periksa seluruh use case.
@@ -66,4 +66,5 @@ Pengguna tahu data apa yang diambil dan bisa menghapus akunnya tanpa merusak buk
 
 ## Catatan pengerjaan
 
-Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.
+- **UC-03-T2**: Edge Function `supabase/functions/hapus-akun/index.ts`, layanan lokal `LocalAccountDeletionService` (uji K2 terhadap SQLite lokal), dan uji statis `test/supabase/hapus_akun_function_test.dart` sudah selesai. Eksekusi langsung pada Supabase lokal/cloud menunggu Docker & Supabase CLI, sehingga T2 dan T4 akan dicentang penuh bersama tugas server lainnya.
+- **Pertanyaan untuk Bams sebelum rilis**: berapa lama penyimpanan data transaksi/nota setelah akun dihapus? Teks layar persetujuan saat ini tidak mengarang angka lama penyimpanan.

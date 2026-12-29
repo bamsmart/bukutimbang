@@ -13,6 +13,7 @@ BukuTimbang mencatat timbangan karet dan sawit. Ide besarnya: **setiap kilogram 
 3. `docs/skema-data.md`: nama tabel, kolom, dan rumus. **File ini yang benar bila dokumen lain berbeda.**
 4. `docs/contoh-hitungan.json`: angka masukan dan hasil yang wajib dipakai sebagai uji.
 5. `docs/edge-cases.md` dan `docs/rancangan-aplikasi.md`: latar belakang, dibaca bila perlu.
+6. `docs/desain/README.md`: warna, ukuran, dan gambar tiap layar. Baca sebelum membuat layar.
 
 ## Cara mengerjakan
 

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Konfirmasi Undangan — BukuTimbang</title>
+  <style>
+    :root {
+      --bg: #F1F5F2;
+      --card: #FFFFFF;
+      --text: #0C1F17;
+      --muted: #52655B;
+      --border: #E4EBE6;
+      --primary: #0A6843;
+      --primary-dark: #07472F;
+      --light-green: #E2F3E9;
+      --warn-bg: #FFF3D6;
+      --warn-text: #7A4B00;
+      --err-bg: #FDECEA;
+      --err-text: #B42318;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 16px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      width: 100%;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 24px;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    p {
+      margin: 0 0 14px 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .info-box {
+      background: var(--bg);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .info-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .info-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .status-banner {
+      border-radius: 14px;
+      padding: 14px;
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+
+    .status-success {
+      background: var(--light-green);
+      color: var(--primary);
+    }
+
+    .status-warning {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .status-error {
+      background: var(--err-bg);
+      color: var(--err-text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 58px;
+      border-radius: 16px;
+      border: none;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 14px 18px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      min-height: 48px;
+      margin-top: 10px;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="card" aria-live="polite">
+      <div class="brand">BukuTimbang</div>
+      <h1 id="page-title">Konfirmasi undangan</h1>
+      <p id="page-subtitle">Memeriksa tautan undangan Anda...</p>
+
+      <div id="invite-details" class="info-box hidden">
+        <div class="info-label">Nama anggota</div>
+        <div id="member-name" class="info-value">-</div>
+        <div class="info-label" style="margin-top: 10px;">Pengepul / Bisnis</div>
+        <div id="business-name" class="info-value">-</div>
+      </div>
+
+      <div id="status-banner" class="status-banner hidden"></div>
+
+      <button id="sign-in-btn" class="btn btn-primary hidden" type="button">
+        Masuk dengan Google
+      </button>
+
+      <button id="confirm-btn" class="btn btn-primary hidden" type="button">
+        Konfirmasi
+      </button>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const token = (params.get("token") || "").trim();
+      const apiBase = (window.BUKUTIMBANG_FUNCTIONS_URL || "/functions/v1").replace(/\/$/, "");
+      const endpoint = apiBase + "/terima-undangan";
+
+      const titleEl = document.getElementById("page-title");
+      const subtitleEl = document.getElementById("page-subtitle");
+      const detailsEl = document.getElementById("invite-details");
+      const memberNameEl = document.getElementById("member-name");
+      const businessNameEl = document.getElementById("business-name");
+      const bannerEl = document.getElementById("status-banner");
+      const signInBtn = document.getElementById("sign-in-btn");
+      const confirmBtn = document.getElementById("confirm-btn");
+
+      function showBanner(text, variant) {
+        bannerEl.textContent = text;
+        bannerEl.className = "status-banner status-" + variant;
+        bannerEl.classList.remove("hidden");
+      }
+
+      function getAccessToken() {
+        const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+        return hashParams.get("access_token") || window.sessionStorage.getItem("bt_access_token") || "";
+      }
+
+      async function loadInvitation() {
+        if (!token) {
+          subtitleEl.textContent = "";
+          showBanner("Tautan undangan tidak lengkap. Minta pengepul mengirim ulang.", "error");
+          return;
+        }
+
+        try {
+          const res = await fetch(endpoint + "?token=" + encodeURIComponent(token));
+          const data = await res.json();
+
+          if (res.status === 200 && data.status === "valid") {
+            subtitleEl.textContent = "Periksa nama Anda lalu tekan Konfirmasi untuk mengaktifkan akun anggota.";
+            memberNameEl.textContent = data.target_name || "Anggota";
+            businessNameEl.textContent = data.business_name || "BukuTimbang";
+            detailsEl.classList.remove("hidden");
+
+            const accessToken = getAccessToken();
+            if (accessToken) {
+              confirmBtn.classList.remove("hidden");
+            } else {
+              signInBtn.classList.remove("hidden");
+            }
+          } else if (res.status === 410 || data.status === "expired") {
+            subtitleEl.textContent = "";
+            showBanner("Undangan sudah kedaluwarsa. Minta pengepul mengirim ulang.", "warning");
+          } else if (res.status === 409 || data.status === "used") {
+            subtitleEl.textContent = "";
+            showBanner("Undangan ini sudah dipakai. Minta pengepul mengirim ulang jika perlu.", "error");
+          } else {
+            subtitleEl.textContent = "";
+            showBanner(data.error || "Undangan tidak ditemukan.", "error");
+          }
+        } catch (err) {
+          subtitleEl.textContent = "";
+          showBanner("Tidak dapat menghubungi server. Periksa jaringan lalu muat ulang.", "warning");
+        }
+      }
+
+      signInBtn.addEventListener("click", function () {
+        const authUrl = window.BUKUTIMBANG_AUTH_URL;
+        if (authUrl) {
+          const redirectTo = encodeURIComponent(window.location.href);
+          window.location.href = authUrl + "?provider=google&redirect_to=" + redirectTo;
+        } else {
+          showBanner("Masuk Google belum dikonfigurasi pada halaman ini.", "warning");
+        }
+      });
+
+      confirmBtn.addEventListener("click", async function () {
+        const accessToken = getAccessToken();
+        if (!accessToken) {
+          signInBtn.classList.remove("hidden");
+          confirmBtn.classList.add("hidden");
+          return;
+        }
+
+        confirmBtn.disabled = true;
+        try {
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": "Bearer " + accessToken
+            },
+            body: JSON.stringify({ token: token })
+          });
+          const data = await res.json();
+
+          if (res.status === 200 && data.status === "accepted") {
+            titleEl.textContent = "Undangan diterima";
+            subtitleEl.textContent = "Status Anda kini AKTIF. Nota timbangan dapat dilihat setelah pengepul mengirim tautan.";
+            confirmBtn.classList.add("hidden");
+            showBanner("AKTIF — Akun Anda berhasil terhubung.", "success");
+          } else if (res.status === 409 || data.status === "used") {
+            confirmBtn.classList.add("hidden");
+            showBanner("Undangan ini sudah dipakai oleh akun lain.", "error");
+          } else if (res.status === 410 || data.status === "expired") {
+            confirmBtn.classList.add("hidden");
+            showBanner("Undangan sudah kedaluwarsa. Minta pengepul mengirim ulang.", "warning");
+          } else {
+            confirmBtn.disabled = false;
+            showBanner(data.error || "Konfirmasi gagal. Coba lagi.", "error");
+          }
+        } catch (err) {
+          confirmBtn.disabled = false;
+          showBanner("Gagal mengirim konfirmasi. Periksa jaringan lalu coba lagi.", "warning");
+        }
+      });
+
+      loadInvitation();
+    })();
+  </script>
+</body>
+</html>

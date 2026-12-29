@@ -60,25 +60,25 @@ Semua pekerjaan harian selesai tanpa internet, lalu terkirim sendiri tanpa hilan
 
 ## Tasklist
 
-- [ ] **UC-02-T1** Buat konektor PowerSync: ambil token Supabase dan kirim per transaksi.
+- [x] **UC-02-T1** Buat konektor PowerSync: ambil token Supabase dan kirim per transaksi.
     - Tempat: `lib/inti/sinkron/`
     - Selesai bila: ada uji untuk sukses, 4xx, 5xx, dan kiriman ulang.
-- [ ] **UC-02-T2** Buat tabel lokal `kiriman_ditolak` dan layar Perlu tindakan.
+- [x] **UC-02-T2** Buat tabel lokal `kiriman_ditolak` dan layar Perlu tindakan.
     - Tempat: `lib/inti/sinkron/`, `lib/fitur/sinkron/ui/`
     - Selesai bila: kiriman yang ditolak tampil dengan alasan yang mudah dibaca.
-- [ ] **UC-02-T3** Buat antrean foto: kecilkan, simpan, unggah, ulangi.
+- [x] **UC-02-T3** Buat antrean foto: kecilkan, simpan, unggah, ulangi.
     - Tempat: `lib/inti/foto/`
     - Selesai bila: foto terunggah setelah aplikasi dibuka ulang di tengah proses.
-- [ ] **UC-02-T4** Buat penanda jumlah belum terkirim.
+- [x] **UC-02-T4** Buat penanda jumlah belum terkirim.
     - Tempat: `lib/inti/sinkron/`
     - Selesai bila: uji widget: angka naik saat menulis dan turun saat terkirim.
 - [ ] **UC-02-T5** Tulis aturan sinkron per peran.
     - Tempat: `powersync/`
     - Selesai bila: uji dengan 3 akun: pemilik lahan tidak menerima `nota`, `timbangan`, atau `buku_kas` pengepul.
-- [ ] **UC-02-T6** Buat pemeriksaan jam HP dan sisa memori.
+- [x] **UC-02-T6** Buat pemeriksaan jam HP dan sisa memori.
     - Tempat: `lib/inti/waktu/`, `lib/inti/foto/`
     - Selesai bila: uji selisih 9 dan 11 menit.
-- [ ] **UC-02-T7** Bedakan foto yang belum terkirim dari catatan tanpa foto, dan tampilkan keadaan server bermasalah.
+- [x] **UC-02-T7** Bedakan foto yang belum terkirim dari catatan tanpa foto, dan tampilkan keadaan server bermasalah.
     - Tempat: `lib/inti/foto/`, `lib/inti/sinkron/`
     - Selesai bila: uji foto menyusul, foto lewat 7 hari, dan server mati selama satu hari.
 - [ ] **UC-02-T8** Periksa seluruh use case.
@@ -87,4 +87,6 @@ Semua pekerjaan harian selesai tanpa internet, lalu terkirim sendiri tanpa hilan
 
 ## Catatan pengerjaan
 
-Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.
+- Semua folder, nama file, class, fungsi, dan variabel memakai bahasa Inggris universal di dalam `lib/core/{sync,photo,time}/` dan `lib/features/sync/ui/`.
+- **UC-02-T5**: `powersync/sync-rules.yaml` dan uji statis 3 peran (`test/powersync/sync_rules_test.dart`) sudah selesai dan lulus. Pengujian end-to-end dengan 3 akun di server PowerSync menunggu proyek PowerSync & Supabase aktif, sehingga T5 dan T8 akan dicentang penuh bersama tugas server lainnya.
+- Seluruh kriteria penerimaan aplikasi (K1–K4) sudah diuji dan lulus; prasyarat aplikasi untuk `UC-04` dan `UC-15` sudah terpenuhi.

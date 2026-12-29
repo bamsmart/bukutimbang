@@ -1,0 +1,465 @@
+{
+  "@@locale": "id",
+  "appName": "BukuTimbang",
+  "homeTitle": "BukuTimbang",
+  "homeSubtitle": "Catat timbangan karet dan sawit tanpa sinyal.",
+  "homeSampleWeightLabel": "Contoh berat bersih",
+  "homeSampleWeightValue": "125,5 kg",
+  "homeStartButton": "Mulai timbang",
+  "homeOfflineReadyStatus": "Siap dipakai tanpa sinyal",
+  "signInTitle": "Masuk ke BukuTimbang",
+  "signInSubtitle": "Catat timbangan karet dan sawit sekali saja, angka sama untuk semua pihak.",
+  "signInWithGoogleButton": "Masuk dengan Google",
+  "signInCancelledMessage": "Masuk dibatalkan. Silakan coba lagi.",
+  "signInFailedMessage": "Gagal masuk. Periksa jaringan lalu coba lagi.",
+  "signInRetryButton": "Coba lagi",
+  "rolePickerTitle": "Apa pekerjaan Anda?",
+  "rolePickerSubtitle": "Pilih satu dulu. Nanti bisa ditambah.",
+  "roleCollectorTitle": "Saya beli hasil kebun",
+  "roleCollectorSubtitle": "Pengepul atau toke",
+  "roleOwnerTitle": "Saya punya kebun",
+  "roleOwnerSubtitle": "Dikerjakan orang lain",
+  "roleWorkerTitle": "Saya menggarap kebun",
+  "roleWorkerSubtitle": "Menyadap atau memanen",
+  "modeCollectorTitle": "Mode Pengepul",
+  "modeOwnerTitle": "Mode Pemilik Lahan",
+  "modeWorkerTitle": "Mode Penggarap",
+  "collectorSetupHint": "Siapkan bisnis pertama Anda untuk mulai menimbang.",
+  "ownerPlotsHint": "Daftarkan lahan pertama Anda untuk mulai memantau hasil kebun.",
+  "workerWaitingHint": "Menunggu undangan dari pemilik lahan untuk mulai mencatat panen.",
+  "profileTitle": "Profil",
+  "profileSwitchModeSection": "Ganti mode",
+  "profileDevicesTile": "HP yang dipakai",
+  "profileDevicesSubtitle": "Lihat atau keluarkan HP yang terhubung ke akun ini.",
+  "profileBackupAccountTitle": "Akun Google cadangan",
+  "profileBackupAccountLinked": "Terhubung: {email}",
+  "@profileBackupAccountLinked": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "profileBackupAccountNotLinked": "Belum ditautkan. Tautkan agar akun tetap bisa dibuka jika HP atau akun utama bermasalah.",
+  "profileBackupAccountLinkButton": "Tautkan akun Google cadangan",
+  "profileBackupAccountSuccess": "Akun Google cadangan berhasil ditautkan.",
+  "profileBackupAccountHasDataError": "Akun cadangan ini sudah punya data sendiri dan tidak bisa ditautkan.",
+  "profileBackupAccountFailed": "Gagal menautkan akun cadangan. Silakan coba lagi.",
+  "profileBackupReminderTitle": "Amankan akun Anda",
+  "profileBackupReminderBody": "Sudah lebih dari 7 hari memakai BukuTimbang. Tautkan akun Google cadangan di Profil.",
+  "profileSignOutButton": "Keluar",
+  "signOutUnsyncedTitle": "Masih ada catatan belum terkirim",
+  "signOutUnsyncedMessage": "Masih ada {count} catatan belum terkirim. Jika keluar sekarang, catatan di HP ini berisiko tidak terkirim.",
+  "@signOutUnsyncedMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "actionCancel": "Batal",
+  "actionForceSignOut": "Tetap keluar",
+  "devicesTitle": "HP yang dipakai",
+  "devicesLostPhoneAdvice": "Jika HP hilang atau dicuri, keluarkan dari daftar di bawah lalu kunci HP lewat layanan Temukan Perangkat Saya dari Google.",
+  "devicesCurrentBadge": "HP ini",
+  "devicesRevokedBadge": "Sudah dikeluarkan",
+  "devicesRevokeButton": "Keluarkan",
+  "devicesRevokedNotice": "HP ini sudah dikeluarkan dari akun. Silakan masuk ulang.",
+  "devicesDefaultName": "Perangkat {code}",
+  "@devicesDefaultName": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "syncAllSynced": "Semua catatan sudah terkirim",
+  "syncPendingCount": "{count} catatan belum terkirim",
+  "@syncPendingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncServerDegradedMessage": "Server sedang bermasalah, catatan aman di HP ini",
+  "syncActionRequiredCount": "Perlu tindakan ({count})",
+  "@syncActionRequiredCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "actionRequiredTitle": "Perlu tindakan",
+  "actionRequiredEmpty": "Tidak ada kiriman yang ditolak server.",
+  "actionRequiredMarkDone": "Tandai selesai",
+  "photoUploadingLabel": "Foto sedang dikirim",
+  "consentTitle": "Persetujuan pemakaian data",
+  "consentIntro": "Sebelum memakai BukuTimbang, pahami data apa saja yang disimpan:",
+  "consentItemNamePhone": "Nama dan nomor WhatsApp untuk mencatat anggota, penggarap, dan pemilik lahan.",
+  "consentItemPhoto": "Foto timbangan, nota, panen, dan kesepakatan sebagai bukti bagi pihak terkait.",
+  "consentItemLocation": "Lokasi HP hanya dicatat saat Anda mengambil foto panen atau kegiatan kebun.",
+  "consentItemContact": "Kontak hanya dibaca satu per satu jika Anda memilihnya, bukan seluruh buku telepon.",
+  "consentAgreeButton": "Setuju",
+  "consentDeclineButton": "Tidak setuju",
+  "consentDeclinedNotice": "Aplikasi tidak bisa dipakai tanpa persetujuan pemakaian data. Anda dapat keluar dari akun ini.",
+  "profileDeleteAccountTile": "Hapus akun",
+  "profileDeleteAccountSubtitle": "Tutup akun dan hapus data pribadi Anda.",
+  "deleteAccountTitle": "Hapus akun",
+  "deleteAccountWhatRemovedTitle": "Yang akan dihapus",
+  "deleteAccountWhatRemovedBody": "Nama, nomor WhatsApp, kontak pemulihan, dan akses masuk akun Anda akan dihapus.",
+  "deleteAccountWhatKeptTitle": "Yang tetap disimpan",
+  "deleteAccountWhatKeptBody": "Nota dan catatan timbangan yang menjadi bukti pihak lain tetap disimpan tanpa nomor telepon Anda.",
+  "deleteAccountObligationsWarning": "Akun ini masih memiliki {tenancies} garapan aktif dan {debts} catatan utang aktif. Penghapusan tetap bisa dilanjutkan setelah Anda menegaskan.",
+  "@deleteAccountObligationsWarning": {
+    "placeholders": {
+      "tenancies": {
+        "type": "int"
+      },
+      "debts": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteAccountOfflineError": "Hapus akun membutuhkan koneksi internet. Sambungkan jaringan lalu coba lagi.",
+  "deleteAccountTypePrompt": "Ketik HAPUS untuk menegaskan penghapusan akun:",
+  "deleteAccountInputHint": "Ketik HAPUS",
+  "deleteAccountConfirmButton": "Hapus akun permanen",
+  "createBusinessTitle": "Buat bisnis",
+  "createBusinessQuestion": "Apa nama bisnis Anda?",
+  "createBusinessNameLabel": "Nama bisnis",
+  "createBusinessNameHint": "Contoh: Timbangan Karet",
+  "createBusinessNameRequired": "Nama bisnis wajib diisi",
+  "createBusinessCommodityLabel": "Komoditas",
+  "commodityRubber": "Karet",
+  "commodityPalmOilComingSoon": "Sawit (menyusul)",
+  "createBusinessLocationLabel": "Tempat timbang pertama",
+  "createBusinessLocationHint": "Contoh: Rumah Yu Sri",
+  "createBusinessLocationRequired": "Tempat timbang wajib diisi",
+  "createBusinessQualityLabel": "Kualitas bawaan",
+  "createBusinessQualityDefault": "Umum",
+  "createBusinessQualityRequired": "Kualitas wajib diisi",
+  "createBusinessSaveButton": "Simpan bisnis",
+  "collectorHomeTodayLabel": "Getah dibeli hari ini",
+  "collectorHomeTodayReceipts": "{count} nota",
+  "@collectorHomeTodayReceipts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "collectorHomeWeighNowButton": "Timbang sekarang",
+  "collectorHomeUnpaidTitle": "Belum dibayar",
+  "collectorHomeUnpaidNone": "Semua nota sudah dibayar.",
+  "collectorHomeUnpaidSummary": "{count} nota belum dibayar",
+  "@collectorHomeUnpaidSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "collectorHomeSetupButton": "Buat bisnis pertama",
+  "navHome": "Beranda",
+  "navMembers": "Orang",
+  "navReports": "Laporan",
+  "navSettings": "Atur",
+  "businessSettingsTitle": "Pengaturan bisnis",
+  "businessSettingsRenameButton": "Simpan nama",
+  "businessSettingsLocationsTitle": "Tempat timbang",
+  "businessSettingsQualitiesTitle": "Kualitas",
+  "businessSettingsAddLocationHint": "Tambah tempat baru",
+  "businessSettingsAddQualityHint": "Tambah kualitas baru",
+  "businessSettingsAddButton": "Tambah",
+  "businessSettingsDeleteButton": "Hapus",
+  "businessSettingsDeactivateButton": "Nonaktifkan",
+  "businessSettingsInactiveBadge": "Nonaktif",
+  "businessSettingsHistoryTitle": "Riwayat perubahan",
+  "businessSettingsHistoryEmpty": "Belum ada perubahan tercatat.",
+  "membersTitle": "Anggota",
+  "membersSearchHint": "Cari nama, julukan, atau nomor",
+  "membersAddButton": "Tambah anggota",
+  "membersEmpty": "Belum ada anggota. Tambah anggota pertama untuk mulai menimbang.",
+  "membersSearchEmpty": "Anggota tidak ditemukan.",
+  "membersNoWhatsapp": "Tanpa nomor WA",
+  "memberStatusActive": "Aktif",
+  "memberStatusInvited": "Diundang",
+  "memberStatusNotInvited": "Belum diundang",
+  "memberStatusInactive": "Nonaktif",
+  "addMemberTitle": "Tambah anggota",
+  "addMemberPickContactButton": "Pilih satu kontak HP",
+  "addMemberPickContactHint": "Hanya membaca satu kontak yang Anda pilih, bukan semua kontak.",
+  "addMemberNameLabel": "Nama anggota",
+  "addMemberNameHint": "Contoh: Pak Slamet",
+  "addMemberNameRequired": "Nama anggota wajib diisi",
+  "addMemberNicknameLabel": "Julukan (opsional)",
+  "addMemberNicknameHint": "Contoh: Budi Pasar atau RT 02",
+  "addMemberDuplicateWarning": "Nama ini sudah ada. Isi julukan agar mudah dibedakan saat menimbang.",
+  "addMemberWhatsappLabel": "Nomor WhatsApp (opsional)",
+  "addMemberWhatsappHint": "Contoh: 081234567890",
+  "addMemberSaveButton": "Simpan anggota",
+  "memberDetailTitle": "Rincian anggota",
+  "memberDetailStatusLabel": "Status",
+  "memberDetailEditTitle": "Ubah data anggota",
+  "memberDetailPhoneChangeHint": "Jika nomor WA diubah, undangan lama yang belum dipakai otomatis dimatikan.",
+  "memberDetailSaveButton": "Simpan perubahan",
+  "memberDetailSavedMessage": "Perubahan anggota disimpan.",
+  "memberDetailNotFound": "Data anggota tidak ditemukan.",
+  "memberDetailInviteButton": "Undang lewat WhatsApp",
+  "memberDetailResendInviteButton": "Kirim ulang undangan WA",
+  "memberDetailInviteMessage": "Halo {name}, buka tautan ini untuk konfirmasi anggota BukuTimbang (berlaku 7 hari): {url}",
+  "@memberDetailInviteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "memberDetailInviteCreated": "Undangan dibuat. Jika sedang tanpa sinyal, tautan baru bisa dibuka setelah data terkirim.",
+  "memberDetailLinkedAccountLabel": "Akun terhubung: {account}",
+  "@memberDetailLinkedAccountLabel": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "memberDetailUnlinkButton": "Lepaskan akun",
+  "memberDetailUnlinkTitle": "Lepaskan akun anggota?",
+  "memberDetailUnlinkBody": "Akun lama tidak lagi bisa melihat data anggota ini. Nota dan utang tetap aman, dan Anda bisa mengundang ulang.",
+  "memberDetailUnlinkConfirm": "Lepaskan",
+  "memberDetailUnlinkedMessage": "Akun berhasil dilepaskan. Anda bisa mengirim undangan baru.",
+  "memberDetailDeactivateButton": "Nonaktifkan anggota",
+  "memberDetailDeactivateTitle": "Nonaktifkan anggota?",
+  "memberDetailDeactivateBody": "Anggota tidak akan muncul di pilihan menimbang, tetapi riwayat nota tetap tersimpan.",
+  "memberDetailDeactivateBalanceWarning": "Anggota ini masih memiliki saldo belum beres. Ia akan hilang dari pilihan menimbang, tetapi tetap tampil di Belum dibayar dan daftar utang:",
+  "memberDetailBalanceDebt": "Sisa utang: {amount}",
+  "@memberDetailBalanceDebt": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "memberDetailBalanceDeposit": "Titipan: {amount}",
+  "@memberDetailBalanceDeposit": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "memberDetailBalanceUnpaid": "Belum dibayar ({count} nota): {amount}",
+  "@memberDetailBalanceUnpaid": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "memberDetailDeactivateConfirm": "Tetap nonaktifkan",
+  "memberDetailDeactivatedMessage": "Anggota dinonaktifkan.",
+  "businessSettingsPricesTile": "Rencana harga",
+  "businessSettingsPricesSubtitle": "Atur harga per kg untuk hari ini atau minimal 7 hari.",
+  "pricesTitle": "Harga",
+  "pricesTodayCardTitle": "Harga berlaku hari ini",
+  "pricesAllLocations": "Semua tempat",
+  "pricesNotSetYet": "Belum diatur",
+  "pricesCalendarEmpty": "Belum ada rencana harga pada bulan ini.",
+  "pricesAddButton": "Atur harga",
+  "pricesPerKgUnit": "/kg",
+  "pricesRangeLabel": "{start} s/d {end}",
+  "@pricesRangeLabel": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "priceFormTitle": "Isi harga",
+  "priceFormPeriodLabel": "Masa berlaku",
+  "priceFormTodayOption": "Hari ini",
+  "priceFormRangeOption": "Minimal 7 hari",
+  "priceFormStartDateLabel": "Mulai (YYYY-MM-DD)",
+  "priceFormEndDateLabel": "Sampai (YYYY-MM-DD)",
+  "priceFormLocationLabel": "Tempat timbang",
+  "priceFormQualitiesLabel": "Harga per kg",
+  "priceFormLastPriceHint": "Harga terakhir: {price}/kg",
+  "@priceFormLastPriceHint": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "priceFormPriceHint": "Contoh: 14000",
+  "priceFormSaveButton": "Simpan harga",
+  "priceRangeShortError": "Rentang 2 sampai 6 hari tidak diperbolehkan. Pilih 1 hari (Hari ini) atau minimal 7 hari.",
+  "priceRangeOrderError": "Tanggal selesai harus sama atau setelah tanggal mulai.",
+  "priceRangeInvalidDateError": "Format tanggal tidak valid. Gunakan YYYY-MM-DD.",
+  "priceValueRequiredError": "Isi minimal satu harga per kg lebih dari Rp0.",
+  "priceValueInvalidError": "Harga harus berupa angka rupiah bulat lebih dari 0.",
+  "priceOverlapWarningTitle": "Rentang tanggal bertabrakan",
+  "priceOverlapWarningBody": "Sudah ada {count} rencana harga di tanggal yang sama. Harga yang disimpan terakhir akan dipakai untuk tanggal tersebut.",
+  "@priceOverlapWarningBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "priceOutlierDialogTitle": "Periksa harga lagi",
+  "priceOutlierDialogBody": "Harga baru berbeda lebih dari 20% dari harga terakhir. Pastikan tidak kelebihan atau kekurangan angka nol.",
+  "priceOutlierOldLabel": "Harga lama",
+  "priceOutlierNewLabel": "Harga baru",
+  "priceOutlierConfirmButton": "Tetap simpan",
+  "priceSavedMessage": "Rencana harga disimpan.",
+  "businessSettingsDeductionsTile": "Aturan potongan",
+  "businessSettingsDeductionsSubtitle": "Atur potongan air, karung, pembulatan, dan izin ubah saat timbang.",
+  "deductionsTitle": "Potongan",
+  "deductionsEmpty": "Belum ada aturan potongan. Nota akan menampilkan Tanpa potongan.",
+  "deductionsAddButton": "Tambah potongan",
+  "deductionsSettingsTitle": "Pembulatan dan izin ubah",
+  "deductionsRoundingLabel": "Pembulatan potongan",
+  "deductionsRoundingNone": "Tanpa pembulatan",
+  "deductionsRounding100g": "Ke 0,1 kg",
+  "deductionsRounding1000g": "Ke 1 kg",
+  "deductionsAllowOverrideLabel": "Boleh ubah potongan saat menimbang",
+  "deductionsAllowOverrideSubtitle": "Jika mati, kolom potongan di layar Timbang hanya bisa dibaca.",
+  "deductionsMaxLimitLabel": "Batas maksimal potongan (%)",
+  "deductionsMaxLimitHint": "Contoh: 15 (opsional)",
+  "deductionsSaveSettingsButton": "Simpan pengaturan potongan",
+  "deductionsSettingsSavedMessage": "Pengaturan potongan disimpan.",
+  "deductionFormTitle": "Isi potongan",
+  "deductionFormNameLabel": "Nama potongan",
+  "deductionFormNameHint": "Contoh: Air atau Karung",
+  "deductionFormMethodLabel": "Cara hitung",
+  "deductionMethodPercent": "Persen (%)",
+  "deductionMethodPerWeighing": "Kg per timbangan",
+  "deductionMethodPerSack": "Kg per karung",
+  "deductionFormValuePercentLabel": "Besarnya (%)",
+  "deductionFormValueKgLabel": "Besarnya (kg)",
+  "deductionFormScopeLabel": "Berlaku untuk",
+  "deductionScopeBusiness": "Semua bisnis",
+  "deductionScopeLocation": "Tempat",
+  "deductionScopeQuality": "Kualitas",
+  "deductionScopeMember": "Anggota",
+  "deductionFormValidFromLabel": "Mulai berlaku (YYYY-MM-DD)",
+  "deductionFormExampleTitle": "Contoh untuk 100 kg (2 karung)",
+  "deductionFormExampleLine": "Potongan {deduction}, bersih {netto}",
+  "@deductionFormExampleLine": {
+    "placeholders": {
+      "deduction": {
+        "type": "String"
+      },
+      "netto": {
+        "type": "String"
+      }
+    }
+  },
+  "deductionFormSaveButton": "Simpan potongan",
+  "deductionFormSavedMessage": "Aturan potongan disimpan.",
+  "deductionFormInvalidError": "Periksa nama, angka potongan, dan tanggal mulai.",
+  "weighingTitle": "Catat timbang",
+  "weighingPickMemberTitle": "Siapa yang setor?",
+  "weighingSessionsTitle": "Daftar sesi timbang",
+  "weighingSessionsEmpty": "Belum ada sesi timbang.",
+  "weighingSessionOpenBadge": "Buka",
+  "weighingSessionClosedBadge": "Tutup",
+  "weighingSessionSummary": "{receipts} nota • {kg} • {total}",
+  "@weighingSessionSummary": {
+    "placeholders": {
+      "receipts": {
+        "type": "int"
+      },
+      "kg": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "weighingQualityLabel": "Kualitas",
+  "weighingBrutoLabel": "Berat kotor (kg)",
+  "weighingParsedPreview": "Terbaca: {kg}",
+  "@weighingParsedPreview": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "weighingTaraLabel": "Tara / wadah (kg)",
+  "weighingSackCountLabel": "Jumlah karung",
+  "weighingDelivererLabel": "Diantar oleh (opsional)",
+  "weighingSpecialPriceLabel": "Harga khusus (Rp/kg)",
+  "weighingSpecialPriceReasonLabel": "Alasan harga khusus",
+  "weighingSpecialPriceBadge": "Harga khusus",
+  "weighingAdjustmentLabel": "Penyesuaian rupiah (+/-)",
+  "weighingAdjustmentNoteLabel": "Keterangan penyesuaian",
+  "weighingAdjustmentNoteRequired": "Keterangan penyesuaian wajib diisi.",
+  "weighingDeductionReadOnlyHint": "Potongan otomatis (ubah potongan saat menimbang dimatikan).",
+  "weighingNoDeductionLabel": "Tanpa potongan",
+  "weighingAddItemButton": "Tambah timbangan",
+  "weighingFinishButton": "Selesai & cek nota",
+  "weighingTotalBarLabel": "Total: {kg} • {total}",
+  "@weighingTotalBarLabel": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "weighingTaraExceedsBrutoError": "Tara tidak boleh sama atau melebihi berat kotor.",
+  "weighingInvalidWeightError": "Masukkan berat kotor lebih dari 0 kg.",
+  "weighingUnusualWeightTitle": "Berat terlihat sangat besar",
+  "weighingUnusualWeightBody": "Berat {kg} lebih dari 3 kali kebiasaan anggota ini. Yakin angkanya sudah benar?",
+  "@weighingUnusualWeightBody": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "weighingUnusualWeightConfirm": "Ya, sudah benar",
+  "weighingDuplicateRapidTitle": "Ini karung yang berbeda?",
+  "weighingDuplicateRapidBody": "Berat {kg} baru saja dimasukkan kurang dari 1 menit lalu.",
+  "@weighingDuplicateRapidBody": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "weighingBackdatedBadge": "Dicatat belakangan",
+  "weighingDuplicateDeviceBadge": "Mungkin tercatat dua kali",
+  "weighingAttachPhotoButton": "Tambah foto timbangan",
+  "weighingPhotoAttached": "Foto tersimpan di HP",
+  "weighingPhotoRequiredError": "Berat melewati batas wajib foto. Ambil foto dulu sebelum selesai.",
+  "weighingResumeDraftTitle": "Lanjutkan draf timbangan?",
+  "weighingResumeDraftBody": "Ada draf timbangan yang belum selesai ({kg}). Lanjutkan atau mulai baru?",
+  "@weighingResumeDraftBody": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "weighingResumeDraftButton": "Lanjutkan",
+  "weighingDiscardDraftButton": "Buang draf"
+}
