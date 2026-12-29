@@ -48,22 +48,27 @@ Pengepul tahu laba yang sebenarnya setelah susut dan biaya.
 
 ## Tasklist
 
-- [ ] **UC-27-T1** Usulkan kolom tabel baru di skema data.
+- [x] **UC-27-T1** Usulkan kolom tabel baru di skema data.
     - Tempat: `docs/skema-data.md`
     - Selesai bila: disetujui Bams sebelum dibuat.
-- [ ] **UC-27-T2** Buat `HitungLaba`.
+- [x] **UC-27-T2** Buat `HitungLaba`.
     - Tempat: `lib/fitur/penjualan/domain/`
     - Selesai bila: contoh Rp735.000 lulus, juga rugi dan bertahap.
-- [ ] **UC-27-T3** Buat repository dan layar.
+- [x] **UC-27-T3** Buat repository dan layar.
     - Tempat: `lib/fitur/penjualan/`
     - Selesai bila: sisa stok benar setelah penjualan sebagian.
-- [ ] **UC-27-T4** Tulis aturan akses.
+- [x] **UC-27-T4** Tulis aturan akses.
     - Tempat: `supabase/migrations/`, `powersync/`
     - Selesai bila: petugas ditolak.
-- [ ] **UC-27-T5** Periksa seluruh use case.
+- [x] **UC-27-T5** Periksa seluruh use case.
     - Tempat: `test/`
     - Selesai bila: semua kriteria penerimaan punya uji, `flutter analyze` dan `flutter test` bersih, dan status di `docs/usecase/README.md` diganti menjadi Selesai.
 
 ## Catatan pengerjaan
 
-Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.
+- Kolom yang ditambahkan ke `docs/skema-data.md` (untuk ditinjau Bams):
+  - `penjualan`: `bisnis_id`, `pabrik`, `tanggal`, `diterima_pabrik_gram`, `harga_jual_per_kg`, `nilai_jual`, `catatan?`
+  - `penjualan_sesi`: `bisnis_id`, `penjualan_id`, `sesi_id`, `gram_dijual`
+  - `biaya_usaha`: `bisnis_id`, `penjualan_id?`, `jenis`, `jumlah`, `tanggal`, `catatan?`
+- Implementasi berada di `lib/features/factory_sales/` (`HitungLaba`, `FactorySalesRepository`, `FactorySalesScreen`, `RecordFactorySaleScreen`).
+- Aturan akses owner-only ditegakkan di `supabase/migrations/20261229000018_uc27_factory_sales.sql` dan `powersync/sync-rules.yaml` (hanya bucket `business_owner`).

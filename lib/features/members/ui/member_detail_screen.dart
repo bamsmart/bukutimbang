@@ -1,12 +1,14 @@
+import 'package:bukutimbang/app/router.dart';
 import 'package:bukutimbang/app/theme.dart';
 import 'package:bukutimbang/core/money/money.dart';
 import 'package:bukutimbang/features/account/ui/session_controller.dart';
+import 'package:bukutimbang/features/debts/ui/debt_history_screen.dart';
 import 'package:bukutimbang/features/members/data/member_repository.dart';
 import 'package:bukutimbang/features/members/domain/invitation.dart';
 import 'package:bukutimbang/features/members/domain/member_models.dart';
 import 'package:bukutimbang/features/members/ui/members_list_screen.dart';
 import 'package:bukutimbang/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -476,6 +478,33 @@ class _MemberDetailScreenState extends ConsumerState<MemberDetailScreen> {
                                               style: theme.textTheme.bodyMedium,
                                             ),
                                         ],
+                                        const SizedBox(height: 12),
+                                        OutlinedButton.icon(
+                                          key: const Key(
+                                            'member_open_debt_button',
+                                          ),
+                                          onPressed: _saving
+                                              ? null
+                                              : () async {
+                                                  await context.push(
+                                                    memberDebtRoute,
+                                                    extra: MemberDebtArgs(
+                                                      businessId:
+                                                          widget.businessId,
+                                                      memberId: member.id,
+                                                    ),
+                                                  );
+                                                  if (mounted) {
+                                                    await _load();
+                                                  }
+                                                },
+                                          icon: const Icon(
+                                            Icons.account_balance_wallet_outlined,
+                                          ),
+                                          label: Text(
+                                            l10n.debtOpenHistoryButton,
+                                          ),
+                                        ),
                                       ],
                                     ),
                                   ),

@@ -132,8 +132,8 @@ class BusinessRepository {
     );
   }
 
-  Future<Business?> getPrimaryBusiness(String ownerAccountId) async {
-    final row = await _db.getOptional(
+  Future<Business?> getPrimaryBusiness(String accountId) async {
+    var row = await _db.getOptional(
       '''
       SELECT id, nama, komoditas, pemilik_akun_id, pembulatan_gram,
              boleh_ubah_potongan, batas_potongan_bp, wajib_foto_di_atas_gram
@@ -142,7 +142,42 @@ class BusinessRepository {
       ORDER BY dibuat_pada ASC
       LIMIT 1
       ''',
-      [ownerAccountId],
+      [accountId],
+    );
+    row ??= await _db.getOptional(
+      '''
+      SELECT b.id, b.nama, b.komoditas, b.pemilik_akun_id, b.pembulatan_gram,
+             b.boleh_ubah_potongan, b.batas_potongan_bp, b.wajib_foto_di_atas_gram
+      FROM bisnis b
+      INNER JOIN peran_pengguna pp ON pp.bisnis_id = b.id
+      WHERE pp.akun_id = ?
+      ORDER BY pp.dibuat_pada ASC
+      LIMIT 1
+      ''',
+      [accountId],
+    );
+    if (row == null) return null;
+    return Business(
+      id: row['id'] as String,
+      name: row['nama'] as String,
+      commodity: Commodity.fromDbValue(row['komoditas'] as String),
+      ownerAccountId: row['pemilik_akun_id'] as String,
+      roundingGram: (row['pembulatan_gram'] as int?) ?? 0,
+      canOverrideDeduction: ((row['boleh_ubah_potongan'] as int?) ?? 0) == 1,
+      maxDeductionBp: row['batas_potongan_bp'] as int?,
+      requirePhotoAboveGram: row['wajib_foto_di_atas_gram'] as int?,
+    );
+  }
+
+  Future<Business?> getBusinessById(String businessId) async {
+    final row = await _db.getOptional(
+      '''
+      SELECT id, nama, komoditas, pemilik_akun_id, pembulatan_gram,
+             boleh_ubah_potongan, batas_potongan_bp, wajib_foto_di_atas_gram
+      FROM bisnis
+      WHERE id = ?
+      ''',
+      [businessId],
     );
     if (row == null) return null;
     return Business(

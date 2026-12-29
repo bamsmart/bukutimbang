@@ -3,7 +3,7 @@ import 'package:bukutimbang/features/sync/ui/action_required_screen.dart';
 import 'package:bukutimbang/core/sync/rejected_upload_repository.dart';
 import 'package:bukutimbang/core/sync/sync_status_badge.dart';
 import 'package:bukutimbang/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 

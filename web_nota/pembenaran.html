@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pembenaran Nota • BukuTimbang</title>
+  <style>
+    :root {
+      --bg: #F1F5F2;
+      --card: #FFFFFF;
+      --text: #0C1F17;
+      --muted: #52655B;
+      --border: #E4EBE6;
+      --primary: #0A6843;
+      --dark: #07472F;
+      --accent: #C8F169;
+      --warn-bg: #FFF3D6;
+      --warn-text: #7A4B00;
+      --err-bg: #FDECEA;
+      --err-text: #B42318;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+    }
+    .wrap { max-width: 440px; width: 100%; margin: 0 auto; padding: 16px; }
+    .hero { background: var(--dark); color: #fff; border-radius: 24px; padding: 20px; margin-bottom: 12px; }
+    .hero .total { font-size: 30px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin-bottom: 10px; }
+    .row { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .photo { width: 100%; border-radius: 14px; border: 1px solid var(--border); margin-top: 8px; }
+    .btn { width: 100%; min-height: 58px; border-radius: 16px; border: none; font-size: 17px; font-weight: 700; cursor: pointer; margin-top: 8px; }
+    .btn-ok { background: var(--primary); color: #fff; }
+    .btn-err { background: var(--err-bg); color: var(--err-text); border: 1.5px solid var(--err-text); }
+    input, textarea { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 12px; font-size: 16px; margin-top: 6px; }
+    .banner { border-radius: 16px; padding: 14px; font-weight: 600; margin-bottom: 10px; }
+    .banner-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .banner-err { background: var(--err-bg); color: var(--err-text); }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Pembenaran Nota Kertas</h1>
+    <div id="status-box" class="banner banner-warn">Memuat data nota...</div>
+
+    <div id="content" class="hidden">
+      <div class="hero">
+        <div id="collector-name"></div>
+        <div id="receipt-date"></div>
+        <div class="total" id="receipt-total"></div>
+      </div>
+
+      <div class="card">
+        <div class="row"><span>Berat kotor</span><strong id="bruto"></strong></div>
+        <div class="row"><span>Potongan</span><strong id="potongan"></strong></div>
+        <div class="row"><span>Berat bersih (netto)</span><strong id="netto"></strong></div>
+        <div class="row"><span>Harga / kg</span><strong id="harga"></strong></div>
+        <img id="foto" class="photo hidden" alt="Foto nota kertas" />
+      </div>
+
+      <div id="actions" class="card">
+        <p>Apakah angka pada nota kertas Anda sesuai dengan catatan di atas?</p>
+        <button id="btn-benar" class="btn btn-ok" type="button">Benar, angka sesuai</button>
+        <button id="btn-salah-toggle" class="btn btn-err" type="button">Salah, ada angka berbeda</button>
+
+        <div id="correction-form" class="hidden" style="margin-top: 12px;">
+          <label for="koreksi-kg">Berat bersih yang benar (kg)</label>
+          <input id="koreksi-kg" type="text" inputmode="decimal" placeholder="Contoh: 125,5" />
+          <label for="koreksi-harga">Harga per kg yang benar (Rp)</label>
+          <input id="koreksi-harga" type="number" placeholder="Contoh: 14000" />
+          <label for="koreksi-total">Total uang yang benar (Rp)</label>
+          <input id="koreksi-total" type="number" placeholder="Contoh: 1757000" />
+          <label for="koreksi-catatan">Keterangan tambahan</label>
+          <textarea id="koreksi-catatan" rows="2" placeholder="Jelaskan perbedaannya"></textarea>
+          <button id="btn-kirim-salah" class="btn btn-err" type="button">Kirim angka yang benar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = window.BUKUTIMBANG_VERIFY_API || "/functions/v1/pembenaran-nota-luar";
+    const token = new URLSearchParams(window.location.search).get("token") || "";
+
+    function formatKg(gram) {
+      if (gram == null) return "-";
+      const kg = Math.trunc(gram / 1000);
+      const rem = Math.abs(gram % 1000);
+      if (rem === 0) return kg.toLocaleString("id-ID") + " kg";
+      const frac = String(rem).padStart(3, "0").replace(/0+$/, "");
+      return kg.toLocaleString("id-ID") + "," + frac + " kg";
+    }
+    function formatRp(val) {
+      return val == null ? "Menunggu harga" : "Rp" + Number(val).toLocaleString("id-ID");
+    }
+    function parseKgToGram(raw) {
+      const clean = (raw || "").trim().replace(/\./g, "").replace(",", ".");
+      if (!clean) return null;
+      const num = Number(clean);
+      return Number.isFinite(num) && num > 0 ? Math.round(num * 1000) : null;
+    }
+
+    async function load() {
+      const box = document.getElementById("status-box");
+      if (!token) {
+        box.className = "banner banner-err";
+        box.textContent = "Tautan pembenaran tidak lengkap.";
+        return;
+      }
+      const res = await fetch(API_URL + "?token=" + encodeURIComponent(token));
+      const data = await res.json();
+      if (!res.ok || data.status !== "valid") {
+        box.className = "banner banner-err";
+        box.textContent = data.message || "Tautan tidak berlaku atau sudah dipakai.";
+        return;
+      }
+
+      box.classList.add("hidden");
+      document.getElementById("content").classList.remove("hidden");
+      const n = data.nota_lahan;
+      document.getElementById("collector-name").textContent = n.nama_pengepul || "-";
+      document.getElementById("receipt-date").textContent = n.tanggal || "-";
+      document.getElementById("receipt-total").textContent = formatRp(n.nilai);
+      document.getElementById("bruto").textContent = formatKg(n.bruto_gram);
+      document.getElementById("potongan").textContent = formatKg(n.potongan_gram);
+      document.getElementById("netto").textContent = formatKg(n.netto_gram);
+      document.getElementById("harga").textContent = formatRp(n.harga_per_kg);
+      if (n.foto_url) {
+        const img = document.getElementById("foto");
+        img.src = n.foto_url;
+        img.classList.remove("hidden");
+      }
+    }
+
+    async function submitAnswer(payload) {
+      const box = document.getElementById("status-box");
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token, ...payload }),
+      });
+      const data = await res.json();
+      box.classList.remove("hidden");
+      if (!res.ok) {
+        box.className = "banner banner-err";
+        box.textContent = data.message || "Gagal mengirim jawaban.";
+        return;
+      }
+      document.getElementById("actions").classList.add("hidden");
+      box.className = "banner banner-warn";
+      box.textContent = payload.jawaban === "benar"
+        ? "Terima kasih. Nota sudah ditandai Dibenarkan pengepul."
+        : "Terima kasih. Koreksi Anda sudah dikirim ke pemilik kebun untuk diperiksa.";
+    }
+
+    document.getElementById("btn-benar").addEventListener("click", () => {
+      submitAnswer({ jawaban: "benar" });
+    });
+    document.getElementById("btn-salah-toggle").addEventListener("click", () => {
+      document.getElementById("correction-form").classList.remove("hidden");
+    });
+    document.getElementById("btn-kirim-salah").addEventListener("click", () => {
+      submitAnswer({
+        jawaban: "salah",
+        koreksi_netto_gram: parseKgToGram(document.getElementById("koreksi-kg").value),
+        koreksi_harga_per_kg: Number(document.getElementById("koreksi-harga").value) || null,
+        koreksi_total: Number(document.getElementById("koreksi-total").value) || null,
+        catatan: document.getElementById("koreksi-catatan").value.trim(),
+      });
+    });
+
+    load();
+  </script>
+</body>
+</html>

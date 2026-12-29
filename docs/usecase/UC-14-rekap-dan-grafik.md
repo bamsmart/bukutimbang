@@ -52,22 +52,22 @@ Pengepul melihat perolehan anggota, siapa yang belum dibayar, dan naik turunnya 
 
 ## Tasklist
 
-- [ ] **UC-14-T1** Buat kueri rekap per sesi, anggota, dan rentang.
+- [x] **UC-14-T1** Buat kueri rekap per sesi, anggota, dan rentang.
     - Tempat: `lib/fitur/laporan_pengepul/data/`
     - Selesai bila: uji dengan nota batal, sebagian bayar, dan menunggu harga.
-- [ ] **UC-14-T2** Buat layar rekap dan Belum dibayar.
+- [x] **UC-14-T2** Buat layar rekap dan Belum dibayar.
     - Tempat: `lib/fitur/laporan_pengepul/ui/`
     - Selesai bila: ketukan membuka nota yang benar.
-- [ ] **UC-14-T3** Buat grafik kg dan harga per bulan.
+- [x] **UC-14-T3** Buat grafik kg dan harga per bulan.
     - Tempat: `lib/fitur/laporan_pengepul/ui/`
     - Selesai bila: bulan kosong tampil kosong, bukan disambung.
-- [ ] **UC-14-T4** Sambungkan angka hari ini di beranda.
+- [x] **UC-14-T4** Sambungkan angka hari ini di beranda.
     - Tempat: `lib/fitur/beranda_pengepul/`
     - Selesai bila: ada uji untuk berubah begitu nota dikunci.
-- [ ] **UC-14-T5** Periksa seluruh use case.
+- [x] **UC-14-T5** Periksa seluruh use case.
     - Tempat: `test/`
     - Selesai bila: semua kriteria penerimaan punya uji, `flutter analyze` dan `flutter test` bersih, dan status di `docs/usecase/README.md` diganti menjadi Selesai.
 
 ## Catatan pengerjaan
 
-Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.
+- Selesai diimplementasikan di `lib/features/collector_reports/` dan `lib/features/collector_home/` (`flutter analyze` & `flutter test` bersih).

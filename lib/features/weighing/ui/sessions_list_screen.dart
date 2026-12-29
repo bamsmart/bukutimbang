@@ -4,7 +4,7 @@ import 'package:bukutimbang/core/weight/weight.dart';
 import 'package:bukutimbang/features/weighing/data/weighing_repository.dart';
 import 'package:bukutimbang/features/weighing/domain/weighing_models.dart';
 import 'package:bukutimbang/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final sessionsListProvider =

@@ -65,25 +65,25 @@ Kebun yang hasilnya di bawah wajar langsung terlihat di halaman pertama.
 
 ## Tasklist
 
-- [ ] **UC-19-T1** Buat `HitungWajar` dan `HitungCapaian`.
+- [x] **UC-19-T1** Buat `HitungWajar` dan `HitungCapaian`.
     - Tempat: `lib/fitur/pemantauan/domain/`
     - Selesai bila: `R11_hasil_wajar` dan `R12_capaian` lulus; bulan merah tidak ikut patokan.
-- [ ] **UC-19-T2** Buat kueri realita per bulan dan repository patokan.
+- [x] **UC-19-T2** Buat kueri realita per bulan dan repository patokan.
     - Tempat: `lib/fitur/pemantauan/data/`
     - Selesai bila: nota batal, ditolak, dan lahan lain tidak ikut.
-- [ ] **UC-19-T3** Buat Beranda pemilik dengan urutan capaian.
+- [x] **UC-19-T3** Buat Beranda pemilik dengan urutan capaian.
     - Tempat: `lib/fitur/beranda_pemilik/`
     - Selesai bila: uji urutan, lahan istirahat, belum menghasilkan, satu lahan, dan banyak lahan.
-- [ ] **UC-19-T4** Buat rincian kebun dengan grafik wajar dan realita.
+- [x] **UC-19-T4** Buat rincian kebun dengan grafik wajar dan realita.
     - Tempat: `lib/fitur/pemantauan/ui/`
     - Selesai bila: penanda pemupukan muncul setelah UC-21 selesai.
-- [ ] **UC-19-T5** Buat Tanya penggarap dan pengisian alasan.
+- [x] **UC-19-T5** Buat Tanya penggarap dan pengisian alasan.
     - Tempat: `lib/fitur/pemantauan/ui/`
     - Selesai bila: alasan yang diterima mengubah perhitungan patokan; alasan hama tanpa foto tidak bisa dikirim.
-- [ ] **UC-19-T6** Tambahkan hari aktif, menunggu dijual, dan capaian per garapan.
+- [x] **UC-19-T6** Tambahkan hari aktif, menunggu dijual, dan capaian per garapan.
     - Tempat: `lib/fitur/pemantauan/domain/`
     - Selesai bila: `R11_hasil_wajar` dan `R15_belum_dijual` lulus.
-- [ ] **UC-19-T7** Periksa seluruh use case.
+- [x] **UC-19-T7** Periksa seluruh use case.
     - Tempat: `test/`
     - Selesai bila: semua kriteria penerimaan punya uji, `flutter analyze` dan `flutter test` bersih, dan status di `docs/usecase/README.md` diganti menjadi Selesai.
 

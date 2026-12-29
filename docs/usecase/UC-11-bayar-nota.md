@@ -59,28 +59,28 @@ Nota dibayar penuh atau sebagian, dengan potong utang yang tidak menyentuh hak p
 
 ## Tasklist
 
-- [ ] **UC-11-T1** Buat `HitungBayar` untuk R6 dan R7.
+- [x] **UC-11-T1** Buat `HitungBayar` untuk R6 dan R7.
     - Tempat: `lib/fitur/bayar/domain/`
     - Selesai bila: `R6_batas_potong_utang` di contoh hitungan lulus.
-- [ ] **UC-11-T2** Buat aksi bayar: tunai, potong utang, titipan, pembulatan, kelebihan.
+- [x] **UC-11-T2** Buat aksi bayar: tunai, potong utang, titipan, pembulatan, kelebihan.
     - Tempat: `lib/fitur/bayar/domain/`, `data/`
     - Selesai bila: uji saldo akhir untuk tiap kombinasi.
-- [ ] **UC-11-T3** Buat layar Bayar.
+- [x] **UC-11-T3** Buat layar Bayar.
     - Tempat: `lib/fitur/bayar/ui/`
     - Selesai bila: uji widget: tidak bisa melewati batas.
-- [ ] **UC-11-T4** Buat pendeteksi dan penyelesaian bayar ganda.
+- [x] **UC-11-T4** Buat pendeteksi dan penyelesaian bayar ganda.
     - Tempat: `lib/fitur/bayar/domain/`
     - Selesai bila: uji dua `kode_hp`; pilihan "memang dibayar dua kali" menjadi titipan, "tercatat dua kali" menjadi pembalik.
-- [ ] **UC-11-T5** Buat pembayaran untuk beberapa nota.
+- [x] **UC-11-T5** Buat pembayaran untuk beberapa nota.
     - Tempat: `lib/fitur/bayar/`
     - Selesai bila: uji penuh, sebagian, dan ada nota lahan bagi hasil; batas R6 dihitung per nota.
-- [ ] **UC-11-T6** Buat pembatalan pembayaran.
+- [x] **UC-11-T6** Buat pembatalan pembayaran.
     - Tempat: `lib/fitur/bayar/`
     - Selesai bila: uji satu nota, beberapa nota, dan mencoba membatalkan dua kali.
-- [ ] **UC-11-T7** Periksa seluruh use case.
+- [x] **UC-11-T7** Periksa seluruh use case.
     - Tempat: `test/`
     - Selesai bila: semua kriteria penerimaan punya uji, `flutter analyze` dan `flutter test` bersih, dan status di `docs/usecase/README.md` diganti menjadi Selesai.
 
 ## Catatan pengerjaan
 
-Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.
+- Selesai diimplementasikan di `lib/features/payments/` dan disambungkan ke `ReceiptReviewScreen` serta `router.dart` (`flutter analyze` & `flutter test` bersih).

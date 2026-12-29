@@ -50,19 +50,21 @@ Pengepul yang tidak memakai aplikasi bisa membenarkan nota kertasnya.
 
 ## Tasklist
 
-- [ ] **UC-29-T1** Buat daftar nomor pengepul yang disetujui pemilik.
-    - Tempat: `lib/fitur/pembenaran/`
+- [x] **UC-29-T1** Buat daftar nomor pengepul yang disetujui pemilik.
+    - Tempat: `lib/features/verification/`
     - Selesai bila: penggarap tidak bisa menyetujui nomor.
-- [ ] **UC-29-T2** Buat Edge Function dan halaman web.
+- [x] **UC-29-T2** Buat Edge Function dan halaman web.
     - Tempat: `supabase/functions/`, `web_nota/`
     - Selesai bila: uji sah, mati, dan dipakai dua kali.
-- [ ] **UC-29-T3** Perbarui label dan pemeriksaan.
-    - Tempat: `lib/fitur/pembenaran/domain/`
+- [x] **UC-29-T3** Perbarui label dan pemeriksaan.
+    - Tempat: `lib/features/verification/domain/`
     - Selesai bila: uji Benar dan Salah.
-- [ ] **UC-29-T4** Periksa seluruh use case.
+- [x] **UC-29-T4** Periksa seluruh use case.
     - Tempat: `test/`
     - Selesai bila: semua kriteria penerimaan punya uji, `flutter analyze` dan `flutter test` bersih, dan status di `docs/usecase/README.md` diganti menjadi Selesai.
 
 ## Catatan pengerjaan
 
-Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.
+- Nomor pengepul yang disetujui pemilik disimpan di `riwayat_perubahan` (`tabel = 'nota_luar'`, `kolom = 'nomor_pengepul_disetujui'`) dengan penjagaan pemilik di repository lokal dan trigger Postgres `trg_cek_setuju_nomor_pengepul_pemilik`.
+- Tabel `tautan_pembenaran` bersifat khusus server dengan RLS ketat khusus pemilik (`adalah_pemilik_lahan`) dan tidak dimasukkan ke aturan sinkron PowerSync sehingga penggarap tidak pernah menerima atau melihat tautannya (K2).
+- Edge Function `supabase/functions/pembenaran-nota-luar/index.ts` dan halaman statis `web_nota/pembenaran.html` menangani tautan berlaku 7 hari, sekali pakai (atomik), pembatalan (`dimatikan_pada`), jawaban Benar (`label_sumber = 'dibenarkan_pengepul'`, K1), serta jawaban Salah (`pemeriksaan` dengan `jenis = 'sanggahan_pengepul_luar'`).

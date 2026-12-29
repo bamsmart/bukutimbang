@@ -7,7 +7,7 @@ import 'package:bukutimbang/features/business/domain/business_models.dart';
 import 'package:bukutimbang/features/prices/data/price_repository.dart';
 import 'package:bukutimbang/features/prices/domain/price_models.dart';
 import 'package:bukutimbang/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';

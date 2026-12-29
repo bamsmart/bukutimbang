@@ -59,31 +59,32 @@ Utang anggota tidak lupa, dan setiap perubahan saldonya bisa ditelusuri.
 
 ## Tasklist
 
-- [ ] **UC-10-T1** Buat repository saldo dan riwayat.
+- [x] **UC-10-T1** Buat repository saldo dan riwayat.
     - Tempat: `lib/fitur/utang/data/`
     - Selesai bila: saldo dihitung lewat SQL SUM, bukan disimpan.
-- [ ] **UC-10-T2** Buat layar tambah utang, bayar utang, dan riwayat.
+- [x] **UC-10-T2** Buat layar tambah utang, bayar utang, dan riwayat.
     - Tempat: `lib/fitur/utang/ui/`
     - Selesai bila: uji widget cicilan melebihi utang.
-- [ ] **UC-10-T3** Buat pembatalan dengan pembalik.
+- [x] **UC-10-T3** Buat pembatalan dengan pembalik.
     - Tempat: `lib/fitur/utang/domain/`
     - Selesai bila: ada uji untuk satu baris tidak bisa dibalik dua kali.
-- [ ] **UC-10-T4** Tambahkan saldo awal, dipersoalkan, dan dibekukan.
+- [x] **UC-10-T4** Tambahkan saldo awal, dipersoalkan, dan dibekukan.
     - Tempat: `lib/fitur/utang/`
     - Selesai bila: uji ketiga keadaan.
-- [ ] **UC-10-T5** Tulis aturan baris dan aturan sinkron untuk tabel use case ini, dan jaga `buku_kas` hanya bisa ditambah.
+- [x] **UC-10-T5** Tulis aturan baris dan aturan sinkron untuk tabel use case ini, dan jaga `buku_kas` hanya bisa ditambah.
     - Tempat: `supabase/migrations/`, `powersync/`
     - Selesai bila: update dan delete ditolak; pemilik lahan tidak menerima baris `pengepul_anggota`.
-- [ ] **UC-10-T6** Tambahkan foto kesepakatan ke catatan utang.
+- [x] **UC-10-T6** Tambahkan foto kesepakatan ke catatan utang.
     - Tempat: `lib/fitur/utang/ui/`, `lib/inti/foto/`
     - Selesai bila: uji dengan dan tanpa foto; foto susulan tidak mengubah jumlah.
-- [ ] **UC-10-T7** Buat pesan rincian utang untuk WA.
+- [x] **UC-10-T7** Buat pesan rincian utang untuk WA.
     - Tempat: `lib/fitur/utang/ui/`
     - Selesai bila: uji utang baru, cicilan, dan anggota tanpa nomor WA.
-- [ ] **UC-10-T8** Periksa seluruh use case.
+- [x] **UC-10-T8** Periksa seluruh use case.
     - Tempat: `test/`
     - Selesai bila: semua kriteria penerimaan punya uji, `flutter analyze` dan `flutter test` bersih, dan status di `docs/usecase/README.md` diganti menjadi Selesai.
 
 ## Catatan pengerjaan
 
-Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.
+- Mengikuti konvensi folder kode yang sudah ada di proyek (`lib/features/debts/{domain,data,ui}/`), seluruh nama tabel, kolom, dan istilah bisnis tetap memakai bahasa Indonesia sesuai `docs/skema-data.md`.
+- Seluruh `UC-10-T1` s.d. `UC-10-T8`, migrasi RLS & indeks pembalik unik (`supabase/migrations/20261229000005_uc10_debt_rls.sql`), aturan isolasi PowerSync (`powersync/sync-rules.yaml`), serta pengujian (`flutter analyze` & `flutter test`) selesai dan bersih.

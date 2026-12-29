@@ -3,7 +3,7 @@ import 'package:bukutimbang/core/time/clock.dart';
 import 'package:bukutimbang/features/account/domain/user_session.dart';
 import 'package:bukutimbang/features/account/ui/session_controller.dart';
 import 'package:bukutimbang/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -135,27 +135,36 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 buttonKey: const Key('switch_mode_collector'),
                 label: l10n.modeCollectorTitle,
                 selected: session?.activeMode == AppMode.collector,
-                onPressed: () => ref
-                    .read(sessionControllerProvider.notifier)
-                    .selectMode(AppMode.collector),
+                onPressed: () async {
+                  await ref
+                      .read(sessionControllerProvider.notifier)
+                      .selectMode(AppMode.collector);
+                  if (context.mounted) context.go(routeForMode(AppMode.collector));
+                },
               ),
               const SizedBox(height: 10),
               _ModeSwitchButton(
                 buttonKey: const Key('switch_mode_owner'),
                 label: l10n.modeOwnerTitle,
                 selected: session?.activeMode == AppMode.owner,
-                onPressed: () => ref
-                    .read(sessionControllerProvider.notifier)
-                    .selectMode(AppMode.owner),
+                onPressed: () async {
+                  await ref
+                      .read(sessionControllerProvider.notifier)
+                      .selectMode(AppMode.owner);
+                  if (context.mounted) context.go(routeForMode(AppMode.owner));
+                },
               ),
               const SizedBox(height: 10),
               _ModeSwitchButton(
                 buttonKey: const Key('switch_mode_worker'),
                 label: l10n.modeWorkerTitle,
                 selected: session?.activeMode == AppMode.worker,
-                onPressed: () => ref
-                    .read(sessionControllerProvider.notifier)
-                    .selectMode(AppMode.worker),
+                onPressed: () async {
+                  await ref
+                      .read(sessionControllerProvider.notifier)
+                      .selectMode(AppMode.worker);
+                  if (context.mounted) context.go(routeForMode(AppMode.worker));
+                },
               ),
               const SizedBox(height: 20),
               Card(

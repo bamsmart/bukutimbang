@@ -133,6 +133,7 @@
   "createBusinessNameRequired": "Nama bisnis wajib diisi",
   "createBusinessCommodityLabel": "Komoditas",
   "commodityRubber": "Karet",
+  "commodityOilPalm": "Sawit",
   "commodityPalmOilComingSoon": "Sawit (menyusul)",
   "createBusinessLocationLabel": "Tempat timbang pertama",
   "createBusinessLocationHint": "Contoh: Rumah Yu Sri",
@@ -461,5 +462,1647 @@
     }
   },
   "weighingResumeDraftButton": "Lanjutkan",
-  "weighingDiscardDraftButton": "Buang draf"
+  "weighingDiscardDraftButton": "Buang draf",
+  "receiptReviewTitle": "Periksa nota",
+  "receiptLockedTitle": "Nota terkunci",
+  "receiptNotFound": "Nota tidak ditemukan.",
+  "receiptNumberLabel": "Nomor nota",
+  "receiptDraftBadge": "Draf",
+  "receiptLockedBadge": "Terkunci",
+  "receiptPricePendingBadge": "Menunggu harga",
+  "receiptCancelledBadge": "Dibatalkan",
+  "receiptReplacedBanner": "Nota ini sudah diganti oleh nota {number}.",
+  "@receiptReplacedBanner": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "receiptMemberLabel": "Anggota",
+  "receiptDelivererLabel": "Diantar oleh",
+  "receiptDateLabel": "Tanggal",
+  "receiptLocationLabel": "Tempat",
+  "receiptWeighingsTitle": "Rincian timbangan",
+  "receiptBrutoLabel": "Berat kotor",
+  "receiptTaraLabel": "Tara",
+  "receiptDeductionLine": "Potongan {name}",
+  "@receiptDeductionLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "receiptNettoLabel": "Netto",
+  "receiptPricePerKgLabel": "{price}/kg",
+  "@receiptPricePerKgLabel": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "receiptPricePendingText": "Menunggu harga",
+  "receiptAdjustmentLabel": "Penyesuaian",
+  "receiptTotalNettoLabel": "Total netto",
+  "receiptTotalValueLabel": "Total nilai",
+  "receiptPaymentPaidLabel": "Sudah dibayar",
+  "receiptPaymentRemainingLabel": "Sisa tagihan",
+  "receiptLockButton": "Kunci nota",
+  "receiptLockedSuccess": "Nota {number} berhasil dikunci.",
+  "@receiptLockedSuccess": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "receiptShareButton": "Bagikan nota",
+  "receiptShareOtherNumberButton": "Kirim ke nomor lain",
+  "receiptShareWhatsappOpened": "WhatsApp dibuka untuk membagikan nota.",
+  "receiptShareFallbackUsed": "WhatsApp tidak tersedia. Tautan nota disalin ke menu berbagi.",
+  "receiptShareFailed": "Gagal membuka aplikasi berbagi.",
+  "receiptShareOtherNumberTitle": "Kirim ke nomor WhatsApp lain",
+  "receiptShareOtherNumberHint": "Contoh: 081234567890",
+  "receiptShareSendButton": "Kirim",
+  "receiptFeedbackSectionTitle": "Tanggapan anggota",
+  "receiptFeedbackNone": "Belum ditanggapi",
+  "receiptFeedbackMatched": "Cocok",
+  "receiptFeedbackDisputed": "Disanggah",
+  "receiptFeedbackDisputedReplied": "Disanggah, sudah dijawab",
+  "receiptFeedbackMemberReason": "Alasan anggota: {reason}",
+  "@receiptFeedbackMemberReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "receiptFeedbackCollectorReply": "Penjelasan Anda: {reply}",
+  "@receiptFeedbackCollectorReply": {
+    "placeholders": {
+      "reply": {
+        "type": "String"
+      }
+    }
+  },
+  "receiptReplyFieldLabel": "Tulis penjelasan Anda",
+  "receiptReplyFieldHint": "Contoh: Potongan 5% sudah sesuai kadar air saat ditimbang",
+  "receiptReplyButton": "Kirim penjelasan",
+  "receiptReplySaved": "Penjelasan tersimpan. Angka nota tetap tidak berubah.",
+  "collectorHomeRecentReceiptsTitle": "Nota terbaru & tanggapan",
+  "debtSectionTitle": "Utang anggota",
+  "debtOpenHistoryButton": "Lihat utang & riwayat",
+  "debtScreenTitle": "Utang • {memberName}",
+  "@debtScreenTitle": {
+    "placeholders": {
+      "memberName": {
+        "type": "String"
+      }
+    }
+  },
+  "debtBalanceLabel": "Saldo utang saat ini",
+  "debtDepositBalanceLabel": "Titipan anggota: {amount}",
+  "@debtDepositBalanceLabel": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "debtStateNormal": "Normal",
+  "debtStateDisputed": "Dipersoalkan",
+  "debtStateFrozen": "Dibekukan",
+  "debtStateAutoDeductionOffHint": "Potong utang otomatis dimatikan (terisi Rp0 saat bayar nota).",
+  "debtHeirLabel": "Ahli waris: {heirName}",
+  "@debtHeirLabel": {
+    "placeholders": {
+      "heirName": {
+        "type": "String"
+      }
+    }
+  },
+  "debtAddButton": "Tambah utang",
+  "debtPayButton": "Bayar utang",
+  "debtManageStateButton": "Ubah keadaan utang",
+  "debtManageStateTitle": "Keadaan utang anggota",
+  "debtHeirFieldLabel": "Nama ahli waris (wajib saat dibekukan)",
+  "debtStateReasonLabel": "Catatan perubahan (opsional)",
+  "debtStateSaveButton": "Simpan keadaan",
+  "debtStateSavedMessage": "Keadaan utang diperbarui.",
+  "debtHistoryTitle": "Riwayat utang",
+  "debtHistoryEmpty": "Belum ada catatan utang atau cicilan.",
+  "debtTypeNewDebt": "Utang baru",
+  "debtTypeOpeningBalance": "Saldo awal utang",
+  "debtTypeCashInstallment": "Cicilan tunai",
+  "debtTypeDebtDeduction": "Potong utang nota",
+  "debtTypeReversal": "Pembatalan (pembalik)",
+  "debtDueDateLabel": "Jatuh tempo: {date}",
+  "@debtDueDateLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "debtReversedBadge": "Sudah dibatalkan",
+  "debtReverseButton": "Batalkan",
+  "debtReverseDialogTitle": "Batalkan catatan ini?",
+  "debtReverseDialogBody": "Catatan lama tetap tersimpan dan baris pembalik akan dibuat agar saldo kembali.",
+  "debtReverseReasonLabel": "Alasan pembatalan",
+  "debtReverseReasonHint": "Contoh: Salah ketik angka",
+  "debtReverseConfirmButton": "Buat pembalik",
+  "debtReverseSuccess": "Baris pembalik berhasil dibuat.",
+  "debtAlreadyReversedError": "Baris ini sudah pernah dibatalkan.",
+  "debtSendDetailWaButton": "Kirim rincian WA",
+  "debtSendDetailWaOpened": "WhatsApp dibuka. Periksa pesan lalu tekan kirim sendiri.",
+  "debtSendDetailWaFallback": "WhatsApp tidak tersedia. Rincian utang disalin untuk dibagikan.",
+  "debtViewPhotosButton": "Foto kesepakatan ({count})",
+  "@debtViewPhotosButton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "debtAddFollowUpPhotoButton": "Tambah foto susulan",
+  "debtPhotoSavedMessage": "Foto kesepakatan tersimpan di HP.",
+  "debtPhotosDialogTitle": "Foto kesepakatan",
+  "debtAddScreenTitle": "Tambah utang",
+  "debtOpeningBalanceToggle": "Utang lama sebelum pakai aplikasi (saldo awal)",
+  "debtAmountLabel": "Jumlah (Rp)",
+  "debtAmountInvalidError": "Masukkan jumlah lebih dari Rp0.",
+  "debtDueDateFieldLabel": "Jatuh tempo (opsional, YYYY-MM-DD)",
+  "debtNoteFieldLabel": "Catatan (opsional)",
+  "debtAttachPhotoButton": "Tambah foto kesepakatan (opsional)",
+  "debtPhotoAttachedLabel": "Foto kesepakatan siap disimpan",
+  "debtSaveNewButton": "Simpan utang",
+  "debtSavedMessage": "Utang berhasil dicatat.",
+  "debtPayScreenTitle": "Bayar utang",
+  "debtPayAmountLabel": "Jumlah pembayaran (Rp)",
+  "debtPaySourceCash": "Tunai",
+  "debtPaySourceTransfer": "Transfer",
+  "debtPayExceedsWarning": "Pembayaran melebihi saldo utang ({balance}).",
+  "@debtPayExceedsWarning": {
+    "placeholders": {
+      "balance": {
+        "type": "String"
+      }
+    }
+  },
+  "debtPayRejectExcessOption": "Tolak kelebihan (perbaiki angka)",
+  "debtPayStoreAsDepositOption": "Jadikan kelebihannya titipan ({excess})",
+  "@debtPayStoreAsDepositOption": {
+    "placeholders": {
+      "excess": {
+        "type": "String"
+      }
+    }
+  },
+  "debtPaySubmitButton": "Simpan pembayaran",
+  "debtPaySuccessMessage": "Pembayaran utang berhasil dicatat.",
+
+  "paymentScreenTitle": "Bayar {memberName}",
+  "@paymentScreenTitle": {
+    "placeholders": {
+      "memberName": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentReceiptMeta": "{weightText}, {totalText}",
+  "@paymentReceiptMeta": {
+    "placeholders": {
+      "weightText": {
+        "type": "String"
+      },
+      "totalText": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentRemainingBillLabel": "Sisa tagihan",
+  "paymentMemberDebtLabel": "Saldo utang",
+  "paymentMemberDepositLabel": "Titipan tersedia",
+  "paymentDebtDeductionQuestion": "Potong utangnya berapa?",
+  "paymentDebtDeductionLimitHint": "Batas potong utang: {limit}",
+  "@paymentDebtDeductionLimitHint": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentDebtDeductionOwnerShareNote": "Bagian pemilik lahan tidak ikut dipotong utang.",
+  "paymentDebtDeductionNotOffered": "Utang sedang {state}, potong utang bawaan Rp0.",
+  "@paymentDebtDeductionNotOffered": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentDebtDeductionNoneOption": "Tidak dipotong",
+  "paymentDebtDeductionMaxOption": "Paling banyak",
+  "paymentDebtDeductionFieldLabel": "Potong utang (Rp)",
+  "paymentDebtDeductionExceedsError": "Potong utang tidak boleh melebihi batas {limit}.",
+  "@paymentDebtDeductionExceedsError": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentUseDepositLabel": "Pakai titipan (Rp)",
+  "paymentUseDepositExceedsError": "Titipan yang dipakai melebihi batas yang tersedia.",
+  "paymentCashAmountLabel": "Uang tunai / transfer (Rp)",
+  "paymentRoundingSectionLabel": "Pembulatan uang tunai (maks Rp1.000)",
+  "paymentRoundingNone": "Tanpa pembulatan",
+  "paymentRoundingDown": "Bulatkan turun",
+  "paymentRoundingUp": "Bulatkan naik",
+  "paymentRoundingAmountLabel": "Jumlah pembulatan (Rp)",
+  "paymentRoundingExceedsError": "Pembulatan tidak boleh melebihi Rp1.000.",
+  "paymentReceiverNoteLabel": "Diterima oleh / catatan (opsional)",
+  "paymentReceiverNoteHint": "Contoh: Diterima istri atau nomor bukti transfer",
+  "paymentOverpaymentTitle": "Kelebihan bayar {excess}",
+  "@paymentOverpaymentTitle": {
+    "placeholders": {
+      "excess": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentOverpaymentToDeposit": "Jadikan titipan untuk nota berikutnya",
+  "paymentOverpaymentToDebt": "Jadikan utang anggota",
+  "paymentHandoverHeroLabel": "Serahkan uang ke {memberName}",
+  "@paymentHandoverHeroLabel": {
+    "placeholders": {
+      "memberName": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentRemainingDebtAfter": "Utang setelah bayar: {amount}",
+  "@paymentRemainingDebtAfter": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentSubmitButton": "Simpan pembayaran",
+  "paymentSavedSuccess": "Pembayaran berhasil dicatat.",
+  "paymentStatusUnpaid": "Belum dibayar",
+  "paymentStatusPartial": "Dibayar sebagian",
+  "paymentStatusPaid": "Lunas",
+  "paymentStatusOverpaid": "Lebih bayar",
+  "paymentPayReceiptButton": "Bayar nota",
+  "paymentHistorySectionTitle": "Riwayat pembayaran",
+  "paymentHistoryEmpty": "Belum ada pembayaran untuk nota ini.",
+  "paymentCancelledBadge": "Dibatalkan",
+  "paymentCancelButton": "Batalkan pembayaran",
+  "paymentCancelDialogTitle": "Batalkan pembayaran ini?",
+  "paymentCancelReasonLabel": "Alasan pembatalan",
+  "paymentCancelReasonHint": "Contoh: Salah catat atau transfer gagal",
+  "paymentCancelConfirmButton": "Batalkan sekarang",
+  "paymentCancelSuccess": "Pembayaran dibatalkan dengan baris pembalik.",
+  "paymentMultiScreenTitle": "Bayar beberapa nota",
+  "paymentMultiEmpty": "Tidak ada nota belum dibayar untuk anggota ini.",
+  "paymentMultiAmountLabel": "Jumlah uang yang dibayarkan (Rp)",
+  "paymentMultiSubmitButton": "Bayar nota terpilih",
+  "paymentMultiAllocationPreviewTitle": "Pembagian dari nota terlama",
+  "paymentDuplicateScreenTitle": "Mungkin dibayar dua kali",
+  "paymentDuplicateEmpty": "Tidak ada nota yang diduga dibayar dua kali.",
+  "paymentDuplicateBanner": "Nota ini diduga dibayar dua kali dari dua HP ({devices}), lebih bayar {amount}.",
+  "@paymentDuplicateBanner": {
+    "placeholders": {
+      "devices": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentDuplicateChoiceBothPaid": "Memang dibayar dua kali (jadi titipan)",
+  "paymentDuplicateChoiceRecordedTwice": "Tercatat dua kali (batalkan satu)",
+  "paymentDuplicateResolvedSuccess": "Dugaan bayar ganda sudah diselesaikan.",
+
+  "pricePendingLockButton": "Harga menyusul",
+  "pricePendingListTitle": "Daftar harga menyusul",
+  "pricePendingEmpty": "Tidak ada nota yang menunggu harga.",
+  "pricePendingFillSectionTitle": "Isi harga per kualitas",
+  "pricePendingPriceFieldLabel": "Harga {qualityName} (Rp/kg)",
+  "@pricePendingPriceFieldLabel": {
+    "placeholders": {
+      "qualityName": {
+        "type": "String"
+      }
+    }
+  },
+  "pricePendingAdvancePaidLabel": "Uang muka: {amount}",
+  "@pricePendingAdvancePaidLabel": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pricePendingGiveAdvanceButton": "Beri uang muka",
+  "pricePendingAdvanceDialogTitle": "Catat uang muka",
+  "pricePendingAdvanceAmountLabel": "Jumlah uang muka (Rp)",
+  "pricePendingAdvanceSaved": "Uang muka berhasil dicatat.",
+  "pricePendingSubmitButton": "Simpan harga dan kunci nota",
+  "pricePendingFillSuccess": "{count} nota berhasil diisi harganya.",
+  "@pricePendingFillSuccess": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pricePendingStillWaiting": "Masih menunggu harga kualitas lain",
+  "pricePendingOverpaidPreview": "Lebih bayar {amount}",
+  "@pricePendingOverpaidPreview": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pricePendingRemainingPreview": "Sisa tagihan {amount}",
+  "@pricePendingRemainingPreview": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pricePendingSummaryCallout": "{count} nota ({weight}) masih menunggu harga",
+  "@pricePendingSummaryCallout": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+
+  "correctionScreenTitle": "Koreksi atau batalkan nota",
+  "correctionButton": "Koreksi / Batalkan",
+  "correctionModeFix": "Koreksi angka / anggota",
+  "correctionModeCancelOnly": "Batalkan nota saja",
+  "correctionReasonLabel": "Alasan koreksi atau pembatalan (wajib)",
+  "correctionReasonHint": "Contoh: Harga salah ketik atau salah pilih anggota",
+  "correctionReasonRequiredError": "Alasan wajib diisi sebelum melanjutkan.",
+  "correctionNewPriceLabel": "Harga per kg baru (Rp)",
+  "correctionNewMemberLabel": "Anggota nota pengganti",
+  "correctionSubmitFixButton": "Simpan koreksi dan kunci",
+  "correctionSubmitCancelButton": "Batalkan nota sekarang",
+  "correctionSuccess": "Nota berhasil dikoreksi.",
+  "correctionCancelSuccess": "Nota dibatalkan. Pembayaran yang ada dipindahkan ke titipan.",
+  "correctionChainTitle": "Riwayat koreksi nota",
+  "correctionStatusCancelled": "Dibatalkan",
+  "correctionStatusActive": "Berlaku",
+  "correctionOldLabel": "Nota lama",
+  "correctionNewLabel": "Nota baru",
+  "correctionDeltaLabel": "Selisih: {delta}",
+  "@correctionDeltaLabel": {
+    "placeholders": {
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "correctionBulkTitle": "Koreksi banyak nota",
+  "correctionBulkSubmitButton": "Koreksi {count} nota sekaligus",
+  "@correctionBulkSubmitButton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "reportsScreenTitle": "Laporan pengepul",
+  "reportsTabSummary": "Rekap",
+  "reportsTabUnpaid": "Belum dibayar",
+  "reportsTabCharts": "Grafik",
+  "reportsPeriodSession": "Per sesi",
+  "reportsPeriodMonth": "Per bulan",
+  "reportsPeriodRange": "Rentang",
+  "reportsEmptyTitle": "Belum ada nota terkunci",
+  "reportsEmptyDescription": "Mulai timbang untuk melihat rekap kg, rupiah, dan belum dibayar.",
+  "reportsStartWeighingButton": "Timbang sekarang",
+  "reportsTotalKgLabel": "Total berat bersih",
+  "reportsTotalValueLabel": "Total rupiah",
+  "reportsTotalPaidLabel": "Sudah dibayar",
+  "reportsTotalUnpaidLabel": "Belum dibayar",
+  "reportsShowCancelledToggle": "Tampilkan nota dibatalkan",
+  "reportsPerMemberTitle": "Rincian per anggota",
+  "reportsMonthUpdatedBadge": "Diperbarui",
+  "reportsUnpaidEmpty": "Semua nota sudah lunas.",
+  "reportsUnpaidOldestHint": "Diurutkan dari nota paling lama.",
+  "reportsChartKgTitle": "Berat bersih per bulan (kg)",
+  "reportsChartPriceTitle": "Harga rata-rata per bulan (Rp/kg)",
+  "reportsChartNoData": "Belum ada data bulanan untuk ditampilkan.",
+  "reportsAveragePriceLabel": "Harga rata-rata: {price}/kg",
+  "@reportsAveragePriceLabel": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+
+  "plotsOwnerHomeTitle": "Kebun saya",
+  "plotsWorkerHomeTitle": "Garapan saya",
+  "plotsEmptyOwnerHint": "Belum ada kebun terdaftar. Daftarkan kebun pertama Anda.",
+  "plotsEmptyWorkerHint": "Belum ada kebun garapan. Tunggu undangan dari pemilik kebun.",
+  "plotsAddButton": "Tambah kebun",
+  "plotsRegisterTitle": "Kebun baru",
+  "plotsStep1Question": "Kebunnya apa?",
+  "plotsStep2Question": "Siapa yang menggarap?",
+  "plotsStep3Question": "Berapa bagian Anda?",
+  "plotsNameLabel": "Nama kebun",
+  "plotsNameHint": "Contoh: Kebun Simpang",
+  "plotsAreaLabel": "Luas (hektare)",
+  "plotsAreaHint": "Contoh: 2 atau 1,5",
+  "plotsPlantingYearLabel": "Tahun tanam (opsional)",
+  "plotsAlreadyProducingLabel": "Kebun sudah menghasilkan",
+  "plotsMaxIdleDaysLabel": "Batas hari kosong (hari)",
+  "plotsMaxRemitDaysLabel": "Batas hari setor (hari)",
+  "plotsCollectionPointTitle": "Titik tempat kumpul (opsional)",
+  "plotsCollectionLatLabel": "Garis lintang (lat)",
+  "plotsCollectionLngLabel": "Garis bujur (lng)",
+  "plotsWorkerModeSelf": "Saya garap sendiri",
+  "plotsWorkerModeWithApp": "Penggarap pakai aplikasi (undang WA)",
+  "plotsWorkerModeNoPhone": "Penggarap tanpa smartphone",
+  "plotsKnownWorkersTitle": "Penggarap yang sudah dikenal",
+  "plotsWorkerNameLabel": "Nama penggarap",
+  "plotsWageModeShare": "Bagi hasil",
+  "plotsWageModeWage": "Upah (bagian pemilik 100%)",
+  "plotsPresetHalf": "Bagi dua (50%)",
+  "plotsPresetThird": "Bagi tiga (1/3)",
+  "plotsPresetQuarter": "Bagi empat (25%)",
+  "plotsPresetTwoFifths": "Bagi lima (40%)",
+  "plotsCustomPercentLabel": "Persentase bagian pemilik (0–100%)",
+  "plotsPercentRequiredError": "Pilih atau isi persentase bagi hasil terlebih dahulu.",
+  "plotsPayMethodViaWorker": "Uang lewat penggarap",
+  "plotsPayMethodSeparate": "Dibayar terpisah",
+  "plotsPaperPhotoButton": "Lampirkan foto perjanjian kertas (opsional)",
+  "plotsPaperPhotoAttached": "Foto perjanjian kertas terlampir",
+  "plotsNextButton": "Lanjut",
+  "plotsBackButton": "Kembali",
+  "plotsSaveAndInviteButton": "Simpan dan kirim undangan",
+  "plotsSavePlotButton": "Simpan kebun",
+  "plotsSavedSuccess": "Kebun berhasil didaftarkan.",
+  "plotsStatusWaitingWorker": "Menunggu persetujuan penggarap",
+  "plotsStatusActive": "Aktif",
+  "plotsCodeLabel": "Kode kebun: {code}",
+  "@plotsCodeLabel": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "plotsCodePendingLabel": "Kode terbit setelah penggarap setuju",
+  "plotsAgreementTitle": "Persetujuan penggarap",
+  "plotsAgreementMonitoringTitle": "Aturan pemantauan dan setor",
+  "plotsAgreementMonitoringBody": "Sebelum setuju, ketahui aturan kebun ini: batas hari setor {remitDays} hari, batas hari kosong {idleDays} hari, ada pemeriksaan otomatis, pengambilan lokasi saat memotret panen/kegiatan, dan kemungkinan cek acak oleh pemilik.",
+  "@plotsAgreementMonitoringBody": {
+    "placeholders": {
+      "remitDays": {
+        "type": "int"
+      },
+      "idleDays": {
+        "type": "int"
+      }
+    }
+  },
+  "plotsAgreementAcceptButton": "Setuju dan aktifkan",
+  "plotsAgreementRejectButton": "Tolak",
+  "plotsAgreementAcceptedSuccess": "Garapan aktif dan kode kebun telah terbit.",
+  "plotsAgreementRejectedMessage": "Undangan ditolak. Pemilik kebun diberi kabar.",
+  "plotsShareRuleChangeButton": "Ubah bagi hasil",
+  "plotsUpdateAreaButton": "Ubah luas",
+  "plotsDetachAccountButton": "Lepaskan akun & undang ulang",
+  "plotsPaperAgreementBadge": "Disetujui di kertas",
+  "plotsWageBadge": "Upah (100% pemilik)",
+
+  "plotQrScreenTitle": "Kode QR kebun",
+  "plotQrShowToCollectorHint": "Tunjukkan kode ini ke pengepul saat menimbang.",
+  "plotQrCopyCodeButton": "Salin kode",
+  "plotQrCodeCopied": "Kode kebun disalin.",
+  "plotScanTitle": "Hubungkan ke kebun",
+  "plotScanCameraButton": "Pindai kode QR",
+  "plotScanManualLabel": "Atau ketik kode kebun",
+  "plotScanManualHint": "Contoh: K7Q2M9AB",
+  "plotScanAddCodeButton": "Tambah kebun",
+  "plotScanInvalidCodeError": "Kode kebun tidak valid atau sudah dimatikan.",
+  "plotScanCommodityMismatchError": "Komoditas kebun tidak cocok dengan bisnis Anda. Nota tetap bisa dikunci tanpa dihubungkan.",
+  "plotScanSplitKgTitle": "Bagi kg per kebun",
+  "plotScanSplitKgMismatchError": "Jumlah kg kebun harus sama dengan total netto ({expectedKg}).",
+  "@plotScanSplitKgMismatchError": {
+    "placeholders": {
+      "expectedKg": {
+        "type": "String"
+      }
+    }
+  },
+  "plotScanDebtCapLabel": "Batas potong utang: {cap}",
+  "@plotScanDebtCapLabel": {
+    "placeholders": {
+      "cap": {
+        "type": "String"
+      }
+    }
+  },
+  "plotScanSamePartyBadge": "Pihak yang sama",
+  "plotScanRetroactiveBadge": "Dihubungkan susulan",
+  "plotScanConfirmButton": "Pakai kebun ini",
+  "plotOriginPromptTitle": "Dari kebun mana?",
+  "plotOriginPromptBody": "Anggota ini pernah menjual dari kebun bagi hasil. Apakah hasil ini dari kebun bagi hasil?",
+  "plotOriginScanOption": "Pindai kode kebun",
+  "plotOriginNotSharePlotOption": "Bukan dari kebun bagi hasil",
+  "plotLinkRetroactiveButton": "Hubungkan ke kebun",
+  "plotLinkRetroactiveSuccess": "Nota berhasil dihubungkan susulan ke kebun.",
+  "plotLinkDebtExceededWarning": "Potongan utang sebelumnya melebihi bagian penggarap sebesar {excess}. Pembayaran lama tidak diubah dan bagian pemilik tetap penuh.",
+  "@plotLinkDebtExceededWarning": {
+    "placeholders": {
+      "excess": {
+        "type": "String"
+      }
+    }
+  },
+  "plotLinkedSectionTitle": "Terhubung ke kebun",
+  "plotRejectReceiptTitle": "Tolak nota kebun",
+  "plotRejectReceiptHint": "Jelaskan mengapa nota ini bukan panen dari kebun ini.",
+  "plotRejectReasonLabel": "Alasan penolakan",
+  "plotRejectSubmitButton": "Tolak nota",
+  "plotRejectSuccess": "Nota ditolak dan tidak masuk hitungan kebun.",
+
+  "gardenHarvestButton": "Panen",
+  "gardenSellButton": "Jual",
+  "gardenHistoryButton": "Riwayat",
+  "gardenNextTasksTitle": "Pekerjaan berikutnya",
+  "gardenShareSummaryTitle": "Bagi hasil kebun",
+  "gardenSelectPlotTitle": "Pilih kebun",
+  "gardenSelectPlotHint": "Pilih kebun yang dipanen sebelum memotret.",
+  "gardenNearestPlotBadge": "Kebun terdekat",
+  "gardenHarvestScreenTitle": "Catat panen",
+  "gardenCapturePhotoButton": "Potret hasil panen",
+  "gardenPhotoBlurryWarning": "Foto terlihat buram. Potret ulang atau kirim dengan tanda buram?",
+  "gardenPhotoRetakeButton": "Potret ulang",
+  "gardenPhotoKeepBlurryButton": "Tetap pakai foto ini",
+  "gardenRubberCloseUpHint": "Potret getah dari dekat agar kebersihan terlihat jelas.",
+  "gardenNoPhotoToggle": "Catat tanpa foto (kamera bermasalah)",
+  "gardenNoPhotoReasonLabel": "Alasan tanpa foto",
+  "gardenNoPhotoReasonRequired": "Isi alasan mengapa tidak ada foto panen.",
+  "gardenNoPhotoBadge": "Tanpa foto",
+  "gardenRecordedLateBadge": "Dicatat belakangan",
+  "gardenLocationUnavailableBadge": "Lokasi tidak tersedia",
+  "gardenMockLocationBadge": "Lokasi tiruan terdeteksi",
+  "gardenFieldWeightLabel": "Berat di kebun (kg, opsional)",
+  "gardenUnitCountLabel": "Jumlah keping / tandan (opsional)",
+  "gardenHarvestStateLabel": "Keadaan panen",
+  "gardenStateAtPlot": "Di kebun",
+  "gardenStateHeld": "Ditahan",
+  "gardenStateSold": "Terjual",
+  "gardenStateLost": "Hilang",
+  "gardenLostCarrierLabel": "Nama pengangkut / keterangan kehilangan",
+  "gardenLostRequiresEvidence": "Panen hilang wajib disertai foto atau catatan kejadian.",
+  "gardenHarvestNoteLabel": "Catatan panen (opsional)",
+  "gardenHarvestSaveButton": "Simpan panen",
+  "gardenHarvestSaved": "Panen berhasil dicatat.",
+  "gardenSaleScreenTitle": "Catat penjualan",
+  "gardenSaleCameraPhotoButton": "Foto nota (kamera)",
+  "gardenSaleGalleryPhotoButton": "Pilih dari galeri",
+  "gardenPhotoFromGalleryBadge": "Dari galeri",
+  "gardenMultiPlotPhotoNotice": "Foto nota menampilkan angka seluruh nota. Pastikan sebelum mengirim.",
+  "gardenCollectorNameLabel": "Nama pengepul",
+  "gardenLastDeductionOffer": "Potongan terakhir pengepul ini: {kg}",
+  "@gardenLastDeductionOffer": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "gardenBrutoKgLabel": "Berat kotor / bruto (kg)",
+  "gardenDeductionKgLabel": "Potongan (kg)",
+  "gardenNettoKgLabel": "Berat bersih / netto (kg)",
+  "gardenPricePerKgLabel": "Harga per kg (kosongkan jika menunggu harga)",
+  "gardenPricePendingLabel": "Menunggu harga",
+  "gardenAdjustmentRupiahLabel": "Ongkos / bonus (Rp, pakai minus untuk ongkos)",
+  "gardenAdjustmentNoteLabel": "Keterangan ongkos / bonus",
+  "gardenTotalOnReceiptLabel": "Total di nota (Rp)",
+  "gardenCalculationMismatchBadge": "Hitungan tidak cocok",
+  "gardenBrondolanToggle": "Penjualan brondolan sawit",
+  "gardenBrondolanBadge": "Brondolan",
+  "gardenQualityReasonLabel": "Alasan potongan mutu (opsional)",
+  "gardenQualityNone": "Normal",
+  "gardenQualityWet": "Basah",
+  "gardenQualityContaminated": "Tercampur tanah / kayu",
+  "gardenQualityOther": "Lainnya",
+  "gardenLinkHarvestsTitle": "Pilih panen yang terjual",
+  "gardenRemainingKgLabel": "Sisa {kg}",
+  "@gardenRemainingKgLabel": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "gardenMultiPlotSplitToggle": "Bagi ke beberapa kebun",
+  "gardenHasOtherUnregisteredPlotToggle": "Sebagian dari kebun lain (di luar aplikasi)",
+  "gardenOtherPlotRemainderBadge": "Nota ini juga memuat kebun lain",
+  "gardenSuggestEstimatedKgButton": "Usulkan pembagian kg",
+  "gardenEstimatedKgBadge": "Kg perkiraan",
+  "gardenSplitKgMismatchError": "Jumlah kg kebun harus sama dengan netto di nota ({expectedKg}).",
+  "@gardenSplitKgMismatchError": {
+    "placeholders": {
+      "expectedKg": {
+        "type": "String"
+      }
+    }
+  },
+  "gardenDuplicateCollectorTitle": "Ini penjualan yang sama?",
+  "gardenDuplicateCollectorBody": "Pengepul {collector} sudah mencatat nota pada tanggal ini. Jika sama, tidak perlu mencatat ulang.",
+  "@gardenDuplicateCollectorBody": {
+    "placeholders": {
+      "collector": {
+        "type": "String"
+      }
+    }
+  },
+  "gardenDuplicateUseExistingButton": "Ya, penjualan yang sama",
+  "gardenDuplicateRecordNewButton": "Bukan, catat baru",
+  "gardenSaleSubmitButton": "Kirim laporan jual",
+  "gardenSaleSaved": "Laporan penjualan tersimpan.",
+  "gardenHistoryTitle": "Riwayat kebun",
+  "gardenFilterAllPlots": "Semua kebun",
+  "gardenUnsyncedBadge": "Belum terkirim",
+  "gardenSevenDayPrompt": "Sudah lebih dari 7 hari belum terjual. Bagaimana keadaannya?",
+  "gardenWrongPlotCancelButton": "Salah pilih kebun",
+  "gardenWrongPlotCancelTitle": "Batalkan karena salah kebun",
+  "gardenWrongPlotReasonLabel": "Alasan pembatalan",
+  "gardenNoHistoryEmpty": "Belum ada catatan panen atau penjualan.",
+
+  "proofStatusNeedsInspection": "Perlu diperiksa",
+  "proofStatusPricePending": "Menunggu harga",
+  "proofStatusVerified": "Terverifikasi",
+  "proofStatusSufficientProof": "Cukup bukti",
+  "proofPhotoUploadingLabel": "Foto sedang dikirim",
+  "proofWithoutReceiptBadge": "Tanpa nota",
+  "proofNewCollectorBadge": "Pengepul baru",
+  "proofRubberShrinkageInfo": "Getah menyusut saat disimpan",
+  "proofWorkerEnteredPhoneNote": "Nomor diisi penggarap. Disarankan mencari nomor pengepul sendiri.",
+  "proofCrossPlotDuplicateNote": "Nota ini mungkin sudah dipakai di catatan lain",
+
+  "remitScreenTitle": "Kirim bagian pemilik",
+  "remitBankAccountTitle": "Rekening pemilik",
+  "remitBankAccountEmptyHint": "Pemilik belum mengisi nomor rekening di aplikasi. Minta pemilik mengisinya terlebih dahulu.",
+  "remitBankRecentlyChangedBadge": "Baru diganti",
+  "remitAmountLabel": "Jumlah kirim (Rp)",
+  "remitForLoanLabel": "Untuk cicilan pinjaman (Rp, opsional)",
+  "remitMethodTransfer": "Transfer",
+  "remitMethodCash": "Tunai",
+  "remitProofPathLabel": "Bukti kirim",
+  "remitSendButton": "Kirim setoran",
+  "remitSentSuccess": "Setoran dicatat sebagai dikirim.",
+  "remitDifferentOwnersError": "Setoran untuk pemilik yang berbeda tidak dapat digabung.",
+  "remitLateBadge": "Terlambat disetor {days} hari",
+  "@remitLateBadge": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "remitOverpaymentNotice": "Kelebihan setor {amount} tersedia untuk nota berikutnya.",
+  "@remitOverpaymentNotice": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "remitUnpaidByCollectorButton": "Belum dibayar pengepul",
+  "remitCollectorPaidButton": "Sudah dibayar pengepul",
+  "remitCallCollectorSuggestion": "Sudah lebih dari 14 hari belum dibayar pengepul. Disarankan menelepon pengepulnya.",
+  "remitSuggestSeparatePayment": "Terlambat disetor 3 kali. Pertimbangkan cara bayar terpisah bersama penggarap.",
+
+  "inspectScreenTitle": "Periksa laporan",
+  "inspectVerifyBankReminder": "Periksa rekening bank atau uang tunai terlebih dahulu sebelum menekan Uang diterima.",
+  "inspectConfirmReceivedButton": "Uang diterima",
+  "inspectUndoConfirmButton": "Batalkan konfirmasi",
+  "inspectUndoReasonLabel": "Alasan pembatalan konfirmasi",
+  "inspectDisputeButton": "Belum terima",
+  "inspectAskWorkerButton": "Tanyakan",
+  "inspectRejectExplanationButton": "Belum bisa diterima",
+  "inspectExplainButton": "Kirim penjelasan",
+  "inspectExplainHint": "Tulis penjelasan singkat...",
+  "inspectMarkDifferentSaleButton": "Nyatakan penjualan berbeda",
+
+  "oversightScreenTitle": "Cek acak & Ringkasan 3 bulan",
+  "oversightPriceRefTitle": "Acuan harga (khusus pemilik)",
+  "oversightPriceRefFieldLabel": "Harga acuan per kg (Rp)",
+  "oversightSavePriceRefButton": "Simpan acuan harga",
+  "oversightRandomCheckTitle": "Cek acak bulan ini",
+  "oversightCheckMatchButton": "Cocok",
+  "oversightCheckDifferentButton": "Beda",
+  "oversightCheckUnreachableButton": "Tidak terhubung",
+  "oversightSummaryTitle": "Ringkasan 3 bulan",
+  "oversightEscalationTitle": "Saran langkah bertahap",
+  "oversightEscalationStep1": "1. Tanyakan langsung ke penggarap dengan santun.",
+  "oversightEscalationStep2": "2. Pertimbangkan bayar terpisah dan cek acak dua nota per bulan.",
+  "oversightEscalationStep3": "3. Kunjungi kebun dan bicarakan ulang kesepakatan bersama.",
+
+  "monitorNotProducingLabel": "Belum menghasilkan",
+  "monitorRestingUntilLabel": "Istirahat sampai {date}",
+  "@monitorRestingUntilLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "monitorStatusTooHigh": "Terlalu tinggi, periksa apakah hasil kebun lain ikut tercatat",
+  "monitorStatusOnTrack": "Sesuai",
+  "monitorStatusNeedsAsking": "Perlu ditanya",
+  "monitorStatusFarBelow": "Jauh di bawah",
+  "monitorStatusWaitingSale": "Menunggu dijual",
+  "monitorTotalRupiahLabel": "Total rupiah semua kebun",
+  "monitorTotalRubberKgLabel": "Total karet",
+  "monitorTotalPalmKgLabel": "Total sawit",
+  "monitorFairYieldLabel": "Hasil wajar: {kg}",
+  "@monitorFairYieldLabel": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "monitorActualYieldLabel": "Realita: {kg}",
+  "@monitorActualYieldLabel": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "monitorBenchmarkPerHaLabel": "Patokan per ha: {kg}/ha",
+  "@monitorBenchmarkPerHaLabel": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "monitorPlotAverageLabel": "Rata-rata kebun: {kg}",
+  "@monitorPlotAverageLabel": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "monitorUnverifiedKgNote": "{kg} masih perlu diperiksa",
+  "@monitorUnverifiedKgNote": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "monitorUnsoldKgNote": "Menunggu dijual: {kg}",
+  "@monitorUnsoldKgNote": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "monitorUnsoldCountNote": "{count} panen belum dijual",
+  "@monitorUnsoldCountNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "monitorCrossPlotShiftNote": "Periksa pembagian kg antar kebun",
+  "monitorPlotDetailTitle": "Rincian kebun",
+  "monitorMonthlyChartTitle": "Perbandingan hasil wajar dan realita",
+  "monitorEditFairYieldButton": "Ubah hasil wajar",
+  "monitorEditFairYieldLabel": "Hasil wajar sebulan (kg)",
+  "monitorSaveFairYieldButton": "Simpan hasil wajar",
+  "monitorAskWorkerButton": "Tanya penggarap",
+  "monitorAskWorkerWaMessage": "Halo {workerName}, izin bertanya kabar hasil {plotName} bulan ini. Apakah ada kendala di kebun?",
+  "@monitorAskWorkerWaMessage": {
+    "placeholders": {
+      "workerName": {
+        "type": "String"
+      },
+      "plotName": {
+        "type": "String"
+      }
+    }
+  },
+  "monitorLowYieldReasonTitle": "Alasan hasil rendah",
+  "monitorReasonRain": "Hujan",
+  "monitorReasonLeafFall": "Gugur daun",
+  "monitorReasonDisease": "Sakit tanaman",
+  "monitorReasonPest": "Hama",
+  "monitorReasonDamage": "Rusak",
+  "monitorReasonFertilizing": "Pemupukan",
+  "monitorReasonReplanting": "Peremajaan",
+  "monitorReasonOther": "Lainnya",
+  "monitorReasonCameraRequired": "Alasan sakit, hama, atau rusak wajib disertai foto dari kamera aplikasi.",
+  "monitorTakeReasonPhotoButton": "Ambil foto bukti (kamera)",
+  "monitorSubmitReasonButton": "Kirim alasan",
+  "monitorAcceptReasonButton": "Terima alasan",
+  "monitorRejectReasonButton": "Tolak alasan",
+  "monitorMarkerFertilizer": "Pemupukan",
+  "monitorMarkerWorkerChange": "Ganti penggarap",
+  "monitorPerTenancyTitle": "Capaian per garapan",
+  "monitorOpenOversightButton": "Cek acak & Ringkasan 3 bulan",
+
+  "notifScreenTitle": "Kabar",
+  "notifEmptyTitle": "Belum ada kabar baru",
+  "notifEmptyBody": "Semua kabar nota, setoran, dan pengingat kebun akan muncul di sini, termasuk saat pemberitahuan HP dimatikan.",
+  "notifMarkAllReadButton": "Tandai semua dibaca",
+  "notifUnreadBadge": "Baru",
+  "notifAnswerIdleTitle": "Jawab jadwal kosong",
+  "notifAnswerIdlePrompt": "{plotName} belum ada penjualan selama {days} hari. Bagaimana keadaannya?",
+  "@notifAnswerIdlePrompt": {
+    "placeholders": {
+      "plotName": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "notifIdleOptionNotHarvested": "Belum panen",
+  "notifIdleOptionHeld": "Panen ditahan (menunggu harga / simpan)",
+  "notifIdleOptionAlreadySold": "Sudah dijual",
+  "notifIdleNewTargetDateLabel": "Perkiraan tanggal jual (YYYY-MM-DD)",
+  "notifIdleNoteLabel": "Keterangan (opsional)",
+  "notifIdleSubmitButton": "Kirim jawaban",
+  "notifIdleSavedMessage": "Jawaban tersimpan. Pengingat untuk pemilik dihentikan.",
+
+  "calendarScreenTitle": "Kalender kebun",
+  "calendarSettingsTitle": "Atur jadwal kebun",
+  "calendarTaskDetailTitle": "Rincian pekerjaan",
+  "calendarAddAdHocButton": "Tambah pekerjaan di luar jadwal",
+  "calendarFilterAllPlots": "Semua kebun",
+  "calendarStatusScheduled": "Terjadwal",
+  "calendarStatusApproved": "Disetujui",
+  "calendarStatusUnapproved": "Belum disetujui",
+  "calendarStatusPostponed": "Ditunda",
+  "calendarStatusSkipped": "Dilewati",
+  "calendarStatusDone": "Selesai",
+  "calendarStatusOverdue": "Terlambat",
+  "calendarIntervalDaysLabel": "Jarak ulang (hari)",
+  "calendarNextDateLabel": "Tanggal berikutnya (YYYY-MM-DD)",
+  "calendarEstimatedCostLabel": "Perkiraan biaya (Rp, opsional)",
+  "calendarActiveToggle": "Jadwal aktif",
+  "calendarSaveScheduleButton": "Simpan jadwal",
+  "calendarOwnerOnlyIntervalNote": "Hanya pemilik yang dapat mengubah jarak ulang dan aturan jadwal.",
+  "calendarApproveButton": "Setujui jadwal",
+  "calendarPostponeButton": "Tunda",
+  "calendarSkipButton": "Lewati",
+  "calendarPostponeReasonLabel": "Alasan penundaan (misalnya hujan / kemarau)",
+  "calendarPostponeNewDateLabel": "Tanggal baru (YYYY-MM-DD)",
+  "calendarCompleteButton": "Selesai",
+  "calendarPhotoCameraButton": "Ambil foto pekerjaan (kamera)",
+  "calendarPhotoCapturedBadge": "Foto kamera terlampir",
+  "calendarCannotPhotographToggle": "Tidak bisa memotret",
+  "calendarCannotPhotographReasonLabel": "Alasan tidak bisa memotret",
+  "calendarPhotoOrReasonRequired": "Foto pekerjaan dari kamera wajib dilampirkan, kecuali memilih tidak bisa memotret dan mengisi alasan.",
+  "calendarOutsidePlotBadge": "Foto di luar kebun",
+  "calendarFertilizerAmountLabel": "Jumlah pupuk yang ditebar (isi sendiri)",
+  "calendarFertilizerUnitLabel": "Satuan (misalnya karung / kg)",
+  "calendarFertilizerAmountRequired": "Isi jumlah pupuk yang ditebar (tidak diisi otomatis).",
+  "calendarRubberTappingPanelHint": "Potret juga bidang sadap beberapa pohon agar sadapan yang terlalu dalam atau terlalu sering cepat terlihat.",
+  "calendarFertilizerPhotoHint": "Potret karung pupuk dan hasil penebarannya di kebun.",
+  "calendarTaskSavedMessage": "Pekerjaan berhasil ditandai selesai.",
+  "calendarNoTasksEmpty": "Belum ada pekerjaan kebun terjadwal.",
+  "calendarFirstDatePendingLabel": "Pilih tanggal pertama",
+  "calendarAdHocTaskNameLabel": "Nama pekerjaan",
+  "calendarAdHocTaskDateLabel": "Tanggal rencana (YYYY-MM-DD)",
+  "calendarReminderUnapprovedPrefix": "Belum disetujui pemilik",
+
+  "expenseScreenTitle": "Biaya kebun",
+  "expenseAddScreenTitle": "Tambah biaya kebun",
+  "expenseBudgetScreenTitle": "Anggaran dan realisasi",
+  "expensePayReimbursementTitle": "Bayar penggantian",
+  "expenseCategoryLabel": "Jenis biaya",
+  "expenseCategoryFertilizer": "Pupuk",
+  "expenseCategoryHerbicide": "Obat / herbisida",
+  "expenseCategoryTools": "Alat dan jalan",
+  "expenseCategoryWage": "Upah",
+  "expenseCategoryBonus": "Bonus",
+  "expenseCategoryOther": "Lainnya",
+  "expenseAmountLabel": "Jumlah biaya (Rp)",
+  "expensePayDateLabel": "Tanggal bayar (YYYY-MM-DD)",
+  "expenseUseDateLabel": "Tanggal pakai (kosongkan jika masih stok)",
+  "expensePayerOwner": "Dibayar pemilik",
+  "expensePayerWorker": "Ditalangi penggarap",
+  "expenseGroupOperational": "Operasional",
+  "expenseGroupInvestment": "Investasi (peremajaan / alat mahal)",
+  "expenseShareOwnerAll": "Ditanggung pemilik (100%)",
+  "expenseShareWorkerAll": "Ditanggung penggarap (100%)",
+  "expenseShareSplit": "Dibagi sesuai aturan",
+  "expenseShareBeforeSplit": "Dipotong sebelum bagi hasil",
+  "expenseQuantityBoughtLabel": "Jumlah dibeli (pupuk / obat)",
+  "expenseUnitLabel": "Satuan (karung / liter / kg)",
+  "expensePhotoButton": "Lampirkan foto nota belanja",
+  "expensePhotoAttachedBadge": "Foto nota terlampir",
+  "expenseSaveButton": "Simpan biaya",
+  "expenseSavedMessage": "Biaya kebun tersimpan.",
+  "expenseStatusApproved": "Disetujui",
+  "expenseStatusPending": "Menunggu persetujuan pemilik",
+  "expenseStatusRejected": "Ditolak",
+  "expenseApproveButton": "Setujui",
+  "expenseRejectButton": "Tolak",
+  "expenseRejectReasonLabel": "Alasan penolakan",
+  "expenseDuplicatePhotoBadge": "Foto nota sama dengan biaya lain",
+  "expenseHighUnitPriceBadge": "Harga satuan >20% di atas pembelian sebelumnya",
+  "expenseStockSectionTitle": "Stok pupuk & obat",
+  "expenseStockRemainingAlert": "Sisa {remaining} {unit} belum dijelaskan lebih dari 30 hari setelah pemupukan.",
+  "@expenseStockRemainingAlert": {
+    "placeholders": {
+      "remaining": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "expenseBudgetLabel": "Anggaran",
+  "expenseActualLabel": "Realisasi",
+  "expenseVarianceLabel": "Selisih",
+  "expenseCostPerHaLabel": "Biaya per hektare",
+  "expenseCostPerKgLabel": "Biaya per kg",
+  "expenseCompletedTasksCount": "{count} pekerjaan selesai",
+  "@expenseCompletedTasksCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "expenseReimbursementBalanceLabel": "Sisa penggantian ke penggarap",
+  "expensePayReimbursementButton": "Catat bayar penggantian",
+  "expensePayReimbursementAmountLabel": "Jumlah bayar penggantian (Rp)",
+  "expensePayReimbursementSuccess": "Pembayaran penggantian tercatat.",
+  "expenseEmptyList": "Belum ada biaya kebun tercatat.",
+  "expenseWorkerCannotApproveNote": "Hanya pemilik yang dapat menyetujui biaya kebun.",
+
+  "ownerReportScreenTitle": "Laporan penghasilan bersih",
+  "ownerReportAllPlotsOption": "Semua kebun",
+  "ownerReportIncomeLabel": "Pemasukan pemilik",
+  "ownerReportExpenseLabel": "Pengeluaran operasional",
+  "ownerReportNetLabel": "Penghasilan bersih",
+  "ownerReportCashInHandLabel": "Sudah di tangan",
+  "ownerReportInvestmentLabel": "Investasi (di luar bersih)",
+  "ownerReportCashModeLabel": "Menurut tanggal bayar",
+  "ownerReportSpreadModeLabel": "Beban merata (12 bulan)",
+  "ownerReportStockDiffNote": "Total tahun ini berbeda {diff} antara tanggal bayar dan beban merata karena ada stok pupuk/obat yang belum dipakai.",
+  "@ownerReportStockDiffNote": {
+    "placeholders": {
+      "diff": {
+        "type": "String"
+      }
+    }
+  },
+  "ownerReportPricePendingNote": "{count} nota ({kg}) menunggu harga, belum dihitung.",
+  "@ownerReportPricePendingNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "ownerReportUnverifiedNote": "Termasuk {amount} yang masih perlu diperiksa.",
+  "@ownerReportUnverifiedNote": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ownerReportMonthlyChartTitle": "Grafik 12 bulan (ketuk bulan untuk rincian)",
+  "ownerReportMonthUpdatedBadge": "Diperbarui",
+  "ownerReportPlotComparisonTitle": "Perbandingan kebun (urut bersih/ha)",
+  "ownerReportNetPerHaLabel": "Bersih/ha: {amount}",
+  "@ownerReportNetPerHaLabel": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ownerReportDrilldownTitle": "Rincian bulan {month}",
+  "@ownerReportDrilldownTitle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "ownerReportReceiptsSection": "Nota penjualan",
+  "ownerReportExpensesSection": "Biaya operasional",
+  "ownerReportNoEntriesMonth": "Belum ada penjualan atau biaya di bulan ini.",
+
+  "settlementStopScreenTitle": "Berhentikan penggarap",
+  "settlementRequestStopTitle": "Ajukan berhenti",
+  "settlementScreenTitle": "Penyelesaian akhir",
+  "settlementPlotStatusTitle": "Status kebun & penggarap",
+  "settlementStopTypeTerminate": "Berhentikan",
+  "settlementStopTypeResign": "Mengundurkan diri",
+  "settlementStopTypeDeceased": "Meninggal",
+  "settlementStopDateLabel": "Tanggal berhenti (YYYY-MM-DD)",
+  "settlementStopReasonLabel": "Alasan (opsional)",
+  "settlementStartStopButton": "Mulai penyelesaian & matikan kode",
+  "settlementSubmitRequestButton": "Ajukan berhenti",
+  "settlementCancelRequestButton": "Batalkan pengajuan berhenti",
+  "settlementFinalizeUnansweredButton": "Hentikan garapan (lewat 14 hari)",
+  "settlementRemainingShareLabel": "Sisa bagian",
+  "settlementReimbursementLabel": "Penggantian biaya",
+  "settlementLoanTotalLabel": "Sisa pinjaman",
+  "settlementLoanDeductionLabel": "Pinjaman dipotong",
+  "settlementOwnerPaysLabel": "Dibayar pemilik ke penggarap",
+  "settlementWorkerPaysLabel": "Dibayar penggarap ke pemilik",
+  "settlementBothMustApproveNote": "Garapan menjadi selesai setelah pemilik dan penggarap menyetujui.",
+  "settlementApproveButton": "Setuju penyelesaian",
+  "settlementPaperApproveButton": "Setujui di kertas (tanpa akun / meninggal)",
+  "settlementPaperBadge": "Di kertas",
+  "settlementRepresentativeLabel": "Nama wakil / keluarga",
+  "settlementPaperPhotoButton": "Foto persetujuan kertas",
+  "settlementDisputeButton": "Belum sepakat",
+  "settlementObjectionLabel": "Catatan keberatan",
+  "settlementStatusDisputed": "Belum sepakat",
+  "settlementStatusSettling": "Dalam penyelesaian",
+  "settlementStatusFinished": "Selesai",
+  "settlementRecordPaymentButton": "Catat pembayaran akhir",
+  "settlementPlotItemsTitle": "Barang kebun",
+  "settlementAddItemLabel": "Nama barang kebun",
+  "settlementAddItemButton": "Tambah barang",
+  "settlementItemReturnedBadge": "Sudah kembali",
+  "settlementMarkReturnedButton": "Tandai kembali",
+  "settlementLateSyncBadge": "Terkirim setelah berhenti",
+  "settlementUnansweredWarning": "Pengajuan berhenti menunggu jawaban. Pengingat dikirim hari ke-3 & ke-7; dapat dihentikan setelah 14 hari.",
+  "plotLifecycleActive": "Aktif",
+  "plotLifecycleResting": "Istirahat",
+  "plotLifecycleClosed": "Berhenti",
+  "plotLifecycleTransferred": "Pindah pemilik",
+  "plotRestingUntilLabel": "Istirahat sampai tanggal (YYYY-MM-DD)",
+  "plotTransferConsentLabel": "Izinkan riwayat lama ikut ke pemilik baru",
+  "plotTempReplacementTitle": "Penggarap pengganti sementara",
+  "plotTempReplacementNameLabel": "Nama penggarap pengganti",
+  "plotTempReplacementEndDateLabel": "Berakhir pada (YYYY-MM-DD)",
+  "plotTempReplacementSaveButton": "Aktifkan penggarap pengganti",
+  "plotNewWorkerButton": "Undang penggarap baru",
+  "plotSaveStatusButton": "Simpan status kebun",
+
+  "staffScreenTitle": "Petugas timbang",
+  "staffInviteButton": "Undang petugas lewat WA",
+  "staffInviteDialogTitle": "Undang petugas baru",
+  "staffNameLabel": "Nama petugas",
+  "staffWaLabel": "Nomor WhatsApp (opsional)",
+  "staffInviteWaMessage": "Halo {name}, Anda diundang sebagai petugas timbang di {businessName}. Buka tautan ini untuk bergabung: {url}",
+  "@staffInviteWaMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "businessName": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "staffActiveSectionTitle": "Petugas aktif",
+  "staffPendingSectionTitle": "Menunggu bergabung",
+  "staffEmptyActive": "Belum ada petugas timbang aktif.",
+  "staffRevokeButton": "Hentikan",
+  "staffRevokeConfirmTitle": "Hentikan petugas?",
+  "staffRevokeConfirmBody": "{name} akan kehilangan akses saat HP-nya tersambung. Lanjutkan?",
+  "@staffRevokeConfirmBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "staffRevokedMessage": "Akses petugas telah dihentikan.",
+  "staffReceiptOfficerLabel": "Petugas: {name}",
+  "@staffReceiptOfficerLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "staffOfflineLimitBlockedTitle": "Perlu tersambung dulu",
+  "staffOfflineLimitBlockedBody": "HP petugas sudah lebih dari 7 hari tanpa tersambung. Sambungkan internet dulu sebelum menimbang.",
+  "staffOfflineDaysAgoLabel": "Terakhir tersambung {days} hari lalu",
+  "@staffOfflineDaysAgoLabel": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "staffPinScreenTitle": "PIN pengguna HP ini",
+  "staffPinSubtitle": "Satu HP dipakai bergantian? Pakai PIN masing-masing agar setiap nota tercatat atas nama petugas yang benar.",
+  "staffPinSetButton": "Atur PIN",
+  "staffPinVerifyButton": "Masuk dengan PIN",
+  "staffPinFieldLabel": "Masukkan PIN (4–6 angka)",
+  "staffPinInvalidFormat": "PIN harus 4 sampai 6 angka.",
+  "staffPinWrongError": "PIN salah. Coba lagi.",
+  "staffPinSavedMessage": "PIN tersimpan di HP ini.",
+  "staffPinVerifiedMessage": "Pengguna aktif berpindah ke {name}.",
+  "@staffPinVerifiedMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "staffCorrectionReportTitle": "Laporan koreksi per petugas",
+  "staffCorrectionReportEmpty": "Belum ada nota untuk dihitung.",
+  "staffCorrectionTotalLabel": "Total nota: {count}",
+  "@staffCorrectionTotalLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "staffCorrectionCorrectedLabel": "Dikoreksi: {count}",
+  "@staffCorrectionCorrectedLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "staffCorrectionCancelledLabel": "Dibatalkan: {count}",
+  "@staffCorrectionCancelledLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "staffCalibrationScreenTitle": "Tera timbangan",
+  "staffCalibrationDateLabel": "Tanggal tera terakhir (YYYY-MM-DD)",
+  "staffCalibrationValidUntilLabel": "Masa berlaku tera sampai (YYYY-MM-DD)",
+  "staffCalibrationValidUntilHint": "Isi tanggal habis tera sesuai surat tera Anda.",
+  "staffCalibrationReminderDaysLabel": "Ingatkan sebelum habis (hari)",
+  "staffCalibrationNoteLabel": "Catatan tera (opsional)",
+  "staffCalibrationSaveButton": "Simpan tanggal tera",
+  "staffCalibrationSavedMessage": "Tanggal tera timbangan tersimpan.",
+  "staffCalibrationStatusNotSet": "Belum diisi",
+  "staffCalibrationStatusValid": "Tera masih berlaku ({days} hari lagi)",
+  "@staffCalibrationStatusValid": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "staffCalibrationStatusExpiringSoon": "Tera segera habis ({days} hari lagi)",
+  "@staffCalibrationStatusExpiringSoon": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "staffCalibrationStatusExpired": "Masa tera sudah lewat {days} hari",
+  "@staffCalibrationStatusExpired": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+
+  "factorySalesScreenTitle": "Penjualan pabrik & Laba",
+  "factorySalesRecordButton": "Catat penjualan ke pabrik",
+  "factorySalesTotalProfitLabel": "Total laba",
+  "factorySalesTotalLossLabel": "Total rugi",
+  "factorySalesStockSectionTitle": "Sisa stok per sesi",
+  "factorySalesStockRemainingLabel": "Sisa stok: {kg}",
+  "@factorySalesStockRemainingLabel": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "factorySalesStockEmpty": "Belum ada stok dari nota terkunci.",
+  "factorySalesHistoryTitle": "Riwayat penjualan pabrik",
+  "factorySalesHistoryEmpty": "Belum ada penjualan ke pabrik.",
+  "factorySalesProvisionalBadge": "Sementara (ada nota menunggu harga)",
+  "factorySalesShrinkageLabel": "Susut: {kg}",
+  "@factorySalesShrinkageLabel": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "factorySalesBuyCostLabel": "Nilai beli: {amount}",
+  "@factorySalesBuyCostLabel": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "factorySalesExpenseLabel": "Biaya: {amount}",
+  "@factorySalesExpenseLabel": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "factorySalesProfitLabel": "Laba: {amount}",
+  "@factorySalesProfitLabel": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "factorySalesRecordTitle": "Catat penjualan pabrik",
+  "factorySalesFactoryNameLabel": "Nama pabrik",
+  "factorySalesDateLabel": "Tanggal jual (YYYY-MM-DD)",
+  "factorySalesAcceptedKgLabel": "Berat diterima pabrik (kg)",
+  "factorySalesSellPriceLabel": "Harga jual per kg (Rp)",
+  "factorySalesSelectSessionsTitle": "Pilih sesi yang dijual (isi kg)",
+  "factorySalesSessionKgLabel": "Kg dijual dari sesi ini",
+  "factorySalesExpenseTypeLabel": "Jenis biaya (misal angkut / upah)",
+  "factorySalesExpenseAmountLabel": "Biaya usaha (Rp, opsional)",
+  "factorySalesSaveButton": "Simpan penjualan",
+  "factorySalesSavedMessage": "Penjualan pabrik tersimpan.",
+
+  "activityScreenTitle": "Keaktifan anggota",
+  "activityPeriodOneYearLabel": "1 tahun terakhir",
+  "activityRatioLabel": "{attended} dari {total} kali timbang",
+  "@activityRatioLabel": {
+    "placeholders": {
+      "attended": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "activityEmpty": "Belum ada sesi timbang yang ditutup pada periode ini.",
+  "dueDebtsScreenTitle": "Utang jatuh tempo",
+  "dueDebtsEmpty": "Tidak ada utang yang jatuh tempo dalam 7 hari ke depan.",
+  "dueDebtsOverdueBadge": "Lewat {days} hari",
+  "@dueDebtsOverdueBadge": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "dueDebtsTodayBadge": "Jatuh tempo hari ini",
+  "dueDebtsSoonBadge": "Jatuh tempo {days} hari lagi",
+  "@dueDebtsSoonBadge": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "dueDebtsDisputedNote": "Utang sedang dipersoalkan",
+  "dueDebtsRemindButton": "Ingatkan",
+  "dueDebtsWaMessage": "Halo {memberName}, izin mengingatkan utang sebesar {amount} yang jatuh tempo pada {dueDate}. Terima kasih.",
+  "@dueDebtsWaMessage": {
+    "placeholders": {
+      "memberName": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "dueDate": {
+        "type": "String"
+      }
+    }
+  },
+
+  "verifyExtScreenTitle": "Pembenaran nota pengepul luar",
+  "verifyExtOpenButton": "Pembenaran nota luar",
+  "verifyExtOwnerDisclaimer": "Aplikasi tidak bisa memastikan siapa yang menekan tombol di tautan. Pastikan Anda sudah menghubungi nomor pengepulnya terlebih dahulu.",
+  "verifyExtCollectorPhoneLabel": "Nomor pengepul: {phone}",
+  "@verifyExtCollectorPhoneLabel": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "verifyExtNoPhoneLabel": "Nomor WA pengepul belum diisi",
+  "verifyExtMarkContactedButton": "Sudah saya hubungi",
+  "verifyExtContactedBadge": "Sudah dihubungi pemilik",
+  "verifyExtRequestButton": "Minta pembenaran",
+  "verifyExtMustContactHint": "Hubungi nomor pengepul sekali dan tekan \"Sudah saya hubungi\" agar tombol aktif.",
+  "verifyExtLabelConfirmed": "Dibenarkan pengepul",
+  "verifyExtLabelSelfRecorded": "Dicatat sendiri",
+  "verifyExtWorkerUnavailable": "Tautan pembenaran hanya tersedia untuk pemilik kebun.",
+  "verifyExtEmpty": "Belum ada nota dari pengepul luar pada kebun ini.",
+  "verifyExtLinkValidityNote": "Tautan berlaku 7 hari dan hanya bisa dipakai sekali.",
+  "verifyExtWaMessage": "Halo {collectorName}, mohon periksa nota tanggal {date} ({netto}, {total}). Silakan buka tautan ini untuk konfirmasi (berlaku 7 hari, sekali pakai): {url}",
+  "@verifyExtWaMessage": {
+    "placeholders": {
+      "collectorName": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "netto": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "verifyExtApprovedSuccess": "Nomor pengepul ditandai sudah dihubungi.",
+
+  "exportShareButton": "Bagikan",
+  "exportFormatTitle": "Pilih format laporan",
+  "exportFormatSubtitle": "File dibuat langsung di HP dan bisa dibagikan walau tanpa sinyal.",
+  "exportPdfButton": "Simpan & bagikan PDF",
+  "exportExcelButton": "Simpan & bagikan Excel (.xlsx)",
+  "exportProgressLabel": "Menyiapkan laporan ({processed} dari {total})...",
+  "@exportProgressLabel": {
+    "placeholders": {
+      "processed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "exportCancelButton": "Batal",
+  "exportCancelledMessage": "Ekspor laporan dibatalkan.",
+  "exportSuccessMessage": "Laporan siap dibagikan.",
+
+  "pointsWorkerTitle": "Poin saya",
+  "pointsOwnerTitle": "Poin penggarap",
+  "pointsOwnerDisclaimer": "Poin menilai kerajinan melapor. Poin tidak membuktikan semua hasil sudah dilaporkan.",
+  "pointsNotAvailable": "Poin hanya tampil untuk garapan dengan penggarap berakun.",
+  "pointsInsufficientData": "Belum cukup data",
+  "pointsTierVeryDiligent": "Sangat rajin",
+  "pointsTierDiligent": "Rajin",
+  "pointsTierFair": "Cukup",
+  "pointsTierNeedsHelp": "Perlu dibantu",
+  "pointsHabitKabar": "Kabar mingguan",
+  "pointsHabitPanen": "Panen langsung dicatat",
+  "pointsHabitJual": "Penjualan langsung dilaporkan",
+  "pointsHabitSetor": "Setor tepat waktu",
+  "pointsHabitKerja": "Pekerjaan kebun",
+  "pointsHabitJawab": "Menjawab pertanyaan",
+  "pointsHabitTallyLabel": "{onTime} dari {required} tepat",
+  "@pointsHabitTallyLabel": {
+    "placeholders": {
+      "onTime": {
+        "type": "int"
+      },
+      "required": {
+        "type": "int"
+      }
+    }
+  },
+  "pointsHabitNoObligation": "Tidak ada kewajiban bulan ini",
+  "pointsMissedItemsTitle": "Catatan yang belum tepat (ketuk untuk rincian)",
+  "pointsRecordDetailTitle": "Rincian catatan",
+  "pointsAchievementSideBySide": "Capaian hasil bulan ini: {percent}%",
+  "@pointsAchievementSideBySide": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "pointsOwnerPromiseTitle": "Janji pemilik (dalam 3 hari)",
+  "pointsOwnerPromiseRemits": "Uang dikonfirmasi cepat: {fast} dari {total} setoran",
+  "@pointsOwnerPromiseRemits": {
+    "placeholders": {
+      "fast": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pointsOwnerPromiseQuestions": "Pertanyaan dijawab cepat: {fast} dari {total}",
+  "@pointsOwnerPromiseQuestions": {
+    "placeholders": {
+      "fast": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pointsRelaxationSuggestion": "Sudah 3 bulan berturut-turut bernilai 90 ke atas tanpa pertanyaan terbuka. Pertimbangkan memberi kelonggaran batas hari setor, bonus, atau batas kasbon.",
+  "pointsBonusSectionTitle": "Bonus bulanan",
+  "pointsBonusMaxLabel": "Batas bonus sebulan: {amount}",
+  "@pointsBonusMaxLabel": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pointsBonusAmountLabel": "Perkiraan / nilai bonus: {amount}",
+  "@pointsBonusAmountLabel": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pointsBonusStatusPending": "Menunggu dibayar pemilik",
+  "pointsBonusStatusHeld": "Ditahan sampai pertanyaan/alasan hasil selesai",
+  "pointsBonusStatusPaid": "Sudah dibayar",
+  "pointsBonusStatusDeclined": "Tidak diberikan",
+  "pointsBonusSetRuleButton": "Atur batas bonus",
+  "pointsBonusRuleDialogTitle": "Atur batas bonus sebulan",
+  "pointsBonusRuleInputLabel": "Batas bonus sebulan (Rp, 0 berarti tanpa bonus)",
+  "pointsBonusRuleNextMonthNote": "Perubahan di tengah bulan berlaku mulai bulan berikutnya.",
+  "pointsBonusPayButton": "Bayar bonus",
+  "pointsBonusDeclineButton": "Tidak diberikan",
+  "pointsBonusDeclineReasonLabel": "Alasan tidak memberikan bonus",
+  "pointsBonusPaidSuccess": "Bonus dicatat sebagai biaya kebun (100% tanggungan pemilik).",
+  "pointsWeeklyCheckinTitle": "Kabar mingguan",
+  "pointsWeeklyCheckinEmpty": "Semua kebun sudah punya kabar minggu lalu.",
+  "pointsWeeklyNoHarvestButton": "Tidak panen",
+  "pointsWeeklyPickReasonTitle": "Pilih alasan tidak panen",
+  "pointsReasonRain": "Hujan",
+  "pointsReasonSick": "Sakit",
+  "pointsReasonHoliday": "Libur",
+  "pointsReasonLeafFall": "Gugur daun",
+  "pointsReasonNotRipe": "Belum matang",
+  "pointsReasonOther": "Lainnya",
+  "pointsWeeklySavedMessage": "Kabar mingguan tersimpan.",
+  "pointsDialogCloseButton": "Tutup",
+  "pointsDialogSaveButton": "Simpan",
+
+  "kasbonTitle": "Kasbon",
+  "kasbonPlotTitle": "Kasbon kebun",
+  "kasbonBalanceLabel": "Uang yang masih dipinjam",
+  "kasbonLimitLabel": "Batas kasbon: {amount}",
+  "@kasbonLimitLabel": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kasbonNoLimitLabel": "Batas kasbon: tanpa batas",
+  "kasbonAvgShare3mLabel": "Rata-rata bagian penggarap 3 bulan terakhir: {amount}",
+  "@kasbonAvgShare3mLabel": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kasbonOverLimitBadge": "Melewati batas",
+  "kasbonRequestButton": "Ajukan kasbon",
+  "kasbonAmountLabel": "Jumlah kasbon (Rp)",
+  "kasbonPurposeLabel": "Keperluan",
+  "kasbonInstallmentLabel": "Rencana cicilan per setoran (Rp, opsional)",
+  "kasbonDueDateLabel": "Rencana lunas (YYYY-MM-DD, opsional)",
+  "kasbonStatusRequested": "Menunggu jawaban",
+  "kasbonStatusApproved": "Disetujui — menunggu diserahkan",
+  "kasbonStatusRejected": "Ditolak",
+  "kasbonStatusCancelled": "Dibatalkan",
+  "kasbonStatusExpired": "Kedaluwarsa (7 hari)",
+  "kasbonStatusHandedOver": "Sudah diserahkan — tunggu konfirmasi penerima",
+  "kasbonStatusDisputed": "Berselisih",
+  "kasbonStatusReceived": "Uang diterima",
+  "kasbonPaperBadge": "Di kertas",
+  "kasbonOpeningBalanceBadge": "Saldo awal",
+  "kasbonApproveButton": "Setujui",
+  "kasbonApprovePartialButton": "Setujui sebagian",
+  "kasbonApproveAmountLabel": "Jumlah disetujui (Rp)",
+  "kasbonRejectButton": "Tolak",
+  "kasbonRejectReasonLabel": "Alasan penolakan",
+  "kasbonMarkHandedOverButton": "Sudah diserahkan",
+  "kasbonConfirmReceivedButton": "Uang diterima",
+  "kasbonDisputeButton": "Belum diterima",
+  "kasbonDisputeReasonLabel": "Keterangan belum diterima",
+  "kasbonForgiveButton": "Anggap lunas",
+  "kasbonForgiveReasonLabel": "Alasan anggap lunas",
+  "kasbonEmptyList": "Belum ada permintaan kasbon.",
+  "kasbonPhotosSectionTitle": "Foto kesepakatan",
+  "kasbonNoAgreementPhotoNote": "Tanpa foto kesepakatan",
+  "kasbonKtpReminder": "Ingat: jangan menyertakan KTP bila tidak perlu.",
+  "kasbonAddPhotoCameraButton": "Tambah foto (kamera)",
+  "kasbonAddPhotoGalleryButton": "Tambah foto (galeri)",
+  "kasbonPhotoPendingUpload": "Belum terkirim ke server",
+  "kasbonPhotoOriginCamera": "Kamera",
+  "kasbonPhotoOriginGallery": "Galeri",
+  "kasbonInstallmentOfferHint": "Tawaran cicilan kasbon: {amount} (boleh diubah sampai Rp0)",
+  "@kasbonInstallmentOfferHint": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kasbonZeroInstallmentReasonLabel": "Alasan cicilan Rp0 (opsional)",
+  "kasbonInstallmentExceedsBalanceError": "Cicilan tidak boleh melebihi sisa kasbon ({max}).",
+  "@kasbonInstallmentExceedsBalanceError": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "kasbonSavedMessage": "Permintaan kasbon tersimpan.",
+  "kasbonConfirmedMessage": "Uang diterima. Saldo kasbon diperbarui.",
+
+  "collectorKasbonTitle": "Permintaan kasbon anggota",
+  "collectorKasbonEmpty": "Belum ada permintaan kasbon dari anggota.",
+  "collectorKasbonMemberDebtLabel": "Sisa utang saat ini: {amount}",
+  "@collectorKasbonMemberDebtLabel": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "collectorKasbonMemberSales3mLabel": "Nilai nota 3 bulan terakhir: {amount}",
+  "@collectorKasbonMemberSales3mLabel": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "collectorKasbonNearestDueLabel": "Jatuh tempo terdekat: {date}",
+  "@collectorKasbonNearestDueLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "collectorKasbonBlockedDebtState": "Permintaan kasbon baru tidak dapat diajukan karena utang sedang dipersoalkan atau dibekukan.",
+  "friendlyErrorMessage": "Terjadi kendala tampilan. Silakan kembali atau buka ulang halaman ini.",
+  "routerPageNotFoundTitle": "Halaman tidak ditemukan",
+  "routerPageNotFoundBody": "Tautan atau halaman yang Anda buka tidak tersedia. Kembali ke beranda untuk melanjutkan.",
+  "routerBackHomeButton": "Kembali ke beranda",
+  "routerLoadingPage": "Memuat halaman...",
+  "defaultLocationName": "Umum",
+  "defaultExpenseFertilizer": "Pupuk",
+  "defaultUnitSack": "karung",
+  "calendarIntervalDaysShort": "{days} hr",
+  "@calendarIntervalDaysShort": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "gardenPickTenancyTitle": "Pilih penggarap",
+  "workerNoPendingRemittance": "Belum ada nota kebun yang perlu disetor.",
+  "plotNoReportToInspect": "Belum ada laporan penjualan untuk diperiksa."
 }

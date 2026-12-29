@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_id.dart';
@@ -77,8 +77,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -86,9 +85,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -621,6 +618,12 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Karet'**
   String get commodityRubber;
+
+  /// No description provided for @commodityOilPalm.
+  ///
+  /// In id, this message translates to:
+  /// **'Sawit'**
+  String get commodityOilPalm;
 
   /// No description provided for @commodityPalmOilComingSoon.
   ///
@@ -1755,6 +1758,5304 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Buang draf'**
   String get weighingDiscardDraftButton;
+
+  /// No description provided for @receiptReviewTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Periksa nota'**
+  String get receiptReviewTitle;
+
+  /// No description provided for @receiptLockedTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Nota terkunci'**
+  String get receiptLockedTitle;
+
+  /// No description provided for @receiptNotFound.
+  ///
+  /// In id, this message translates to:
+  /// **'Nota tidak ditemukan.'**
+  String get receiptNotFound;
+
+  /// No description provided for @receiptNumberLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nomor nota'**
+  String get receiptNumberLabel;
+
+  /// No description provided for @receiptDraftBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Draf'**
+  String get receiptDraftBadge;
+
+  /// No description provided for @receiptLockedBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Terkunci'**
+  String get receiptLockedBadge;
+
+  /// No description provided for @receiptPricePendingBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Menunggu harga'**
+  String get receiptPricePendingBadge;
+
+  /// No description provided for @receiptCancelledBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Dibatalkan'**
+  String get receiptCancelledBadge;
+
+  /// No description provided for @receiptReplacedBanner.
+  ///
+  /// In id, this message translates to:
+  /// **'Nota ini sudah diganti oleh nota {number}.'**
+  String receiptReplacedBanner(String number);
+
+  /// No description provided for @receiptMemberLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Anggota'**
+  String get receiptMemberLabel;
+
+  /// No description provided for @receiptDelivererLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Diantar oleh'**
+  String get receiptDelivererLabel;
+
+  /// No description provided for @receiptDateLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal'**
+  String get receiptDateLabel;
+
+  /// No description provided for @receiptLocationLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Tempat'**
+  String get receiptLocationLabel;
+
+  /// No description provided for @receiptWeighingsTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Rincian timbangan'**
+  String get receiptWeighingsTitle;
+
+  /// No description provided for @receiptBrutoLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Berat kotor'**
+  String get receiptBrutoLabel;
+
+  /// No description provided for @receiptTaraLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Tara'**
+  String get receiptTaraLabel;
+
+  /// No description provided for @receiptDeductionLine.
+  ///
+  /// In id, this message translates to:
+  /// **'Potongan {name}'**
+  String receiptDeductionLine(String name);
+
+  /// No description provided for @receiptNettoLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Netto'**
+  String get receiptNettoLabel;
+
+  /// No description provided for @receiptPricePerKgLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'{price}/kg'**
+  String receiptPricePerKgLabel(String price);
+
+  /// No description provided for @receiptPricePendingText.
+  ///
+  /// In id, this message translates to:
+  /// **'Menunggu harga'**
+  String get receiptPricePendingText;
+
+  /// No description provided for @receiptAdjustmentLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Penyesuaian'**
+  String get receiptAdjustmentLabel;
+
+  /// No description provided for @receiptTotalNettoLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Total netto'**
+  String get receiptTotalNettoLabel;
+
+  /// No description provided for @receiptTotalValueLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Total nilai'**
+  String get receiptTotalValueLabel;
+
+  /// No description provided for @receiptPaymentPaidLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Sudah dibayar'**
+  String get receiptPaymentPaidLabel;
+
+  /// No description provided for @receiptPaymentRemainingLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Sisa tagihan'**
+  String get receiptPaymentRemainingLabel;
+
+  /// No description provided for @receiptLockButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Kunci nota'**
+  String get receiptLockButton;
+
+  /// No description provided for @receiptLockedSuccess.
+  ///
+  /// In id, this message translates to:
+  /// **'Nota {number} berhasil dikunci.'**
+  String receiptLockedSuccess(String number);
+
+  /// No description provided for @receiptShareButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Bagikan nota'**
+  String get receiptShareButton;
+
+  /// No description provided for @receiptShareOtherNumberButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Kirim ke nomor lain'**
+  String get receiptShareOtherNumberButton;
+
+  /// No description provided for @receiptShareWhatsappOpened.
+  ///
+  /// In id, this message translates to:
+  /// **'WhatsApp dibuka untuk membagikan nota.'**
+  String get receiptShareWhatsappOpened;
+
+  /// No description provided for @receiptShareFallbackUsed.
+  ///
+  /// In id, this message translates to:
+  /// **'WhatsApp tidak tersedia. Tautan nota disalin ke menu berbagi.'**
+  String get receiptShareFallbackUsed;
+
+  /// No description provided for @receiptShareFailed.
+  ///
+  /// In id, this message translates to:
+  /// **'Gagal membuka aplikasi berbagi.'**
+  String get receiptShareFailed;
+
+  /// No description provided for @receiptShareOtherNumberTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Kirim ke nomor WhatsApp lain'**
+  String get receiptShareOtherNumberTitle;
+
+  /// No description provided for @receiptShareOtherNumberHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Contoh: 081234567890'**
+  String get receiptShareOtherNumberHint;
+
+  /// No description provided for @receiptShareSendButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Kirim'**
+  String get receiptShareSendButton;
+
+  /// No description provided for @receiptFeedbackSectionTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggapan anggota'**
+  String get receiptFeedbackSectionTitle;
+
+  /// No description provided for @receiptFeedbackNone.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ditanggapi'**
+  String get receiptFeedbackNone;
+
+  /// No description provided for @receiptFeedbackMatched.
+  ///
+  /// In id, this message translates to:
+  /// **'Cocok'**
+  String get receiptFeedbackMatched;
+
+  /// No description provided for @receiptFeedbackDisputed.
+  ///
+  /// In id, this message translates to:
+  /// **'Disanggah'**
+  String get receiptFeedbackDisputed;
+
+  /// No description provided for @receiptFeedbackDisputedReplied.
+  ///
+  /// In id, this message translates to:
+  /// **'Disanggah, sudah dijawab'**
+  String get receiptFeedbackDisputedReplied;
+
+  /// No description provided for @receiptFeedbackMemberReason.
+  ///
+  /// In id, this message translates to:
+  /// **'Alasan anggota: {reason}'**
+  String receiptFeedbackMemberReason(String reason);
+
+  /// No description provided for @receiptFeedbackCollectorReply.
+  ///
+  /// In id, this message translates to:
+  /// **'Penjelasan Anda: {reply}'**
+  String receiptFeedbackCollectorReply(String reply);
+
+  /// No description provided for @receiptReplyFieldLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Tulis penjelasan Anda'**
+  String get receiptReplyFieldLabel;
+
+  /// No description provided for @receiptReplyFieldHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Contoh: Potongan 5% sudah sesuai kadar air saat ditimbang'**
+  String get receiptReplyFieldHint;
+
+  /// No description provided for @receiptReplyButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Kirim penjelasan'**
+  String get receiptReplyButton;
+
+  /// No description provided for @receiptReplySaved.
+  ///
+  /// In id, this message translates to:
+  /// **'Penjelasan tersimpan. Angka nota tetap tidak berubah.'**
+  String get receiptReplySaved;
+
+  /// No description provided for @collectorHomeRecentReceiptsTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Nota terbaru & tanggapan'**
+  String get collectorHomeRecentReceiptsTitle;
+
+  /// No description provided for @debtSectionTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Utang anggota'**
+  String get debtSectionTitle;
+
+  /// No description provided for @debtOpenHistoryButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Lihat utang & riwayat'**
+  String get debtOpenHistoryButton;
+
+  /// No description provided for @debtScreenTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Utang • {memberName}'**
+  String debtScreenTitle(String memberName);
+
+  /// No description provided for @debtBalanceLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Saldo utang saat ini'**
+  String get debtBalanceLabel;
+
+  /// No description provided for @debtDepositBalanceLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Titipan anggota: {amount}'**
+  String debtDepositBalanceLabel(String amount);
+
+  /// No description provided for @debtStateNormal.
+  ///
+  /// In id, this message translates to:
+  /// **'Normal'**
+  String get debtStateNormal;
+
+  /// No description provided for @debtStateDisputed.
+  ///
+  /// In id, this message translates to:
+  /// **'Dipersoalkan'**
+  String get debtStateDisputed;
+
+  /// No description provided for @debtStateFrozen.
+  ///
+  /// In id, this message translates to:
+  /// **'Dibekukan'**
+  String get debtStateFrozen;
+
+  /// No description provided for @debtStateAutoDeductionOffHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Potong utang otomatis dimatikan (terisi Rp0 saat bayar nota).'**
+  String get debtStateAutoDeductionOffHint;
+
+  /// No description provided for @debtHeirLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Ahli waris: {heirName}'**
+  String debtHeirLabel(String heirName);
+
+  /// No description provided for @debtAddButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah utang'**
+  String get debtAddButton;
+
+  /// No description provided for @debtPayButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Bayar utang'**
+  String get debtPayButton;
+
+  /// No description provided for @debtManageStateButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Ubah keadaan utang'**
+  String get debtManageStateButton;
+
+  /// No description provided for @debtManageStateTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Keadaan utang anggota'**
+  String get debtManageStateTitle;
+
+  /// No description provided for @debtHeirFieldLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama ahli waris (wajib saat dibekukan)'**
+  String get debtHeirFieldLabel;
+
+  /// No description provided for @debtStateReasonLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Catatan perubahan (opsional)'**
+  String get debtStateReasonLabel;
+
+  /// No description provided for @debtStateSaveButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan keadaan'**
+  String get debtStateSaveButton;
+
+  /// No description provided for @debtStateSavedMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Keadaan utang diperbarui.'**
+  String get debtStateSavedMessage;
+
+  /// No description provided for @debtHistoryTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Riwayat utang'**
+  String get debtHistoryTitle;
+
+  /// No description provided for @debtHistoryEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada catatan utang atau cicilan.'**
+  String get debtHistoryEmpty;
+
+  /// No description provided for @debtTypeNewDebt.
+  ///
+  /// In id, this message translates to:
+  /// **'Utang baru'**
+  String get debtTypeNewDebt;
+
+  /// No description provided for @debtTypeOpeningBalance.
+  ///
+  /// In id, this message translates to:
+  /// **'Saldo awal utang'**
+  String get debtTypeOpeningBalance;
+
+  /// No description provided for @debtTypeCashInstallment.
+  ///
+  /// In id, this message translates to:
+  /// **'Cicilan tunai'**
+  String get debtTypeCashInstallment;
+
+  /// No description provided for @debtTypeDebtDeduction.
+  ///
+  /// In id, this message translates to:
+  /// **'Potong utang nota'**
+  String get debtTypeDebtDeduction;
+
+  /// No description provided for @debtTypeReversal.
+  ///
+  /// In id, this message translates to:
+  /// **'Pembatalan (pembalik)'**
+  String get debtTypeReversal;
+
+  /// No description provided for @debtDueDateLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Jatuh tempo: {date}'**
+  String debtDueDateLabel(String date);
+
+  /// No description provided for @debtReversedBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Sudah dibatalkan'**
+  String get debtReversedBadge;
+
+  /// No description provided for @debtReverseButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Batalkan'**
+  String get debtReverseButton;
+
+  /// No description provided for @debtReverseDialogTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Batalkan catatan ini?'**
+  String get debtReverseDialogTitle;
+
+  /// No description provided for @debtReverseDialogBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Catatan lama tetap tersimpan dan baris pembalik akan dibuat agar saldo kembali.'**
+  String get debtReverseDialogBody;
+
+  /// No description provided for @debtReverseReasonLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Alasan pembatalan'**
+  String get debtReverseReasonLabel;
+
+  /// No description provided for @debtReverseReasonHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Contoh: Salah ketik angka'**
+  String get debtReverseReasonHint;
+
+  /// No description provided for @debtReverseConfirmButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Buat pembalik'**
+  String get debtReverseConfirmButton;
+
+  /// No description provided for @debtReverseSuccess.
+  ///
+  /// In id, this message translates to:
+  /// **'Baris pembalik berhasil dibuat.'**
+  String get debtReverseSuccess;
+
+  /// No description provided for @debtAlreadyReversedError.
+  ///
+  /// In id, this message translates to:
+  /// **'Baris ini sudah pernah dibatalkan.'**
+  String get debtAlreadyReversedError;
+
+  /// No description provided for @debtSendDetailWaButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Kirim rincian WA'**
+  String get debtSendDetailWaButton;
+
+  /// No description provided for @debtSendDetailWaOpened.
+  ///
+  /// In id, this message translates to:
+  /// **'WhatsApp dibuka. Periksa pesan lalu tekan kirim sendiri.'**
+  String get debtSendDetailWaOpened;
+
+  /// No description provided for @debtSendDetailWaFallback.
+  ///
+  /// In id, this message translates to:
+  /// **'WhatsApp tidak tersedia. Rincian utang disalin untuk dibagikan.'**
+  String get debtSendDetailWaFallback;
+
+  /// No description provided for @debtViewPhotosButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto kesepakatan ({count})'**
+  String debtViewPhotosButton(int count);
+
+  /// No description provided for @debtAddFollowUpPhotoButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah foto susulan'**
+  String get debtAddFollowUpPhotoButton;
+
+  /// No description provided for @debtPhotoSavedMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto kesepakatan tersimpan di HP.'**
+  String get debtPhotoSavedMessage;
+
+  /// No description provided for @debtPhotosDialogTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto kesepakatan'**
+  String get debtPhotosDialogTitle;
+
+  /// No description provided for @debtAddScreenTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah utang'**
+  String get debtAddScreenTitle;
+
+  /// No description provided for @debtOpeningBalanceToggle.
+  ///
+  /// In id, this message translates to:
+  /// **'Utang lama sebelum pakai aplikasi (saldo awal)'**
+  String get debtOpeningBalanceToggle;
+
+  /// No description provided for @debtAmountLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah (Rp)'**
+  String get debtAmountLabel;
+
+  /// No description provided for @debtAmountInvalidError.
+  ///
+  /// In id, this message translates to:
+  /// **'Masukkan jumlah lebih dari Rp0.'**
+  String get debtAmountInvalidError;
+
+  /// No description provided for @debtDueDateFieldLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Jatuh tempo (opsional, YYYY-MM-DD)'**
+  String get debtDueDateFieldLabel;
+
+  /// No description provided for @debtNoteFieldLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Catatan (opsional)'**
+  String get debtNoteFieldLabel;
+
+  /// No description provided for @debtAttachPhotoButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah foto kesepakatan (opsional)'**
+  String get debtAttachPhotoButton;
+
+  /// No description provided for @debtPhotoAttachedLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto kesepakatan siap disimpan'**
+  String get debtPhotoAttachedLabel;
+
+  /// No description provided for @debtSaveNewButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan utang'**
+  String get debtSaveNewButton;
+
+  /// No description provided for @debtSavedMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Utang berhasil dicatat.'**
+  String get debtSavedMessage;
+
+  /// No description provided for @debtPayScreenTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Bayar utang'**
+  String get debtPayScreenTitle;
+
+  /// No description provided for @debtPayAmountLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah pembayaran (Rp)'**
+  String get debtPayAmountLabel;
+
+  /// No description provided for @debtPaySourceCash.
+  ///
+  /// In id, this message translates to:
+  /// **'Tunai'**
+  String get debtPaySourceCash;
+
+  /// No description provided for @debtPaySourceTransfer.
+  ///
+  /// In id, this message translates to:
+  /// **'Transfer'**
+  String get debtPaySourceTransfer;
+
+  /// No description provided for @debtPayExceedsWarning.
+  ///
+  /// In id, this message translates to:
+  /// **'Pembayaran melebihi saldo utang ({balance}).'**
+  String debtPayExceedsWarning(String balance);
+
+  /// No description provided for @debtPayRejectExcessOption.
+  ///
+  /// In id, this message translates to:
+  /// **'Tolak kelebihan (perbaiki angka)'**
+  String get debtPayRejectExcessOption;
+
+  /// No description provided for @debtPayStoreAsDepositOption.
+  ///
+  /// In id, this message translates to:
+  /// **'Jadikan kelebihannya titipan ({excess})'**
+  String debtPayStoreAsDepositOption(String excess);
+
+  /// No description provided for @debtPaySubmitButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan pembayaran'**
+  String get debtPaySubmitButton;
+
+  /// No description provided for @debtPaySuccessMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Pembayaran utang berhasil dicatat.'**
+  String get debtPaySuccessMessage;
+
+  /// No description provided for @paymentScreenTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Bayar {memberName}'**
+  String paymentScreenTitle(String memberName);
+
+  /// No description provided for @paymentReceiptMeta.
+  ///
+  /// In id, this message translates to:
+  /// **'{weightText}, {totalText}'**
+  String paymentReceiptMeta(String weightText, String totalText);
+
+  /// No description provided for @paymentRemainingBillLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Sisa tagihan'**
+  String get paymentRemainingBillLabel;
+
+  /// No description provided for @paymentMemberDebtLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Saldo utang'**
+  String get paymentMemberDebtLabel;
+
+  /// No description provided for @paymentMemberDepositLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Titipan tersedia'**
+  String get paymentMemberDepositLabel;
+
+  /// No description provided for @paymentDebtDeductionQuestion.
+  ///
+  /// In id, this message translates to:
+  /// **'Potong utangnya berapa?'**
+  String get paymentDebtDeductionQuestion;
+
+  /// No description provided for @paymentDebtDeductionLimitHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Batas potong utang: {limit}'**
+  String paymentDebtDeductionLimitHint(String limit);
+
+  /// No description provided for @paymentDebtDeductionOwnerShareNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Bagian pemilik lahan tidak ikut dipotong utang.'**
+  String get paymentDebtDeductionOwnerShareNote;
+
+  /// No description provided for @paymentDebtDeductionNotOffered.
+  ///
+  /// In id, this message translates to:
+  /// **'Utang sedang {state}, potong utang bawaan Rp0.'**
+  String paymentDebtDeductionNotOffered(String state);
+
+  /// No description provided for @paymentDebtDeductionNoneOption.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak dipotong'**
+  String get paymentDebtDeductionNoneOption;
+
+  /// No description provided for @paymentDebtDeductionMaxOption.
+  ///
+  /// In id, this message translates to:
+  /// **'Paling banyak'**
+  String get paymentDebtDeductionMaxOption;
+
+  /// No description provided for @paymentDebtDeductionFieldLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Potong utang (Rp)'**
+  String get paymentDebtDeductionFieldLabel;
+
+  /// No description provided for @paymentDebtDeductionExceedsError.
+  ///
+  /// In id, this message translates to:
+  /// **'Potong utang tidak boleh melebihi batas {limit}.'**
+  String paymentDebtDeductionExceedsError(String limit);
+
+  /// No description provided for @paymentUseDepositLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Pakai titipan (Rp)'**
+  String get paymentUseDepositLabel;
+
+  /// No description provided for @paymentUseDepositExceedsError.
+  ///
+  /// In id, this message translates to:
+  /// **'Titipan yang dipakai melebihi batas yang tersedia.'**
+  String get paymentUseDepositExceedsError;
+
+  /// No description provided for @paymentCashAmountLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Uang tunai / transfer (Rp)'**
+  String get paymentCashAmountLabel;
+
+  /// No description provided for @paymentRoundingSectionLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Pembulatan uang tunai (maks Rp1.000)'**
+  String get paymentRoundingSectionLabel;
+
+  /// No description provided for @paymentRoundingNone.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanpa pembulatan'**
+  String get paymentRoundingNone;
+
+  /// No description provided for @paymentRoundingDown.
+  ///
+  /// In id, this message translates to:
+  /// **'Bulatkan turun'**
+  String get paymentRoundingDown;
+
+  /// No description provided for @paymentRoundingUp.
+  ///
+  /// In id, this message translates to:
+  /// **'Bulatkan naik'**
+  String get paymentRoundingUp;
+
+  /// No description provided for @paymentRoundingAmountLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah pembulatan (Rp)'**
+  String get paymentRoundingAmountLabel;
+
+  /// No description provided for @paymentRoundingExceedsError.
+  ///
+  /// In id, this message translates to:
+  /// **'Pembulatan tidak boleh melebihi Rp1.000.'**
+  String get paymentRoundingExceedsError;
+
+  /// No description provided for @paymentReceiverNoteLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Diterima oleh / catatan (opsional)'**
+  String get paymentReceiverNoteLabel;
+
+  /// No description provided for @paymentReceiverNoteHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Contoh: Diterima istri atau nomor bukti transfer'**
+  String get paymentReceiverNoteHint;
+
+  /// No description provided for @paymentOverpaymentTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Kelebihan bayar {excess}'**
+  String paymentOverpaymentTitle(String excess);
+
+  /// No description provided for @paymentOverpaymentToDeposit.
+  ///
+  /// In id, this message translates to:
+  /// **'Jadikan titipan untuk nota berikutnya'**
+  String get paymentOverpaymentToDeposit;
+
+  /// No description provided for @paymentOverpaymentToDebt.
+  ///
+  /// In id, this message translates to:
+  /// **'Jadikan utang anggota'**
+  String get paymentOverpaymentToDebt;
+
+  /// No description provided for @paymentHandoverHeroLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Serahkan uang ke {memberName}'**
+  String paymentHandoverHeroLabel(String memberName);
+
+  /// No description provided for @paymentRemainingDebtAfter.
+  ///
+  /// In id, this message translates to:
+  /// **'Utang setelah bayar: {amount}'**
+  String paymentRemainingDebtAfter(String amount);
+
+  /// No description provided for @paymentSubmitButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan pembayaran'**
+  String get paymentSubmitButton;
+
+  /// No description provided for @paymentSavedSuccess.
+  ///
+  /// In id, this message translates to:
+  /// **'Pembayaran berhasil dicatat.'**
+  String get paymentSavedSuccess;
+
+  /// No description provided for @paymentStatusUnpaid.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum dibayar'**
+  String get paymentStatusUnpaid;
+
+  /// No description provided for @paymentStatusPartial.
+  ///
+  /// In id, this message translates to:
+  /// **'Dibayar sebagian'**
+  String get paymentStatusPartial;
+
+  /// No description provided for @paymentStatusPaid.
+  ///
+  /// In id, this message translates to:
+  /// **'Lunas'**
+  String get paymentStatusPaid;
+
+  /// No description provided for @paymentStatusOverpaid.
+  ///
+  /// In id, this message translates to:
+  /// **'Lebih bayar'**
+  String get paymentStatusOverpaid;
+
+  /// No description provided for @paymentPayReceiptButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Bayar nota'**
+  String get paymentPayReceiptButton;
+
+  /// No description provided for @paymentHistorySectionTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Riwayat pembayaran'**
+  String get paymentHistorySectionTitle;
+
+  /// No description provided for @paymentHistoryEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada pembayaran untuk nota ini.'**
+  String get paymentHistoryEmpty;
+
+  /// No description provided for @paymentCancelledBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Dibatalkan'**
+  String get paymentCancelledBadge;
+
+  /// No description provided for @paymentCancelButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Batalkan pembayaran'**
+  String get paymentCancelButton;
+
+  /// No description provided for @paymentCancelDialogTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Batalkan pembayaran ini?'**
+  String get paymentCancelDialogTitle;
+
+  /// No description provided for @paymentCancelReasonLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Alasan pembatalan'**
+  String get paymentCancelReasonLabel;
+
+  /// No description provided for @paymentCancelReasonHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Contoh: Salah catat atau transfer gagal'**
+  String get paymentCancelReasonHint;
+
+  /// No description provided for @paymentCancelConfirmButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Batalkan sekarang'**
+  String get paymentCancelConfirmButton;
+
+  /// No description provided for @paymentCancelSuccess.
+  ///
+  /// In id, this message translates to:
+  /// **'Pembayaran dibatalkan dengan baris pembalik.'**
+  String get paymentCancelSuccess;
+
+  /// No description provided for @paymentMultiScreenTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Bayar beberapa nota'**
+  String get paymentMultiScreenTitle;
+
+  /// No description provided for @paymentMultiEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak ada nota belum dibayar untuk anggota ini.'**
+  String get paymentMultiEmpty;
+
+  /// No description provided for @paymentMultiAmountLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah uang yang dibayarkan (Rp)'**
+  String get paymentMultiAmountLabel;
+
+  /// No description provided for @paymentMultiSubmitButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Bayar nota terpilih'**
+  String get paymentMultiSubmitButton;
+
+  /// No description provided for @paymentMultiAllocationPreviewTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Pembagian dari nota terlama'**
+  String get paymentMultiAllocationPreviewTitle;
+
+  /// No description provided for @paymentDuplicateScreenTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Mungkin dibayar dua kali'**
+  String get paymentDuplicateScreenTitle;
+
+  /// No description provided for @paymentDuplicateEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak ada nota yang diduga dibayar dua kali.'**
+  String get paymentDuplicateEmpty;
+
+  /// No description provided for @paymentDuplicateBanner.
+  ///
+  /// In id, this message translates to:
+  /// **'Nota ini diduga dibayar dua kali dari dua HP ({devices}), lebih bayar {amount}.'**
+  String paymentDuplicateBanner(String devices, String amount);
+
+  /// No description provided for @paymentDuplicateChoiceBothPaid.
+  ///
+  /// In id, this message translates to:
+  /// **'Memang dibayar dua kali (jadi titipan)'**
+  String get paymentDuplicateChoiceBothPaid;
+
+  /// No description provided for @paymentDuplicateChoiceRecordedTwice.
+  ///
+  /// In id, this message translates to:
+  /// **'Tercatat dua kali (batalkan satu)'**
+  String get paymentDuplicateChoiceRecordedTwice;
+
+  /// No description provided for @paymentDuplicateResolvedSuccess.
+  ///
+  /// In id, this message translates to:
+  /// **'Dugaan bayar ganda sudah diselesaikan.'**
+  String get paymentDuplicateResolvedSuccess;
+
+  /// No description provided for @pricePendingLockButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga menyusul'**
+  String get pricePendingLockButton;
+
+  /// No description provided for @pricePendingListTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Daftar harga menyusul'**
+  String get pricePendingListTitle;
+
+  /// No description provided for @pricePendingEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak ada nota yang menunggu harga.'**
+  String get pricePendingEmpty;
+
+  /// No description provided for @pricePendingFillSectionTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi harga per kualitas'**
+  String get pricePendingFillSectionTitle;
+
+  /// No description provided for @pricePendingPriceFieldLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga {qualityName} (Rp/kg)'**
+  String pricePendingPriceFieldLabel(String qualityName);
+
+  /// No description provided for @pricePendingAdvancePaidLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Uang muka: {amount}'**
+  String pricePendingAdvancePaidLabel(String amount);
+
+  /// No description provided for @pricePendingGiveAdvanceButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Beri uang muka'**
+  String get pricePendingGiveAdvanceButton;
+
+  /// No description provided for @pricePendingAdvanceDialogTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Catat uang muka'**
+  String get pricePendingAdvanceDialogTitle;
+
+  /// No description provided for @pricePendingAdvanceAmountLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah uang muka (Rp)'**
+  String get pricePendingAdvanceAmountLabel;
+
+  /// No description provided for @pricePendingAdvanceSaved.
+  ///
+  /// In id, this message translates to:
+  /// **'Uang muka berhasil dicatat.'**
+  String get pricePendingAdvanceSaved;
+
+  /// No description provided for @pricePendingSubmitButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan harga dan kunci nota'**
+  String get pricePendingSubmitButton;
+
+  /// No description provided for @pricePendingFillSuccess.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} nota berhasil diisi harganya.'**
+  String pricePendingFillSuccess(int count);
+
+  /// No description provided for @pricePendingStillWaiting.
+  ///
+  /// In id, this message translates to:
+  /// **'Masih menunggu harga kualitas lain'**
+  String get pricePendingStillWaiting;
+
+  /// No description provided for @pricePendingOverpaidPreview.
+  ///
+  /// In id, this message translates to:
+  /// **'Lebih bayar {amount}'**
+  String pricePendingOverpaidPreview(String amount);
+
+  /// No description provided for @pricePendingRemainingPreview.
+  ///
+  /// In id, this message translates to:
+  /// **'Sisa tagihan {amount}'**
+  String pricePendingRemainingPreview(String amount);
+
+  /// No description provided for @pricePendingSummaryCallout.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} nota ({weight}) masih menunggu harga'**
+  String pricePendingSummaryCallout(int count, String weight);
+
+  /// No description provided for @correctionScreenTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Koreksi atau batalkan nota'**
+  String get correctionScreenTitle;
+
+  /// No description provided for @correctionButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Koreksi / Batalkan'**
+  String get correctionButton;
+
+  /// No description provided for @correctionModeFix.
+  ///
+  /// In id, this message translates to:
+  /// **'Koreksi angka / anggota'**
+  String get correctionModeFix;
+
+  /// No description provided for @correctionModeCancelOnly.
+  ///
+  /// In id, this message translates to:
+  /// **'Batalkan nota saja'**
+  String get correctionModeCancelOnly;
+
+  /// No description provided for @correctionReasonLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Alasan koreksi atau pembatalan (wajib)'**
+  String get correctionReasonLabel;
+
+  /// No description provided for @correctionReasonHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Contoh: Harga salah ketik atau salah pilih anggota'**
+  String get correctionReasonHint;
+
+  /// No description provided for @correctionReasonRequiredError.
+  ///
+  /// In id, this message translates to:
+  /// **'Alasan wajib diisi sebelum melanjutkan.'**
+  String get correctionReasonRequiredError;
+
+  /// No description provided for @correctionNewPriceLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga per kg baru (Rp)'**
+  String get correctionNewPriceLabel;
+
+  /// No description provided for @correctionNewMemberLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Anggota nota pengganti'**
+  String get correctionNewMemberLabel;
+
+  /// No description provided for @correctionSubmitFixButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan koreksi dan kunci'**
+  String get correctionSubmitFixButton;
+
+  /// No description provided for @correctionSubmitCancelButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Batalkan nota sekarang'**
+  String get correctionSubmitCancelButton;
+
+  /// No description provided for @correctionSuccess.
+  ///
+  /// In id, this message translates to:
+  /// **'Nota berhasil dikoreksi.'**
+  String get correctionSuccess;
+
+  /// No description provided for @correctionCancelSuccess.
+  ///
+  /// In id, this message translates to:
+  /// **'Nota dibatalkan. Pembayaran yang ada dipindahkan ke titipan.'**
+  String get correctionCancelSuccess;
+
+  /// No description provided for @correctionChainTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Riwayat koreksi nota'**
+  String get correctionChainTitle;
+
+  /// No description provided for @correctionStatusCancelled.
+  ///
+  /// In id, this message translates to:
+  /// **'Dibatalkan'**
+  String get correctionStatusCancelled;
+
+  /// No description provided for @correctionStatusActive.
+  ///
+  /// In id, this message translates to:
+  /// **'Berlaku'**
+  String get correctionStatusActive;
+
+  /// No description provided for @correctionOldLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nota lama'**
+  String get correctionOldLabel;
+
+  /// No description provided for @correctionNewLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nota baru'**
+  String get correctionNewLabel;
+
+  /// No description provided for @correctionDeltaLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Selisih: {delta}'**
+  String correctionDeltaLabel(String delta);
+
+  /// No description provided for @correctionBulkTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Koreksi banyak nota'**
+  String get correctionBulkTitle;
+
+  /// No description provided for @correctionBulkSubmitButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Koreksi {count} nota sekaligus'**
+  String correctionBulkSubmitButton(int count);
+
+  /// No description provided for @reportsScreenTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Laporan pengepul'**
+  String get reportsScreenTitle;
+
+  /// No description provided for @reportsTabSummary.
+  ///
+  /// In id, this message translates to:
+  /// **'Rekap'**
+  String get reportsTabSummary;
+
+  /// No description provided for @reportsTabUnpaid.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum dibayar'**
+  String get reportsTabUnpaid;
+
+  /// No description provided for @reportsTabCharts.
+  ///
+  /// In id, this message translates to:
+  /// **'Grafik'**
+  String get reportsTabCharts;
+
+  /// No description provided for @reportsPeriodSession.
+  ///
+  /// In id, this message translates to:
+  /// **'Per sesi'**
+  String get reportsPeriodSession;
+
+  /// No description provided for @reportsPeriodMonth.
+  ///
+  /// In id, this message translates to:
+  /// **'Per bulan'**
+  String get reportsPeriodMonth;
+
+  /// No description provided for @reportsPeriodRange.
+  ///
+  /// In id, this message translates to:
+  /// **'Rentang'**
+  String get reportsPeriodRange;
+
+  /// No description provided for @reportsEmptyTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada nota terkunci'**
+  String get reportsEmptyTitle;
+
+  /// No description provided for @reportsEmptyDescription.
+  ///
+  /// In id, this message translates to:
+  /// **'Mulai timbang untuk melihat rekap kg, rupiah, dan belum dibayar.'**
+  String get reportsEmptyDescription;
+
+  /// No description provided for @reportsStartWeighingButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Timbang sekarang'**
+  String get reportsStartWeighingButton;
+
+  /// No description provided for @reportsTotalKgLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Total berat bersih'**
+  String get reportsTotalKgLabel;
+
+  /// No description provided for @reportsTotalValueLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Total rupiah'**
+  String get reportsTotalValueLabel;
+
+  /// No description provided for @reportsTotalPaidLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Sudah dibayar'**
+  String get reportsTotalPaidLabel;
+
+  /// No description provided for @reportsTotalUnpaidLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum dibayar'**
+  String get reportsTotalUnpaidLabel;
+
+  /// No description provided for @reportsShowCancelledToggle.
+  ///
+  /// In id, this message translates to:
+  /// **'Tampilkan nota dibatalkan'**
+  String get reportsShowCancelledToggle;
+
+  /// No description provided for @reportsPerMemberTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Rincian per anggota'**
+  String get reportsPerMemberTitle;
+
+  /// No description provided for @reportsMonthUpdatedBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Diperbarui'**
+  String get reportsMonthUpdatedBadge;
+
+  /// No description provided for @reportsUnpaidEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Semua nota sudah lunas.'**
+  String get reportsUnpaidEmpty;
+
+  /// No description provided for @reportsUnpaidOldestHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Diurutkan dari nota paling lama.'**
+  String get reportsUnpaidOldestHint;
+
+  /// No description provided for @reportsChartKgTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Berat bersih per bulan (kg)'**
+  String get reportsChartKgTitle;
+
+  /// No description provided for @reportsChartPriceTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga rata-rata per bulan (Rp/kg)'**
+  String get reportsChartPriceTitle;
+
+  /// No description provided for @reportsChartNoData.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada data bulanan untuk ditampilkan.'**
+  String get reportsChartNoData;
+
+  /// No description provided for @reportsAveragePriceLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga rata-rata: {price}/kg'**
+  String reportsAveragePriceLabel(String price);
+
+  /// No description provided for @plotsOwnerHomeTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Kebun saya'**
+  String get plotsOwnerHomeTitle;
+
+  /// No description provided for @plotsWorkerHomeTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Garapan saya'**
+  String get plotsWorkerHomeTitle;
+
+  /// No description provided for @plotsEmptyOwnerHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada kebun terdaftar. Daftarkan kebun pertama Anda.'**
+  String get plotsEmptyOwnerHint;
+
+  /// No description provided for @plotsEmptyWorkerHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada kebun garapan. Tunggu undangan dari pemilik kebun.'**
+  String get plotsEmptyWorkerHint;
+
+  /// No description provided for @plotsAddButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah kebun'**
+  String get plotsAddButton;
+
+  /// No description provided for @plotsRegisterTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Kebun baru'**
+  String get plotsRegisterTitle;
+
+  /// No description provided for @plotsStep1Question.
+  ///
+  /// In id, this message translates to:
+  /// **'Kebunnya apa?'**
+  String get plotsStep1Question;
+
+  /// No description provided for @plotsStep2Question.
+  ///
+  /// In id, this message translates to:
+  /// **'Siapa yang menggarap?'**
+  String get plotsStep2Question;
+
+  /// No description provided for @plotsStep3Question.
+  ///
+  /// In id, this message translates to:
+  /// **'Berapa bagian Anda?'**
+  String get plotsStep3Question;
+
+  /// No description provided for @plotsNameLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama kebun'**
+  String get plotsNameLabel;
+
+  /// No description provided for @plotsNameHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Contoh: Kebun Simpang'**
+  String get plotsNameHint;
+
+  /// No description provided for @plotsAreaLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Luas (hektare)'**
+  String get plotsAreaLabel;
+
+  /// No description provided for @plotsAreaHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Contoh: 2 atau 1,5'**
+  String get plotsAreaHint;
+
+  /// No description provided for @plotsPlantingYearLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Tahun tanam (opsional)'**
+  String get plotsPlantingYearLabel;
+
+  /// No description provided for @plotsAlreadyProducingLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Kebun sudah menghasilkan'**
+  String get plotsAlreadyProducingLabel;
+
+  /// No description provided for @plotsMaxIdleDaysLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Batas hari kosong (hari)'**
+  String get plotsMaxIdleDaysLabel;
+
+  /// No description provided for @plotsMaxRemitDaysLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Batas hari setor (hari)'**
+  String get plotsMaxRemitDaysLabel;
+
+  /// No description provided for @plotsCollectionPointTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Titik tempat kumpul (opsional)'**
+  String get plotsCollectionPointTitle;
+
+  /// No description provided for @plotsCollectionLatLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Garis lintang (lat)'**
+  String get plotsCollectionLatLabel;
+
+  /// No description provided for @plotsCollectionLngLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Garis bujur (lng)'**
+  String get plotsCollectionLngLabel;
+
+  /// No description provided for @plotsWorkerModeSelf.
+  ///
+  /// In id, this message translates to:
+  /// **'Saya garap sendiri'**
+  String get plotsWorkerModeSelf;
+
+  /// No description provided for @plotsWorkerModeWithApp.
+  ///
+  /// In id, this message translates to:
+  /// **'Penggarap pakai aplikasi (undang WA)'**
+  String get plotsWorkerModeWithApp;
+
+  /// No description provided for @plotsWorkerModeNoPhone.
+  ///
+  /// In id, this message translates to:
+  /// **'Penggarap tanpa smartphone'**
+  String get plotsWorkerModeNoPhone;
+
+  /// No description provided for @plotsKnownWorkersTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Penggarap yang sudah dikenal'**
+  String get plotsKnownWorkersTitle;
+
+  /// No description provided for @plotsWorkerNameLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama penggarap'**
+  String get plotsWorkerNameLabel;
+
+  /// No description provided for @plotsWageModeShare.
+  ///
+  /// In id, this message translates to:
+  /// **'Bagi hasil'**
+  String get plotsWageModeShare;
+
+  /// No description provided for @plotsWageModeWage.
+  ///
+  /// In id, this message translates to:
+  /// **'Upah (bagian pemilik 100%)'**
+  String get plotsWageModeWage;
+
+  /// No description provided for @plotsPresetHalf.
+  ///
+  /// In id, this message translates to:
+  /// **'Bagi dua (50%)'**
+  String get plotsPresetHalf;
+
+  /// No description provided for @plotsPresetThird.
+  ///
+  /// In id, this message translates to:
+  /// **'Bagi tiga (1/3)'**
+  String get plotsPresetThird;
+
+  /// No description provided for @plotsPresetQuarter.
+  ///
+  /// In id, this message translates to:
+  /// **'Bagi empat (25%)'**
+  String get plotsPresetQuarter;
+
+  /// No description provided for @plotsPresetTwoFifths.
+  ///
+  /// In id, this message translates to:
+  /// **'Bagi lima (40%)'**
+  String get plotsPresetTwoFifths;
+
+  /// No description provided for @plotsCustomPercentLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Persentase bagian pemilik (0–100%)'**
+  String get plotsCustomPercentLabel;
+
+  /// No description provided for @plotsPercentRequiredError.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih atau isi persentase bagi hasil terlebih dahulu.'**
+  String get plotsPercentRequiredError;
+
+  /// No description provided for @plotsPayMethodViaWorker.
+  ///
+  /// In id, this message translates to:
+  /// **'Uang lewat penggarap'**
+  String get plotsPayMethodViaWorker;
+
+  /// No description provided for @plotsPayMethodSeparate.
+  ///
+  /// In id, this message translates to:
+  /// **'Dibayar terpisah'**
+  String get plotsPayMethodSeparate;
+
+  /// No description provided for @plotsPaperPhotoButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Lampirkan foto perjanjian kertas (opsional)'**
+  String get plotsPaperPhotoButton;
+
+  /// No description provided for @plotsPaperPhotoAttached.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto perjanjian kertas terlampir'**
+  String get plotsPaperPhotoAttached;
+
+  /// No description provided for @plotsNextButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Lanjut'**
+  String get plotsNextButton;
+
+  /// No description provided for @plotsBackButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Kembali'**
+  String get plotsBackButton;
+
+  /// No description provided for @plotsSaveAndInviteButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan dan kirim undangan'**
+  String get plotsSaveAndInviteButton;
+
+  /// No description provided for @plotsSavePlotButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan kebun'**
+  String get plotsSavePlotButton;
+
+  /// No description provided for @plotsSavedSuccess.
+  ///
+  /// In id, this message translates to:
+  /// **'Kebun berhasil didaftarkan.'**
+  String get plotsSavedSuccess;
+
+  /// No description provided for @plotsStatusWaitingWorker.
+  ///
+  /// In id, this message translates to:
+  /// **'Menunggu persetujuan penggarap'**
+  String get plotsStatusWaitingWorker;
+
+  /// No description provided for @plotsStatusActive.
+  ///
+  /// In id, this message translates to:
+  /// **'Aktif'**
+  String get plotsStatusActive;
+
+  /// No description provided for @plotsCodeLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Kode kebun: {code}'**
+  String plotsCodeLabel(String code);
+
+  /// No description provided for @plotsCodePendingLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Kode terbit setelah penggarap setuju'**
+  String get plotsCodePendingLabel;
+
+  /// No description provided for @plotsAgreementTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Persetujuan penggarap'**
+  String get plotsAgreementTitle;
+
+  /// No description provided for @plotsAgreementMonitoringTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Aturan pemantauan dan setor'**
+  String get plotsAgreementMonitoringTitle;
+
+  /// No description provided for @plotsAgreementMonitoringBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Sebelum setuju, ketahui aturan kebun ini: batas hari setor {remitDays} hari, batas hari kosong {idleDays} hari, ada pemeriksaan otomatis, pengambilan lokasi saat memotret panen/kegiatan, dan kemungkinan cek acak oleh pemilik.'**
+  String plotsAgreementMonitoringBody(int remitDays, int idleDays);
+
+  /// No description provided for @plotsAgreementAcceptButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Setuju dan aktifkan'**
+  String get plotsAgreementAcceptButton;
+
+  /// No description provided for @plotsAgreementRejectButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tolak'**
+  String get plotsAgreementRejectButton;
+
+  /// No description provided for @plotsAgreementAcceptedSuccess.
+  ///
+  /// In id, this message translates to:
+  /// **'Garapan aktif dan kode kebun telah terbit.'**
+  String get plotsAgreementAcceptedSuccess;
+
+  /// No description provided for @plotsAgreementRejectedMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Undangan ditolak. Pemilik kebun diberi kabar.'**
+  String get plotsAgreementRejectedMessage;
+
+  /// No description provided for @plotsShareRuleChangeButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Ubah bagi hasil'**
+  String get plotsShareRuleChangeButton;
+
+  /// No description provided for @plotsUpdateAreaButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Ubah luas'**
+  String get plotsUpdateAreaButton;
+
+  /// No description provided for @plotsDetachAccountButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Lepaskan akun & undang ulang'**
+  String get plotsDetachAccountButton;
+
+  /// No description provided for @plotsPaperAgreementBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Disetujui di kertas'**
+  String get plotsPaperAgreementBadge;
+
+  /// No description provided for @plotsWageBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Upah (100% pemilik)'**
+  String get plotsWageBadge;
+
+  /// No description provided for @plotQrScreenTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Kode QR kebun'**
+  String get plotQrScreenTitle;
+
+  /// No description provided for @plotQrShowToCollectorHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Tunjukkan kode ini ke pengepul saat menimbang.'**
+  String get plotQrShowToCollectorHint;
+
+  /// No description provided for @plotQrCopyCodeButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Salin kode'**
+  String get plotQrCopyCodeButton;
+
+  /// No description provided for @plotQrCodeCopied.
+  ///
+  /// In id, this message translates to:
+  /// **'Kode kebun disalin.'**
+  String get plotQrCodeCopied;
+
+  /// No description provided for @plotScanTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Hubungkan ke kebun'**
+  String get plotScanTitle;
+
+  /// No description provided for @plotScanCameraButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Pindai kode QR'**
+  String get plotScanCameraButton;
+
+  /// No description provided for @plotScanManualLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Atau ketik kode kebun'**
+  String get plotScanManualLabel;
+
+  /// No description provided for @plotScanManualHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Contoh: K7Q2M9AB'**
+  String get plotScanManualHint;
+
+  /// No description provided for @plotScanAddCodeButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah kebun'**
+  String get plotScanAddCodeButton;
+
+  /// No description provided for @plotScanInvalidCodeError.
+  ///
+  /// In id, this message translates to:
+  /// **'Kode kebun tidak valid atau sudah dimatikan.'**
+  String get plotScanInvalidCodeError;
+
+  /// No description provided for @plotScanCommodityMismatchError.
+  ///
+  /// In id, this message translates to:
+  /// **'Komoditas kebun tidak cocok dengan bisnis Anda. Nota tetap bisa dikunci tanpa dihubungkan.'**
+  String get plotScanCommodityMismatchError;
+
+  /// No description provided for @plotScanSplitKgTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Bagi kg per kebun'**
+  String get plotScanSplitKgTitle;
+
+  /// No description provided for @plotScanSplitKgMismatchError.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah kg kebun harus sama dengan total netto ({expectedKg}).'**
+  String plotScanSplitKgMismatchError(String expectedKg);
+
+  /// No description provided for @plotScanDebtCapLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Batas potong utang: {cap}'**
+  String plotScanDebtCapLabel(String cap);
+
+  /// No description provided for @plotScanSamePartyBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Pihak yang sama'**
+  String get plotScanSamePartyBadge;
+
+  /// No description provided for @plotScanRetroactiveBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Dihubungkan susulan'**
+  String get plotScanRetroactiveBadge;
+
+  /// No description provided for @plotScanConfirmButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Pakai kebun ini'**
+  String get plotScanConfirmButton;
+
+  /// No description provided for @plotOriginPromptTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Dari kebun mana?'**
+  String get plotOriginPromptTitle;
+
+  /// No description provided for @plotOriginPromptBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Anggota ini pernah menjual dari kebun bagi hasil. Apakah hasil ini dari kebun bagi hasil?'**
+  String get plotOriginPromptBody;
+
+  /// No description provided for @plotOriginScanOption.
+  ///
+  /// In id, this message translates to:
+  /// **'Pindai kode kebun'**
+  String get plotOriginScanOption;
+
+  /// No description provided for @plotOriginNotSharePlotOption.
+  ///
+  /// In id, this message translates to:
+  /// **'Bukan dari kebun bagi hasil'**
+  String get plotOriginNotSharePlotOption;
+
+  /// No description provided for @plotLinkRetroactiveButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Hubungkan ke kebun'**
+  String get plotLinkRetroactiveButton;
+
+  /// No description provided for @plotLinkRetroactiveSuccess.
+  ///
+  /// In id, this message translates to:
+  /// **'Nota berhasil dihubungkan susulan ke kebun.'**
+  String get plotLinkRetroactiveSuccess;
+
+  /// No description provided for @plotLinkDebtExceededWarning.
+  ///
+  /// In id, this message translates to:
+  /// **'Potongan utang sebelumnya melebihi bagian penggarap sebesar {excess}. Pembayaran lama tidak diubah dan bagian pemilik tetap penuh.'**
+  String plotLinkDebtExceededWarning(String excess);
+
+  /// No description provided for @plotLinkedSectionTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Terhubung ke kebun'**
+  String get plotLinkedSectionTitle;
+
+  /// No description provided for @plotRejectReceiptTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Tolak nota kebun'**
+  String get plotRejectReceiptTitle;
+
+  /// No description provided for @plotRejectReceiptHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Jelaskan mengapa nota ini bukan panen dari kebun ini.'**
+  String get plotRejectReceiptHint;
+
+  /// No description provided for @plotRejectReasonLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Alasan penolakan'**
+  String get plotRejectReasonLabel;
+
+  /// No description provided for @plotRejectSubmitButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tolak nota'**
+  String get plotRejectSubmitButton;
+
+  /// No description provided for @plotRejectSuccess.
+  ///
+  /// In id, this message translates to:
+  /// **'Nota ditolak dan tidak masuk hitungan kebun.'**
+  String get plotRejectSuccess;
+
+  /// No description provided for @gardenHarvestButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Panen'**
+  String get gardenHarvestButton;
+
+  /// No description provided for @gardenSellButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Jual'**
+  String get gardenSellButton;
+
+  /// No description provided for @gardenHistoryButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Riwayat'**
+  String get gardenHistoryButton;
+
+  /// No description provided for @gardenNextTasksTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Pekerjaan berikutnya'**
+  String get gardenNextTasksTitle;
+
+  /// No description provided for @gardenShareSummaryTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Bagi hasil kebun'**
+  String get gardenShareSummaryTitle;
+
+  /// No description provided for @gardenSelectPlotTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih kebun'**
+  String get gardenSelectPlotTitle;
+
+  /// No description provided for @gardenSelectPlotHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih kebun yang dipanen sebelum memotret.'**
+  String get gardenSelectPlotHint;
+
+  /// No description provided for @gardenNearestPlotBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Kebun terdekat'**
+  String get gardenNearestPlotBadge;
+
+  /// No description provided for @gardenHarvestScreenTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Catat panen'**
+  String get gardenHarvestScreenTitle;
+
+  /// No description provided for @gardenCapturePhotoButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Potret hasil panen'**
+  String get gardenCapturePhotoButton;
+
+  /// No description provided for @gardenPhotoBlurryWarning.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto terlihat buram. Potret ulang atau kirim dengan tanda buram?'**
+  String get gardenPhotoBlurryWarning;
+
+  /// No description provided for @gardenPhotoRetakeButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Potret ulang'**
+  String get gardenPhotoRetakeButton;
+
+  /// No description provided for @gardenPhotoKeepBlurryButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tetap pakai foto ini'**
+  String get gardenPhotoKeepBlurryButton;
+
+  /// No description provided for @gardenRubberCloseUpHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Potret getah dari dekat agar kebersihan terlihat jelas.'**
+  String get gardenRubberCloseUpHint;
+
+  /// No description provided for @gardenNoPhotoToggle.
+  ///
+  /// In id, this message translates to:
+  /// **'Catat tanpa foto (kamera bermasalah)'**
+  String get gardenNoPhotoToggle;
+
+  /// No description provided for @gardenNoPhotoReasonLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Alasan tanpa foto'**
+  String get gardenNoPhotoReasonLabel;
+
+  /// No description provided for @gardenNoPhotoReasonRequired.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi alasan mengapa tidak ada foto panen.'**
+  String get gardenNoPhotoReasonRequired;
+
+  /// No description provided for @gardenNoPhotoBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanpa foto'**
+  String get gardenNoPhotoBadge;
+
+  /// No description provided for @gardenRecordedLateBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Dicatat belakangan'**
+  String get gardenRecordedLateBadge;
+
+  /// No description provided for @gardenLocationUnavailableBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Lokasi tidak tersedia'**
+  String get gardenLocationUnavailableBadge;
+
+  /// No description provided for @gardenMockLocationBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Lokasi tiruan terdeteksi'**
+  String get gardenMockLocationBadge;
+
+  /// No description provided for @gardenFieldWeightLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Berat di kebun (kg, opsional)'**
+  String get gardenFieldWeightLabel;
+
+  /// No description provided for @gardenUnitCountLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah keping / tandan (opsional)'**
+  String get gardenUnitCountLabel;
+
+  /// No description provided for @gardenHarvestStateLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Keadaan panen'**
+  String get gardenHarvestStateLabel;
+
+  /// No description provided for @gardenStateAtPlot.
+  ///
+  /// In id, this message translates to:
+  /// **'Di kebun'**
+  String get gardenStateAtPlot;
+
+  /// No description provided for @gardenStateHeld.
+  ///
+  /// In id, this message translates to:
+  /// **'Ditahan'**
+  String get gardenStateHeld;
+
+  /// No description provided for @gardenStateSold.
+  ///
+  /// In id, this message translates to:
+  /// **'Terjual'**
+  String get gardenStateSold;
+
+  /// No description provided for @gardenStateLost.
+  ///
+  /// In id, this message translates to:
+  /// **'Hilang'**
+  String get gardenStateLost;
+
+  /// No description provided for @gardenLostCarrierLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama pengangkut / keterangan kehilangan'**
+  String get gardenLostCarrierLabel;
+
+  /// No description provided for @gardenLostRequiresEvidence.
+  ///
+  /// In id, this message translates to:
+  /// **'Panen hilang wajib disertai foto atau catatan kejadian.'**
+  String get gardenLostRequiresEvidence;
+
+  /// No description provided for @gardenHarvestNoteLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Catatan panen (opsional)'**
+  String get gardenHarvestNoteLabel;
+
+  /// No description provided for @gardenHarvestSaveButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan panen'**
+  String get gardenHarvestSaveButton;
+
+  /// No description provided for @gardenHarvestSaved.
+  ///
+  /// In id, this message translates to:
+  /// **'Panen berhasil dicatat.'**
+  String get gardenHarvestSaved;
+
+  /// No description provided for @gardenSaleScreenTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Catat penjualan'**
+  String get gardenSaleScreenTitle;
+
+  /// No description provided for @gardenSaleCameraPhotoButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto nota (kamera)'**
+  String get gardenSaleCameraPhotoButton;
+
+  /// No description provided for @gardenSaleGalleryPhotoButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih dari galeri'**
+  String get gardenSaleGalleryPhotoButton;
+
+  /// No description provided for @gardenPhotoFromGalleryBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Dari galeri'**
+  String get gardenPhotoFromGalleryBadge;
+
+  /// No description provided for @gardenMultiPlotPhotoNotice.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto nota menampilkan angka seluruh nota. Pastikan sebelum mengirim.'**
+  String get gardenMultiPlotPhotoNotice;
+
+  /// No description provided for @gardenCollectorNameLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama pengepul'**
+  String get gardenCollectorNameLabel;
+
+  /// No description provided for @gardenLastDeductionOffer.
+  ///
+  /// In id, this message translates to:
+  /// **'Potongan terakhir pengepul ini: {kg}'**
+  String gardenLastDeductionOffer(String kg);
+
+  /// No description provided for @gardenBrutoKgLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Berat kotor / bruto (kg)'**
+  String get gardenBrutoKgLabel;
+
+  /// No description provided for @gardenDeductionKgLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Potongan (kg)'**
+  String get gardenDeductionKgLabel;
+
+  /// No description provided for @gardenNettoKgLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Berat bersih / netto (kg)'**
+  String get gardenNettoKgLabel;
+
+  /// No description provided for @gardenPricePerKgLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga per kg (kosongkan jika menunggu harga)'**
+  String get gardenPricePerKgLabel;
+
+  /// No description provided for @gardenPricePendingLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Menunggu harga'**
+  String get gardenPricePendingLabel;
+
+  /// No description provided for @gardenAdjustmentRupiahLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Ongkos / bonus (Rp, pakai minus untuk ongkos)'**
+  String get gardenAdjustmentRupiahLabel;
+
+  /// No description provided for @gardenAdjustmentNoteLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Keterangan ongkos / bonus'**
+  String get gardenAdjustmentNoteLabel;
+
+  /// No description provided for @gardenTotalOnReceiptLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Total di nota (Rp)'**
+  String get gardenTotalOnReceiptLabel;
+
+  /// No description provided for @gardenCalculationMismatchBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Hitungan tidak cocok'**
+  String get gardenCalculationMismatchBadge;
+
+  /// No description provided for @gardenBrondolanToggle.
+  ///
+  /// In id, this message translates to:
+  /// **'Penjualan brondolan sawit'**
+  String get gardenBrondolanToggle;
+
+  /// No description provided for @gardenBrondolanBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Brondolan'**
+  String get gardenBrondolanBadge;
+
+  /// No description provided for @gardenQualityReasonLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Alasan potongan mutu (opsional)'**
+  String get gardenQualityReasonLabel;
+
+  /// No description provided for @gardenQualityNone.
+  ///
+  /// In id, this message translates to:
+  /// **'Normal'**
+  String get gardenQualityNone;
+
+  /// No description provided for @gardenQualityWet.
+  ///
+  /// In id, this message translates to:
+  /// **'Basah'**
+  String get gardenQualityWet;
+
+  /// No description provided for @gardenQualityContaminated.
+  ///
+  /// In id, this message translates to:
+  /// **'Tercampur tanah / kayu'**
+  String get gardenQualityContaminated;
+
+  /// No description provided for @gardenQualityOther.
+  ///
+  /// In id, this message translates to:
+  /// **'Lainnya'**
+  String get gardenQualityOther;
+
+  /// No description provided for @gardenLinkHarvestsTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih panen yang terjual'**
+  String get gardenLinkHarvestsTitle;
+
+  /// No description provided for @gardenRemainingKgLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Sisa {kg}'**
+  String gardenRemainingKgLabel(String kg);
+
+  /// No description provided for @gardenMultiPlotSplitToggle.
+  ///
+  /// In id, this message translates to:
+  /// **'Bagi ke beberapa kebun'**
+  String get gardenMultiPlotSplitToggle;
+
+  /// No description provided for @gardenHasOtherUnregisteredPlotToggle.
+  ///
+  /// In id, this message translates to:
+  /// **'Sebagian dari kebun lain (di luar aplikasi)'**
+  String get gardenHasOtherUnregisteredPlotToggle;
+
+  /// No description provided for @gardenOtherPlotRemainderBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Nota ini juga memuat kebun lain'**
+  String get gardenOtherPlotRemainderBadge;
+
+  /// No description provided for @gardenSuggestEstimatedKgButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Usulkan pembagian kg'**
+  String get gardenSuggestEstimatedKgButton;
+
+  /// No description provided for @gardenEstimatedKgBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Kg perkiraan'**
+  String get gardenEstimatedKgBadge;
+
+  /// No description provided for @gardenSplitKgMismatchError.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah kg kebun harus sama dengan netto di nota ({expectedKg}).'**
+  String gardenSplitKgMismatchError(String expectedKg);
+
+  /// No description provided for @gardenDuplicateCollectorTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Ini penjualan yang sama?'**
+  String get gardenDuplicateCollectorTitle;
+
+  /// No description provided for @gardenDuplicateCollectorBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Pengepul {collector} sudah mencatat nota pada tanggal ini. Jika sama, tidak perlu mencatat ulang.'**
+  String gardenDuplicateCollectorBody(String collector);
+
+  /// No description provided for @gardenDuplicateUseExistingButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Ya, penjualan yang sama'**
+  String get gardenDuplicateUseExistingButton;
+
+  /// No description provided for @gardenDuplicateRecordNewButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Bukan, catat baru'**
+  String get gardenDuplicateRecordNewButton;
+
+  /// No description provided for @gardenSaleSubmitButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Kirim laporan jual'**
+  String get gardenSaleSubmitButton;
+
+  /// No description provided for @gardenSaleSaved.
+  ///
+  /// In id, this message translates to:
+  /// **'Laporan penjualan tersimpan.'**
+  String get gardenSaleSaved;
+
+  /// No description provided for @gardenHistoryTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Riwayat kebun'**
+  String get gardenHistoryTitle;
+
+  /// No description provided for @gardenFilterAllPlots.
+  ///
+  /// In id, this message translates to:
+  /// **'Semua kebun'**
+  String get gardenFilterAllPlots;
+
+  /// No description provided for @gardenUnsyncedBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum terkirim'**
+  String get gardenUnsyncedBadge;
+
+  /// No description provided for @gardenSevenDayPrompt.
+  ///
+  /// In id, this message translates to:
+  /// **'Sudah lebih dari 7 hari belum terjual. Bagaimana keadaannya?'**
+  String get gardenSevenDayPrompt;
+
+  /// No description provided for @gardenWrongPlotCancelButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Salah pilih kebun'**
+  String get gardenWrongPlotCancelButton;
+
+  /// No description provided for @gardenWrongPlotCancelTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Batalkan karena salah kebun'**
+  String get gardenWrongPlotCancelTitle;
+
+  /// No description provided for @gardenWrongPlotReasonLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Alasan pembatalan'**
+  String get gardenWrongPlotReasonLabel;
+
+  /// No description provided for @gardenNoHistoryEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada catatan panen atau penjualan.'**
+  String get gardenNoHistoryEmpty;
+
+  /// No description provided for @proofStatusNeedsInspection.
+  ///
+  /// In id, this message translates to:
+  /// **'Perlu diperiksa'**
+  String get proofStatusNeedsInspection;
+
+  /// No description provided for @proofStatusPricePending.
+  ///
+  /// In id, this message translates to:
+  /// **'Menunggu harga'**
+  String get proofStatusPricePending;
+
+  /// No description provided for @proofStatusVerified.
+  ///
+  /// In id, this message translates to:
+  /// **'Terverifikasi'**
+  String get proofStatusVerified;
+
+  /// No description provided for @proofStatusSufficientProof.
+  ///
+  /// In id, this message translates to:
+  /// **'Cukup bukti'**
+  String get proofStatusSufficientProof;
+
+  /// No description provided for @proofPhotoUploadingLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto sedang dikirim'**
+  String get proofPhotoUploadingLabel;
+
+  /// No description provided for @proofWithoutReceiptBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanpa nota'**
+  String get proofWithoutReceiptBadge;
+
+  /// No description provided for @proofNewCollectorBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Pengepul baru'**
+  String get proofNewCollectorBadge;
+
+  /// No description provided for @proofRubberShrinkageInfo.
+  ///
+  /// In id, this message translates to:
+  /// **'Getah menyusut saat disimpan'**
+  String get proofRubberShrinkageInfo;
+
+  /// No description provided for @proofWorkerEnteredPhoneNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Nomor diisi penggarap. Disarankan mencari nomor pengepul sendiri.'**
+  String get proofWorkerEnteredPhoneNote;
+
+  /// No description provided for @proofCrossPlotDuplicateNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Nota ini mungkin sudah dipakai di catatan lain'**
+  String get proofCrossPlotDuplicateNote;
+
+  /// No description provided for @remitScreenTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Kirim bagian pemilik'**
+  String get remitScreenTitle;
+
+  /// No description provided for @remitBankAccountTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Rekening pemilik'**
+  String get remitBankAccountTitle;
+
+  /// No description provided for @remitBankAccountEmptyHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Pemilik belum mengisi nomor rekening di aplikasi. Minta pemilik mengisinya terlebih dahulu.'**
+  String get remitBankAccountEmptyHint;
+
+  /// No description provided for @remitBankRecentlyChangedBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Baru diganti'**
+  String get remitBankRecentlyChangedBadge;
+
+  /// No description provided for @remitAmountLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah kirim (Rp)'**
+  String get remitAmountLabel;
+
+  /// No description provided for @remitForLoanLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Untuk cicilan pinjaman (Rp, opsional)'**
+  String get remitForLoanLabel;
+
+  /// No description provided for @remitMethodTransfer.
+  ///
+  /// In id, this message translates to:
+  /// **'Transfer'**
+  String get remitMethodTransfer;
+
+  /// No description provided for @remitMethodCash.
+  ///
+  /// In id, this message translates to:
+  /// **'Tunai'**
+  String get remitMethodCash;
+
+  /// No description provided for @remitProofPathLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Bukti kirim'**
+  String get remitProofPathLabel;
+
+  /// No description provided for @remitSendButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Kirim setoran'**
+  String get remitSendButton;
+
+  /// No description provided for @remitSentSuccess.
+  ///
+  /// In id, this message translates to:
+  /// **'Setoran dicatat sebagai dikirim.'**
+  String get remitSentSuccess;
+
+  /// No description provided for @remitDifferentOwnersError.
+  ///
+  /// In id, this message translates to:
+  /// **'Setoran untuk pemilik yang berbeda tidak dapat digabung.'**
+  String get remitDifferentOwnersError;
+
+  /// No description provided for @remitLateBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Terlambat disetor {days} hari'**
+  String remitLateBadge(int days);
+
+  /// No description provided for @remitOverpaymentNotice.
+  ///
+  /// In id, this message translates to:
+  /// **'Kelebihan setor {amount} tersedia untuk nota berikutnya.'**
+  String remitOverpaymentNotice(String amount);
+
+  /// No description provided for @remitUnpaidByCollectorButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum dibayar pengepul'**
+  String get remitUnpaidByCollectorButton;
+
+  /// No description provided for @remitCollectorPaidButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Sudah dibayar pengepul'**
+  String get remitCollectorPaidButton;
+
+  /// No description provided for @remitCallCollectorSuggestion.
+  ///
+  /// In id, this message translates to:
+  /// **'Sudah lebih dari 14 hari belum dibayar pengepul. Disarankan menelepon pengepulnya.'**
+  String get remitCallCollectorSuggestion;
+
+  /// No description provided for @remitSuggestSeparatePayment.
+  ///
+  /// In id, this message translates to:
+  /// **'Terlambat disetor 3 kali. Pertimbangkan cara bayar terpisah bersama penggarap.'**
+  String get remitSuggestSeparatePayment;
+
+  /// No description provided for @inspectScreenTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Periksa laporan'**
+  String get inspectScreenTitle;
+
+  /// No description provided for @inspectVerifyBankReminder.
+  ///
+  /// In id, this message translates to:
+  /// **'Periksa rekening bank atau uang tunai terlebih dahulu sebelum menekan Uang diterima.'**
+  String get inspectVerifyBankReminder;
+
+  /// No description provided for @inspectConfirmReceivedButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Uang diterima'**
+  String get inspectConfirmReceivedButton;
+
+  /// No description provided for @inspectUndoConfirmButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Batalkan konfirmasi'**
+  String get inspectUndoConfirmButton;
+
+  /// No description provided for @inspectUndoReasonLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Alasan pembatalan konfirmasi'**
+  String get inspectUndoReasonLabel;
+
+  /// No description provided for @inspectDisputeButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum terima'**
+  String get inspectDisputeButton;
+
+  /// No description provided for @inspectAskWorkerButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanyakan'**
+  String get inspectAskWorkerButton;
+
+  /// No description provided for @inspectRejectExplanationButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum bisa diterima'**
+  String get inspectRejectExplanationButton;
+
+  /// No description provided for @inspectExplainButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Kirim penjelasan'**
+  String get inspectExplainButton;
+
+  /// No description provided for @inspectExplainHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Tulis penjelasan singkat...'**
+  String get inspectExplainHint;
+
+  /// No description provided for @inspectMarkDifferentSaleButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Nyatakan penjualan berbeda'**
+  String get inspectMarkDifferentSaleButton;
+
+  /// No description provided for @oversightScreenTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Cek acak & Ringkasan 3 bulan'**
+  String get oversightScreenTitle;
+
+  /// No description provided for @oversightPriceRefTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Acuan harga (khusus pemilik)'**
+  String get oversightPriceRefTitle;
+
+  /// No description provided for @oversightPriceRefFieldLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga acuan per kg (Rp)'**
+  String get oversightPriceRefFieldLabel;
+
+  /// No description provided for @oversightSavePriceRefButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan acuan harga'**
+  String get oversightSavePriceRefButton;
+
+  /// No description provided for @oversightRandomCheckTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Cek acak bulan ini'**
+  String get oversightRandomCheckTitle;
+
+  /// No description provided for @oversightCheckMatchButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Cocok'**
+  String get oversightCheckMatchButton;
+
+  /// No description provided for @oversightCheckDifferentButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Beda'**
+  String get oversightCheckDifferentButton;
+
+  /// No description provided for @oversightCheckUnreachableButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak terhubung'**
+  String get oversightCheckUnreachableButton;
+
+  /// No description provided for @oversightSummaryTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Ringkasan 3 bulan'**
+  String get oversightSummaryTitle;
+
+  /// No description provided for @oversightEscalationTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Saran langkah bertahap'**
+  String get oversightEscalationTitle;
+
+  /// No description provided for @oversightEscalationStep1.
+  ///
+  /// In id, this message translates to:
+  /// **'1. Tanyakan langsung ke penggarap dengan santun.'**
+  String get oversightEscalationStep1;
+
+  /// No description provided for @oversightEscalationStep2.
+  ///
+  /// In id, this message translates to:
+  /// **'2. Pertimbangkan bayar terpisah dan cek acak dua nota per bulan.'**
+  String get oversightEscalationStep2;
+
+  /// No description provided for @oversightEscalationStep3.
+  ///
+  /// In id, this message translates to:
+  /// **'3. Kunjungi kebun dan bicarakan ulang kesepakatan bersama.'**
+  String get oversightEscalationStep3;
+
+  /// No description provided for @monitorNotProducingLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum menghasilkan'**
+  String get monitorNotProducingLabel;
+
+  /// No description provided for @monitorRestingUntilLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Istirahat sampai {date}'**
+  String monitorRestingUntilLabel(String date);
+
+  /// No description provided for @monitorStatusTooHigh.
+  ///
+  /// In id, this message translates to:
+  /// **'Terlalu tinggi, periksa apakah hasil kebun lain ikut tercatat'**
+  String get monitorStatusTooHigh;
+
+  /// No description provided for @monitorStatusOnTrack.
+  ///
+  /// In id, this message translates to:
+  /// **'Sesuai'**
+  String get monitorStatusOnTrack;
+
+  /// No description provided for @monitorStatusNeedsAsking.
+  ///
+  /// In id, this message translates to:
+  /// **'Perlu ditanya'**
+  String get monitorStatusNeedsAsking;
+
+  /// No description provided for @monitorStatusFarBelow.
+  ///
+  /// In id, this message translates to:
+  /// **'Jauh di bawah'**
+  String get monitorStatusFarBelow;
+
+  /// No description provided for @monitorStatusWaitingSale.
+  ///
+  /// In id, this message translates to:
+  /// **'Menunggu dijual'**
+  String get monitorStatusWaitingSale;
+
+  /// No description provided for @monitorTotalRupiahLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Total rupiah semua kebun'**
+  String get monitorTotalRupiahLabel;
+
+  /// No description provided for @monitorTotalRubberKgLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Total karet'**
+  String get monitorTotalRubberKgLabel;
+
+  /// No description provided for @monitorTotalPalmKgLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Total sawit'**
+  String get monitorTotalPalmKgLabel;
+
+  /// No description provided for @monitorFairYieldLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Hasil wajar: {kg}'**
+  String monitorFairYieldLabel(String kg);
+
+  /// No description provided for @monitorActualYieldLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Realita: {kg}'**
+  String monitorActualYieldLabel(String kg);
+
+  /// No description provided for @monitorBenchmarkPerHaLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Patokan per ha: {kg}/ha'**
+  String monitorBenchmarkPerHaLabel(String kg);
+
+  /// No description provided for @monitorPlotAverageLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Rata-rata kebun: {kg}'**
+  String monitorPlotAverageLabel(String kg);
+
+  /// No description provided for @monitorUnverifiedKgNote.
+  ///
+  /// In id, this message translates to:
+  /// **'{kg} masih perlu diperiksa'**
+  String monitorUnverifiedKgNote(String kg);
+
+  /// No description provided for @monitorUnsoldKgNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Menunggu dijual: {kg}'**
+  String monitorUnsoldKgNote(String kg);
+
+  /// No description provided for @monitorUnsoldCountNote.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} panen belum dijual'**
+  String monitorUnsoldCountNote(int count);
+
+  /// No description provided for @monitorCrossPlotShiftNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Periksa pembagian kg antar kebun'**
+  String get monitorCrossPlotShiftNote;
+
+  /// No description provided for @monitorPlotDetailTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Rincian kebun'**
+  String get monitorPlotDetailTitle;
+
+  /// No description provided for @monitorMonthlyChartTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Perbandingan hasil wajar dan realita'**
+  String get monitorMonthlyChartTitle;
+
+  /// No description provided for @monitorEditFairYieldButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Ubah hasil wajar'**
+  String get monitorEditFairYieldButton;
+
+  /// No description provided for @monitorEditFairYieldLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Hasil wajar sebulan (kg)'**
+  String get monitorEditFairYieldLabel;
+
+  /// No description provided for @monitorSaveFairYieldButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan hasil wajar'**
+  String get monitorSaveFairYieldButton;
+
+  /// No description provided for @monitorAskWorkerButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanya penggarap'**
+  String get monitorAskWorkerButton;
+
+  /// No description provided for @monitorAskWorkerWaMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Halo {workerName}, izin bertanya kabar hasil {plotName} bulan ini. Apakah ada kendala di kebun?'**
+  String monitorAskWorkerWaMessage(String workerName, String plotName);
+
+  /// No description provided for @monitorLowYieldReasonTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Alasan hasil rendah'**
+  String get monitorLowYieldReasonTitle;
+
+  /// No description provided for @monitorReasonRain.
+  ///
+  /// In id, this message translates to:
+  /// **'Hujan'**
+  String get monitorReasonRain;
+
+  /// No description provided for @monitorReasonLeafFall.
+  ///
+  /// In id, this message translates to:
+  /// **'Gugur daun'**
+  String get monitorReasonLeafFall;
+
+  /// No description provided for @monitorReasonDisease.
+  ///
+  /// In id, this message translates to:
+  /// **'Sakit tanaman'**
+  String get monitorReasonDisease;
+
+  /// No description provided for @monitorReasonPest.
+  ///
+  /// In id, this message translates to:
+  /// **'Hama'**
+  String get monitorReasonPest;
+
+  /// No description provided for @monitorReasonDamage.
+  ///
+  /// In id, this message translates to:
+  /// **'Rusak'**
+  String get monitorReasonDamage;
+
+  /// No description provided for @monitorReasonFertilizing.
+  ///
+  /// In id, this message translates to:
+  /// **'Pemupukan'**
+  String get monitorReasonFertilizing;
+
+  /// No description provided for @monitorReasonReplanting.
+  ///
+  /// In id, this message translates to:
+  /// **'Peremajaan'**
+  String get monitorReasonReplanting;
+
+  /// No description provided for @monitorReasonOther.
+  ///
+  /// In id, this message translates to:
+  /// **'Lainnya'**
+  String get monitorReasonOther;
+
+  /// No description provided for @monitorReasonCameraRequired.
+  ///
+  /// In id, this message translates to:
+  /// **'Alasan sakit, hama, atau rusak wajib disertai foto dari kamera aplikasi.'**
+  String get monitorReasonCameraRequired;
+
+  /// No description provided for @monitorTakeReasonPhotoButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Ambil foto bukti (kamera)'**
+  String get monitorTakeReasonPhotoButton;
+
+  /// No description provided for @monitorSubmitReasonButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Kirim alasan'**
+  String get monitorSubmitReasonButton;
+
+  /// No description provided for @monitorAcceptReasonButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Terima alasan'**
+  String get monitorAcceptReasonButton;
+
+  /// No description provided for @monitorRejectReasonButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tolak alasan'**
+  String get monitorRejectReasonButton;
+
+  /// No description provided for @monitorMarkerFertilizer.
+  ///
+  /// In id, this message translates to:
+  /// **'Pemupukan'**
+  String get monitorMarkerFertilizer;
+
+  /// No description provided for @monitorMarkerWorkerChange.
+  ///
+  /// In id, this message translates to:
+  /// **'Ganti penggarap'**
+  String get monitorMarkerWorkerChange;
+
+  /// No description provided for @monitorPerTenancyTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Capaian per garapan'**
+  String get monitorPerTenancyTitle;
+
+  /// No description provided for @monitorOpenOversightButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Cek acak & Ringkasan 3 bulan'**
+  String get monitorOpenOversightButton;
+
+  /// No description provided for @notifScreenTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Kabar'**
+  String get notifScreenTitle;
+
+  /// No description provided for @notifEmptyTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada kabar baru'**
+  String get notifEmptyTitle;
+
+  /// No description provided for @notifEmptyBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Semua kabar nota, setoran, dan pengingat kebun akan muncul di sini, termasuk saat pemberitahuan HP dimatikan.'**
+  String get notifEmptyBody;
+
+  /// No description provided for @notifMarkAllReadButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tandai semua dibaca'**
+  String get notifMarkAllReadButton;
+
+  /// No description provided for @notifUnreadBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Baru'**
+  String get notifUnreadBadge;
+
+  /// No description provided for @notifAnswerIdleTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Jawab jadwal kosong'**
+  String get notifAnswerIdleTitle;
+
+  /// No description provided for @notifAnswerIdlePrompt.
+  ///
+  /// In id, this message translates to:
+  /// **'{plotName} belum ada penjualan selama {days} hari. Bagaimana keadaannya?'**
+  String notifAnswerIdlePrompt(String plotName, int days);
+
+  /// No description provided for @notifIdleOptionNotHarvested.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum panen'**
+  String get notifIdleOptionNotHarvested;
+
+  /// No description provided for @notifIdleOptionHeld.
+  ///
+  /// In id, this message translates to:
+  /// **'Panen ditahan (menunggu harga / simpan)'**
+  String get notifIdleOptionHeld;
+
+  /// No description provided for @notifIdleOptionAlreadySold.
+  ///
+  /// In id, this message translates to:
+  /// **'Sudah dijual'**
+  String get notifIdleOptionAlreadySold;
+
+  /// No description provided for @notifIdleNewTargetDateLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Perkiraan tanggal jual (YYYY-MM-DD)'**
+  String get notifIdleNewTargetDateLabel;
+
+  /// No description provided for @notifIdleNoteLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Keterangan (opsional)'**
+  String get notifIdleNoteLabel;
+
+  /// No description provided for @notifIdleSubmitButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Kirim jawaban'**
+  String get notifIdleSubmitButton;
+
+  /// No description provided for @notifIdleSavedMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Jawaban tersimpan. Pengingat untuk pemilik dihentikan.'**
+  String get notifIdleSavedMessage;
+
+  /// No description provided for @calendarScreenTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Kalender kebun'**
+  String get calendarScreenTitle;
+
+  /// No description provided for @calendarSettingsTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Atur jadwal kebun'**
+  String get calendarSettingsTitle;
+
+  /// No description provided for @calendarTaskDetailTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Rincian pekerjaan'**
+  String get calendarTaskDetailTitle;
+
+  /// No description provided for @calendarAddAdHocButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah pekerjaan di luar jadwal'**
+  String get calendarAddAdHocButton;
+
+  /// No description provided for @calendarFilterAllPlots.
+  ///
+  /// In id, this message translates to:
+  /// **'Semua kebun'**
+  String get calendarFilterAllPlots;
+
+  /// No description provided for @calendarStatusScheduled.
+  ///
+  /// In id, this message translates to:
+  /// **'Terjadwal'**
+  String get calendarStatusScheduled;
+
+  /// No description provided for @calendarStatusApproved.
+  ///
+  /// In id, this message translates to:
+  /// **'Disetujui'**
+  String get calendarStatusApproved;
+
+  /// No description provided for @calendarStatusUnapproved.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum disetujui'**
+  String get calendarStatusUnapproved;
+
+  /// No description provided for @calendarStatusPostponed.
+  ///
+  /// In id, this message translates to:
+  /// **'Ditunda'**
+  String get calendarStatusPostponed;
+
+  /// No description provided for @calendarStatusSkipped.
+  ///
+  /// In id, this message translates to:
+  /// **'Dilewati'**
+  String get calendarStatusSkipped;
+
+  /// No description provided for @calendarStatusDone.
+  ///
+  /// In id, this message translates to:
+  /// **'Selesai'**
+  String get calendarStatusDone;
+
+  /// No description provided for @calendarStatusOverdue.
+  ///
+  /// In id, this message translates to:
+  /// **'Terlambat'**
+  String get calendarStatusOverdue;
+
+  /// No description provided for @calendarIntervalDaysLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Jarak ulang (hari)'**
+  String get calendarIntervalDaysLabel;
+
+  /// No description provided for @calendarNextDateLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal berikutnya (YYYY-MM-DD)'**
+  String get calendarNextDateLabel;
+
+  /// No description provided for @calendarEstimatedCostLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Perkiraan biaya (Rp, opsional)'**
+  String get calendarEstimatedCostLabel;
+
+  /// No description provided for @calendarActiveToggle.
+  ///
+  /// In id, this message translates to:
+  /// **'Jadwal aktif'**
+  String get calendarActiveToggle;
+
+  /// No description provided for @calendarSaveScheduleButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan jadwal'**
+  String get calendarSaveScheduleButton;
+
+  /// No description provided for @calendarOwnerOnlyIntervalNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Hanya pemilik yang dapat mengubah jarak ulang dan aturan jadwal.'**
+  String get calendarOwnerOnlyIntervalNote;
+
+  /// No description provided for @calendarApproveButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Setujui jadwal'**
+  String get calendarApproveButton;
+
+  /// No description provided for @calendarPostponeButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tunda'**
+  String get calendarPostponeButton;
+
+  /// No description provided for @calendarSkipButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Lewati'**
+  String get calendarSkipButton;
+
+  /// No description provided for @calendarPostponeReasonLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Alasan penundaan (misalnya hujan / kemarau)'**
+  String get calendarPostponeReasonLabel;
+
+  /// No description provided for @calendarPostponeNewDateLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal baru (YYYY-MM-DD)'**
+  String get calendarPostponeNewDateLabel;
+
+  /// No description provided for @calendarCompleteButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Selesai'**
+  String get calendarCompleteButton;
+
+  /// No description provided for @calendarPhotoCameraButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Ambil foto pekerjaan (kamera)'**
+  String get calendarPhotoCameraButton;
+
+  /// No description provided for @calendarPhotoCapturedBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto kamera terlampir'**
+  String get calendarPhotoCapturedBadge;
+
+  /// No description provided for @calendarCannotPhotographToggle.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak bisa memotret'**
+  String get calendarCannotPhotographToggle;
+
+  /// No description provided for @calendarCannotPhotographReasonLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Alasan tidak bisa memotret'**
+  String get calendarCannotPhotographReasonLabel;
+
+  /// No description provided for @calendarPhotoOrReasonRequired.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto pekerjaan dari kamera wajib dilampirkan, kecuali memilih tidak bisa memotret dan mengisi alasan.'**
+  String get calendarPhotoOrReasonRequired;
+
+  /// No description provided for @calendarOutsidePlotBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto di luar kebun'**
+  String get calendarOutsidePlotBadge;
+
+  /// No description provided for @calendarFertilizerAmountLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah pupuk yang ditebar (isi sendiri)'**
+  String get calendarFertilizerAmountLabel;
+
+  /// No description provided for @calendarFertilizerUnitLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Satuan (misalnya karung / kg)'**
+  String get calendarFertilizerUnitLabel;
+
+  /// No description provided for @calendarFertilizerAmountRequired.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi jumlah pupuk yang ditebar (tidak diisi otomatis).'**
+  String get calendarFertilizerAmountRequired;
+
+  /// No description provided for @calendarRubberTappingPanelHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Potret juga bidang sadap beberapa pohon agar sadapan yang terlalu dalam atau terlalu sering cepat terlihat.'**
+  String get calendarRubberTappingPanelHint;
+
+  /// No description provided for @calendarFertilizerPhotoHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Potret karung pupuk dan hasil penebarannya di kebun.'**
+  String get calendarFertilizerPhotoHint;
+
+  /// No description provided for @calendarTaskSavedMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Pekerjaan berhasil ditandai selesai.'**
+  String get calendarTaskSavedMessage;
+
+  /// No description provided for @calendarNoTasksEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada pekerjaan kebun terjadwal.'**
+  String get calendarNoTasksEmpty;
+
+  /// No description provided for @calendarFirstDatePendingLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih tanggal pertama'**
+  String get calendarFirstDatePendingLabel;
+
+  /// No description provided for @calendarAdHocTaskNameLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama pekerjaan'**
+  String get calendarAdHocTaskNameLabel;
+
+  /// No description provided for @calendarAdHocTaskDateLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal rencana (YYYY-MM-DD)'**
+  String get calendarAdHocTaskDateLabel;
+
+  /// No description provided for @calendarReminderUnapprovedPrefix.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum disetujui pemilik'**
+  String get calendarReminderUnapprovedPrefix;
+
+  /// No description provided for @expenseScreenTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Biaya kebun'**
+  String get expenseScreenTitle;
+
+  /// No description provided for @expenseAddScreenTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah biaya kebun'**
+  String get expenseAddScreenTitle;
+
+  /// No description provided for @expenseBudgetScreenTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Anggaran dan realisasi'**
+  String get expenseBudgetScreenTitle;
+
+  /// No description provided for @expensePayReimbursementTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Bayar penggantian'**
+  String get expensePayReimbursementTitle;
+
+  /// No description provided for @expenseCategoryLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Jenis biaya'**
+  String get expenseCategoryLabel;
+
+  /// No description provided for @expenseCategoryFertilizer.
+  ///
+  /// In id, this message translates to:
+  /// **'Pupuk'**
+  String get expenseCategoryFertilizer;
+
+  /// No description provided for @expenseCategoryHerbicide.
+  ///
+  /// In id, this message translates to:
+  /// **'Obat / herbisida'**
+  String get expenseCategoryHerbicide;
+
+  /// No description provided for @expenseCategoryTools.
+  ///
+  /// In id, this message translates to:
+  /// **'Alat dan jalan'**
+  String get expenseCategoryTools;
+
+  /// No description provided for @expenseCategoryWage.
+  ///
+  /// In id, this message translates to:
+  /// **'Upah'**
+  String get expenseCategoryWage;
+
+  /// No description provided for @expenseCategoryBonus.
+  ///
+  /// In id, this message translates to:
+  /// **'Bonus'**
+  String get expenseCategoryBonus;
+
+  /// No description provided for @expenseCategoryOther.
+  ///
+  /// In id, this message translates to:
+  /// **'Lainnya'**
+  String get expenseCategoryOther;
+
+  /// No description provided for @expenseAmountLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah biaya (Rp)'**
+  String get expenseAmountLabel;
+
+  /// No description provided for @expensePayDateLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal bayar (YYYY-MM-DD)'**
+  String get expensePayDateLabel;
+
+  /// No description provided for @expenseUseDateLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal pakai (kosongkan jika masih stok)'**
+  String get expenseUseDateLabel;
+
+  /// No description provided for @expensePayerOwner.
+  ///
+  /// In id, this message translates to:
+  /// **'Dibayar pemilik'**
+  String get expensePayerOwner;
+
+  /// No description provided for @expensePayerWorker.
+  ///
+  /// In id, this message translates to:
+  /// **'Ditalangi penggarap'**
+  String get expensePayerWorker;
+
+  /// No description provided for @expenseGroupOperational.
+  ///
+  /// In id, this message translates to:
+  /// **'Operasional'**
+  String get expenseGroupOperational;
+
+  /// No description provided for @expenseGroupInvestment.
+  ///
+  /// In id, this message translates to:
+  /// **'Investasi (peremajaan / alat mahal)'**
+  String get expenseGroupInvestment;
+
+  /// No description provided for @expenseShareOwnerAll.
+  ///
+  /// In id, this message translates to:
+  /// **'Ditanggung pemilik (100%)'**
+  String get expenseShareOwnerAll;
+
+  /// No description provided for @expenseShareWorkerAll.
+  ///
+  /// In id, this message translates to:
+  /// **'Ditanggung penggarap (100%)'**
+  String get expenseShareWorkerAll;
+
+  /// No description provided for @expenseShareSplit.
+  ///
+  /// In id, this message translates to:
+  /// **'Dibagi sesuai aturan'**
+  String get expenseShareSplit;
+
+  /// No description provided for @expenseShareBeforeSplit.
+  ///
+  /// In id, this message translates to:
+  /// **'Dipotong sebelum bagi hasil'**
+  String get expenseShareBeforeSplit;
+
+  /// No description provided for @expenseQuantityBoughtLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah dibeli (pupuk / obat)'**
+  String get expenseQuantityBoughtLabel;
+
+  /// No description provided for @expenseUnitLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Satuan (karung / liter / kg)'**
+  String get expenseUnitLabel;
+
+  /// No description provided for @expensePhotoButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Lampirkan foto nota belanja'**
+  String get expensePhotoButton;
+
+  /// No description provided for @expensePhotoAttachedBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto nota terlampir'**
+  String get expensePhotoAttachedBadge;
+
+  /// No description provided for @expenseSaveButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan biaya'**
+  String get expenseSaveButton;
+
+  /// No description provided for @expenseSavedMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Biaya kebun tersimpan.'**
+  String get expenseSavedMessage;
+
+  /// No description provided for @expenseStatusApproved.
+  ///
+  /// In id, this message translates to:
+  /// **'Disetujui'**
+  String get expenseStatusApproved;
+
+  /// No description provided for @expenseStatusPending.
+  ///
+  /// In id, this message translates to:
+  /// **'Menunggu persetujuan pemilik'**
+  String get expenseStatusPending;
+
+  /// No description provided for @expenseStatusRejected.
+  ///
+  /// In id, this message translates to:
+  /// **'Ditolak'**
+  String get expenseStatusRejected;
+
+  /// No description provided for @expenseApproveButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Setujui'**
+  String get expenseApproveButton;
+
+  /// No description provided for @expenseRejectButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tolak'**
+  String get expenseRejectButton;
+
+  /// No description provided for @expenseRejectReasonLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Alasan penolakan'**
+  String get expenseRejectReasonLabel;
+
+  /// No description provided for @expenseDuplicatePhotoBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto nota sama dengan biaya lain'**
+  String get expenseDuplicatePhotoBadge;
+
+  /// No description provided for @expenseHighUnitPriceBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga satuan >20% di atas pembelian sebelumnya'**
+  String get expenseHighUnitPriceBadge;
+
+  /// No description provided for @expenseStockSectionTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Stok pupuk & obat'**
+  String get expenseStockSectionTitle;
+
+  /// No description provided for @expenseStockRemainingAlert.
+  ///
+  /// In id, this message translates to:
+  /// **'Sisa {remaining} {unit} belum dijelaskan lebih dari 30 hari setelah pemupukan.'**
+  String expenseStockRemainingAlert(String remaining, String unit);
+
+  /// No description provided for @expenseBudgetLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Anggaran'**
+  String get expenseBudgetLabel;
+
+  /// No description provided for @expenseActualLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Realisasi'**
+  String get expenseActualLabel;
+
+  /// No description provided for @expenseVarianceLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Selisih'**
+  String get expenseVarianceLabel;
+
+  /// No description provided for @expenseCostPerHaLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Biaya per hektare'**
+  String get expenseCostPerHaLabel;
+
+  /// No description provided for @expenseCostPerKgLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Biaya per kg'**
+  String get expenseCostPerKgLabel;
+
+  /// No description provided for @expenseCompletedTasksCount.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} pekerjaan selesai'**
+  String expenseCompletedTasksCount(int count);
+
+  /// No description provided for @expenseReimbursementBalanceLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Sisa penggantian ke penggarap'**
+  String get expenseReimbursementBalanceLabel;
+
+  /// No description provided for @expensePayReimbursementButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Catat bayar penggantian'**
+  String get expensePayReimbursementButton;
+
+  /// No description provided for @expensePayReimbursementAmountLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah bayar penggantian (Rp)'**
+  String get expensePayReimbursementAmountLabel;
+
+  /// No description provided for @expensePayReimbursementSuccess.
+  ///
+  /// In id, this message translates to:
+  /// **'Pembayaran penggantian tercatat.'**
+  String get expensePayReimbursementSuccess;
+
+  /// No description provided for @expenseEmptyList.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada biaya kebun tercatat.'**
+  String get expenseEmptyList;
+
+  /// No description provided for @expenseWorkerCannotApproveNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Hanya pemilik yang dapat menyetujui biaya kebun.'**
+  String get expenseWorkerCannotApproveNote;
+
+  /// No description provided for @ownerReportScreenTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Laporan penghasilan bersih'**
+  String get ownerReportScreenTitle;
+
+  /// No description provided for @ownerReportAllPlotsOption.
+  ///
+  /// In id, this message translates to:
+  /// **'Semua kebun'**
+  String get ownerReportAllPlotsOption;
+
+  /// No description provided for @ownerReportIncomeLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Pemasukan pemilik'**
+  String get ownerReportIncomeLabel;
+
+  /// No description provided for @ownerReportExpenseLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Pengeluaran operasional'**
+  String get ownerReportExpenseLabel;
+
+  /// No description provided for @ownerReportNetLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Penghasilan bersih'**
+  String get ownerReportNetLabel;
+
+  /// No description provided for @ownerReportCashInHandLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Sudah di tangan'**
+  String get ownerReportCashInHandLabel;
+
+  /// No description provided for @ownerReportInvestmentLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Investasi (di luar bersih)'**
+  String get ownerReportInvestmentLabel;
+
+  /// No description provided for @ownerReportCashModeLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Menurut tanggal bayar'**
+  String get ownerReportCashModeLabel;
+
+  /// No description provided for @ownerReportSpreadModeLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Beban merata (12 bulan)'**
+  String get ownerReportSpreadModeLabel;
+
+  /// No description provided for @ownerReportStockDiffNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Total tahun ini berbeda {diff} antara tanggal bayar dan beban merata karena ada stok pupuk/obat yang belum dipakai.'**
+  String ownerReportStockDiffNote(String diff);
+
+  /// No description provided for @ownerReportPricePendingNote.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} nota ({kg}) menunggu harga, belum dihitung.'**
+  String ownerReportPricePendingNote(int count, String kg);
+
+  /// No description provided for @ownerReportUnverifiedNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Termasuk {amount} yang masih perlu diperiksa.'**
+  String ownerReportUnverifiedNote(String amount);
+
+  /// No description provided for @ownerReportMonthlyChartTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Grafik 12 bulan (ketuk bulan untuk rincian)'**
+  String get ownerReportMonthlyChartTitle;
+
+  /// No description provided for @ownerReportMonthUpdatedBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Diperbarui'**
+  String get ownerReportMonthUpdatedBadge;
+
+  /// No description provided for @ownerReportPlotComparisonTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Perbandingan kebun (urut bersih/ha)'**
+  String get ownerReportPlotComparisonTitle;
+
+  /// No description provided for @ownerReportNetPerHaLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Bersih/ha: {amount}'**
+  String ownerReportNetPerHaLabel(String amount);
+
+  /// No description provided for @ownerReportDrilldownTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Rincian bulan {month}'**
+  String ownerReportDrilldownTitle(String month);
+
+  /// No description provided for @ownerReportReceiptsSection.
+  ///
+  /// In id, this message translates to:
+  /// **'Nota penjualan'**
+  String get ownerReportReceiptsSection;
+
+  /// No description provided for @ownerReportExpensesSection.
+  ///
+  /// In id, this message translates to:
+  /// **'Biaya operasional'**
+  String get ownerReportExpensesSection;
+
+  /// No description provided for @ownerReportNoEntriesMonth.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada penjualan atau biaya di bulan ini.'**
+  String get ownerReportNoEntriesMonth;
+
+  /// No description provided for @settlementStopScreenTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Berhentikan penggarap'**
+  String get settlementStopScreenTitle;
+
+  /// No description provided for @settlementRequestStopTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Ajukan berhenti'**
+  String get settlementRequestStopTitle;
+
+  /// No description provided for @settlementScreenTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Penyelesaian akhir'**
+  String get settlementScreenTitle;
+
+  /// No description provided for @settlementPlotStatusTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Status kebun & penggarap'**
+  String get settlementPlotStatusTitle;
+
+  /// No description provided for @settlementStopTypeTerminate.
+  ///
+  /// In id, this message translates to:
+  /// **'Berhentikan'**
+  String get settlementStopTypeTerminate;
+
+  /// No description provided for @settlementStopTypeResign.
+  ///
+  /// In id, this message translates to:
+  /// **'Mengundurkan diri'**
+  String get settlementStopTypeResign;
+
+  /// No description provided for @settlementStopTypeDeceased.
+  ///
+  /// In id, this message translates to:
+  /// **'Meninggal'**
+  String get settlementStopTypeDeceased;
+
+  /// No description provided for @settlementStopDateLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal berhenti (YYYY-MM-DD)'**
+  String get settlementStopDateLabel;
+
+  /// No description provided for @settlementStopReasonLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Alasan (opsional)'**
+  String get settlementStopReasonLabel;
+
+  /// No description provided for @settlementStartStopButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Mulai penyelesaian & matikan kode'**
+  String get settlementStartStopButton;
+
+  /// No description provided for @settlementSubmitRequestButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Ajukan berhenti'**
+  String get settlementSubmitRequestButton;
+
+  /// No description provided for @settlementCancelRequestButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Batalkan pengajuan berhenti'**
+  String get settlementCancelRequestButton;
+
+  /// No description provided for @settlementFinalizeUnansweredButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Hentikan garapan (lewat 14 hari)'**
+  String get settlementFinalizeUnansweredButton;
+
+  /// No description provided for @settlementRemainingShareLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Sisa bagian'**
+  String get settlementRemainingShareLabel;
+
+  /// No description provided for @settlementReimbursementLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Penggantian biaya'**
+  String get settlementReimbursementLabel;
+
+  /// No description provided for @settlementLoanTotalLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Sisa pinjaman'**
+  String get settlementLoanTotalLabel;
+
+  /// No description provided for @settlementLoanDeductionLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Pinjaman dipotong'**
+  String get settlementLoanDeductionLabel;
+
+  /// No description provided for @settlementOwnerPaysLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Dibayar pemilik ke penggarap'**
+  String get settlementOwnerPaysLabel;
+
+  /// No description provided for @settlementWorkerPaysLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Dibayar penggarap ke pemilik'**
+  String get settlementWorkerPaysLabel;
+
+  /// No description provided for @settlementBothMustApproveNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Garapan menjadi selesai setelah pemilik dan penggarap menyetujui.'**
+  String get settlementBothMustApproveNote;
+
+  /// No description provided for @settlementApproveButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Setuju penyelesaian'**
+  String get settlementApproveButton;
+
+  /// No description provided for @settlementPaperApproveButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Setujui di kertas (tanpa akun / meninggal)'**
+  String get settlementPaperApproveButton;
+
+  /// No description provided for @settlementPaperBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Di kertas'**
+  String get settlementPaperBadge;
+
+  /// No description provided for @settlementRepresentativeLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama wakil / keluarga'**
+  String get settlementRepresentativeLabel;
+
+  /// No description provided for @settlementPaperPhotoButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto persetujuan kertas'**
+  String get settlementPaperPhotoButton;
+
+  /// No description provided for @settlementDisputeButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum sepakat'**
+  String get settlementDisputeButton;
+
+  /// No description provided for @settlementObjectionLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Catatan keberatan'**
+  String get settlementObjectionLabel;
+
+  /// No description provided for @settlementStatusDisputed.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum sepakat'**
+  String get settlementStatusDisputed;
+
+  /// No description provided for @settlementStatusSettling.
+  ///
+  /// In id, this message translates to:
+  /// **'Dalam penyelesaian'**
+  String get settlementStatusSettling;
+
+  /// No description provided for @settlementStatusFinished.
+  ///
+  /// In id, this message translates to:
+  /// **'Selesai'**
+  String get settlementStatusFinished;
+
+  /// No description provided for @settlementRecordPaymentButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Catat pembayaran akhir'**
+  String get settlementRecordPaymentButton;
+
+  /// No description provided for @settlementPlotItemsTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Barang kebun'**
+  String get settlementPlotItemsTitle;
+
+  /// No description provided for @settlementAddItemLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama barang kebun'**
+  String get settlementAddItemLabel;
+
+  /// No description provided for @settlementAddItemButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah barang'**
+  String get settlementAddItemButton;
+
+  /// No description provided for @settlementItemReturnedBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Sudah kembali'**
+  String get settlementItemReturnedBadge;
+
+  /// No description provided for @settlementMarkReturnedButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tandai kembali'**
+  String get settlementMarkReturnedButton;
+
+  /// No description provided for @settlementLateSyncBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Terkirim setelah berhenti'**
+  String get settlementLateSyncBadge;
+
+  /// No description provided for @settlementUnansweredWarning.
+  ///
+  /// In id, this message translates to:
+  /// **'Pengajuan berhenti menunggu jawaban. Pengingat dikirim hari ke-3 & ke-7; dapat dihentikan setelah 14 hari.'**
+  String get settlementUnansweredWarning;
+
+  /// No description provided for @plotLifecycleActive.
+  ///
+  /// In id, this message translates to:
+  /// **'Aktif'**
+  String get plotLifecycleActive;
+
+  /// No description provided for @plotLifecycleResting.
+  ///
+  /// In id, this message translates to:
+  /// **'Istirahat'**
+  String get plotLifecycleResting;
+
+  /// No description provided for @plotLifecycleClosed.
+  ///
+  /// In id, this message translates to:
+  /// **'Berhenti'**
+  String get plotLifecycleClosed;
+
+  /// No description provided for @plotLifecycleTransferred.
+  ///
+  /// In id, this message translates to:
+  /// **'Pindah pemilik'**
+  String get plotLifecycleTransferred;
+
+  /// No description provided for @plotRestingUntilLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Istirahat sampai tanggal (YYYY-MM-DD)'**
+  String get plotRestingUntilLabel;
+
+  /// No description provided for @plotTransferConsentLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Izinkan riwayat lama ikut ke pemilik baru'**
+  String get plotTransferConsentLabel;
+
+  /// No description provided for @plotTempReplacementTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Penggarap pengganti sementara'**
+  String get plotTempReplacementTitle;
+
+  /// No description provided for @plotTempReplacementNameLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama penggarap pengganti'**
+  String get plotTempReplacementNameLabel;
+
+  /// No description provided for @plotTempReplacementEndDateLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Berakhir pada (YYYY-MM-DD)'**
+  String get plotTempReplacementEndDateLabel;
+
+  /// No description provided for @plotTempReplacementSaveButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Aktifkan penggarap pengganti'**
+  String get plotTempReplacementSaveButton;
+
+  /// No description provided for @plotNewWorkerButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Undang penggarap baru'**
+  String get plotNewWorkerButton;
+
+  /// No description provided for @plotSaveStatusButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan status kebun'**
+  String get plotSaveStatusButton;
+
+  /// No description provided for @staffScreenTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Petugas timbang'**
+  String get staffScreenTitle;
+
+  /// No description provided for @staffInviteButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Undang petugas lewat WA'**
+  String get staffInviteButton;
+
+  /// No description provided for @staffInviteDialogTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Undang petugas baru'**
+  String get staffInviteDialogTitle;
+
+  /// No description provided for @staffNameLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama petugas'**
+  String get staffNameLabel;
+
+  /// No description provided for @staffWaLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nomor WhatsApp (opsional)'**
+  String get staffWaLabel;
+
+  /// No description provided for @staffInviteWaMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Halo {name}, Anda diundang sebagai petugas timbang di {businessName}. Buka tautan ini untuk bergabung: {url}'**
+  String staffInviteWaMessage(String name, String businessName, String url);
+
+  /// No description provided for @staffActiveSectionTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Petugas aktif'**
+  String get staffActiveSectionTitle;
+
+  /// No description provided for @staffPendingSectionTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Menunggu bergabung'**
+  String get staffPendingSectionTitle;
+
+  /// No description provided for @staffEmptyActive.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada petugas timbang aktif.'**
+  String get staffEmptyActive;
+
+  /// No description provided for @staffRevokeButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Hentikan'**
+  String get staffRevokeButton;
+
+  /// No description provided for @staffRevokeConfirmTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Hentikan petugas?'**
+  String get staffRevokeConfirmTitle;
+
+  /// No description provided for @staffRevokeConfirmBody.
+  ///
+  /// In id, this message translates to:
+  /// **'{name} akan kehilangan akses saat HP-nya tersambung. Lanjutkan?'**
+  String staffRevokeConfirmBody(String name);
+
+  /// No description provided for @staffRevokedMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Akses petugas telah dihentikan.'**
+  String get staffRevokedMessage;
+
+  /// No description provided for @staffReceiptOfficerLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Petugas: {name}'**
+  String staffReceiptOfficerLabel(String name);
+
+  /// No description provided for @staffOfflineLimitBlockedTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Perlu tersambung dulu'**
+  String get staffOfflineLimitBlockedTitle;
+
+  /// No description provided for @staffOfflineLimitBlockedBody.
+  ///
+  /// In id, this message translates to:
+  /// **'HP petugas sudah lebih dari 7 hari tanpa tersambung. Sambungkan internet dulu sebelum menimbang.'**
+  String get staffOfflineLimitBlockedBody;
+
+  /// No description provided for @staffOfflineDaysAgoLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Terakhir tersambung {days} hari lalu'**
+  String staffOfflineDaysAgoLabel(int days);
+
+  /// No description provided for @staffPinScreenTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'PIN pengguna HP ini'**
+  String get staffPinScreenTitle;
+
+  /// No description provided for @staffPinSubtitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Satu HP dipakai bergantian? Pakai PIN masing-masing agar setiap nota tercatat atas nama petugas yang benar.'**
+  String get staffPinSubtitle;
+
+  /// No description provided for @staffPinSetButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Atur PIN'**
+  String get staffPinSetButton;
+
+  /// No description provided for @staffPinVerifyButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Masuk dengan PIN'**
+  String get staffPinVerifyButton;
+
+  /// No description provided for @staffPinFieldLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Masukkan PIN (4–6 angka)'**
+  String get staffPinFieldLabel;
+
+  /// No description provided for @staffPinInvalidFormat.
+  ///
+  /// In id, this message translates to:
+  /// **'PIN harus 4 sampai 6 angka.'**
+  String get staffPinInvalidFormat;
+
+  /// No description provided for @staffPinWrongError.
+  ///
+  /// In id, this message translates to:
+  /// **'PIN salah. Coba lagi.'**
+  String get staffPinWrongError;
+
+  /// No description provided for @staffPinSavedMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'PIN tersimpan di HP ini.'**
+  String get staffPinSavedMessage;
+
+  /// No description provided for @staffPinVerifiedMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Pengguna aktif berpindah ke {name}.'**
+  String staffPinVerifiedMessage(String name);
+
+  /// No description provided for @staffCorrectionReportTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Laporan koreksi per petugas'**
+  String get staffCorrectionReportTitle;
+
+  /// No description provided for @staffCorrectionReportEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada nota untuk dihitung.'**
+  String get staffCorrectionReportEmpty;
+
+  /// No description provided for @staffCorrectionTotalLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Total nota: {count}'**
+  String staffCorrectionTotalLabel(int count);
+
+  /// No description provided for @staffCorrectionCorrectedLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Dikoreksi: {count}'**
+  String staffCorrectionCorrectedLabel(int count);
+
+  /// No description provided for @staffCorrectionCancelledLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Dibatalkan: {count}'**
+  String staffCorrectionCancelledLabel(int count);
+
+  /// No description provided for @staffCalibrationScreenTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Tera timbangan'**
+  String get staffCalibrationScreenTitle;
+
+  /// No description provided for @staffCalibrationDateLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal tera terakhir (YYYY-MM-DD)'**
+  String get staffCalibrationDateLabel;
+
+  /// No description provided for @staffCalibrationValidUntilLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Masa berlaku tera sampai (YYYY-MM-DD)'**
+  String get staffCalibrationValidUntilLabel;
+
+  /// No description provided for @staffCalibrationValidUntilHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi tanggal habis tera sesuai surat tera Anda.'**
+  String get staffCalibrationValidUntilHint;
+
+  /// No description provided for @staffCalibrationReminderDaysLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Ingatkan sebelum habis (hari)'**
+  String get staffCalibrationReminderDaysLabel;
+
+  /// No description provided for @staffCalibrationNoteLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Catatan tera (opsional)'**
+  String get staffCalibrationNoteLabel;
+
+  /// No description provided for @staffCalibrationSaveButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan tanggal tera'**
+  String get staffCalibrationSaveButton;
+
+  /// No description provided for @staffCalibrationSavedMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal tera timbangan tersimpan.'**
+  String get staffCalibrationSavedMessage;
+
+  /// No description provided for @staffCalibrationStatusNotSet.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum diisi'**
+  String get staffCalibrationStatusNotSet;
+
+  /// No description provided for @staffCalibrationStatusValid.
+  ///
+  /// In id, this message translates to:
+  /// **'Tera masih berlaku ({days} hari lagi)'**
+  String staffCalibrationStatusValid(int days);
+
+  /// No description provided for @staffCalibrationStatusExpiringSoon.
+  ///
+  /// In id, this message translates to:
+  /// **'Tera segera habis ({days} hari lagi)'**
+  String staffCalibrationStatusExpiringSoon(int days);
+
+  /// No description provided for @staffCalibrationStatusExpired.
+  ///
+  /// In id, this message translates to:
+  /// **'Masa tera sudah lewat {days} hari'**
+  String staffCalibrationStatusExpired(int days);
+
+  /// No description provided for @factorySalesScreenTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Penjualan pabrik & Laba'**
+  String get factorySalesScreenTitle;
+
+  /// No description provided for @factorySalesRecordButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Catat penjualan ke pabrik'**
+  String get factorySalesRecordButton;
+
+  /// No description provided for @factorySalesTotalProfitLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Total laba'**
+  String get factorySalesTotalProfitLabel;
+
+  /// No description provided for @factorySalesTotalLossLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Total rugi'**
+  String get factorySalesTotalLossLabel;
+
+  /// No description provided for @factorySalesStockSectionTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Sisa stok per sesi'**
+  String get factorySalesStockSectionTitle;
+
+  /// No description provided for @factorySalesStockRemainingLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Sisa stok: {kg}'**
+  String factorySalesStockRemainingLabel(String kg);
+
+  /// No description provided for @factorySalesStockEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada stok dari nota terkunci.'**
+  String get factorySalesStockEmpty;
+
+  /// No description provided for @factorySalesHistoryTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Riwayat penjualan pabrik'**
+  String get factorySalesHistoryTitle;
+
+  /// No description provided for @factorySalesHistoryEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada penjualan ke pabrik.'**
+  String get factorySalesHistoryEmpty;
+
+  /// No description provided for @factorySalesProvisionalBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Sementara (ada nota menunggu harga)'**
+  String get factorySalesProvisionalBadge;
+
+  /// No description provided for @factorySalesShrinkageLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Susut: {kg}'**
+  String factorySalesShrinkageLabel(String kg);
+
+  /// No description provided for @factorySalesBuyCostLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nilai beli: {amount}'**
+  String factorySalesBuyCostLabel(String amount);
+
+  /// No description provided for @factorySalesExpenseLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Biaya: {amount}'**
+  String factorySalesExpenseLabel(String amount);
+
+  /// No description provided for @factorySalesProfitLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Laba: {amount}'**
+  String factorySalesProfitLabel(String amount);
+
+  /// No description provided for @factorySalesRecordTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Catat penjualan pabrik'**
+  String get factorySalesRecordTitle;
+
+  /// No description provided for @factorySalesFactoryNameLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama pabrik'**
+  String get factorySalesFactoryNameLabel;
+
+  /// No description provided for @factorySalesDateLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal jual (YYYY-MM-DD)'**
+  String get factorySalesDateLabel;
+
+  /// No description provided for @factorySalesAcceptedKgLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Berat diterima pabrik (kg)'**
+  String get factorySalesAcceptedKgLabel;
+
+  /// No description provided for @factorySalesSellPriceLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga jual per kg (Rp)'**
+  String get factorySalesSellPriceLabel;
+
+  /// No description provided for @factorySalesSelectSessionsTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih sesi yang dijual (isi kg)'**
+  String get factorySalesSelectSessionsTitle;
+
+  /// No description provided for @factorySalesSessionKgLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Kg dijual dari sesi ini'**
+  String get factorySalesSessionKgLabel;
+
+  /// No description provided for @factorySalesExpenseTypeLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Jenis biaya (misal angkut / upah)'**
+  String get factorySalesExpenseTypeLabel;
+
+  /// No description provided for @factorySalesExpenseAmountLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Biaya usaha (Rp, opsional)'**
+  String get factorySalesExpenseAmountLabel;
+
+  /// No description provided for @factorySalesSaveButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan penjualan'**
+  String get factorySalesSaveButton;
+
+  /// No description provided for @factorySalesSavedMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Penjualan pabrik tersimpan.'**
+  String get factorySalesSavedMessage;
+
+  /// No description provided for @activityScreenTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Keaktifan anggota'**
+  String get activityScreenTitle;
+
+  /// No description provided for @activityPeriodOneYearLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'1 tahun terakhir'**
+  String get activityPeriodOneYearLabel;
+
+  /// No description provided for @activityRatioLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'{attended} dari {total} kali timbang'**
+  String activityRatioLabel(int attended, int total);
+
+  /// No description provided for @activityEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada sesi timbang yang ditutup pada periode ini.'**
+  String get activityEmpty;
+
+  /// No description provided for @dueDebtsScreenTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Utang jatuh tempo'**
+  String get dueDebtsScreenTitle;
+
+  /// No description provided for @dueDebtsEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak ada utang yang jatuh tempo dalam 7 hari ke depan.'**
+  String get dueDebtsEmpty;
+
+  /// No description provided for @dueDebtsOverdueBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Lewat {days} hari'**
+  String dueDebtsOverdueBadge(int days);
+
+  /// No description provided for @dueDebtsTodayBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Jatuh tempo hari ini'**
+  String get dueDebtsTodayBadge;
+
+  /// No description provided for @dueDebtsSoonBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Jatuh tempo {days} hari lagi'**
+  String dueDebtsSoonBadge(int days);
+
+  /// No description provided for @dueDebtsDisputedNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Utang sedang dipersoalkan'**
+  String get dueDebtsDisputedNote;
+
+  /// No description provided for @dueDebtsRemindButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Ingatkan'**
+  String get dueDebtsRemindButton;
+
+  /// No description provided for @dueDebtsWaMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Halo {memberName}, izin mengingatkan utang sebesar {amount} yang jatuh tempo pada {dueDate}. Terima kasih.'**
+  String dueDebtsWaMessage(String memberName, String amount, String dueDate);
+
+  /// No description provided for @verifyExtScreenTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Pembenaran nota pengepul luar'**
+  String get verifyExtScreenTitle;
+
+  /// No description provided for @verifyExtOpenButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Pembenaran nota luar'**
+  String get verifyExtOpenButton;
+
+  /// No description provided for @verifyExtOwnerDisclaimer.
+  ///
+  /// In id, this message translates to:
+  /// **'Aplikasi tidak bisa memastikan siapa yang menekan tombol di tautan. Pastikan Anda sudah menghubungi nomor pengepulnya terlebih dahulu.'**
+  String get verifyExtOwnerDisclaimer;
+
+  /// No description provided for @verifyExtCollectorPhoneLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nomor pengepul: {phone}'**
+  String verifyExtCollectorPhoneLabel(String phone);
+
+  /// No description provided for @verifyExtNoPhoneLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nomor WA pengepul belum diisi'**
+  String get verifyExtNoPhoneLabel;
+
+  /// No description provided for @verifyExtMarkContactedButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Sudah saya hubungi'**
+  String get verifyExtMarkContactedButton;
+
+  /// No description provided for @verifyExtContactedBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Sudah dihubungi pemilik'**
+  String get verifyExtContactedBadge;
+
+  /// No description provided for @verifyExtRequestButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Minta pembenaran'**
+  String get verifyExtRequestButton;
+
+  /// No description provided for @verifyExtMustContactHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Hubungi nomor pengepul sekali dan tekan \"Sudah saya hubungi\" agar tombol aktif.'**
+  String get verifyExtMustContactHint;
+
+  /// No description provided for @verifyExtLabelConfirmed.
+  ///
+  /// In id, this message translates to:
+  /// **'Dibenarkan pengepul'**
+  String get verifyExtLabelConfirmed;
+
+  /// No description provided for @verifyExtLabelSelfRecorded.
+  ///
+  /// In id, this message translates to:
+  /// **'Dicatat sendiri'**
+  String get verifyExtLabelSelfRecorded;
+
+  /// No description provided for @verifyExtWorkerUnavailable.
+  ///
+  /// In id, this message translates to:
+  /// **'Tautan pembenaran hanya tersedia untuk pemilik kebun.'**
+  String get verifyExtWorkerUnavailable;
+
+  /// No description provided for @verifyExtEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada nota dari pengepul luar pada kebun ini.'**
+  String get verifyExtEmpty;
+
+  /// No description provided for @verifyExtLinkValidityNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Tautan berlaku 7 hari dan hanya bisa dipakai sekali.'**
+  String get verifyExtLinkValidityNote;
+
+  /// No description provided for @verifyExtWaMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Halo {collectorName}, mohon periksa nota tanggal {date} ({netto}, {total}). Silakan buka tautan ini untuk konfirmasi (berlaku 7 hari, sekali pakai): {url}'**
+  String verifyExtWaMessage(
+    String collectorName,
+    String date,
+    String netto,
+    String total,
+    String url,
+  );
+
+  /// No description provided for @verifyExtApprovedSuccess.
+  ///
+  /// In id, this message translates to:
+  /// **'Nomor pengepul ditandai sudah dihubungi.'**
+  String get verifyExtApprovedSuccess;
+
+  /// No description provided for @exportShareButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Bagikan'**
+  String get exportShareButton;
+
+  /// No description provided for @exportFormatTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih format laporan'**
+  String get exportFormatTitle;
+
+  /// No description provided for @exportFormatSubtitle.
+  ///
+  /// In id, this message translates to:
+  /// **'File dibuat langsung di HP dan bisa dibagikan walau tanpa sinyal.'**
+  String get exportFormatSubtitle;
+
+  /// No description provided for @exportPdfButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan & bagikan PDF'**
+  String get exportPdfButton;
+
+  /// No description provided for @exportExcelButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan & bagikan Excel (.xlsx)'**
+  String get exportExcelButton;
+
+  /// No description provided for @exportProgressLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Menyiapkan laporan ({processed} dari {total})...'**
+  String exportProgressLabel(int processed, int total);
+
+  /// No description provided for @exportCancelButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Batal'**
+  String get exportCancelButton;
+
+  /// No description provided for @exportCancelledMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Ekspor laporan dibatalkan.'**
+  String get exportCancelledMessage;
+
+  /// No description provided for @exportSuccessMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Laporan siap dibagikan.'**
+  String get exportSuccessMessage;
+
+  /// No description provided for @pointsWorkerTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Poin saya'**
+  String get pointsWorkerTitle;
+
+  /// No description provided for @pointsOwnerTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Poin penggarap'**
+  String get pointsOwnerTitle;
+
+  /// No description provided for @pointsOwnerDisclaimer.
+  ///
+  /// In id, this message translates to:
+  /// **'Poin menilai kerajinan melapor. Poin tidak membuktikan semua hasil sudah dilaporkan.'**
+  String get pointsOwnerDisclaimer;
+
+  /// No description provided for @pointsNotAvailable.
+  ///
+  /// In id, this message translates to:
+  /// **'Poin hanya tampil untuk garapan dengan penggarap berakun.'**
+  String get pointsNotAvailable;
+
+  /// No description provided for @pointsInsufficientData.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum cukup data'**
+  String get pointsInsufficientData;
+
+  /// No description provided for @pointsTierVeryDiligent.
+  ///
+  /// In id, this message translates to:
+  /// **'Sangat rajin'**
+  String get pointsTierVeryDiligent;
+
+  /// No description provided for @pointsTierDiligent.
+  ///
+  /// In id, this message translates to:
+  /// **'Rajin'**
+  String get pointsTierDiligent;
+
+  /// No description provided for @pointsTierFair.
+  ///
+  /// In id, this message translates to:
+  /// **'Cukup'**
+  String get pointsTierFair;
+
+  /// No description provided for @pointsTierNeedsHelp.
+  ///
+  /// In id, this message translates to:
+  /// **'Perlu dibantu'**
+  String get pointsTierNeedsHelp;
+
+  /// No description provided for @pointsHabitKabar.
+  ///
+  /// In id, this message translates to:
+  /// **'Kabar mingguan'**
+  String get pointsHabitKabar;
+
+  /// No description provided for @pointsHabitPanen.
+  ///
+  /// In id, this message translates to:
+  /// **'Panen langsung dicatat'**
+  String get pointsHabitPanen;
+
+  /// No description provided for @pointsHabitJual.
+  ///
+  /// In id, this message translates to:
+  /// **'Penjualan langsung dilaporkan'**
+  String get pointsHabitJual;
+
+  /// No description provided for @pointsHabitSetor.
+  ///
+  /// In id, this message translates to:
+  /// **'Setor tepat waktu'**
+  String get pointsHabitSetor;
+
+  /// No description provided for @pointsHabitKerja.
+  ///
+  /// In id, this message translates to:
+  /// **'Pekerjaan kebun'**
+  String get pointsHabitKerja;
+
+  /// No description provided for @pointsHabitJawab.
+  ///
+  /// In id, this message translates to:
+  /// **'Menjawab pertanyaan'**
+  String get pointsHabitJawab;
+
+  /// No description provided for @pointsHabitTallyLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'{onTime} dari {required} tepat'**
+  String pointsHabitTallyLabel(int onTime, int required);
+
+  /// No description provided for @pointsHabitNoObligation.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak ada kewajiban bulan ini'**
+  String get pointsHabitNoObligation;
+
+  /// No description provided for @pointsMissedItemsTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Catatan yang belum tepat (ketuk untuk rincian)'**
+  String get pointsMissedItemsTitle;
+
+  /// No description provided for @pointsRecordDetailTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Rincian catatan'**
+  String get pointsRecordDetailTitle;
+
+  /// No description provided for @pointsAchievementSideBySide.
+  ///
+  /// In id, this message translates to:
+  /// **'Capaian hasil bulan ini: {percent}%'**
+  String pointsAchievementSideBySide(int percent);
+
+  /// No description provided for @pointsOwnerPromiseTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Janji pemilik (dalam 3 hari)'**
+  String get pointsOwnerPromiseTitle;
+
+  /// No description provided for @pointsOwnerPromiseRemits.
+  ///
+  /// In id, this message translates to:
+  /// **'Uang dikonfirmasi cepat: {fast} dari {total} setoran'**
+  String pointsOwnerPromiseRemits(int fast, int total);
+
+  /// No description provided for @pointsOwnerPromiseQuestions.
+  ///
+  /// In id, this message translates to:
+  /// **'Pertanyaan dijawab cepat: {fast} dari {total}'**
+  String pointsOwnerPromiseQuestions(int fast, int total);
+
+  /// No description provided for @pointsRelaxationSuggestion.
+  ///
+  /// In id, this message translates to:
+  /// **'Sudah 3 bulan berturut-turut bernilai 90 ke atas tanpa pertanyaan terbuka. Pertimbangkan memberi kelonggaran batas hari setor, bonus, atau batas kasbon.'**
+  String get pointsRelaxationSuggestion;
+
+  /// No description provided for @pointsBonusSectionTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Bonus bulanan'**
+  String get pointsBonusSectionTitle;
+
+  /// No description provided for @pointsBonusMaxLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Batas bonus sebulan: {amount}'**
+  String pointsBonusMaxLabel(String amount);
+
+  /// No description provided for @pointsBonusAmountLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Perkiraan / nilai bonus: {amount}'**
+  String pointsBonusAmountLabel(String amount);
+
+  /// No description provided for @pointsBonusStatusPending.
+  ///
+  /// In id, this message translates to:
+  /// **'Menunggu dibayar pemilik'**
+  String get pointsBonusStatusPending;
+
+  /// No description provided for @pointsBonusStatusHeld.
+  ///
+  /// In id, this message translates to:
+  /// **'Ditahan sampai pertanyaan/alasan hasil selesai'**
+  String get pointsBonusStatusHeld;
+
+  /// No description provided for @pointsBonusStatusPaid.
+  ///
+  /// In id, this message translates to:
+  /// **'Sudah dibayar'**
+  String get pointsBonusStatusPaid;
+
+  /// No description provided for @pointsBonusStatusDeclined.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak diberikan'**
+  String get pointsBonusStatusDeclined;
+
+  /// No description provided for @pointsBonusSetRuleButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Atur batas bonus'**
+  String get pointsBonusSetRuleButton;
+
+  /// No description provided for @pointsBonusRuleDialogTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Atur batas bonus sebulan'**
+  String get pointsBonusRuleDialogTitle;
+
+  /// No description provided for @pointsBonusRuleInputLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Batas bonus sebulan (Rp, 0 berarti tanpa bonus)'**
+  String get pointsBonusRuleInputLabel;
+
+  /// No description provided for @pointsBonusRuleNextMonthNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Perubahan di tengah bulan berlaku mulai bulan berikutnya.'**
+  String get pointsBonusRuleNextMonthNote;
+
+  /// No description provided for @pointsBonusPayButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Bayar bonus'**
+  String get pointsBonusPayButton;
+
+  /// No description provided for @pointsBonusDeclineButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak diberikan'**
+  String get pointsBonusDeclineButton;
+
+  /// No description provided for @pointsBonusDeclineReasonLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Alasan tidak memberikan bonus'**
+  String get pointsBonusDeclineReasonLabel;
+
+  /// No description provided for @pointsBonusPaidSuccess.
+  ///
+  /// In id, this message translates to:
+  /// **'Bonus dicatat sebagai biaya kebun (100% tanggungan pemilik).'**
+  String get pointsBonusPaidSuccess;
+
+  /// No description provided for @pointsWeeklyCheckinTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Kabar mingguan'**
+  String get pointsWeeklyCheckinTitle;
+
+  /// No description provided for @pointsWeeklyCheckinEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Semua kebun sudah punya kabar minggu lalu.'**
+  String get pointsWeeklyCheckinEmpty;
+
+  /// No description provided for @pointsWeeklyNoHarvestButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak panen'**
+  String get pointsWeeklyNoHarvestButton;
+
+  /// No description provided for @pointsWeeklyPickReasonTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih alasan tidak panen'**
+  String get pointsWeeklyPickReasonTitle;
+
+  /// No description provided for @pointsReasonRain.
+  ///
+  /// In id, this message translates to:
+  /// **'Hujan'**
+  String get pointsReasonRain;
+
+  /// No description provided for @pointsReasonSick.
+  ///
+  /// In id, this message translates to:
+  /// **'Sakit'**
+  String get pointsReasonSick;
+
+  /// No description provided for @pointsReasonHoliday.
+  ///
+  /// In id, this message translates to:
+  /// **'Libur'**
+  String get pointsReasonHoliday;
+
+  /// No description provided for @pointsReasonLeafFall.
+  ///
+  /// In id, this message translates to:
+  /// **'Gugur daun'**
+  String get pointsReasonLeafFall;
+
+  /// No description provided for @pointsReasonNotRipe.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum matang'**
+  String get pointsReasonNotRipe;
+
+  /// No description provided for @pointsReasonOther.
+  ///
+  /// In id, this message translates to:
+  /// **'Lainnya'**
+  String get pointsReasonOther;
+
+  /// No description provided for @pointsWeeklySavedMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Kabar mingguan tersimpan.'**
+  String get pointsWeeklySavedMessage;
+
+  /// No description provided for @pointsDialogCloseButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tutup'**
+  String get pointsDialogCloseButton;
+
+  /// No description provided for @pointsDialogSaveButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan'**
+  String get pointsDialogSaveButton;
+
+  /// No description provided for @kasbonTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Kasbon'**
+  String get kasbonTitle;
+
+  /// No description provided for @kasbonPlotTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Kasbon kebun'**
+  String get kasbonPlotTitle;
+
+  /// No description provided for @kasbonBalanceLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Uang yang masih dipinjam'**
+  String get kasbonBalanceLabel;
+
+  /// No description provided for @kasbonLimitLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Batas kasbon: {amount}'**
+  String kasbonLimitLabel(String amount);
+
+  /// No description provided for @kasbonNoLimitLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Batas kasbon: tanpa batas'**
+  String get kasbonNoLimitLabel;
+
+  /// No description provided for @kasbonAvgShare3mLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Rata-rata bagian penggarap 3 bulan terakhir: {amount}'**
+  String kasbonAvgShare3mLabel(String amount);
+
+  /// No description provided for @kasbonOverLimitBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Melewati batas'**
+  String get kasbonOverLimitBadge;
+
+  /// No description provided for @kasbonRequestButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Ajukan kasbon'**
+  String get kasbonRequestButton;
+
+  /// No description provided for @kasbonAmountLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah kasbon (Rp)'**
+  String get kasbonAmountLabel;
+
+  /// No description provided for @kasbonPurposeLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Keperluan'**
+  String get kasbonPurposeLabel;
+
+  /// No description provided for @kasbonInstallmentLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Rencana cicilan per setoran (Rp, opsional)'**
+  String get kasbonInstallmentLabel;
+
+  /// No description provided for @kasbonDueDateLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Rencana lunas (YYYY-MM-DD, opsional)'**
+  String get kasbonDueDateLabel;
+
+  /// No description provided for @kasbonStatusRequested.
+  ///
+  /// In id, this message translates to:
+  /// **'Menunggu jawaban'**
+  String get kasbonStatusRequested;
+
+  /// No description provided for @kasbonStatusApproved.
+  ///
+  /// In id, this message translates to:
+  /// **'Disetujui — menunggu diserahkan'**
+  String get kasbonStatusApproved;
+
+  /// No description provided for @kasbonStatusRejected.
+  ///
+  /// In id, this message translates to:
+  /// **'Ditolak'**
+  String get kasbonStatusRejected;
+
+  /// No description provided for @kasbonStatusCancelled.
+  ///
+  /// In id, this message translates to:
+  /// **'Dibatalkan'**
+  String get kasbonStatusCancelled;
+
+  /// No description provided for @kasbonStatusExpired.
+  ///
+  /// In id, this message translates to:
+  /// **'Kedaluwarsa (7 hari)'**
+  String get kasbonStatusExpired;
+
+  /// No description provided for @kasbonStatusHandedOver.
+  ///
+  /// In id, this message translates to:
+  /// **'Sudah diserahkan — tunggu konfirmasi penerima'**
+  String get kasbonStatusHandedOver;
+
+  /// No description provided for @kasbonStatusDisputed.
+  ///
+  /// In id, this message translates to:
+  /// **'Berselisih'**
+  String get kasbonStatusDisputed;
+
+  /// No description provided for @kasbonStatusReceived.
+  ///
+  /// In id, this message translates to:
+  /// **'Uang diterima'**
+  String get kasbonStatusReceived;
+
+  /// No description provided for @kasbonPaperBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Di kertas'**
+  String get kasbonPaperBadge;
+
+  /// No description provided for @kasbonOpeningBalanceBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'Saldo awal'**
+  String get kasbonOpeningBalanceBadge;
+
+  /// No description provided for @kasbonApproveButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Setujui'**
+  String get kasbonApproveButton;
+
+  /// No description provided for @kasbonApprovePartialButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Setujui sebagian'**
+  String get kasbonApprovePartialButton;
+
+  /// No description provided for @kasbonApproveAmountLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah disetujui (Rp)'**
+  String get kasbonApproveAmountLabel;
+
+  /// No description provided for @kasbonRejectButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tolak'**
+  String get kasbonRejectButton;
+
+  /// No description provided for @kasbonRejectReasonLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Alasan penolakan'**
+  String get kasbonRejectReasonLabel;
+
+  /// No description provided for @kasbonMarkHandedOverButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Sudah diserahkan'**
+  String get kasbonMarkHandedOverButton;
+
+  /// No description provided for @kasbonConfirmReceivedButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Uang diterima'**
+  String get kasbonConfirmReceivedButton;
+
+  /// No description provided for @kasbonDisputeButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum diterima'**
+  String get kasbonDisputeButton;
+
+  /// No description provided for @kasbonDisputeReasonLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Keterangan belum diterima'**
+  String get kasbonDisputeReasonLabel;
+
+  /// No description provided for @kasbonForgiveButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Anggap lunas'**
+  String get kasbonForgiveButton;
+
+  /// No description provided for @kasbonForgiveReasonLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Alasan anggap lunas'**
+  String get kasbonForgiveReasonLabel;
+
+  /// No description provided for @kasbonEmptyList.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada permintaan kasbon.'**
+  String get kasbonEmptyList;
+
+  /// No description provided for @kasbonPhotosSectionTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto kesepakatan'**
+  String get kasbonPhotosSectionTitle;
+
+  /// No description provided for @kasbonNoAgreementPhotoNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanpa foto kesepakatan'**
+  String get kasbonNoAgreementPhotoNote;
+
+  /// No description provided for @kasbonKtpReminder.
+  ///
+  /// In id, this message translates to:
+  /// **'Ingat: jangan menyertakan KTP bila tidak perlu.'**
+  String get kasbonKtpReminder;
+
+  /// No description provided for @kasbonAddPhotoCameraButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah foto (kamera)'**
+  String get kasbonAddPhotoCameraButton;
+
+  /// No description provided for @kasbonAddPhotoGalleryButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah foto (galeri)'**
+  String get kasbonAddPhotoGalleryButton;
+
+  /// No description provided for @kasbonPhotoPendingUpload.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum terkirim ke server'**
+  String get kasbonPhotoPendingUpload;
+
+  /// No description provided for @kasbonPhotoOriginCamera.
+  ///
+  /// In id, this message translates to:
+  /// **'Kamera'**
+  String get kasbonPhotoOriginCamera;
+
+  /// No description provided for @kasbonPhotoOriginGallery.
+  ///
+  /// In id, this message translates to:
+  /// **'Galeri'**
+  String get kasbonPhotoOriginGallery;
+
+  /// No description provided for @kasbonInstallmentOfferHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Tawaran cicilan kasbon: {amount} (boleh diubah sampai Rp0)'**
+  String kasbonInstallmentOfferHint(String amount);
+
+  /// No description provided for @kasbonZeroInstallmentReasonLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Alasan cicilan Rp0 (opsional)'**
+  String get kasbonZeroInstallmentReasonLabel;
+
+  /// No description provided for @kasbonInstallmentExceedsBalanceError.
+  ///
+  /// In id, this message translates to:
+  /// **'Cicilan tidak boleh melebihi sisa kasbon ({max}).'**
+  String kasbonInstallmentExceedsBalanceError(String max);
+
+  /// No description provided for @kasbonSavedMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Permintaan kasbon tersimpan.'**
+  String get kasbonSavedMessage;
+
+  /// No description provided for @kasbonConfirmedMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Uang diterima. Saldo kasbon diperbarui.'**
+  String get kasbonConfirmedMessage;
+
+  /// No description provided for @collectorKasbonTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Permintaan kasbon anggota'**
+  String get collectorKasbonTitle;
+
+  /// No description provided for @collectorKasbonEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada permintaan kasbon dari anggota.'**
+  String get collectorKasbonEmpty;
+
+  /// No description provided for @collectorKasbonMemberDebtLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Sisa utang saat ini: {amount}'**
+  String collectorKasbonMemberDebtLabel(String amount);
+
+  /// No description provided for @collectorKasbonMemberSales3mLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nilai nota 3 bulan terakhir: {amount}'**
+  String collectorKasbonMemberSales3mLabel(String amount);
+
+  /// No description provided for @collectorKasbonNearestDueLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Jatuh tempo terdekat: {date}'**
+  String collectorKasbonNearestDueLabel(String date);
+
+  /// No description provided for @collectorKasbonBlockedDebtState.
+  ///
+  /// In id, this message translates to:
+  /// **'Permintaan kasbon baru tidak dapat diajukan karena utang sedang dipersoalkan atau dibekukan.'**
+  String get collectorKasbonBlockedDebtState;
+
+  /// No description provided for @friendlyErrorMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Terjadi kendala tampilan. Silakan kembali atau buka ulang halaman ini.'**
+  String get friendlyErrorMessage;
+
+  /// No description provided for @routerPageNotFoundTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Halaman tidak ditemukan'**
+  String get routerPageNotFoundTitle;
+
+  /// No description provided for @routerPageNotFoundBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Tautan atau halaman yang Anda buka tidak tersedia. Kembali ke beranda untuk melanjutkan.'**
+  String get routerPageNotFoundBody;
+
+  /// No description provided for @routerBackHomeButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Kembali ke beranda'**
+  String get routerBackHomeButton;
+
+  /// No description provided for @routerLoadingPage.
+  ///
+  /// In id, this message translates to:
+  /// **'Memuat halaman...'**
+  String get routerLoadingPage;
+
+  /// No description provided for @defaultLocationName.
+  ///
+  /// In id, this message translates to:
+  /// **'Umum'**
+  String get defaultLocationName;
+
+  /// No description provided for @defaultExpenseFertilizer.
+  ///
+  /// In id, this message translates to:
+  /// **'Pupuk'**
+  String get defaultExpenseFertilizer;
+
+  /// No description provided for @defaultUnitSack.
+  ///
+  /// In id, this message translates to:
+  /// **'karung'**
+  String get defaultUnitSack;
+
+  /// No description provided for @calendarIntervalDaysShort.
+  ///
+  /// In id, this message translates to:
+  /// **'{days} hr'**
+  String calendarIntervalDaysShort(int days);
+
+  /// No description provided for @gardenPickTenancyTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih penggarap'**
+  String get gardenPickTenancyTitle;
+
+  /// No description provided for @workerNoPendingRemittance.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada nota kebun yang perlu disetor.'**
+  String get workerNoPendingRemittance;
+
+  /// No description provided for @plotNoReportToInspect.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada laporan penjualan untuk diperiksa.'**
+  String get plotNoReportToInspect;
 }
 
 class _AppLocalizationsDelegate

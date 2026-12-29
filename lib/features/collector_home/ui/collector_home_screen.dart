@@ -8,8 +8,15 @@ import 'package:bukutimbang/features/account/ui/session_controller.dart';
 import 'package:bukutimbang/features/business/data/business_repository.dart';
 import 'package:bukutimbang/features/business/domain/business_models.dart';
 import 'package:bukutimbang/features/collector_home/data/collector_home_repository.dart';
+import 'package:bukutimbang/features/collector_reports/ui/collector_reports_screen.dart';
+import 'package:bukutimbang/features/receipts/data/receipt_repository.dart';
+import 'package:bukutimbang/features/receipts/domain/receipt_models.dart';
+import 'package:bukutimbang/features/receipts/ui/receipt_feedback_badge.dart';
+import 'package:bukutimbang/features/staff/data/staff_repository.dart';
+import 'package:bukutimbang/features/staff/domain/staff_models.dart';
+import 'package:bukutimbang/features/staff/domain/staff_security.dart';
 import 'package:bukutimbang/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -17,10 +24,16 @@ import 'package:go_router/go_router.dart';
 class CollectorHomeData {
   final Business? business;
   final CollectorDailySummary summary;
+  final List<ReceiptFeedbackSummary> recentReceipts;
+  final BusinessRole role;
+  final StaffOfflineCheckResult? staffOfflineCheck;
 
   const CollectorHomeData({
     required this.business,
     required this.summary,
+    this.recentReceipts = const [],
+    this.role = BusinessRole.owner,
+    this.staffOfflineCheck,
   });
 }
 
@@ -38,7 +51,7 @@ final collectorHomeDataProvider = FutureProvider<CollectorHomeData>((ref) async 
   try {
     businessRepo = ref.watch(businessRepositoryProvider);
     homeRepo = ref.watch(collectorHomeRepositoryProvider);
-  } on UnimplementedError {
+  } catch (_) {
     return const CollectorHomeData(
       business: null,
       summary: CollectorDailySummary(),
@@ -63,7 +76,43 @@ final collectorHomeDataProvider = FutureProvider<CollectorHomeData>((ref) async 
     businessId: business.id,
     dateIsoYmd: ymd,
   );
-  return CollectorHomeData(business: business, summary: summary);
+
+  var recentReceipts = const <ReceiptFeedbackSummary>[];
+  try {
+    final receiptRepo = ref.watch(receiptRepositoryProvider);
+    recentReceipts = await receiptRepo.listRecentReceiptsWithFeedback(
+      businessId: business.id,
+      limit: 5,
+    );
+  } catch (_) {
+    recentReceipts = const [];
+  }
+
+  var role = BusinessRole.owner;
+  StaffOfflineCheckResult? staffOfflineCheck;
+  try {
+    final staffRepo = ref.watch(staffRepositoryProvider);
+    role = await staffRepo.resolveRoleForBusiness(
+      businessId: business.id,
+      accountId: session.accountId,
+    );
+    if (role == BusinessRole.staff) {
+      staffOfflineCheck = await staffRepo.checkOfflineWeighingAllowed(
+        accountId: session.accountId,
+        deviceCode: session.deviceCode,
+      );
+    }
+  } catch (_) {
+    role = BusinessRole.owner;
+  }
+
+  return CollectorHomeData(
+    business: business,
+    summary: summary,
+    recentReceipts: recentReceipts,
+    role: role,
+    staffOfflineCheck: staffOfflineCheck,
+  );
 });
 
 /// Collector home screen following `docs/desain/gambar/02-pengepul-BerandaPengepul.png`.
@@ -229,45 +278,187 @@ class CollectorHomeScreen extends ConsumerWidget {
                           backgroundColor: AppTheme.highlightAccentColor,
                           foregroundColor: AppTheme.darkGreenColor,
                         ),
-                        onPressed: () {},
+                        onPressed: () {
+                          final check = data.staffOfflineCheck;
+                          if (data.role == BusinessRole.staff &&
+                              check != null &&
+                              !check.allowed) {
+                            showDialog<void>(
+                              context: context,
+                              builder: (ctx) => AlertDialog(
+                                key: const Key('staff_offline_blocked_dialog'),
+                                title: Text(l10n.staffOfflineLimitBlockedTitle),
+                                content: Text(
+                                  l10n.staffOfflineLimitBlockedBody,
+                                ),
+                                actions: [
+                                  FilledButton(
+                                    onPressed: () => Navigator.of(ctx).pop(),
+                                    child: Text(l10n.actionCancel),
+                                  ),
+                                ],
+                              ),
+                            );
+                            return;
+                          }
+                          context.push(
+                            sessionsListRoute,
+                            extra: business.id,
+                          );
+                        },
                         icon: const Icon(Icons.scale_outlined),
                         label: Text(l10n.collectorHomeWeighNowButton),
                       ),
                     ],
                   ),
                 ),
+                if (summary.pendingPriceCount > 0) ...[
+                  const SizedBox(height: AppTheme.cardGap),
+                  InkWell(
+                    key: const Key('collector_pending_price_card'),
+                    onTap: () => context.push(
+                      pricePendingListRoute,
+                      extra: business.id,
+                    ),
+                    borderRadius: BorderRadius.circular(16),
+                    child: Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: AppTheme.warningBackgroundColor,
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(
+                            Icons.schedule_outlined,
+                            color: AppTheme.warningTextColor,
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              l10n.pricePendingSummaryCallout(
+                                summary.pendingPriceCount,
+                                formatKg(summary.pendingPriceNettoGram),
+                              ),
+                              style: const TextStyle(
+                                color: AppTheme.warningTextColor,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: AppTheme.cardGap),
                 // ── Unpaid summary card ───────────────────────────────────
                 Card(
                   margin: EdgeInsets.zero,
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l10n.collectorHomeUnpaidTitle,
-                          style: theme.textTheme.titleMedium,
-                        ),
-                        const SizedBox(height: 6),
-                        if (summary.unpaidReceiptCount == 0)
+                  child: InkWell(
+                    key: const Key('collector_unpaid_card'),
+                    borderRadius: BorderRadius.circular(16),
+                    onTap: () => context.push(
+                      collectorReportsRoute,
+                      extra: CollectorReportsArgs(
+                        businessId: business.id,
+                        initialTabIndex: 1,
+                      ),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
                           Text(
-                            l10n.collectorHomeUnpaidNone,
-                            key: const Key('collector_unpaid_summary'),
-                            style: theme.textTheme.bodyMedium,
-                          )
-                        else
-                          Text(
-                            '${l10n.collectorHomeUnpaidSummary(summary.unpaidReceiptCount)} • ${formatRupiah(summary.unpaidTotalRupiah)}',
-                            key: const Key('collector_unpaid_summary'),
-                            style: theme.textTheme.bodyLarge?.copyWith(
-                              fontWeight: FontWeight.w600,
-                            ),
+                            l10n.collectorHomeUnpaidTitle,
+                            style: theme.textTheme.titleMedium,
                           ),
-                      ],
+                          const SizedBox(height: 6),
+                          if (summary.unpaidReceiptCount == 0)
+                            Text(
+                              l10n.collectorHomeUnpaidNone,
+                              key: const Key('collector_unpaid_summary'),
+                              style: theme.textTheme.bodyMedium,
+                            )
+                          else
+                            Text(
+                              '${l10n.collectorHomeUnpaidSummary(summary.unpaidReceiptCount)} • ${formatRupiah(summary.unpaidTotalRupiah)}',
+                              key: const Key('collector_unpaid_summary'),
+                              style: theme.textTheme.bodyLarge?.copyWith(
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
+                if (data.recentReceipts.isNotEmpty) ...[
+                  const SizedBox(height: AppTheme.cardGap),
+                  Card(
+                    key: const Key('collector_recent_receipts_card'),
+                    margin: EdgeInsets.zero,
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(
+                            l10n.collectorHomeRecentReceiptsTitle,
+                            style: theme.textTheme.titleMedium,
+                          ),
+                          const SizedBox(height: 10),
+                          for (final item in data.recentReceipts) ...[
+                            InkWell(
+                              key: Key('home_receipt_${item.receiptId}'),
+                              onTap: () => context.push(
+                                receiptReviewRoute,
+                                extra: item.receiptId,
+                              ),
+                              borderRadius: BorderRadius.circular(12),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 8,
+                                ),
+                                child: Row(
+                                  children: [
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            '${item.memberName} • ${item.number}',
+                                            style: theme.textTheme.bodyLarge
+                                                ?.copyWith(
+                                                  fontWeight: FontWeight.w700,
+                                                ),
+                                          ),
+                                          Text(
+                                            '${formatKg(item.totalNettoGram)} • ${item.totalValueRupiah != null ? formatRupiah(item.totalValueRupiah!) : l10n.receiptPricePendingText}',
+                                            style: theme.textTheme.bodySmall,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    ReceiptFeedbackBadge(
+                                      key: Key(
+                                        'home_receipt_badge_${item.receiptId}',
+                                      ),
+                                      status: item.feedbackStatus,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
               ],
             ],
           ),
@@ -307,22 +498,34 @@ class CollectorHomeScreen extends ConsumerWidget {
                           extra: business.id,
                         ),
                       ),
-                      _NavItem(
-                        icon: Icons.bar_chart_outlined,
-                        label: l10n.navReports,
-                        selected: false,
-                        onTap: () {},
-                      ),
-                      _NavItem(
-                        buttonKey: const Key('nav_business_settings'),
-                        icon: Icons.tune_outlined,
-                        label: l10n.navSettings,
-                        selected: false,
-                        onTap: () => context.push(
-                          businessSettingsRoute,
-                          extra: business.id,
+                      if (StaffMenuPermissions.forRole(
+                        data.role,
+                      ).canViewProfitAndSales)
+                        _NavItem(
+                          buttonKey: const Key('nav_reports'),
+                          icon: Icons.bar_chart_outlined,
+                          label: l10n.navReports,
+                          selected: false,
+                          onTap: () => context.push(
+                            collectorReportsRoute,
+                            extra: CollectorReportsArgs(
+                              businessId: business.id,
+                            ),
+                          ),
                         ),
-                      ),
+                      if (StaffMenuPermissions.forRole(
+                        data.role,
+                      ).canManageBusinessSettings)
+                        _NavItem(
+                          buttonKey: const Key('nav_business_settings'),
+                          icon: Icons.tune_outlined,
+                          label: l10n.navSettings,
+                          selected: false,
+                          onTap: () => context.push(
+                            businessSettingsRoute,
+                            extra: business.id,
+                          ),
+                        ),
                     ],
                   ),
                 ),

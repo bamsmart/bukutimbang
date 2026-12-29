@@ -5,7 +5,7 @@ import 'package:bukutimbang/features/business/data/business_repository.dart';
 import 'package:bukutimbang/features/business/domain/business_models.dart';
 import 'package:bukutimbang/features/collector_home/ui/collector_home_screen.dart';
 import 'package:bukutimbang/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -22,11 +22,24 @@ class CreateBusinessScreen extends ConsumerStatefulWidget {
 class _CreateBusinessScreenState extends ConsumerState<CreateBusinessScreen> {
   final _businessNameController = TextEditingController();
   final _locationController = TextEditingController();
-  final _qualityController = TextEditingController(text: 'Umum');
+  final _qualityController = TextEditingController();
   final Commodity _commodity = Commodity.rubber;
   bool _nameTouched = false;
   bool _locationTouched = false;
   bool _saving = false;
+  bool _defaultsInitialized = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_defaultsInitialized) {
+      _defaultsInitialized = true;
+      if (_qualityController.text.isEmpty) {
+        _qualityController.text =
+            AppLocalizations.of(context)!.defaultLocationName;
+      }
+    }
+  }
 
   @override
   void dispose() {

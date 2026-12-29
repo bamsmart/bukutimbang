@@ -1,8 +1,10 @@
 import 'package:bukutimbang/app/theme.dart';
+import 'package:bukutimbang/app/widgets/app_cards.dart';
+import 'package:bukutimbang/app/widgets/app_motion.dart';
 import 'package:bukutimbang/features/account/domain/user_session.dart';
 import 'package:bukutimbang/features/account/ui/session_controller.dart';
 import 'package:bukutimbang/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Role selection screen following `docs/desain/gambar/01-pengepul-Mulai.png`.
@@ -126,13 +128,16 @@ class _RoleOptionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Material(
-      color: AppTheme.surfaceColor,
+    return AppPressable(
+      key: cardKey,
+      onTap: onTap,
       borderRadius: BorderRadius.circular(AppTheme.cardRadius),
-      child: InkWell(
-        key: cardKey,
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(AppTheme.cardRadius),
+      semanticLabel: '$title, $subtitle',
+      child: AppSurfaceCard(
+        padding: EdgeInsets.zero,
+        borderColor: AppTheme.surfaceColor,
+        borderWidth: 0,
+        shadows: const [],
         child: ConstrainedBox(
           constraints: const BoxConstraints(
             minHeight: AppTheme.primaryButtonMinHeight,
@@ -141,18 +146,11 @@ class _RoleOptionCard extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             child: Row(
               children: [
-                Container(
-                  width: 52,
-                  height: 52,
-                  decoration: BoxDecoration(
-                    color: AppTheme.lightGreenSurfaceColor,
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: Icon(
-                    icon,
-                    color: AppTheme.primaryColor,
-                    size: 26,
-                  ),
+                AppTintedIcon(
+                  icon: icon,
+                  size: 52,
+                  iconSize: 26,
+                  borderRadius: 14,
                 ),
                 const SizedBox(width: 14),
                 Expanded(

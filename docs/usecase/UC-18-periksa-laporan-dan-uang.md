@@ -96,40 +96,40 @@ Pemilik tahu laporan mana yang bisa dipercaya dan uang mana yang benar-benar sud
 
 ## Tasklist
 
-- [ ] **UC-18-T1** Buat `HitungStatusBukti` untuk R13.
+- [x] **UC-18-T1** Buat `HitungStatusBukti` untuk R13.
     - Tempat: `lib/fitur/kebun/domain/`
     - Selesai bila: uji keempat status dan urutannya.
-- [ ] **UC-18-T2** Buat pemeriksaan otomatis.
+- [x] **UC-18-T2** Buat pemeriksaan otomatis.
     - Tempat: `lib/fitur/kebun/domain/pemeriksaan.dart`
     - Selesai bila: satu uji cocok dan satu uji tidak cocok untuk tiap jenis; nota yang dibagi ke dua kebun tidak ditandai ganda.
-- [ ] **UC-18-T3** Buat setoran dan pembagiannya ke nota.
+- [x] **UC-18-T3** Buat setoran dan pembagiannya ke nota.
     - Tempat: `lib/fitur/setoran/{domain,data}/`
     - Selesai bila: ada uji untuk sebagian, penuh, berselisih, dan satu transfer untuk dua kebun.
-- [ ] **UC-18-T4** Buat layar kirim, periksa, dan konfirmasi.
+- [x] **UC-18-T4** Buat layar kirim, periksa, dan konfirmasi.
     - Tempat: `lib/fitur/setoran/ui/`, `lib/fitur/kebun/ui/`
     - Selesai bila: tombol konfirmasi hanya ada pada pemilik.
-- [ ] **UC-18-T5** Jaga konfirmasi dan periksa nota ganda antar kebun di server.
+- [x] **UC-18-T5** Jaga konfirmasi dan periksa nota ganda antar kebun di server.
     - Tempat: `supabase/migrations/`
     - Selesai bila: ada uji SQL bahwa penggarap tidak bisa menandai diterima dan pemilik tidak bisa membaca kebun lain lewat tanda ganda.
-- [ ] **UC-18-T6** Buat acuan harga dan cek acak.
+- [x] **UC-18-T6** Buat acuan harga dan cek acak.
     - Tempat: `lib/fitur/pengawasan/`, `supabase/migrations/`, `powersync/`
     - Selesai bila: satu nota terpilih per lahan per bulan; ada uji bahwa penggarap tidak menerima `acuan_harga` dan `cek_lapangan`.
-- [ ] **UC-18-T7** Buat batas hari setor dan ringkasan 3 bulan.
+- [x] **UC-18-T7** Buat batas hari setor dan ringkasan 3 bulan.
     - Tempat: `lib/fitur/setoran/domain/`, `lib/fitur/pengawasan/ui/`
     - Selesai bila: ada uji untuk tepat waktu, terlambat, dan disetor sebagian; ringkasan tidak memuat kata "curang".
-- [ ] **UC-18-T8** Buat penyelesaian nota ganda.
+- [x] **UC-18-T8** Buat penyelesaian nota ganda.
     - Tempat: `lib/fitur/kebun/`, `supabase/migrations/`
     - Selesai bila: uji pengepul dan penggarap, penggarap dua kali, dan memang penjualan berbeda; laporan UC-19 dan UC-23 hanya menghitung satu.
-- [ ] **UC-18-T9** Buat rekening pemilik.
+- [x] **UC-18-T9** Buat rekening pemilik.
     - Tempat: `lib/fitur/setoran/`, `supabase/migrations/`, `powersync/`
     - Selesai bila: penggarap tidak bisa menulis; label dan kabar pergantian muncul.
-- [ ] **UC-18-T10** Buat pembatalan konfirmasi, setoran berlebih, dan status belum dibayar pengepul.
+- [x] **UC-18-T10** Buat pembatalan konfirmasi, setoran berlebih, dan status belum dibayar pengepul.
     - Tempat: `lib/fitur/setoran/`
     - Selesai bila: uji keempat contoh di kriteria; saldo selalu berasal dari `buku_kas`.
-- [ ] **UC-18-T11** Buat cek dua nota setelah hasil beda, penjelasan yang belum diterima, dan saran langkah bertahap.
+- [x] **UC-18-T11** Buat cek dua nota setelah hasil beda, penjelasan yang belum diterima, dan saran langkah bertahap.
     - Tempat: `lib/fitur/pengawasan/`, `supabase/migrations/`
     - Selesai bila: uji cocok, beda, dan tidak terhubung; tidak ada langkah yang berjalan sendiri.
-- [ ] **UC-18-T12** Periksa seluruh use case.
+- [x] **UC-18-T12** Periksa seluruh use case.
     - Tempat: `test/`
     - Selesai bila: semua kriteria penerimaan punya uji, `flutter analyze` dan `flutter test` bersih, dan status di `docs/usecase/README.md` diganti menjadi Selesai.
 

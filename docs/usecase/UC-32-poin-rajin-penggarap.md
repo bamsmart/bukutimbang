@@ -92,25 +92,25 @@ Penggarap yang melapor lengkap dan tepat waktu mendapat pengakuan, dan bila pemi
 
 ## Tasklist
 
-- [ ] **UC-32-T1** Buat `HitungPoin` dan `HitungBonus` untuk R16.
+- [x] **UC-32-T1** Buat `HitungPoin` dan `HitungBonus` untuk R16.
     - Tempat: `lib/fitur/poin/domain/`
     - Selesai bila: `R16_poin` lulus; ada uji untuk kebiasaan tanpa kewajiban dan catatan yang diperbanyak.
-- [ ] **UC-32-T2** Buat kueri kewajiban dan ketepatannya per garapan.
+- [x] **UC-32-T2** Buat kueri kewajiban dan ketepatannya per garapan.
     - Tempat: `lib/fitur/poin/data/`
     - Selesai bila: uji jam HP salah, setoran berselisih, bayar terpisah, dan alasan yang diterima.
-- [ ] **UC-32-T3** Buat kabar mingguan dan pertanyaannya.
+- [x] **UC-32-T3** Buat kabar mingguan dan pertanyaannya.
     - Tempat: `lib/fitur/poin/ui/`, `lib/inti/kabar/`
     - Selesai bila: "Tidak panen" selesai dalam dua ketukan, juga tanpa sinyal; kebun yang sudah punya panen tidak ditanya.
-- [ ] **UC-32-T4** Buat layar Poin saya dan Poin penggarap.
+- [x] **UC-32-T4** Buat layar Poin saya dan Poin penggarap.
     - Tempat: `lib/fitur/poin/ui/`
     - Selesai bila: setiap poin yang kurang bisa diketuk sampai ke catatannya; ada uji bahwa layar tidak memuat kata "curang" dan "jujur".
-- [ ] **UC-32-T5** Tutup bulan dan jaga nilainya di server.
+- [x] **UC-32-T5** Tutup bulan dan jaga nilainya di server.
     - Tempat: `supabase/migrations/`, `powersync/`
     - Selesai bila: `poin_bulanan` tidak bisa diubah dari HP; menjalankannya dua kali tidak membuat dua baris; pemilik lain tidak bisa membacanya.
-- [ ] **UC-32-T6** Buat bonus dan pembayarannya.
+- [x] **UC-32-T6** Buat bonus dan pembayarannya.
     - Tempat: `lib/fitur/poin/`, `lib/fitur/biaya/`
     - Selesai bila: uji bonus ditahan, dibayar, tidak diberikan dengan alasan, dan diganti di tengah bulan.
-- [ ] **UC-32-T7** Periksa seluruh use case.
+- [x] **UC-32-T7** Periksa seluruh use case.
     - Tempat: `test/`
     - Selesai bila: semua kriteria penerimaan punya uji, `flutter analyze` dan `flutter test` bersih, dan status di `docs/usecase/README.md` diganti menjadi Selesai.
 
@@ -118,4 +118,5 @@ Penggarap yang melapor lengkap dan tepat waktu mendapat pengakuan, dan bila pemi
 
 Bobot, batas sebutan, dan batas hari adalah usulan untuk memulai. Simpan sebagai konstanta bernama supaya mudah diganti setelah uji lapangan.
 
-Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.
+- Semua konstanta bobot, sebutan, dan batas hari disimpan di `PointsConfig` pada `lib/features/points/domain/points_calculator.dart`.
+- Kueri kewajiban, kabar mingguan 2 ketukan offline, layar Poin saya / Poin penggarap, pembayaran bonus 100% tanggungan pemilik (langsung mengurangi penghasilan bersih pemilik di UC-23), migrasi RLS + trigger immutability `poin_bulanan`, dan Edge Function idempoten `tutup-poin-bulanan` selesai dan lulus seluruh uji (K1–K9 + `R16_poin`).

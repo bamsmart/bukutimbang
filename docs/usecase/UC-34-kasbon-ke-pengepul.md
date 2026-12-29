@@ -56,19 +56,22 @@ Anggota meminta kasbon tanpa harus datang, dan pengepul menjawabnya dengan melih
 
 ## Tasklist
 
-- [ ] **UC-34-T1** Buat permintaan dan jawaban di aplikasi pengepul.
+- [x] **UC-34-T1** Buat permintaan dan jawaban di aplikasi pengepul.
     - Tempat: `lib/fitur/utang/`
     - Selesai bila: `utang_baru` hanya ditulis setelah anggota menerima uangnya.
-- [ ] **UC-34-T2** Buat layar Ajukan kasbon di halaman anggota.
+- [x] **UC-34-T2** Buat layar Ajukan kasbon di halaman anggota.
     - Tempat: `web_nota/`
     - Selesai bila: berfungsi di 360 px dan hanya untuk akun yang sudah masuk.
-- [ ] **UC-34-T3** Tulis aturan baris, kabar, dan penutupan setelah 7 hari.
+- [x] **UC-34-T3** Tulis aturan baris, kabar, dan penutupan setelah 7 hari.
     - Tempat: `supabase/migrations/`, `supabase/functions/`
     - Selesai bila: anggota lain dan pemilik lahan tidak bisa membacanya.
-- [ ] **UC-34-T4** Periksa seluruh use case.
+- [x] **UC-34-T4** Periksa seluruh use case.
     - Tempat: `test/`
     - Selesai bila: semua kriteria penerimaan punya uji, `flutter analyze` dan `flutter test` bersih, dan status di `docs/usecase/README.md` diganti menjadi Selesai.
 
 ## Catatan pengerjaan
 
-Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.
+- **UC-34-T1**: Ditambahkan `lib/features/debts/data/collector_kasbon_repository.dart` (`CollectorKasbonRepository`), layar `lib/features/debts/ui/collector_kasbon_requests_screen.dart`, rute `collectorKasbonRoute` (`/collector/kasbon`) di `lib/app/router.dart`, serta tombol pintasan di `MembersListScreen`. `buku_kas` (`jenis = 'utang_baru'`) hanya ditulis dalam satu transaksi atomik saat anggota menekan "Uang diterima", dan permintaan baru ditolak bila `keadaan_utang` adalah `dipersoalkan` atau `dibekukan`.
+- **UC-34-T2**: Diperluas `supabase/functions/halaman-anggota/index.ts` (GET menyertakan `keadaan_utang`, `boleh_ajukan_kasbon`, `alasan_tidak_boleh_kasbon`, dan `kasbon[]`; POST mewajibkan JWT Google Auth untuk aksi `ajukan_kasbon`, `terima_kasbon`, `sanggah_kasbon`) dan `web_nota/anggota.html` (Tab Utang, responsif 360 px, tombol >= 56 px, tanpa bunga/denda/syarat wajib jual). `web_nota/nota.html` tetap tidak memiliki tombol Ajukan kasbon (K3).
+- **UC-34-T3**: Aturan baris `kasbon` dan `foto_kesepakatan` (isolasi antar-anggota dan pemilik lahan) terpasang di `supabase/migrations/20261229000021_uc33_uc34_kasbon_rls.sql`, sinkronisasi di `powersync/sync-rules.yaml`, serta pengingat hari ke-2 (tanpa nominal di layar kunci) dan penutupan otomatis hari ke-7 (`kedaluwarsa`) di `supabase/functions/cek-kasbon/index.ts`.
+- **UC-34-T4**: Diuji lengkap pada `test/features/debts/collector_kasbon_test.dart` dan `test/supabase/uc33_uc34_kasbon_rls_test.dart` mencakup K1, K2, K3, selisih ("Belum diterima"), isolasi multi-pengepul, dan uji widget layar pengepul.

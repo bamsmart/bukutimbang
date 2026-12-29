@@ -192,6 +192,16 @@ Bulan merah tidak dipakai untuk poin 3 dan 4, kecuali pemilik menerima alasannya
 
 **R17. Tawaran cicilan kasbon** = yang terkecil dari: `cicilan` yang disepakati, sisa kasbon, dan jumlah `bagian_penggarap` dari nota yang sedang disetor. Sisa kasbon ke pemilik = jumlah `efek_pinjam` untuk garapan itu.
 
+## Penjualan ke pabrik (Tahap 2)
+
+Tabel berikut hanya boleh dibaca dan ditulis oleh pemilik bisnis (`pemilik_bisnis`). Petugas, anggota, penggarap, dan pemilik lahan tidak pernah menerimanya.
+
+| Tabel | Kolom |
+| --- | --- |
+| `penjualan` | `bisnis_id`, `pabrik`, `tanggal`, `diterima_pabrik_gram`, `harga_jual_per_kg`, `nilai_jual`, `catatan?` |
+| `penjualan_sesi` | `bisnis_id`, `penjualan_id`, `sesi_id`, `gram_dijual` |
+| `biaya_usaha` | `bisnis_id`, `penjualan_id?`, `jenis`, `jumlah`, `tanggal`, `catatan?` |
+
 ## Tabel yang hanya ada di HP
 
 Tabel ini tidak pernah dikirim ke server.

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Beranda Pemilik Kebun • BukuTimbang</title>
+  <style>
+    :root {
+      --bg: #F1F5F2;
+      --card: #FFFFFF;
+      --text: #0C1F17;
+      --muted: #52655B;
+      --border: #E4EBE6;
+      --primary: #0A6843;
+      --dark: #07472F;
+      --accent: #C8F169;
+      --warn-bg: #FFF3D6;
+      --warn-text: #7A4B00;
+      --err-bg: #FDECEA;
+      --err-text: #B42318;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+    }
+    .wrap {
+      max-width: 440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+    }
+    .hero {
+      background: var(--dark);
+      color: #fff;
+      border-radius: 24px;
+      padding: 20px;
+      margin-bottom: 12px;
+    }
+    .hero-label { font-size: 13px; opacity: 0.85; }
+    .hero-value {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      margin: 4px 0 8px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .row { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .btn {
+      width: 100%;
+      min-height: 56px;
+      border-radius: 16px;
+      border: none;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .photo { width: 100%; border-radius: 14px; border: 1px solid var(--border); margin-top: 8px; }
+    .banner { border-radius: 16px; padding: 14px; font-weight: 600; margin-bottom: 12px; }
+    .banner-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .banner-err { background: var(--err-bg); color: var(--err-text); }
+    .muted { color: var(--muted); font-size: 14px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>BukuTimbang Pemilik</h1>
+    <p class="muted">Versi web untuk memantau kebun dari iPhone. Memerlukan internet; fitur menimbang hanya di aplikasi Android.</p>
+
+    <div id="status-box" class="banner banner-warn">Memeriksa sesi masuk...</div>
+
+    <div id="auth-card" class="card hidden">
+      <p>Masuk dengan akun pemilik kebun untuk melihat laporan bersih, capaian kebun, foto bukti, dan konfirmasi uang diterima.</p>
+      <button id="btn-google-login" class="btn btn-primary" type="button">Masuk dengan Google</button>
+    </div>
+
+    <div id="dashboard" class="hidden">
+      <div class="hero">
+        <div class="hero-label">Penghasilan bersih tahun ini</div>
+        <div id="net-income" class="hero-value">Rp0</div>
+        <div class="row"><span>Pemasukan pemilik</span><strong id="owner-income">Rp0</strong></div>
+        <div class="row"><span>Biaya operasional</span><strong id="op-expense">Rp0</strong></div>
+        <div class="row"><span>Sudah di tangan</span><strong id="cash-in-hand">Rp0</strong></div>
+        <div class="row"><span>Total karet</span><strong id="rubber-kg">0 kg</strong></div>
+        <div class="row"><span>Total sawit</span><strong id="palm-kg">0 kg</strong></div>
+      </div>
+
+      <div class="card">
+        <h2>Konfirmasi uang diterima</h2>
+        <div id="remittances-list" class="muted">Tidak ada setoran menunggu konfirmasi.</div>
+      </div>
+
+      <div class="card">
+        <h2>Daftar kebun &amp; capaian</h2>
+        <div id="plots-list"></div>
+      </div>
+
+      <div class="card">
+        <h2>Laporan penjualan &amp; foto</h2>
+        <div id="receipts-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = window.BUKUTIMBANG_OWNER_API || "/functions/v1/halaman-pemilik";
+    const AUTH_URL = window.BUKUTIMBANG_GOOGLE_AUTH_URL || "/auth/v1/authorize?provider=google";
+
+    function formatRp(val) {
+      if (val == null) return "Menunggu harga";
+      const n = Math.trunc(Number(val));
+      const sign = n < 0 ? "-" : "";
+      return sign + "Rp" + Math.abs(n).toLocaleString("id-ID");
+    }
+
+    function formatKg(gram) {
+      const g = Math.trunc(Number(gram || 0));
+      const kg = Math.trunc(g / 1000);
+      const rem = Math.abs(g % 1000);
+      if (rem === 0) return kg.toLocaleString("id-ID") + " kg";
+      const frac = String(rem).padStart(3, "0").replace(/0+$/, "");
+      return kg.toLocaleString("id-ID") + "," + frac + " kg";
+    }
+
+    function getAccessToken() {
+      const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+      const fromHash = hashParams.get("access_token");
+      if (fromHash) {
+        sessionStorage.setItem("bt_owner_jwt", fromHash);
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+        return fromHash;
+      }
+      return sessionStorage.getItem("bt_owner_jwt") || "";
+    }
+
+    async function confirmRemittance(setoranId) {
+      const token = getAccessToken();
+      const box = document.getElementById("status-box");
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + token,
+        },
+        body: JSON.stringify({ action: "konfirmasi_setoran", setoran_id: setoranId }),
+      });
+      const data = await res.json();
+      box.classList.remove("hidden");
+      if (!res.ok) {
+        box.className = "banner banner-err";
+        box.textContent = data.message || "Gagal mengonfirmasi uang diterima.";
+        return;
+      }
+      box.className = "banner banner-warn";
+      box.textContent = "Uang diterima telah dikonfirmasi.";
+      await loadDashboard();
+    }
+
+    async function loadDashboard() {
+      const token = getAccessToken();
+      const box = document.getElementById("status-box");
+      if (!token) {
+        box.classList.add("hidden");
+        document.getElementById("auth-card").classList.remove("hidden");
+        return;
+      }
+      const res = await fetch(API_URL, {
+        headers: { "Authorization": "Bearer " + token },
+      });
+      if (res.status === 401) {
+        sessionStorage.removeItem("bt_owner_jwt");
+        box.classList.add("hidden");
+        document.getElementById("auth-card").classList.remove("hidden");
+        return;
+      }
+      const data = await res.json();
+      if (!res.ok) {
+        box.className = "banner banner-err";
+        box.textContent = data.message || "Gagal memuat data kebun.";
+        return;
+      }
+
+      box.classList.add("hidden");
+      document.getElementById("auth-card").classList.add("hidden");
+      document.getElementById("dashboard").classList.remove("hidden");
+
+      const t = data.totals || {};
+      document.getElementById("net-income").textContent = formatRp(t.penghasilan_bersih || 0);
+      document.getElementById("owner-income").textContent = formatRp(t.pemasukan_pemilik || 0);
+      document.getElementById("op-expense").textContent = formatRp(t.pengeluaran_operasional || 0);
+      document.getElementById("cash-in-hand").textContent = formatRp(t.sudah_di_tangan || 0);
+      document.getElementById("rubber-kg").textContent = formatKg(t.total_karet_gram || 0);
+      document.getElementById("palm-kg").textContent = formatKg(t.total_sawit_gram || 0);
+
+      const remits = data.pending_remittances || [];
+      const remitsEl = document.getElementById("remittances-list");
+      remitsEl.textContent = "";
+      if (remits.length === 0) {
+        remitsEl.textContent = "Tidak ada setoran menunggu konfirmasi.";
+      } else {
+        for (const r of remits) {
+          const item = document.createElement("div");
+          item.style.marginBottom = "12px";
+          const title = document.createElement("strong");
+          title.textContent = formatRp(r.jumlah) + " (" + r.cara + ")";
+          item.appendChild(title);
+          if (r.bukti_url) {
+            const img = document.createElement("img");
+            img.src = r.bukti_url;
+            img.alt = "Foto bukti transfer";
+            img.className = "photo";
+            item.appendChild(img);
+          }
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn btn-primary";
+          btn.textContent = "Konfirmasi uang diterima";
+          btn.addEventListener("click", () => confirmRemittance(r.id));
+          item.appendChild(btn);
+          remitsEl.appendChild(item);
+        }
+      }
+
+      const plotsEl = document.getElementById("plots-list");
+      plotsEl.textContent = "";
+      for (const p of data.plots || []) {
+        const div = document.createElement("div");
+        div.className = "row";
+        const name = document.createElement("span");
+        name.textContent = p.nama + " (" + p.komoditas + ")";
+        const val = document.createElement("strong");
+        val.textContent = p.capaian_persen != null
+          ? p.capaian_persen + "% (" + formatKg(p.realita_bulan_gram) + ")"
+          : formatKg(p.realita_bulan_gram);
+        div.appendChild(name);
+        div.appendChild(val);
+        plotsEl.appendChild(div);
+      }
+
+      const receiptsEl = document.getElementById("receipts-list");
+      receiptsEl.textContent = "";
+      for (const r of data.receipts || []) {
+        const block = document.createElement("div");
+        block.style.marginBottom = "12px";
+        const head = document.createElement("div");
+        head.className = "row";
+        const left = document.createElement("span");
+        left.textContent = r.tanggal + " • " + (r.nama_pengepul || "-");
+        const right = document.createElement("strong");
+        right.textContent = formatRp(r.bagian_pemilik);
+        head.appendChild(left);
+        head.appendChild(right);
+        block.appendChild(head);
+        if (r.foto_url) {
+          const img = document.createElement("img");
+          img.src = r.foto_url;
+          img.alt = "Foto nota";
+          img.className = "photo";
+          block.appendChild(img);
+        }
+        receiptsEl.appendChild(block);
+      }
+    }
+
+    document.getElementById("btn-google-login").addEventListener("click", () => {
+      window.location.href = AUTH_URL + "&redirect_to=" + encodeURIComponent(window.location.href);
+    });
+
+    loadDashboard();
+  </script>
+</body>
+</html>

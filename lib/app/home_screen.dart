@@ -1,6 +1,7 @@
 import 'package:bukutimbang/app/theme.dart';
+import 'package:bukutimbang/app/widgets/app_cards.dart';
 import 'package:bukutimbang/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Initial placeholder home screen before authentication and role flows.
 class HomeScreen extends StatelessWidget {
@@ -48,29 +49,26 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 20),
-              Card(
-                margin: EdgeInsets.zero,
-                child: Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l10n.homeSampleWeightLabel,
-                        style: theme.textTheme.bodyLarge,
+              AppSurfaceCard(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.homeSampleWeightLabel,
+                      style: theme.textTheme.bodyLarge,
+                    ),
+                    const SizedBox(height: 8),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        l10n.homeSampleWeightValue,
+                        key: const Key('sample_weight_number'),
+                        style: AppTheme.weightNumberStyle,
                       ),
-                      const SizedBox(height: 8),
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        alignment: Alignment.centerLeft,
-                        child: Text(
-                          l10n.homeSampleWeightValue,
-                          key: const Key('sample_weight_number'),
-                          style: AppTheme.weightNumberStyle,
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(height: 24),

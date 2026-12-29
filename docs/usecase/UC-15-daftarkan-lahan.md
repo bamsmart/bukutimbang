@@ -77,31 +77,31 @@ Pemilik mendaftarkan kebunnya, menyepakati bagi hasil, dan memberi penggarap aks
 
 ## Tasklist
 
-- [ ] **UC-15-T1** Buat model dan validasi lahan, garapan, dan aturan bagi.
+- [x] **UC-15-T1** Buat model dan validasi lahan, garapan, dan aturan bagi.
     - Tempat: `lib/fitur/lahan/domain/`
     - Selesai bila: ada uji untuk `R4_bagi_hasil` lulus; pemilih aturan menurut tanggal dan persetujuan benar.
-- [ ] **UC-15-T2** Buat repository dan transaksi pendaftaran.
+- [x] **UC-15-T2** Buat repository dan transaksi pendaftaran.
     - Tempat: `lib/fitur/lahan/data/`
     - Selesai bila: uji ketiga jenis: digarap orang, digarap sendiri, tanpa akun; ada uji untuk satu pemilik dengan tiga lahan.
-- [ ] **UC-15-T3** Buat layar isi lahan, undang, dan setuju.
+- [x] **UC-15-T3** Buat layar isi lahan, undang, dan setuju.
     - Tempat: `lib/fitur/lahan/ui/`
     - Selesai bila: uji widget: tanpa persentase tidak bisa lanjut.
-- [ ] **UC-15-T4** Perluas `terima-undangan` untuk penggarap.
+- [x] **UC-15-T4** Perluas `terima-undangan` untuk penggarap.
     - Tempat: `supabase/functions/terima-undangan/`
     - Selesai bila: undangan untuk orang lain ditolak; undangan kedua menambah garapan tanpa mengubah yang pertama.
-- [ ] **UC-15-T5** Buat kode lahan setelah disetujui.
+- [x] **UC-15-T5** Buat kode lahan setelah disetujui.
     - Tempat: `lib/fitur/lahan/domain/`
     - Selesai bila: kode acak, tidak berisi nama atau alamat.
-- [ ] **UC-15-T6** Tulis aturan baris dan aturan sinkron untuk tabel use case ini.
+- [x] **UC-15-T6** Tulis aturan baris dan aturan sinkron untuk tabel use case ini.
     - Tempat: `supabase/migrations/`, `powersync/`
     - Selesai bila: penggarap dengan dua kebun menerima keduanya; pemilik kebun pertama tidak menerima data kebun kedua.
-- [ ] **UC-15-T7** Tambahkan pilihan upah, bagi tiga, titik kumpul, ganti luas, Lepaskan akun, dan persetujuan kertas.
+- [x] **UC-15-T7** Tambahkan pilihan upah, bagi tiga, titik kumpul, ganti luas, Lepaskan akun, dan persetujuan kertas.
     - Tempat: `lib/fitur/lahan/`, `supabase/functions/terima-undangan/`
     - Selesai bila: semua baris `R4_bagi_hasil` lulus; garapan tidak bertambah saat akun diganti.
-- [ ] **UC-15-T8** Periksa seluruh use case.
+- [x] **UC-15-T8** Periksa seluruh use case.
     - Tempat: `test/`
     - Selesai bila: semua kriteria penerimaan punya uji, `flutter analyze` dan `flutter test` bersih, dan status di `docs/usecase/README.md` diganti menjadi Selesai.
 
 ## Catatan pengerjaan
 
-Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.
+- Selesai diimplementasikan di `lib/features/plots/`, `supabase/functions/terima-undangan/index.ts`, `supabase/migrations/20261229000008_uc15_plots_rls.sql`, dan `powersync/sync-rules.yaml` (`flutter analyze` & `flutter test` bersih).

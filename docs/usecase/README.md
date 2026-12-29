@@ -55,42 +55,42 @@ Tugas UC-13-T4 dikerjakan setelah UC-16, karena membutuhkan data lahan. Penanda 
 | [UC-05: Tambah dan undang anggota](UC-05-kelola-dan-undang-anggota.md) | UC-04 | 8 | Dikerjakan |
 | [UC-06: Atur rencana harga](UC-06-rencana-harga.md) | UC-04 | 5 | Dikerjakan |
 | [UC-07: Atur potongan](UC-07-atur-potongan.md) | UC-04, UC-05 | 7 | Dikerjakan |
-| [UC-08: Catat timbang](UC-08-catat-timbang.md) | UC-05, UC-06, UC-07 | 11 | Belum |
-| [UC-09: Kunci dan bagikan nota](UC-09-kunci-dan-bagikan-nota.md) | UC-08 | 9 | Belum |
-| [UC-10: Catat utang dan cicilan](UC-10-utang-dan-cicilan.md) | UC-05 | 8 | Belum |
-| [UC-11: Bayar nota](UC-11-bayar-nota.md) | UC-09, UC-10 | 7 | Belum |
-| [UC-12: Harga menyusul](UC-12-harga-menyusul.md) | UC-09, UC-10, UC-11 | 5 | Belum |
-| [UC-13: Koreksi atau batalkan nota](UC-13-koreksi-nota.md) | UC-09, UC-11 | 7 | Belum |
-| [UC-14: Rekap, belum dibayar, dan grafik](UC-14-rekap-dan-grafik.md) | UC-11 | 5 | Belum |
+| [UC-08: Catat timbang](UC-08-catat-timbang.md) | UC-05, UC-06, UC-07 | 11 | Dikerjakan |
+| [UC-09: Kunci dan bagikan nota](UC-09-kunci-dan-bagikan-nota.md) | UC-08 | 9 | Selesai |
+| [UC-10: Catat utang dan cicilan](UC-10-utang-dan-cicilan.md) | UC-05 | 8 | Selesai |
+| [UC-11: Bayar nota](UC-11-bayar-nota.md) | UC-09, UC-10 | 7 | Selesai |
+| [UC-12: Harga menyusul](UC-12-harga-menyusul.md) | UC-09, UC-10, UC-11 | 5 | Selesai |
+| [UC-13: Koreksi atau batalkan nota](UC-13-koreksi-nota.md) | UC-09, UC-11 | 7 | Dikerjakan |
+| [UC-14: Rekap, belum dibayar, dan grafik](UC-14-rekap-dan-grafik.md) | UC-11 | 5 | Selesai |
 
 ## Mode Kebun
 
 | Use case | Prasyarat | Tugas | Status |
 | --- | --- | --- | --- |
-| [UC-15: Daftarkan lahan dan undang penggarap](UC-15-daftarkan-lahan.md) | UC-01, UC-02 | 8 | Belum |
-| [UC-16: Pindai kode dan hubungkan nota ke lahan](UC-16-hubungkan-nota-ke-lahan.md) | UC-09, UC-15 | 8 | Belum |
-| [UC-17: Laporkan panen dan penjualan](UC-17-laporkan-panen.md) | UC-15 | 10 | Belum |
-| [UC-18: Periksa laporan dan konfirmasi uang](UC-18-periksa-laporan-dan-uang.md) | UC-16, UC-17 | 12 | Belum |
-| [UC-19: Bandingkan hasil wajar dan realita](UC-19-hasil-wajar-dan-realita.md) | UC-18 | 7 | Belum |
-| [UC-20: Kabar dan pengingat jadwal kosong](UC-20-kabar-dan-jadwal-kosong.md) | UC-17, UC-18 | 6 | Belum |
-| [UC-21: Kalender dan pengingat perawatan kebun](UC-21-kalender-kebun.md) | UC-15, UC-20 | 7 | Belum |
-| [UC-22: Catat biaya kebun dan anggaran tahunan](UC-22-biaya-kebun.md) | UC-15, UC-21 | 7 | Belum |
-| [UC-23: Laporan penghasilan bersih pemilik](UC-23-laporan-penghasilan-bersih.md) | UC-18, UC-22 | 6 | Belum |
-| [UC-24: Lahan berhenti dan penggarap diganti](UC-24-lahan-berhenti-dan-ganti-penggarap.md) | UC-18, UC-22, UC-33 | 9 | Belum |
-| [UC-32: Poin rajin dan bonus penggarap](UC-32-poin-rajin-penggarap.md) | UC-17, UC-18, UC-20, UC-21, UC-22 | 7 | Belum |
-| [UC-33: Kasbon penggarap ke pemilik lahan](UC-33-kasbon-ke-pemilik-lahan.md) | UC-15, UC-18, UC-22 | 8 | Belum |
+| [UC-15: Daftarkan lahan dan undang penggarap](UC-15-daftarkan-lahan.md) | UC-01, UC-02 | 8 | Selesai |
+| [UC-16: Pindai kode dan hubungkan nota ke lahan](UC-16-hubungkan-nota-ke-lahan.md) | UC-09, UC-15 | 8 | Selesai |
+| [UC-17: Laporkan panen dan penjualan](UC-17-laporkan-panen.md) | UC-15 | 10 | Selesai |
+| [UC-18: Periksa laporan dan konfirmasi uang](UC-18-periksa-laporan-dan-uang.md) | UC-16, UC-17 | 12 | Selesai |
+| [UC-19: Bandingkan hasil wajar dan realita](UC-19-hasil-wajar-dan-realita.md) | UC-18 | 7 | Selesai |
+| [UC-20: Kabar dan pengingat jadwal kosong](UC-20-kabar-dan-jadwal-kosong.md) | UC-17, UC-18 | 6 | Selesai |
+| [UC-21: Kalender dan pengingat perawatan kebun](UC-21-kalender-kebun.md) | UC-15, UC-20 | 7 | Selesai |
+| [UC-22: Catat biaya kebun dan anggaran tahunan](UC-22-biaya-kebun.md) | UC-15, UC-21 | 7 | Selesai |
+| [UC-23: Laporan penghasilan bersih pemilik](UC-23-laporan-penghasilan-bersih.md) | UC-18, UC-22 | 6 | Selesai |
+| [UC-24: Lahan berhenti dan penggarap diganti](UC-24-lahan-berhenti-dan-ganti-penggarap.md) | UC-18, UC-22, UC-33 | 9 | Selesai |
+| [UC-32: Poin rajin dan bonus penggarap](UC-32-poin-rajin-penggarap.md) | UC-17, UC-18, UC-20, UC-21, UC-22 | 7 | Selesai |
+| [UC-33: Kasbon penggarap ke pemilik lahan](UC-33-kasbon-ke-pemilik-lahan.md) | UC-15, UC-18, UC-22 | 8 | Selesai |
 
 ## Tahap 2
 
 | Use case | Prasyarat | Tugas | Status |
 | --- | --- | --- | --- |
-| [UC-25: Halaman anggota lengkap](UC-25-halaman-anggota.md) | UC-09, UC-10, UC-11 | 5 | Belum |
-| [UC-26: Petugas timbang dan tera](UC-26-petugas-timbang.md) | UC-08, UC-11 | 5 | Belum |
-| [UC-27: Penjualan ke pabrik dan laba](UC-27-jual-ke-pabrik.md) | UC-14 | 5 | Belum |
-| [UC-28: Keaktifan anggota dan pengingat utang](UC-28-keaktifan-dan-pengingat-utang.md) | UC-10, UC-14 | 4 | Belum |
-| [UC-29: Pembenaran nota oleh pengepul luar](UC-29-pembenaran-nota-luar.md) | UC-18 | 4 | Belum |
-| [UC-30: Ekspor PDF dan Excel](UC-30-ekspor-laporan.md) | UC-14, UC-23 | 4 | Belum |
-| [UC-31: Akses pemilik lahan dari iPhone](UC-31-akses-iphone.md) | UC-19, UC-23 | 4 | Belum |
-| [UC-34: Anggota mengajukan kasbon ke pengepul](UC-34-kasbon-ke-pengepul.md) | UC-10, UC-11, UC-25 | 4 | Belum |
+| [UC-25: Halaman anggota lengkap](UC-25-halaman-anggota.md) | UC-09, UC-10, UC-11 | 5 | Selesai |
+| [UC-26: Petugas timbang dan tera](UC-26-petugas-timbang.md) | UC-08, UC-11 | 5 | Selesai |
+| [UC-27: Penjualan ke pabrik dan laba](UC-27-jual-ke-pabrik.md) | UC-14 | 5 | Selesai |
+| [UC-28: Keaktifan anggota dan pengingat utang](UC-28-keaktifan-dan-pengingat-utang.md) | UC-10, UC-14 | 4 | Selesai |
+| [UC-29: Pembenaran nota oleh pengepul luar](UC-29-pembenaran-nota-luar.md) | UC-18 | 4 | Selesai |
+| [UC-30: Ekspor PDF dan Excel](UC-30-ekspor-laporan.md) | UC-14, UC-23 | 4 | Selesai |
+| [UC-31: Akses pemilik lahan dari iPhone](UC-31-akses-iphone.md) | UC-19, UC-23 | 4 | Selesai |
+| [UC-34: Anggota mengajukan kasbon ke pengepul](UC-34-kasbon-ke-pengepul.md) | UC-10, UC-11, UC-25 | 4 | Selesai |
 
 Status yang dipakai: Belum, Dikerjakan, Selesai, Terhambat.

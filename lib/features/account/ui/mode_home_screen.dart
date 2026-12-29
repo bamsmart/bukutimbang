@@ -3,7 +3,7 @@ import 'package:bukutimbang/app/theme.dart';
 import 'package:bukutimbang/features/account/domain/user_session.dart';
 import 'package:bukutimbang/core/sync/sync_status_badge.dart';
 import 'package:bukutimbang/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 /// Mode home placeholder screens until UC-04 (collector) and UC-15 (owner)

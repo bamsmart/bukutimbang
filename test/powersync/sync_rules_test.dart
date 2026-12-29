@@ -85,5 +85,23 @@ void main() {
     expect(workerTables, isNot(contains('cek_lapangan')));
     expect(workerTables, isNot(contains('nota')));
     expect(workerTables, isNot(contains('timbangan')));
+
+    // 4. UC-15-T6: Plot owner receives worker invitations scoped to their own
+    // plots; worker receives all of their own tenancies (`penggarap_akun_id`).
+    final ownerInviteQueries = _bucketQueries(yaml, 'plot_owner_invitations');
+    expect(
+      ownerInviteQueries,
+      contains(
+        "SELECT * FROM undangan WHERE jenis = 'penggarap' AND target_id = bucket.garapan_id",
+      ),
+    );
+    expect(
+      yaml,
+      contains('WHERE pemilik_akun_id = request.user_id()'),
+    );
+    expect(
+      yaml,
+      contains('WHERE penggarap_akun_id = request.user_id()'),
+    );
   });
 }

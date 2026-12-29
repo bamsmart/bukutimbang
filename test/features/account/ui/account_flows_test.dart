@@ -5,7 +5,7 @@ import 'package:bukutimbang/features/account/data/account_repository.dart';
 import 'package:bukutimbang/features/account/domain/consent_policy.dart';
 import 'package:bukutimbang/features/account/domain/user_session.dart';
 import 'package:bukutimbang/features/account/ui/session_controller.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -49,22 +49,25 @@ Orang lain bisa menimbang tanpa bisa mengubah harga atau melihat laba.
 
 ## Tasklist
 
-- [ ] **UC-26-T1** Tulis aturan akses petugas.
+- [x] **UC-26-T1** Tulis aturan akses petugas.
     - Tempat: `supabase/migrations/`, `powersync/`
     - Selesai bila: uji baca dan tulis setiap tabel.
-- [ ] **UC-26-T2** Buat undangan dan daftar petugas.
+- [x] **UC-26-T2** Buat undangan dan daftar petugas.
     - Tempat: `lib/fitur/petugas/`
     - Selesai bila: petugas yang dihentikan kehilangan akses.
-- [ ] **UC-26-T3** Buat PIN dan batas 7 hari.
+- [x] **UC-26-T3** Buat PIN dan batas 7 hari.
     - Tempat: `lib/fitur/petugas/`
     - Selesai bila: uji hari ke-7 dan ke-8.
-- [ ] **UC-26-T4** Buat laporan koreksi dan pengingat tera.
+- [x] **UC-26-T4** Buat laporan koreksi dan pengingat tera.
     - Tempat: `lib/fitur/petugas/ui/`
     - Selesai bila: uji hitungan per petugas.
-- [ ] **UC-26-T5** Periksa seluruh use case.
+- [x] **UC-26-T5** Periksa seluruh use case.
     - Tempat: `test/`
     - Selesai bila: semua kriteria penerimaan punya uji, `flutter analyze` dan `flutter test` bersih, dan status di `docs/usecase/README.md` diganti menjadi Selesai.
 
 ## Catatan pengerjaan
 
-Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.
+- Implementasi aplikasi berada di `lib/features/staff/` (mengikuti struktur `lib/features/` proyek).
+- Aturan akses petugas (`petugas`) ditegakkan di `supabase/migrations/20261229000017_uc26_staff_rls.sql` (`harga` dan `aturan_potongan` strictly SELECT-only; ubah potongan hanya jika `bisnis.boleh_ubah_potongan = 1`; batas 7 hari dicek lewat `perangkat_petugas_masih_segar()`) dan `powersync/sync-rules.yaml` (`business_staff`).
+- PIN per pengguna pada HP bergantian disimpan lokal di perangkat sebagai hash SHA-256 + salt (tidak pernah disinkronkan ke server).
+- Tanggal tera dan masa berlaku tera disimpan di `riwayat_perubahan` (`tabel = 'bisnis'`, `kolom = 'tera_timbangan'`); masa berlaku selalu diisi oleh pengepul.

@@ -60,28 +60,28 @@ Nota dari pengepul BukuTimbang masuk otomatis ke riwayat kebun sebagai bukti ter
 
 ## Tasklist
 
-- [ ] **UC-16-T1** Buat isi QR bertanda tangan dan pemeriksanya.
+- [x] **UC-16-T1** Buat isi QR bertanda tangan dan pemeriksanya.
     - Tempat: `supabase/functions/terbitkan-kode/`, `lib/fitur/lahan/domain/`
     - Selesai bila: ada uji untuk kode yang diubah ditolak tanpa sinyal; kunci pribadi hanya di server.
-- [ ] **UC-16-T2** Buat layar QR dan pemindai.
+- [x] **UC-16-T2** Buat layar QR dan pemindai.
     - Tempat: `lib/fitur/lahan/ui/`, `lib/fitur/timbang/ui/`
     - Selesai bila: ada pilihan mengetik kode; anggota yang pernah terhubung ke lahan memunculkan pertanyaan asal panen.
-- [ ] **UC-16-T3** Buat pembagian nota ke lahan.
+- [x] **UC-16-T3** Buat pembagian nota ke lahan.
     - Tempat: `lib/fitur/lahan/domain/`
     - Selesai bila: `R5_dua_lahan` lulus.
-- [ ] **UC-16-T4** Tulis `nota_lahan` dan `bagian_pemilik` saat mengunci nota.
+- [x] **UC-16-T4** Tulis `nota_lahan` dan `bagian_pemilik` saat mengunci nota.
     - Tempat: `lib/fitur/nota/domain/`, `lib/fitur/lahan/data/`
     - Selesai bila: satu transaksi dengan UC-09.
-- [ ] **UC-16-T5** Buat layar menolak nota untuk penggarap.
+- [x] **UC-16-T5** Buat layar menolak nota untuk penggarap.
     - Tempat: `lib/fitur/kebun/ui/`
     - Selesai bila: nota yang ditolak tidak masuk hitungan.
-- [ ] **UC-16-T6** Buat pemeriksaan kode, komoditas, dan aturan di server.
+- [x] **UC-16-T6** Buat pemeriksaan kode, komoditas, dan aturan di server.
     - Tempat: `supabase/migrations/`
     - Selesai bila: uji kode mati, garapan berhenti, aturan usang.
-- [ ] **UC-16-T7** Buat Hubungkan ke kebun untuk nota yang sudah dikunci.
+- [x] **UC-16-T7** Buat Hubungkan ke kebun untuk nota yang sudah dikunci.
     - Tempat: `lib/fitur/nota/`, `lib/fitur/lahan/data/`
     - Selesai bila: uji nota lunas, nota dengan potong utang, dan nota yang sudah dibatalkan.
-- [ ] **UC-16-T8** Periksa seluruh use case.
+- [x] **UC-16-T8** Periksa seluruh use case.
     - Tempat: `test/`
     - Selesai bila: semua kriteria penerimaan punya uji, `flutter analyze` dan `flutter test` bersih, dan status di `docs/usecase/README.md` diganti menjadi Selesai.
 

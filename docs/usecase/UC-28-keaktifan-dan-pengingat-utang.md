@@ -47,19 +47,21 @@ Pengepul melihat siapa yang rutin menyetor dan utang mana yang segera jatuh temp
 
 ## Tasklist
 
-- [ ] **UC-28-T1** Buat hitungan keaktifan.
+- [x] **UC-28-T1** Buat hitungan keaktifan.
     - Tempat: `lib/fitur/keaktifan/domain/`
     - Selesai bila: uji anggota baru dan nota batal.
-- [ ] **UC-28-T2** Buat pembagian cicilan ke utang tertua.
+- [x] **UC-28-T2** Buat pembagian cicilan ke utang tertua.
     - Tempat: `lib/fitur/utang/domain/`
     - Selesai bila: uji lunas sebagian dan penuh.
-- [ ] **UC-28-T3** Buat layar dan pesan WA.
+- [x] **UC-28-T3** Buat layar dan pesan WA.
     - Tempat: `lib/fitur/keaktifan/ui/`, `lib/fitur/utang/ui/`
     - Selesai bila: pesan tidak terkirim tanpa ditekan pengguna.
-- [ ] **UC-28-T4** Periksa seluruh use case.
+- [x] **UC-28-T4** Periksa seluruh use case.
     - Tempat: `test/`
     - Selesai bila: semua kriteria penerimaan punya uji, `flutter analyze` dan `flutter test` bersih, dan status di `docs/usecase/README.md` diganti menjadi Selesai.
 
 ## Catatan pengerjaan
 
-Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.
+- Implementasi keaktifan anggota di `lib/features/activity/` (`MemberActivityCalculator`, `MemberActivityRepository`, `MemberActivityScreen`).
+- Implementasi alokasi cicilan FIFO utang tertua dan layar jatuh tempo WA manual di `lib/features/debts/` (`DebtFifoAllocator`, `DebtDueRepository`, `DueDebtsScreen`).
+- Utang berstatus `dipersoalkan` menyembunyikan tombol Ingatkan; pesan WA tidak pernah terkirim otomatis.

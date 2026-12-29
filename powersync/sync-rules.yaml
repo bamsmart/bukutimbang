@@ -39,13 +39,44 @@ bucket_definitions:
       - SELECT * FROM tanggapan_nota WHERE bisnis_id = bucket.bisnis_id
       - SELECT * FROM buku_kas WHERE bisnis_id = bucket.bisnis_id AND buku = 'pengepul_anggota'
       - SELECT * FROM kasbon WHERE bisnis_id = bucket.bisnis_id AND pihak = 'pengepul'
-      - SELECT * FROM foto_kesepakatan WHERE bisnis_id = bucket.bisnis_id AND buku_kas_id IS NOT NULL
+      - SELECT * FROM foto_kesepakatan WHERE bisnis_id = bucket.bisnis_id AND lahan_id IS NULL
+      - SELECT * FROM penjualan WHERE bisnis_id = bucket.bisnis_id
+      - SELECT * FROM penjualan_sesi WHERE bisnis_id = bucket.bisnis_id
+      - SELECT * FROM biaya_usaha WHERE bisnis_id = bucket.bisnis_id
 
   business_member_invitations:
     parameters:
       - SELECT a.id AS anggota_id FROM anggota a JOIN bisnis b ON b.id = a.bisnis_id WHERE b.pemilik_akun_id = request.user_id()
     data:
       - SELECT * FROM undangan WHERE jenis = 'anggota' AND target_id = bucket.anggota_id
+
+  business_staff_invitations:
+    parameters:
+      - SELECT id AS bisnis_id FROM bisnis WHERE pemilik_akun_id = request.user_id()
+    data:
+      - SELECT * FROM undangan WHERE jenis = 'petugas' AND target_id = bucket.bisnis_id
+
+  business_staff:
+    parameters:
+      # UC-26-T1: Active weighing staff only receive operational business tables.
+      # Factory sales (`penjualan`, `penjualan_sesi`, `biaya_usaha`) are NEVER
+      # included here, and removing `peran_pengguna` immediately revokes sync.
+      - SELECT bisnis_id FROM peran_pengguna WHERE akun_id = request.user_id() AND peran = 'petugas'
+    data:
+      - SELECT * FROM bisnis WHERE id = bucket.bisnis_id
+      - SELECT * FROM tempat WHERE bisnis_id = bucket.bisnis_id
+      - SELECT * FROM kualitas WHERE bisnis_id = bucket.bisnis_id
+      - SELECT * FROM peran_pengguna WHERE bisnis_id = bucket.bisnis_id
+      - SELECT * FROM anggota WHERE bisnis_id = bucket.bisnis_id
+      - SELECT * FROM harga WHERE bisnis_id = bucket.bisnis_id
+      - SELECT * FROM aturan_potongan WHERE bisnis_id = bucket.bisnis_id
+      - SELECT * FROM sesi_timbang WHERE bisnis_id = bucket.bisnis_id
+      - SELECT * FROM nota WHERE bisnis_id = bucket.bisnis_id
+      - SELECT * FROM timbangan WHERE bisnis_id = bucket.bisnis_id
+      - SELECT * FROM potongan_timbangan WHERE bisnis_id = bucket.bisnis_id
+      - SELECT * FROM tautan_nota WHERE bisnis_id = bucket.bisnis_id
+      - SELECT * FROM tanggapan_nota WHERE bisnis_id = bucket.bisnis_id
+      - SELECT * FROM buku_kas WHERE bisnis_id = bucket.bisnis_id AND buku = 'pengepul_anggota'
 
   plot_owner:
     parameters:
@@ -81,23 +112,30 @@ bucket_definitions:
       - SELECT * FROM setoran WHERE lahan_id = bucket.lahan_id
       - SELECT * FROM setoran_nota WHERE lahan_id = bucket.lahan_id
 
+  plot_owner_invitations:
+    parameters:
+      - SELECT g.id AS garapan_id FROM garapan g JOIN lahan l ON l.id = g.lahan_id WHERE l.pemilik_akun_id = request.user_id()
+    data:
+      - SELECT * FROM undangan WHERE jenis = 'penggarap' AND target_id = bucket.garapan_id
+
   plot_worker:
     parameters:
-      - SELECT id AS garapan_id, lahan_id FROM garapan WHERE penggarap_akun_id = request.user_id()
+      # Stopped workers only retain records within [mulai, berhenti] (`UC-17-T7`, `UC-24-T4`, `ENH-23`).
+      # Other active tenancies of the same worker remain unaffected (`K4`).
+      - SELECT id AS garapan_id, lahan_id, mulai AS mulai_tanggal, mulai::timestamptz AS mulai_waktu, COALESCE(berhenti, '9999-12-30') AS batas_tanggal, (COALESCE(berhenti, '9999-12-30')::date + 1)::timestamptz AS batas_waktu FROM garapan WHERE penggarap_akun_id = request.user_id()
     data:
       - SELECT * FROM lahan WHERE id = bucket.lahan_id
       - SELECT * FROM garapan WHERE id = bucket.garapan_id
       - SELECT * FROM aturan_bagi WHERE garapan_id = bucket.garapan_id
       - SELECT * FROM kode_lahan WHERE garapan_id = bucket.garapan_id
-      - SELECT * FROM nota_luar WHERE garapan_id = bucket.garapan_id
-      - SELECT * FROM nota_lahan WHERE garapan_id = bucket.garapan_id
-      - SELECT * FROM pemeriksaan WHERE garapan_id = bucket.garapan_id
-      - SELECT * FROM panen WHERE garapan_id = bucket.garapan_id
-      - SELECT * FROM panen_nota WHERE lahan_id = bucket.lahan_id
+      - SELECT * FROM nota_luar WHERE garapan_id = bucket.garapan_id AND tanggal <= bucket.batas_tanggal
+      - SELECT * FROM nota_lahan WHERE garapan_id = bucket.garapan_id AND tanggal <= bucket.batas_tanggal
+      - SELECT * FROM pemeriksaan WHERE garapan_id = bucket.garapan_id AND dibuat_pada < bucket.batas_waktu
+      - SELECT * FROM panen WHERE garapan_id = bucket.garapan_id AND waktu < bucket.batas_waktu
+      - SELECT * FROM panen_nota WHERE lahan_id = bucket.lahan_id AND dibuat_pada >= bucket.mulai_waktu AND dibuat_pada < bucket.batas_waktu
       - SELECT * FROM patokan_hasil WHERE lahan_id = bucket.lahan_id
-      - SELECT * FROM jadwal_kebun WHERE lahan_id = bucket.lahan_id
-      - SELECT * FROM kegiatan_kebun WHERE lahan_id = bucket.lahan_id
-      - SELECT * FROM biaya_kebun WHERE lahan_id = bucket.lahan_id
+      - SELECT * FROM kegiatan_kebun WHERE lahan_id = bucket.lahan_id AND rencana >= bucket.mulai_tanggal AND rencana <= bucket.batas_tanggal
+      - SELECT * FROM biaya_kebun WHERE garapan_id = bucket.garapan_id AND tanggal_bayar <= bucket.batas_tanggal
       - SELECT * FROM barang_kebun WHERE garapan_id = bucket.garapan_id
       - SELECT * FROM rekening_pemilik WHERE lahan_id = bucket.lahan_id
       - SELECT * FROM kabar_panen WHERE garapan_id = bucket.garapan_id
@@ -109,4 +147,11 @@ bucket_definitions:
       - SELECT * FROM kasbon WHERE garapan_id = bucket.garapan_id AND pihak = 'pemilik_lahan'
       - SELECT * FROM foto_kesepakatan WHERE garapan_id = bucket.garapan_id AND bisnis_id IS NULL
       - SELECT * FROM setoran WHERE garapan_id = bucket.garapan_id
-      - SELECT * FROM setoran_nota WHERE lahan_id = bucket.lahan_id
+      - SELECT * FROM setoran_nota WHERE lahan_id = bucket.lahan_id AND dibuat_pada >= bucket.mulai_waktu AND dibuat_pada < bucket.batas_waktu
+
+  plot_worker_active_schedules:
+    parameters:
+      # Active recurring schedules only sync while tenancy is active (`UC-21-T6`, `UC-24-T4`).
+      - SELECT lahan_id FROM garapan WHERE penggarap_akun_id = request.user_id() AND status = 'aktif'
+    data:
+      - SELECT * FROM jadwal_kebun WHERE lahan_id = bucket.lahan_id

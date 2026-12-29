@@ -49,19 +49,19 @@ Anggota melihat riwayat, utang, dan hasil timbang yang sedang berlangsung di sem
 
 ## Tasklist
 
-- [ ] **UC-25-T1** Tulis aturan baris untuk peran anggota.
+- [x] **UC-25-T1** Tulis aturan baris untuk peran anggota.
     - Tempat: `supabase/migrations/`
     - Selesai bila: uji dua anggota dan dua bisnis.
-- [ ] **UC-25-T2** Buat beranda dan riwayat dengan grafik.
+- [x] **UC-25-T2** Buat beranda dan riwayat dengan grafik.
     - Tempat: `web_nota/`
     - Selesai bila: berfungsi di 360 px.
-- [ ] **UC-25-T3** Buat hasil timbang langsung lewat Supabase Realtime.
+- [x] **UC-25-T3** Buat hasil timbang langsung lewat Supabase Realtime.
     - Tempat: `web_nota/`, `supabase/`
     - Selesai bila: menampilkan waktu data terakhir.
-- [ ] **UC-25-T4** Buat halaman utang dan kabar pembayaran.
+- [x] **UC-25-T4** Buat halaman utang dan kabar pembayaran.
     - Tempat: `web_nota/`, `supabase/functions/`
     - Selesai bila: saldo sama dengan aplikasi pengepul.
-- [ ] **UC-25-T5** Periksa seluruh use case.
+- [x] **UC-25-T5** Periksa seluruh use case.
     - Tempat: `test/`
     - Selesai bila: semua kriteria penerimaan punya uji, `flutter analyze` dan `flutter test` bersih, dan status di `docs/usecase/README.md` diganti menjadi Selesai.
 

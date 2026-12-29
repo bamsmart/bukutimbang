@@ -58,22 +58,22 @@ Pemilik melihat pemasukan, pengeluaran, dan penghasilan bersih tiap kebun per bu
 
 ## Tasklist
 
-- [ ] **UC-23-T1** Buat `HitungBersih` untuk R9 dan R10.
+- [x] **UC-23-T1** Buat `HitungBersih` untuk R9 dan R10.
     - Tempat: `lib/fitur/laporan_pemilik/domain/`
     - Selesai bila: `R9_penghasilan_bersih` lulus.
-- [ ] **UC-23-T2** Buat kueri per bulan dan per kebun.
+- [x] **UC-23-T2** Buat kueri per bulan dan per kebun.
     - Tempat: `lib/fitur/laporan_pemilik/data/`
     - Selesai bila: jumlah 12 bulan sama dengan total setahun; jumlah per kebun sama dengan laporan semua kebun.
-- [ ] **UC-23-T3** Buat layar ringkasan dan grafik bulanan.
+- [x] **UC-23-T3** Buat layar ringkasan dan grafik bulanan.
     - Tempat: `lib/fitur/laporan_pemilik/ui/`
     - Selesai bila: bulan minus tampil di bawah garis nol.
-- [ ] **UC-23-T4** Buat rincian sampai ke nota dan biaya.
+- [x] **UC-23-T4** Buat rincian sampai ke nota dan biaya.
     - Tempat: `lib/fitur/laporan_pemilik/ui/`
     - Selesai bila: setiap angka bisa ditelusuri.
-- [ ] **UC-23-T5** Buat pilihan beban merata dan perbandingan kebun.
+- [x] **UC-23-T5** Buat pilihan beban merata dan perbandingan kebun.
     - Tempat: `lib/fitur/laporan_pemilik/`
     - Selesai bila: jumlah setahun pada dua tampilan dijelaskan bila berbeda karena stok.
-- [ ] **UC-23-T6** Periksa seluruh use case.
+- [x] **UC-23-T6** Periksa seluruh use case.
     - Tempat: `test/`
     - Selesai bila: semua kriteria penerimaan punya uji, `flutter analyze` dan `flutter test` bersih, dan status di `docs/usecase/README.md` diganti menjadi Selesai.
 

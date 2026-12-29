@@ -46,6 +46,26 @@ class _FakeSyncTransport implements SyncTransport {
   }
 
   @override
+  Future<SyncUploadResponse> patchRow({
+    required String table,
+    required String id,
+    required Map<String, dynamic> data,
+  }) async {
+    if (failAllWith5xx) {
+      return const SyncUploadServerFailure(
+        statusCode: 503,
+        message: 'Service Unavailable',
+      );
+    }
+    final override = responsesById[id];
+    if (override != null) return override;
+
+    final existing = remoteRows['$table:$id'] ?? <String, dynamic>{'id': id};
+    remoteRows['$table:$id'] = <String, dynamic>{...existing, ...data};
+    return const SyncUploadSuccess();
+  }
+
+  @override
   Future<SyncUploadResponse> deleteRow({
     required String table,
     required String id,

@@ -1,0 +1,9 @@
+Font tema Jaga Komplek, semuanya berlisensi SIL Open Font License 1.1
+(https://openfontlicense.org), diunduh dari Google Fonts:
+
+- Geist, Geist Mono — Copyright 2024 The Geist Project Authors
+- IBM Plex Sans, IBM Plex Mono — Copyright 2017 IBM Corp.
+- Newsreader — Copyright 2020 The Newsreader Project Authors
+- Barlow, Barlow Condensed — Copyright 2017 The Barlow Project Authors
+- Space Grotesk — Copyright 2020 The Space Grotesk Project Authors
+- DM Sans — Copyright 2014 The DM Sans Project Authors

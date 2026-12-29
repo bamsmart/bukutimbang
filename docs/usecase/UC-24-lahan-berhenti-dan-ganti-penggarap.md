@@ -71,34 +71,34 @@ Akses ditutup dengan benar, hak kedua pihak dihitung, dan riwayat tidak hilang.
 
 ## Tasklist
 
-- [ ] **UC-24-T1** Buat perpindahan status lahan dan garapan.
+- [x] **UC-24-T1** Buat perpindahan status lahan dan garapan.
     - Tempat: `lib/fitur/lahan/domain/`
     - Selesai bila: uji semua perpindahan yang sah dan yang ditolak.
-- [ ] **UC-24-T2** Buat `HitungPenyelesaian`.
+- [x] **UC-24-T2** Buat `HitungPenyelesaian`.
     - Tempat: `lib/fitur/penyelesaian/domain/`
     - Selesai bila: `R14_penyelesaian` lulus.
-- [ ] **UC-24-T3** Buat layar berhentikan, barang kebun, dan penyelesaian.
+- [x] **UC-24-T3** Buat layar berhentikan, barang kebun, dan penyelesaian.
     - Tempat: `lib/fitur/penyelesaian/ui/`
     - Selesai bila: tidak selesai sebelum kedua pihak setuju.
-- [ ] **UC-24-T4** Tutup akses dan matikan kode di server.
+- [x] **UC-24-T4** Tutup akses dan matikan kode di server.
     - Tempat: `supabase/migrations/`, `powersync/`
     - Selesai bila: ada uji untuk laporan sebelum dan sesudah tanggal berhenti, dan garapan lain milik penggarap yang sama tetap aktif.
-- [ ] **UC-24-T5** Buat penggarap pengganti dan penggarap baru.
+- [x] **UC-24-T5** Buat penggarap pengganti dan penggarap baru.
     - Tempat: `lib/fitur/lahan/ui/`
     - Selesai bila: akses pengganti berakhir otomatis.
-- [ ] **UC-24-T6** Buat status istirahat, berhenti, dan pindah pemilik.
+- [x] **UC-24-T6** Buat status istirahat, berhenti, dan pindah pemilik.
     - Tempat: `lib/fitur/lahan/ui/`
     - Selesai bila: pengingat dan penilaian ikut berhenti.
-- [ ] **UC-24-T7** Buat Ajukan berhenti dan batas waktu menjawab.
+- [x] **UC-24-T7** Buat Ajukan berhenti dan batas waktu menjawab.
     - Tempat: `lib/fitur/penyelesaian/`, `supabase/functions/`
     - Selesai bila: uji dijawab, tidak dijawab, dan dibatalkan sebelum 14 hari.
-- [ ] **UC-24-T8** Buat penjualan panen lama dan persetujuan kertas.
+- [x] **UC-24-T8** Buat penjualan panen lama dan persetujuan kertas.
     - Tempat: `lib/fitur/penyelesaian/`, `supabase/migrations/`
     - Selesai bila: uji panen sebelum dan sesudah tanggal berhenti; label "di kertas" tampil.
-- [ ] **UC-24-T9** Periksa seluruh use case.
+- [x] **UC-24-T9** Periksa seluruh use case.
     - Tempat: `test/`
     - Selesai bila: semua kriteria penerimaan punya uji, `flutter analyze` dan `flutter test` bersih, dan status di `docs/usecase/README.md` diganti menjadi Selesai.
 
 ## Catatan pengerjaan
 
-Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.
+Perhitungan R14 sudah membaca saldo pinjaman dari `buku_kas.efek_pinjam` (siap langsung terhubung saat UI pengajuan kasbon di UC-33 dikerjakan).

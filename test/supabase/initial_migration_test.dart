@@ -5,11 +5,15 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test(
-    'initial Supabase migration defines all 46 synced tables with RLS deny-all',
+    'Supabase migrations define all synced tables with RLS enabled',
     () {
-      final sql = File(
+      final initialSql = File(
         'supabase/migrations/20261228000000_initial_schema.sql',
       ).readAsStringSync();
+      final uc27Sql = File(
+        'supabase/migrations/20261229000018_uc27_factory_sales.sql',
+      ).readAsStringSync();
+      final allSchemaSql = '$initialSql\n$uc27Sql';
 
       final syncedTables = appSchema.tables
           .where((table) => !table.localOnly)
@@ -18,14 +22,14 @@ void main() {
           .where((table) => table.localOnly)
           .toList();
 
-      expect(syncedTables.length, 46);
+      expect(syncedTables.length, 49);
       expect(localTables.length, 2);
 
       for (final table in syncedTables) {
         final createRegex = RegExp(
           'CREATE TABLE public\\.${table.name}\\s*\\(([^;]+)\\);',
         );
-        final match = createRegex.firstMatch(sql);
+        final match = createRegex.firstMatch(allSchemaSql);
         expect(
           match,
           isNotNull,
@@ -48,7 +52,7 @@ void main() {
         }
 
         expect(
-          sql,
+          allSchemaSql,
           contains('ALTER TABLE public.${table.name} ENABLE ROW LEVEL SECURITY;'),
           reason: 'Missing ENABLE ROW LEVEL SECURITY on ${table.name}',
         );
@@ -56,7 +60,7 @@ void main() {
 
       for (final localTable in localTables) {
         expect(
-          sql,
+          allSchemaSql,
           isNot(contains('CREATE TABLE public.${localTable.name}')),
           reason: 'Device-only table ${localTable.name} must not be on server',
         );
@@ -64,7 +68,7 @@ void main() {
 
       // Deny-all default: no permissive RLS policies in initial migration.
       expect(
-        RegExp(r'\bCREATE POLICY\b', caseSensitive: false).hasMatch(sql),
+        RegExp(r'\bCREATE POLICY\b', caseSensitive: false).hasMatch(initialSql),
         isFalse,
       );
     },

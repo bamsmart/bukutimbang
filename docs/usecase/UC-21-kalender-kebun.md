@@ -60,25 +60,25 @@ Pemupukan, penyiangan, dan perawatan lain dikerjakan tepat waktu dan terbukti.
 
 ## Tasklist
 
-- [ ] **UC-21-T1** Buat hitungan jadwal dan status terlambat.
+- [x] **UC-21-T1** Buat hitungan jadwal dan status terlambat.
     - Tempat: `lib/fitur/kalender/domain/`
     - Selesai bila: uji selesai terlambat, ditunda, dilewati.
-- [ ] **UC-21-T2** Buat pengisian jadwal bawaan per komoditas.
+- [x] **UC-21-T2** Buat pengisian jadwal bawaan per komoditas.
     - Tempat: `lib/fitur/kalender/domain/`
     - Selesai bila: angka persis seperti di aturan.
-- [ ] **UC-21-T3** Buat pengingat lokal.
+- [x] **UC-21-T3** Buat pengingat lokal.
     - Tempat: `lib/inti/kabar/`
     - Selesai bila: pengingat lama dihapus saat jadwal berubah.
-- [ ] **UC-21-T4** Buat layar kalender, rincian, dan atur jadwal.
+- [x] **UC-21-T4** Buat layar kalender, rincian, dan atur jadwal.
     - Tempat: `lib/fitur/kalender/ui/`
     - Selesai bila: penggarap tidak bisa mengubah jarak ulang; ada uji untuk pekerjaan dari dua kebun.
-- [ ] **UC-21-T5** Buat kabar persetujuan dua minggu sebelumnya.
+- [x] **UC-21-T5** Buat kabar persetujuan dua minggu sebelumnya.
     - Tempat: `supabase/functions/`
     - Selesai bila: satu kabar untuk satu pekerjaan.
-- [ ] **UC-21-T6** Tulis aturan baris dan aturan sinkron untuk tabel use case ini.
+- [x] **UC-21-T6** Tulis aturan baris dan aturan sinkron untuk tabel use case ini.
     - Tempat: `supabase/migrations/`, `powersync/`
     - Selesai bila: lahan lain tidak terbaca.
-- [ ] **UC-21-T7** Periksa seluruh use case.
+- [x] **UC-21-T7** Periksa seluruh use case.
     - Tempat: `test/`
     - Selesai bila: semua kriteria penerimaan punya uji, `flutter analyze` dan `flutter test` bersih, dan status di `docs/usecase/README.md` diganti menjadi Selesai.
 

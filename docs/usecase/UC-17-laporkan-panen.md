@@ -87,34 +87,34 @@ Penggarap mencatat panen dan penjualan ke pengepul mana pun, disertai bukti.
 
 ## Tasklist
 
-- [ ] **UC-17-T1** Buat Beranda penggarap dan pemilih kebun: Panen, lalu pekerjaan berikutnya dan bagi hasil dari semua kebun dengan nama kebunnya.
+- [x] **UC-17-T1** Buat Beranda penggarap dan pemilih kebun: Panen, lalu pekerjaan berikutnya dan bagi hasil dari semua kebun dengan nama kebunnya.
     - Tempat: `lib/fitur/kebun/ui/`
     - Selesai bila: tombol Panen langsung terlihat tanpa menggulir; ada uji untuk nol, satu, dan tiga kebun.
-- [ ] **UC-17-T2** Buat pencatatan panen dengan kamera dan lokasi.
+- [x] **UC-17-T2** Buat pencatatan panen dengan kamera dan lokasi.
     - Tempat: `lib/fitur/kebun/`
     - Selesai bila: uji izin lokasi ditolak dan lokasi tiruan.
-- [ ] **UC-17-T3** Buat pencatatan penjualan dan hitungan ulang.
+- [x] **UC-17-T3** Buat pencatatan penjualan dan hitungan ulang.
     - Tempat: `lib/fitur/kebun/domain/`
     - Selesai bila: uji cocok, tidak cocok, tanpa harga.
-- [ ] **UC-17-T4** Buat hubungan panen dan nota beserta sisa kg.
+- [x] **UC-17-T4** Buat hubungan panen dan nota beserta sisa kg.
     - Tempat: `lib/fitur/kebun/domain/`
     - Selesai bila: uji satu ke banyak dan banyak ke satu.
-- [ ] **UC-17-T5** Buat pembagian satu nota ke beberapa kebun.
+- [x] **UC-17-T5** Buat pembagian satu nota ke beberapa kebun.
     - Tempat: `lib/fitur/kebun/domain/`, `lib/fitur/kebun/ui/`
     - Selesai bila: `R5_dua_lahan` lulus; jumlah kg yang tidak sama ditolak; semua baris ditulis dalam satu transaksi.
-- [ ] **UC-17-T6** Buat Riwayat penggarap dengan saringan per kebun.
+- [x] **UC-17-T6** Buat Riwayat penggarap dengan saringan per kebun.
     - Tempat: `lib/fitur/kebun/ui/`
     - Selesai bila: laporan yang belum terkirim ditandai.
-- [ ] **UC-17-T7** Tulis aturan baris dan aturan sinkron untuk tabel use case ini.
+- [x] **UC-17-T7** Tulis aturan baris dan aturan sinkron untuk tabel use case ini.
     - Tempat: `supabase/migrations/`, `powersync/`
     - Selesai bila: penggarap lama tidak menerima catatan setelah tanggal berhentinya; pemilik tidak menerima baris kebun lain dari kelompok nota yang sama.
-- [ ] **UC-17-T8** Tambahkan panen tanpa foto, kg perkiraan, dan ongkos di nota.
+- [x] **UC-17-T8** Tambahkan panen tanpa foto, kg perkiraan, dan ongkos di nota.
     - Tempat: `lib/fitur/kebun/`
     - Selesai bila: uji ketiga cara mengusulkan kg; tanpa alasan, panen tanpa foto tidak bisa disimpan.
-- [ ] **UC-17-T9** Tambahkan hasil yang hilang di jalan, brondolan, dan alasan mutu getah.
+- [x] **UC-17-T9** Tambahkan hasil yang hilang di jalan, brondolan, dan alasan mutu getah.
     - Tempat: `lib/fitur/kebun/`
     - Selesai bila: uji ketiganya; panen yang hilang tidak bisa disimpan tanpa foto atau catatan.
-- [ ] **UC-17-T10** Periksa seluruh use case.
+- [x] **UC-17-T10** Periksa seluruh use case.
     - Tempat: `test/`
     - Selesai bila: semua kriteria penerimaan punya uji, `flutter analyze` dan `flutter test` bersih, dan status di `docs/usecase/README.md` diganti menjadi Selesai.
 

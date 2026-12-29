@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nota Timbangan • BukuTimbang</title>
+  <style>
+    :root {
+      --bg: #F1F5F2;
+      --card: #FFFFFF;
+      --text: #0C1F17;
+      --muted: #52655B;
+      --border: #E4EBE6;
+      --primary: #0A6843;
+      --dark: #07472F;
+      --accent: #C8F169;
+      --warn-bg: #FFF3D6;
+      --warn-text: #7A4B00;
+      --err-bg: #FDECEA;
+      --err-text: #B42318;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+    }
+    .wrap {
+      max-width: 440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .hero {
+      background: var(--dark);
+      color: #fff;
+      border-radius: 24px;
+      padding: 20px;
+      margin-bottom: 12px;
+    }
+    .hero .total {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 10px;
+    }
+    .banner-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .btn {
+      width: 100%;
+      min-height: 58px;
+      border-radius: 16px;
+      border: none;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline {
+      background: transparent;
+      color: var(--err-text);
+      border: 1.5px solid var(--err-text);
+      margin-top: 8px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 80px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 10px;
+      font-size: 16px;
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div id="status" class="card">Memuat nota...</div>
+    <section id="content" hidden>
+      <div id="replaced-banner" class="banner-warn" hidden>
+        Nota ini sudah diganti dengan nota koreksi terbaru di bawah.
+      </div>
+      <div class="hero">
+        <div id="business-name" style="opacity:0.85;font-size:15px;"></div>
+        <div id="receipt-number" style="font-weight:700;margin-bottom:6px;"></div>
+        <div id="receipt-total" class="total"></div>
+        <div id="receipt-netto" style="opacity:0.9;"></div>
+      </div>
+      <div class="card">
+        <div class="row"><span>Anggota</span><strong id="member-name"></strong></div>
+        <div id="items"></div>
+        <div id="adjustment-row" class="row" hidden>
+          <span id="adjustment-note"></span>
+          <strong id="adjustment-val"></strong>
+        </div>
+      </div>
+      <div id="response-box" class="card">
+        <button id="btn-cocok" class="btn btn-primary" type="button">Cocok</button>
+        <button id="btn-sanggah-toggle" class="btn btn-outline" type="button">Sanggah</button>
+        <div id="sanggah-form" hidden>
+          <textarea id="sanggah-reason" placeholder="Tulis alasan sanggahan singkat..."></textarea>
+          <button id="btn-sanggah-send" class="btn btn-primary" type="button">Kirim sanggahan</button>
+        </div>
+        <div id="response-result" style="margin-top:8px;font-weight:600;"></div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const API_BASE = window.BUKUTIMBANG_API_BASE || "";
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get("token") || params.get("t") || "";
+    const rp = (n) => (n < 0 ? "-Rp" : "Rp") + Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    const kg = (g) => (g / 1000).toString().replace(".", ",") + " kg";
+
+    async function load() {
+      const statusEl = document.getElementById("status");
+      if (!token) { statusEl.textContent = "Tautan tidak berlaku."; return; }
+      try {
+        const res = await fetch(`${API_BASE}/functions/v1/baca-nota?token=${encodeURIComponent(token)}`);
+        const data = await res.json();
+        if (!res.ok) {
+          if (data.status === "expired" || data.status === "revoked" || data.status === "invalid") {
+            statusEl.textContent = "Tautan tidak berlaku.";
+          } else {
+            statusEl.textContent = "Nota belum terkirim, coba lagi nanti.";
+          }
+          return;
+        }
+        statusEl.hidden = true;
+        document.getElementById("content").hidden = false;
+        const n = data.nota;
+        if (data.status === "replaced") document.getElementById("replaced-banner").hidden = false;
+        document.getElementById("business-name").textContent = n.nama_bisnis;
+        document.getElementById("receipt-number").textContent = n.nomor;
+        document.getElementById("receipt-total").textContent =
+          n.status === "harga_menyusul" || n.total_nilai == null
+            ? "Menunggu harga"
+            : rp(n.total_nilai);
+        document.getElementById("receipt-netto").textContent = "Berat bersih: " + kg(n.total_netto_gram);
+        document.getElementById("member-name").textContent = n.nama_anggota;
+        const itemsEl = document.getElementById("items");
+        itemsEl.innerHTML = "";
+        for (const tb of data.timbangan) {
+          const div = document.createElement("div");
+          div.style.borderTop = "1px solid var(--border)";
+          div.style.paddingTop = "8px";
+          div.style.marginTop = "8px";
+          const potText = (tb.potongan || []).map((p) => `${p.nama} -${kg(p.hasil_gram)}`).join(", ") || "Tanpa potongan";
+          const valText = n.status === "harga_menyusul" || tb.nilai == null ? "Menunggu harga" : rp(tb.nilai);
+          const topRow = document.createElement("div");
+          topRow.className = "row";
+          const weightSpan = document.createElement("span");
+          weightSpan.textContent = `${kg(tb.bruto_gram)} → ${kg(tb.netto_gram)}`;
+          const valStrong = document.createElement("strong");
+          valStrong.textContent = valText;
+          topRow.appendChild(weightSpan);
+          topRow.appendChild(valStrong);
+          const potDiv = document.createElement("div");
+          potDiv.style.color = "var(--muted)";
+          potDiv.style.fontSize = "14px";
+          potDiv.textContent = potText;
+          div.appendChild(topRow);
+          div.appendChild(potDiv);
+          itemsEl.appendChild(div);
+        }
+        if (n.penyesuaian) {
+          document.getElementById("adjustment-row").hidden = false;
+          document.getElementById("adjustment-note").textContent = n.keterangan_penyesuaian || "Penyesuaian";
+          document.getElementById("adjustment-val").textContent = rp(n.penyesuaian);
+        }
+        if (data.tanggapan) {
+          if (data.tanggapan.tanggapan === "cocok") {
+            document.getElementById("response-result").textContent = "Status: Cocok";
+          } else if (data.tanggapan.balasan) {
+            document.getElementById("response-result").textContent = `Disanggah, sudah dijawab: ${data.tanggapan.balasan}`;
+          } else {
+            document.getElementById("response-result").textContent = `Status: Disanggah (${data.tanggapan.pesan || ""})`;
+          }
+        }
+      } catch (_) {
+        statusEl.textContent = "Nota belum terkirim, coba lagi nanti.";
+      }
+    }
+
+    async function sendResponse(tanggapan, pesan) {
+      const res = await fetch(`${API_BASE}/functions/v1/tanggapi-nota`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token, tanggapan, pesan }),
+      });
+      const data = await res.json();
+      document.getElementById("response-result").textContent = res.ok
+        ? (tanggapan === "cocok" ? "Terima kasih, nota dinyatakan Cocok." : "Sanggahan terkirim ke pengepul.")
+        : (data.message || "Gagal mengirim tanggapan.");
+    }
+
+    document.getElementById("btn-cocok").addEventListener("click", () => sendResponse("cocok", null));
+    document.getElementById("btn-sanggah-toggle").addEventListener("click", () => {
+      document.getElementById("sanggah-form").hidden = false;
+    });
+    document.getElementById("btn-sanggah-send").addEventListener("click", () => {
+      const reason = document.getElementById("sanggah-reason").value.trim();
+      if (!reason) return;
+      sendResponse("disanggah", reason);
+    });
+    load();
+  </script>
+</body>
+</html>

@@ -46,19 +46,21 @@ Laporan bisa disimpan atau dibagikan di luar aplikasi.
 
 ## Tasklist
 
-- [ ] **UC-30-T1** Buat ekspor PDF.
-    - Tempat: `lib/fitur/ekspor/`
+- [x] **UC-30-T1** Buat ekspor PDF.
+    - Tempat: `lib/features/export/`
     - Selesai bila: uji isi: total sama dengan `HitungBersih`.
-- [ ] **UC-30-T2** Buat ekspor Excel.
-    - Tempat: `lib/fitur/ekspor/`
+- [x] **UC-30-T2** Buat ekspor Excel.
+    - Tempat: `lib/features/export/`
     - Selesai bila: sel angka bertipe angka.
-- [ ] **UC-30-T3** Pasang tombol di dua laporan.
-    - Tempat: `lib/fitur/laporan_pengepul/ui/`, `lib/fitur/laporan_pemilik/ui/`
+- [x] **UC-30-T3** Pasang tombol di dua laporan.
+    - Tempat: `lib/features/collector_reports/ui/`, `lib/features/owner_reports/ui/`
     - Selesai bila: jalan dalam mode pesawat.
-- [ ] **UC-30-T4** Periksa seluruh use case.
+- [x] **UC-30-T4** Periksa seluruh use case.
     - Tempat: `test/`
     - Selesai bila: semua kriteria penerimaan punya uji, `flutter analyze` dan `flutter test` bersih, dan status di `docs/usecase/README.md` diganti menjadi Selesai.
 
 ## Catatan pengerjaan
 
-Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.
+- Ekspor PDF (`PdfReportExporter`) dan Excel OOXML `.xlsx` (`ExcelReportExporter`) ditulis dengan Dart murni tanpa menambah paket eksternal, menghasilkan file langsung di penyimpanan lokal HP sehingga tetap bekerja 100% dalam mode pesawat.
+- Data ekspor diambil langsung dari hasil `OwnerAnnualReport` (`HitungBersih` / `calculateOwnerNetIncomeR9`) dan `CollectorRecapSummary` sehingga seluruh angka identik dengan layar (teruji K1: Rp22.670.000).
+- Sel uang (Rupiah) dan berat (kg, dikonversi dari `int` gram tanpa `double`) di Excel ditulis sebagai sel bertipe angka (`t="n"`), lengkap dengan tanggal dibuat, jumlah laporan belum terverifikasi, catatan `"foto belum diunduh"` saat foto belum tersedia luring, serta dukungan kemajuan dan tombol batal untuk data besar.

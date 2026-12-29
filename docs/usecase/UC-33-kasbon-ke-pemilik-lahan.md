@@ -81,28 +81,28 @@ Penggarap yang butuh uang bisa meminta dengan terbuka, dan sisa kasbonnya sama d
 
 ## Tasklist
 
-- [ ] **UC-33-T1** Buat perpindahan status kasbon dan `TawaranCicilan` untuk R17.
+- [x] **UC-33-T1** Buat perpindahan status kasbon dan `TawaranCicilan` untuk R17.
     - Tempat: `lib/fitur/kasbon/domain/`
     - Selesai bila: `R17_tawaran_cicilan` lulus; uji semua perpindahan yang sah dan yang ditolak.
-- [ ] **UC-33-T2** Buat repository, saldo, dan baris buku kas.
+- [x] **UC-33-T2** Buat repository, saldo, dan baris buku kas.
     - Tempat: `lib/fitur/kasbon/data/`
     - Selesai bila: `pinjaman` hanya ditulis setelah uang diterima, dalam satu transaksi dengan status kasbon.
-- [ ] **UC-33-T3** Buat layar ajukan, jawab, serahkan, dan terima.
+- [x] **UC-33-T3** Buat layar ajukan, jawab, serahkan, dan terima.
     - Tempat: `lib/fitur/kasbon/ui/`
     - Selesai bila: penggarap tidak bisa menyetujui permintaannya sendiri.
-- [ ] **UC-33-T4** Tambahkan cicilan ke setoran dan konfirmasinya.
+- [x] **UC-33-T4** Tambahkan cicilan ke setoran dan konfirmasinya.
     - Tempat: `lib/fitur/setoran/`
     - Selesai bila: uji setoran bagian saja, cicilan saja, dan keduanya; pembatalan konfirmasi membalik keduanya.
-- [ ] **UC-33-T5** Buat saldo awal, anggap lunas, dan tanda terima kertas.
+- [x] **UC-33-T5** Buat saldo awal, anggap lunas, dan tanda terima kertas.
     - Tempat: `lib/fitur/kasbon/`
     - Selesai bila: saldo awal tanpa persetujuan penggarap tidak masuk saldo.
-- [ ] **UC-33-T6** Tulis aturan baris, aturan sinkron, kabar, dan penutupan setelah 7 hari.
+- [x] **UC-33-T6** Tulis aturan baris, aturan sinkron, kabar, dan penutupan setelah 7 hari.
     - Tempat: `supabase/migrations/`, `supabase/functions/`, `powersync/`
     - Selesai bila: pengepul dan pemilik kebun lain tidak menerima baris kasbon ini.
-- [ ] **UC-33-T7** Buat lampiran foto kesepakatan yang juga dipakai UC-10 dan UC-34.
+- [x] **UC-33-T7** Buat lampiran foto kesepakatan yang juga dipakai UC-10 dan UC-34.
     - Tempat: `lib/inti/foto/`, `lib/fitur/kasbon/ui/`, `supabase/migrations/`
     - Selesai bila: uji tanpa foto, foto dari galeri, foto susulan, dan foto yang belum terkirim; pihak lain tidak bisa membukanya.
-- [ ] **UC-33-T8** Periksa seluruh use case.
+- [x] **UC-33-T8** Periksa seluruh use case.
     - Tempat: `test/`
     - Selesai bila: semua kriteria penerimaan punya uji, `flutter analyze` dan `flutter test` bersih, dan status di `docs/usecase/README.md` diganti menjadi Selesai.
 
@@ -110,4 +110,5 @@ Penggarap yang butuh uang bisa meminta dengan terbuka, dan sisa kasbonnya sama d
 
 Batas 2 hari dan 7 hari adalah usulan untuk memulai.
 
-Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.
+- Konstanta batas 2 hari / 7 hari dan rata-rata 3 bulan disimpan di `KasbonConfig` (`lib/features/kasbon/domain/kasbon_models.dart`).
+- Seluruh alur kasbon kebun (R17, mesin status + penjaga peran, transaksi tunggal `diterima` + `pinjaman`, cicilan pada setoran & pembalik ganda, saldo awal, anggap lunas `bukan_uang`, tanda terima kertas, foto kesepakatan append-only + pengingat KTP, RLS + PowerSync sync rules, dan Edge Function harian `cek-kasbon`) selesai dan lulus seluruh uji (K1–K10 + `R17_tawaran_cicilan`).

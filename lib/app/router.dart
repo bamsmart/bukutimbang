@@ -1,25 +1,75 @@
 import 'package:bukutimbang/app/home_screen.dart';
+import 'package:bukutimbang/app/theme.dart';
+import 'package:bukutimbang/core/time/clock.dart';
 import 'package:bukutimbang/features/account/domain/consent_policy.dart';
 import 'package:bukutimbang/features/account/domain/user_session.dart';
+import 'package:bukutimbang/features/monitoring/data/monitoring_repository.dart';
+import 'package:bukutimbang/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:bukutimbang/features/account/ui/consent_screen.dart';
 import 'package:bukutimbang/features/account/ui/delete_account_screen.dart';
 import 'package:bukutimbang/features/account/ui/devices_screen.dart';
-import 'package:bukutimbang/features/account/ui/mode_home_screen.dart';
 import 'package:bukutimbang/features/account/ui/profile_screen.dart';
 import 'package:bukutimbang/features/account/ui/role_picker_screen.dart';
 import 'package:bukutimbang/features/account/ui/session_controller.dart';
 import 'package:bukutimbang/features/account/ui/sign_in_screen.dart';
+import 'package:bukutimbang/features/activity/ui/member_activity_screen.dart';
 import 'package:bukutimbang/features/business/ui/business_settings_screen.dart';
 import 'package:bukutimbang/features/business/ui/create_business_screen.dart';
 import 'package:bukutimbang/features/collector_home/ui/collector_home_screen.dart';
+import 'package:bukutimbang/features/collector_reports/ui/collector_reports_screen.dart';
+import 'package:bukutimbang/features/debts/ui/add_debt_screen.dart';
+import 'package:bukutimbang/features/debts/ui/collector_kasbon_requests_screen.dart';
+import 'package:bukutimbang/features/debts/ui/debt_history_screen.dart';
+import 'package:bukutimbang/features/debts/ui/due_debts_screen.dart';
+import 'package:bukutimbang/features/debts/ui/pay_debt_screen.dart';
 import 'package:bukutimbang/features/deductions/ui/deduction_form_screen.dart';
 import 'package:bukutimbang/features/deductions/ui/deductions_screen.dart';
 import 'package:bukutimbang/features/members/ui/add_member_screen.dart';
 import 'package:bukutimbang/features/members/ui/member_detail_screen.dart';
 import 'package:bukutimbang/features/members/ui/members_list_screen.dart';
+import 'package:bukutimbang/features/payments/ui/duplicate_payments_screen.dart';
+import 'package:bukutimbang/features/payments/ui/multi_pay_screen.dart';
+import 'package:bukutimbang/features/payments/ui/pay_receipt_screen.dart';
+import 'package:bukutimbang/features/calendar/ui/calendar_screen.dart';
+import 'package:bukutimbang/features/calendar/ui/schedule_settings_screen.dart';
+import 'package:bukutimbang/features/calendar/ui/task_detail_screen.dart';
+import 'package:bukutimbang/features/expenses/ui/add_expense_screen.dart';
+import 'package:bukutimbang/features/expenses/ui/budget_actual_screen.dart';
+import 'package:bukutimbang/features/expenses/ui/expenses_screen.dart';
+import 'package:bukutimbang/features/expenses/ui/pay_reimbursement_screen.dart';
+import 'package:bukutimbang/features/factory_sales/ui/factory_sales_screen.dart';
+import 'package:bukutimbang/features/factory_sales/ui/record_factory_sale_screen.dart';
+import 'package:bukutimbang/features/garden/ui/inspect_report_screen.dart';
+import 'package:bukutimbang/features/garden/ui/reject_plot_receipt_screen.dart';
+import 'package:bukutimbang/features/kasbon/ui/plot_kasbon_screen.dart';
+import 'package:bukutimbang/features/monitoring/ui/plot_detail_screen.dart';
+import 'package:bukutimbang/features/notifications/ui/answer_idle_screen.dart';
+import 'package:bukutimbang/features/notifications/ui/notifications_screen.dart';
+import 'package:bukutimbang/features/oversight/ui/oversight_summary_screen.dart';
+import 'package:bukutimbang/features/owner_reports/ui/owner_net_report_screen.dart';
+import 'package:bukutimbang/features/plots/ui/owner_plots_screen.dart';
+import 'package:bukutimbang/features/plots/ui/plot_qr_screen.dart';
+import 'package:bukutimbang/features/plots/ui/register_plot_screen.dart';
+import 'package:bukutimbang/features/plots/ui/worker_agreement_screen.dart';
+import 'package:bukutimbang/features/plots/ui/worker_home_screen.dart';
+import 'package:bukutimbang/features/points/ui/points_screen.dart';
+import 'package:bukutimbang/features/points/ui/weekly_checkin_screen.dart';
 import 'package:bukutimbang/features/prices/ui/price_calendar_screen.dart';
 import 'package:bukutimbang/features/prices/ui/price_form_screen.dart';
+import 'package:bukutimbang/features/receipts/ui/price_pending_list_screen.dart';
+import 'package:bukutimbang/features/receipts/ui/receipt_correction_screen.dart';
+import 'package:bukutimbang/features/receipts/ui/receipt_review_screen.dart';
+import 'package:bukutimbang/features/remittances/ui/send_remittance_screen.dart';
+import 'package:bukutimbang/features/settlement/ui/plot_status_screen.dart';
+import 'package:bukutimbang/features/settlement/ui/settlement_screen.dart';
+import 'package:bukutimbang/features/settlement/ui/stop_tenancy_screen.dart';
+import 'package:bukutimbang/features/staff/ui/scale_calibration_screen.dart';
+import 'package:bukutimbang/features/staff/ui/staff_correction_report_screen.dart';
+import 'package:bukutimbang/features/staff/ui/staff_list_screen.dart';
+import 'package:bukutimbang/features/staff/ui/staff_pin_screen.dart';
 import 'package:bukutimbang/features/sync/ui/action_required_screen.dart';
+import 'package:bukutimbang/features/verification/ui/external_verification_screen.dart';
 import 'package:bukutimbang/features/weighing/ui/sessions_list_screen.dart';
 import 'package:bukutimbang/features/weighing/ui/weighing_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -42,12 +92,55 @@ const String deductionFormRoute = '/collector/deductions/add';
 const String weighingRoute = '/collector/weighing';
 const String sessionsListRoute = '/collector/sessions';
 const String receiptReviewRoute = '/collector/receipts/review';
+const String payReceiptRoute = '/collector/receipts/pay';
+const String multiPayRoute = '/collector/payments/multi';
+const String duplicatePaymentsRoute = '/collector/payments/duplicates';
+const String pricePendingListRoute = '/collector/receipts/price-pending';
+const String receiptCorrectionRoute = '/collector/receipts/correct';
+const String collectorReportsRoute = '/collector/reports';
+const String memberDebtRoute = '/collector/members/debt';
+const String addDebtRoute = '/collector/members/debt/add';
+const String payDebtRoute = '/collector/members/debt/pay';
 const String ownerHomeRoute = '/owner';
+const String registerPlotRoute = '/owner/plots/register';
 const String workerHomeRoute = '/worker';
+const String workerAgreementRoute = '/worker/agreement';
+const String plotQrRoute = '/plots/qr';
+const String rejectPlotReceiptRoute = '/garden/reject-receipt';
+const String sendRemittanceRoute = '/remittances/send';
+const String inspectReportRoute = '/garden/inspect';
+const String oversightSummaryRoute = '/oversight/summary';
+const String plotDetailRoute = '/owner/plots/detail';
+const String notificationsRoute = '/notifications';
+const String answerIdleRoute = '/garden/answer-idle';
+const String calendarRoute = '/garden/calendar';
+const String taskDetailRoute = '/garden/calendar/task';
+const String scheduleSettingsRoute = '/garden/calendar/settings';
+const String expensesRoute = '/garden/expenses';
+const String addExpenseRoute = '/garden/expenses/add';
+const String budgetActualRoute = '/garden/expenses/budget';
+const String payReimbursementRoute = '/garden/expenses/reimbursement';
+const String ownerNetReportRoute = '/owner/reports/net-income';
+const String stopTenancyRoute = '/garden/tenancy/stop';
+const String settlementRoute = '/garden/tenancy/settlement';
+const String plotStatusRoute = '/owner/plots/status';
 const String profileRoute = '/profile';
 const String devicesRoute = '/profile/devices';
 const String deleteAccountRoute = '/profile/delete-account';
 const String actionRequiredRoute = '/action-required';
+const String staffListRoute = '/collector/staff';
+const String staffPinRoute = '/collector/staff/pin';
+const String staffCorrectionReportRoute = '/collector/staff/corrections';
+const String scaleCalibrationRoute = '/collector/staff/calibration';
+const String factorySalesRoute = '/collector/factory-sales';
+const String recordFactorySaleRoute = '/collector/factory-sales/record';
+const String memberActivityRoute = '/collector/activity';
+const String dueDebtsRoute = '/collector/debts/due';
+const String externalVerificationRoute = '/owner/plots/external-verification';
+const String weeklyCheckinRoute = '/garden/weekly-checkin';
+const String pointsRoute = '/garden/points';
+const String plotKasbonRoute = '/garden/kasbon';
+const String collectorKasbonRoute = '/collector/kasbon';
 
 /// Resolves the home route for a given [AppMode].
 String routeForMode(AppMode mode) {
@@ -110,6 +203,7 @@ GoRouter createRouter({
 }) {
   return GoRouter(
     initialLocation: initialRoute,
+    errorBuilder: (context, state) => const _RouteFallbackScreen(),
     redirect: (context, state) {
       if (readSession == null) return null;
       return resolveSessionRedirect(
@@ -165,13 +259,13 @@ GoRouter createRouter({
       ),
       GoRoute(
         path: memberDetailRoute,
-        builder: (context, state) {
-          final args = state.extra as MemberDetailArgs;
-          return MemberDetailScreen(
+        builder: (context, state) => _withExtra<MemberDetailArgs>(
+          state.extra,
+          (args) => MemberDetailScreen(
             businessId: args.businessId,
             memberId: args.memberId,
-          );
-        },
+          ),
+        ),
       ),
       GoRoute(
         path: pricesCalendarRoute,
@@ -199,8 +293,9 @@ GoRouter createRouter({
       ),
       GoRoute(
         path: weighingRoute,
-        builder: (context, state) => WeighingScreen(
-          args: state.extra as WeighingScreenArgs,
+        builder: (context, state) => _withExtra<WeighingScreenArgs>(
+          state.extra,
+          (args) => WeighingScreen(args: args),
         ),
       ),
       GoRoute(
@@ -210,12 +305,241 @@ GoRouter createRouter({
         ),
       ),
       GoRoute(
+        path: receiptReviewRoute,
+        builder: (context, state) => ReceiptReviewScreen(
+          receiptId: (state.extra as String?) ?? '',
+        ),
+      ),
+      GoRoute(
+        path: payReceiptRoute,
+        builder: (context, state) => PayReceiptScreen(
+          receiptId: (state.extra as String?) ?? '',
+        ),
+      ),
+      GoRoute(
+        path: multiPayRoute,
+        builder: (context, state) => _withExtra<MemberDebtArgs>(
+          state.extra,
+          (args) => MultiPayScreen(
+            businessId: args.businessId,
+            memberId: args.memberId,
+          ),
+        ),
+      ),
+      GoRoute(
+        path: duplicatePaymentsRoute,
+        builder: (context, state) => DuplicatePaymentsScreen(
+          businessId: (state.extra as String?) ?? '',
+        ),
+      ),
+      GoRoute(
+        path: pricePendingListRoute,
+        builder: (context, state) => PricePendingListScreen(
+          businessId: (state.extra as String?) ?? '',
+        ),
+      ),
+      GoRoute(
+        path: receiptCorrectionRoute,
+        builder: (context, state) => ReceiptCorrectionScreen(
+          receiptId: (state.extra as String?) ?? '',
+        ),
+      ),
+      GoRoute(
+        path: collectorReportsRoute,
+        builder: (context, state) {
+          final extra = state.extra;
+          if (extra is CollectorReportsArgs) {
+            return CollectorReportsScreen(
+              businessId: extra.businessId,
+              initialTabIndex: extra.initialTabIndex,
+            );
+          }
+          return CollectorReportsScreen(
+            businessId: (extra as String?) ?? '',
+          );
+        },
+      ),
+      GoRoute(
+        path: memberDebtRoute,
+        builder: (context, state) => _withExtra<MemberDebtArgs>(
+          state.extra,
+          (args) => DebtHistoryScreen(
+            businessId: args.businessId,
+            memberId: args.memberId,
+          ),
+        ),
+      ),
+      GoRoute(
+        path: addDebtRoute,
+        builder: (context, state) => _withExtra<MemberDebtArgs>(
+          state.extra,
+          (args) => AddDebtScreen(
+            businessId: args.businessId,
+            memberId: args.memberId,
+          ),
+        ),
+      ),
+      GoRoute(
+        path: payDebtRoute,
+        builder: (context, state) => _withExtra<MemberDebtArgs>(
+          state.extra,
+          (args) => PayDebtScreen(
+            businessId: args.businessId,
+            memberId: args.memberId,
+          ),
+        ),
+      ),
+      GoRoute(
         path: ownerHomeRoute,
-        builder: (context, state) => const ModeHomeScreen(mode: AppMode.owner),
+        builder: (context, state) => const OwnerPlotsScreen(),
+      ),
+      GoRoute(
+        path: registerPlotRoute,
+        builder: (context, state) => const RegisterPlotScreen(),
       ),
       GoRoute(
         path: workerHomeRoute,
-        builder: (context, state) => const ModeHomeScreen(mode: AppMode.worker),
+        builder: (context, state) => const WorkerHomeScreen(),
+      ),
+      GoRoute(
+        path: workerAgreementRoute,
+        builder: (context, state) => WorkerAgreementScreen(
+          tenancyId: (state.extra as String?) ?? '',
+        ),
+      ),
+      GoRoute(
+        path: plotQrRoute,
+        builder: (context, state) => _withExtra<PlotQrScreenArgs>(
+          state.extra,
+          (args) => PlotQrScreen(args: args),
+        ),
+      ),
+      GoRoute(
+        path: rejectPlotReceiptRoute,
+        builder: (context, state) => RejectPlotReceiptScreen(
+          plotReceiptId: (state.extra as String?) ?? '',
+        ),
+      ),
+      GoRoute(
+        path: sendRemittanceRoute,
+        builder: (context, state) => _withExtra<SendRemittanceArgs>(
+          state.extra,
+          (args) => SendRemittanceScreen(args: args),
+        ),
+      ),
+      GoRoute(
+        path: inspectReportRoute,
+        builder: (context, state) => _withExtra<InspectReportArgs>(
+          state.extra,
+          (args) => InspectReportScreen(args: args),
+        ),
+      ),
+      GoRoute(
+        path: oversightSummaryRoute,
+        builder: (context, state) => _withExtra<OversightSummaryArgs>(
+          state.extra,
+          (args) => OversightSummaryScreen(args: args),
+        ),
+      ),
+      GoRoute(
+        path: plotDetailRoute,
+        builder: (context, state) => _withExtra<PlotDetailArgs>(
+          state.extra,
+          (args) => PlotDetailScreen(args: args),
+        ),
+      ),
+      GoRoute(
+        path: notificationsRoute,
+        builder: (context, state) => const NotificationsScreen(),
+      ),
+      GoRoute(
+        path: answerIdleRoute,
+        builder: (context, state) => AnswerIdleScreen(
+          args: (state.extra as AnswerIdleArgs?) ??
+              const AnswerIdleArgs(
+                plotId: '',
+                tenancyId: '',
+                plotName: '',
+                idleDays: 14,
+              ),
+        ),
+      ),
+      GoRoute(
+        path: calendarRoute,
+        builder: (context, state) => _withExtra<CalendarScreenArgs>(
+          state.extra,
+          (args) => CalendarScreen(args: args),
+        ),
+      ),
+      GoRoute(
+        path: taskDetailRoute,
+        builder: (context, state) => _withExtra<TaskDetailArgs>(
+          state.extra,
+          (args) => TaskDetailScreen(args: args),
+        ),
+      ),
+      GoRoute(
+        path: scheduleSettingsRoute,
+        builder: (context, state) => _withExtra<ScheduleSettingsArgs>(
+          state.extra,
+          (args) => ScheduleSettingsScreen(args: args),
+        ),
+      ),
+      GoRoute(
+        path: expensesRoute,
+        builder: (context, state) => _withExtra<ExpensesScreenArgs>(
+          state.extra,
+          (args) => ExpensesScreen(args: args),
+        ),
+      ),
+      GoRoute(
+        path: addExpenseRoute,
+        builder: (context, state) => _withExtra<AddExpenseArgs>(
+          state.extra,
+          (args) => AddExpenseScreen(args: args),
+        ),
+      ),
+      GoRoute(
+        path: budgetActualRoute,
+        builder: (context, state) => _withExtra<BudgetActualArgs>(
+          state.extra,
+          (args) => BudgetActualScreen(args: args),
+        ),
+      ),
+      GoRoute(
+        path: payReimbursementRoute,
+        builder: (context, state) => _withExtra<PayReimbursementArgs>(
+          state.extra,
+          (args) => PayReimbursementScreen(args: args),
+        ),
+      ),
+      GoRoute(
+        path: ownerNetReportRoute,
+        builder: (context, state) => _withExtra<OwnerNetReportArgs>(
+          state.extra,
+          (args) => OwnerNetReportScreen(args: args),
+        ),
+      ),
+      GoRoute(
+        path: stopTenancyRoute,
+        builder: (context, state) => _withExtra<StopTenancyArgs>(
+          state.extra,
+          (args) => StopTenancyScreen(args: args),
+        ),
+      ),
+      GoRoute(
+        path: settlementRoute,
+        builder: (context, state) => _withExtra<SettlementScreenArgs>(
+          state.extra,
+          (args) => SettlementScreen(args: args),
+        ),
+      ),
+      GoRoute(
+        path: plotStatusRoute,
+        builder: (context, state) => _withExtra<PlotStatusScreenArgs>(
+          state.extra,
+          (args) => PlotStatusScreen(args: args),
+        ),
       ),
       GoRoute(
         path: profileRoute,
@@ -233,8 +557,273 @@ GoRouter createRouter({
         path: actionRequiredRoute,
         builder: (context, state) => const ActionRequiredScreen(),
       ),
+      GoRoute(
+        path: staffListRoute,
+        builder: (context, state) => StaffListScreen(
+          businessId: (state.extra as String?) ?? '',
+        ),
+      ),
+      GoRoute(
+        path: staffPinRoute,
+        builder: (context, state) => StaffPinScreen(
+          businessId: (state.extra as String?) ?? '',
+        ),
+      ),
+      GoRoute(
+        path: staffCorrectionReportRoute,
+        builder: (context, state) => StaffCorrectionReportScreen(
+          businessId: (state.extra as String?) ?? '',
+        ),
+      ),
+      GoRoute(
+        path: scaleCalibrationRoute,
+        builder: (context, state) => ScaleCalibrationScreen(
+          businessId: (state.extra as String?) ?? '',
+        ),
+      ),
+      GoRoute(
+        path: factorySalesRoute,
+        builder: (context, state) => FactorySalesScreen(
+          businessId: (state.extra as String?) ?? '',
+        ),
+      ),
+      GoRoute(
+        path: recordFactorySaleRoute,
+        builder: (context, state) => RecordFactorySaleScreen(
+          businessId: (state.extra as String?) ?? '',
+        ),
+      ),
+      GoRoute(
+        path: memberActivityRoute,
+        builder: (context, state) => MemberActivityScreen(
+          businessId: (state.extra as String?) ?? '',
+        ),
+      ),
+      GoRoute(
+        path: dueDebtsRoute,
+        builder: (context, state) => DueDebtsScreen(
+          businessId: (state.extra as String?) ?? '',
+        ),
+      ),
+      GoRoute(
+        path: externalVerificationRoute,
+        builder: (context, state) => _withExtra<ExternalVerificationScreenArgs>(
+          state.extra,
+          (args) => ExternalVerificationScreen(args: args),
+        ),
+      ),
+      GoRoute(
+        path: weeklyCheckinRoute,
+        builder: (context, state) => WeeklyCheckinScreen(
+          args: (state.extra as WeeklyCheckinScreenArgs?) ??
+              const WeeklyCheckinScreenArgs(),
+        ),
+      ),
+      GoRoute(
+        path: pointsRoute,
+        builder: (context, state) => _withExtra<PointsScreenArgs>(
+          state.extra,
+          (args) => PointsScreen(args: args),
+        ),
+      ),
+      GoRoute(
+        path: plotKasbonRoute,
+        builder: (context, state) => _withExtra<PlotKasbonScreenArgs>(
+          state.extra,
+          (args) => PlotKasbonScreen(args: args),
+        ),
+      ),
+      GoRoute(
+        path: collectorKasbonRoute,
+        builder: (context, state) {
+          final extra = state.extra;
+          if (extra is CollectorKasbonRequestsArgs) {
+            return CollectorKasbonRequestsScreen(args: extra);
+          }
+          return CollectorKasbonRequestsScreen(
+            args: CollectorKasbonRequestsArgs(
+              businessId: (extra as String?) ?? '',
+            ),
+          );
+        },
+      ),
+      // ── Parameterized ID routes for notification deep links (`ENH-07`) ──
+      GoRoute(
+        path: '/owner/plots/points/:tenancyId',
+        builder: (context, state) => _PointsByIdScreen(
+          tenancyId: state.pathParameters['tenancyId'] ?? '',
+        ),
+      ),
+      GoRoute(
+        path: '/owner/plots/:plotId',
+        builder: (context, state) => _PlotDetailByIdScreen(
+          plotId: state.pathParameters['plotId'] ?? '',
+        ),
+      ),
+      GoRoute(
+        path: '/settlement/:tenancyId',
+        builder: (context, state) => _SettlementByIdScreen(
+          tenancyId: state.pathParameters['tenancyId'] ?? '',
+        ),
+      ),
+      GoRoute(
+        path: '/garden/kasbon/:tenancyId',
+        builder: (context, state) => _PlotKasbonByIdScreen(
+          tenancyId: state.pathParameters['tenancyId'] ?? '',
+        ),
+      ),
+      GoRoute(
+        path: '/collector/kasbon/:businessId',
+        builder: (context, state) => CollectorKasbonRequestsScreen(
+          args: CollectorKasbonRequestsArgs(
+            businessId: state.pathParameters['businessId'] ?? '',
+          ),
+        ),
+      ),
     ],
   );
+}
+
+Widget _withExtra<T>(Object? extra, Widget Function(T args) builder) {
+  if (extra is T) {
+    return builder(extra);
+  }
+  return const _RouteFallbackScreen();
+}
+
+class _RouteFallbackScreen extends ConsumerWidget {
+  const _RouteFallbackScreen();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final session = ref.watch(sessionControllerProvider);
+    final home = session?.activeMode != null
+        ? routeForMode(session!.activeMode!)
+        : initialRoute;
+    return Scaffold(
+      key: const Key('route_fallback_screen'),
+      appBar: AppBar(title: Text(l10n.routerPageNotFoundTitle)),
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(AppTheme.screenPadding),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                l10n.routerPageNotFoundBody,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodyLarge,
+              ),
+              const SizedBox(height: 20),
+              FilledButton(
+                key: const Key('route_fallback_home_button'),
+                onPressed: () => context.go(home),
+                child: Text(l10n.routerBackHomeButton),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PlotDetailByIdScreen extends ConsumerWidget {
+  final String plotId;
+  const _PlotDetailByIdScreen({required this.plotId});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final session = ref.watch(sessionControllerProvider);
+    if (session == null || plotId.isEmpty) {
+      return const _RouteFallbackScreen();
+    }
+    return FutureBuilder(
+      future: ref
+          .read(monitoringRepositoryProvider)
+          .loadOwnerHomeSummary(ownerAccountId: session.accountId),
+      builder: (context, snapshot) {
+        if (snapshot.connectionState != ConnectionState.done) {
+          return Scaffold(
+            appBar: AppBar(title: Text(l10n.monitorPlotDetailTitle)),
+            body: Center(child: Text(l10n.routerLoadingPage)),
+          );
+        }
+        final cards = snapshot.data?.plots ?? const [];
+        for (final card in cards) {
+          if (card.plotDetail.plot.id == plotId) {
+            return PlotDetailScreen(
+              args: PlotDetailArgs(
+                card: card,
+                isOwner: session.activeMode == AppMode.owner,
+              ),
+            );
+          }
+        }
+        return const _RouteFallbackScreen();
+      },
+    );
+  }
+}
+
+class _SettlementByIdScreen extends ConsumerWidget {
+  final String tenancyId;
+  const _SettlementByIdScreen({required this.tenancyId});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final session = ref.watch(sessionControllerProvider);
+    if (tenancyId.isEmpty) return const _RouteFallbackScreen();
+    return SettlementScreen(
+      args: SettlementScreenArgs(
+        tenancyId: tenancyId,
+        isOwner: session?.activeMode == AppMode.owner,
+        actorAccountId: session?.accountId ?? '',
+        deviceCode: session?.deviceCode ?? '',
+      ),
+    );
+  }
+}
+
+class _PointsByIdScreen extends ConsumerWidget {
+  final String tenancyId;
+  const _PointsByIdScreen({required this.tenancyId});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final session = ref.watch(sessionControllerProvider);
+    if (tenancyId.isEmpty) return const _RouteFallbackScreen();
+    final now = ref.read(clockProvider).nowUtc();
+    final ym =
+        '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}';
+    return PointsScreen(
+      args: PointsScreenArgs(
+        tenancyId: tenancyId,
+        monthYm: ym,
+        isOwner: session?.activeMode == AppMode.owner,
+      ),
+    );
+  }
+}
+
+class _PlotKasbonByIdScreen extends ConsumerWidget {
+  final String tenancyId;
+  const _PlotKasbonByIdScreen({required this.tenancyId});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final session = ref.watch(sessionControllerProvider);
+    if (tenancyId.isEmpty) return const _RouteFallbackScreen();
+    return PlotKasbonScreen(
+      args: PlotKasbonScreenArgs(
+        tenancyId: tenancyId,
+        isOwner: session?.activeMode == AppMode.owner,
+      ),
+    );
+  }
 }
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -245,6 +834,12 @@ final routerProvider = Provider<GoRouter>((ref) {
   );
 
   ref.listen<UserSession?>(sessionControllerProvider, (_, _) {
+    router.refresh();
+  });
+  ref.listen<String?>(pendingInviteRouteProvider, (_, _) {
+    router.refresh();
+  });
+  ref.listen<String>(requiredConsentVersionProvider, (_, _) {
     router.refresh();
   });
 

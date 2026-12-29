@@ -60,22 +60,22 @@ Kesalahan bisa diperbaiki tanpa menghapus jejak atau uang yang sudah dibayar.
 
 ## Tasklist
 
-- [ ] **UC-13-T1** Buat aksi koreksi dan batal dalam satu transaksi.
+- [x] **UC-13-T1** Buat aksi koreksi dan batal dalam satu transaksi.
     - Tempat: `lib/fitur/nota/domain/koreksi.dart`
     - Selesai bila: uji saldo untuk anggota sama, anggota lain, dan batal saja.
-- [ ] **UC-13-T2** Buat layar koreksi dengan alasan wajib.
+- [x] **UC-13-T2** Buat layar koreksi dengan alasan wajib.
     - Tempat: `lib/fitur/nota/ui/`
     - Selesai bila: uji widget: tanpa alasan tidak bisa lanjut.
-- [ ] **UC-13-T3** Tampilkan rantai nota lama dan baru.
+- [x] **UC-13-T3** Tampilkan rantai nota lama dan baru.
     - Tempat: `lib/fitur/nota/ui/`
     - Selesai bila: uji dua koreksi berturut-turut.
-- [ ] **UC-13-T4** Perbarui `nota_lahan` yang terkait.
+- [x] **UC-13-T4** Perbarui `nota_lahan` yang terkait.
     - Tempat: `lib/fitur/lahan/data/`
     - Selesai bila: dikerjakan setelah UC-16; uji: nota lama tidak lagi dihitung.
-- [ ] **UC-13-T5** Buat koreksi untuk banyak nota.
+- [x] **UC-13-T5** Buat koreksi untuk banyak nota.
     - Tempat: `lib/fitur/nota/`
     - Selesai bila: uji ganti harga dan ganti berat; semuanya berada dalam satu transaksi.
-- [ ] **UC-13-T6** Jaga satu nota hanya punya satu koreksi, dan tangani pembayaran ke nota yang dibatalkan.
+- [x] **UC-13-T6** Jaga satu nota hanya punya satu koreksi, dan tangani pembayaran ke nota yang dibatalkan.
     - Tempat: `supabase/migrations/`, `lib/fitur/nota/`
     - Selesai bila: uji SQL dua koreksi; uji bayar dan batal dari dua `kode_hp`.
 - [ ] **UC-13-T7** Periksa seluruh use case.
@@ -84,4 +84,6 @@ Kesalahan bisa diperbaiki tanpa menghapus jejak atau uang yang sudah dibayar.
 
 ## Catatan pengerjaan
 
-Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.
+- UC-13-T1, T2, T3, T4, T5, T6 serta seluruh uji K1–K5 selesai (`flutter analyze` & `flutter test` bersih).
+- UC-13-T4 selesai bersama ENH-03 (`PlotReceiptRepository.cancelPlotReceiptsForReceiptInTx`, `recreatePlotLinksForCorrectionInTx`, dan `finalizePendingPlotReceiptsForReceiptInTx` + uji di `test/enhancement_sanitation_test.dart`).
+- UC-13-T7 tinggal pemeriksaan akhir seluruh use case.

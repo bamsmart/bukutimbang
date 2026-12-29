@@ -108,7 +108,9 @@ int? parseKgToGram(String raw) {
 bool _isValidThousandsFormat(String s) {
   final parts = s.split('.');
   if (parts.length < 2) return false;
-  if (parts[0].isEmpty || parts[0].length > 3) return false;
+  if (parts[0].isEmpty || parts[0].length > 3 || parts[0].startsWith('0')) {
+    return false;
+  }
   for (var i = 1; i < parts.length; i++) {
     if (parts[i].length != 3) return false;
   }

@@ -1,6 +1,7 @@
 import 'package:bukutimbang/app/router.dart';
 import 'package:bukutimbang/app/theme.dart';
 import 'package:bukutimbang/core/money/money.dart';
+import 'package:bukutimbang/core/photo/photo_capture_service.dart';
 import 'package:bukutimbang/core/time/clock.dart';
 import 'package:bukutimbang/core/weight/weight.dart';
 import 'package:bukutimbang/features/account/ui/session_controller.dart';
@@ -13,7 +14,7 @@ import 'package:bukutimbang/features/prices/domain/price_models.dart';
 import 'package:bukutimbang/features/weighing/data/weighing_repository.dart';
 import 'package:bukutimbang/features/weighing/domain/weighing_models.dart';
 import 'package:bukutimbang/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -254,7 +255,11 @@ class _WeighingScreenState extends ConsumerState<WeighingScreen> {
     final picker = ref.read(weighingPhotoPickerProvider);
     final path = picker != null
         ? await picker.captureWeighingPhoto()
-        : '/local/photos/timbang_${ref.read(clockProvider).nowUtc().millisecondsSinceEpoch}.jpg';
+        : await ref.read(photoCaptureServiceProvider).captureAndQueue(
+              table: 'timbangan',
+              rowId: _draft?.id ?? widget.args.businessId,
+              fromCamera: true,
+            );
     if (path != null && mounted) {
       setState(() {
         _pendingPhotoPath = path;

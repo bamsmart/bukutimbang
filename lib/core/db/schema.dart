@@ -736,6 +736,11 @@ final Schema appSchema = Schema([
       Index.ascending('buku_kas_bisnis_anggota', ['bisnis_id', 'anggota_id']),
       Index.ascending('buku_kas_lahan_garapan', ['lahan_id', 'garapan_id']),
       Index.ascending('buku_kas_nota_akar_id', ['nota_akar_id']),
+      Index.ascending('buku_kas_membalik_id', ['membalik_id']),
+      Index.ascending('buku_kas_nota_lahan_id', ['nota_lahan_id']),
+      Index.ascending('buku_kas_kelompok_bayar_id', ['kelompok_bayar_id']),
+      Index.ascending('buku_kas_kasbon_id', ['kasbon_id']),
+      Index.ascending('buku_kas_setoran_id', ['setoran_id']),
     ],
   ),
   _syncedTable(
@@ -813,6 +818,53 @@ final Schema appSchema = Schema([
     indexes: [
       Index.ascending('setoran_nota_setoran_id', ['setoran_id']),
       Index.ascending('setoran_nota_nota_lahan_id', ['nota_lahan_id']),
+    ],
+  ),
+
+  // ── Factory sales and business expenses (Phase 2, UC-27) ─────────────────
+  _syncedTable(
+    'penjualan',
+    const [
+      Column.text('bisnis_id'),
+      Column.text('pabrik'),
+      Column.text('tanggal'),
+      Column.integer('diterima_pabrik_gram'),
+      Column.integer('harga_jual_per_kg'),
+      Column.integer('nilai_jual'),
+      Column.text('catatan'),
+    ],
+    indexes: [
+      Index.ascending('penjualan_bisnis_tanggal', ['bisnis_id', 'tanggal']),
+    ],
+  ),
+  _syncedTable(
+    'penjualan_sesi',
+    const [
+      Column.text('bisnis_id'),
+      Column.text('penjualan_id'),
+      Column.text('sesi_id'),
+      Column.integer('gram_dijual'),
+    ],
+    indexes: [
+      Index.ascending('penjualan_sesi_penjualan', ['penjualan_id']),
+      Index.ascending('penjualan_sesi_sesi', ['sesi_id']),
+    ],
+  ),
+  _syncedTable(
+    'biaya_usaha',
+    const [
+      Column.text('bisnis_id'),
+      Column.text('penjualan_id'),
+      Column.text('jenis'),
+      Column.integer('jumlah'),
+      Column.text('tanggal'),
+      Column.text('catatan'),
+    ],
+    indexes: [
+      Index.ascending('biaya_usaha_bisnis_penjualan', [
+        'bisnis_id',
+        'penjualan_id',
+      ]),
     ],
   ),
 

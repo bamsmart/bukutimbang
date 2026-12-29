@@ -68,8 +68,28 @@ class RejectedUploadRepository {
     required String rowId,
     required String payloadJson,
     required String reason,
-  }) {
-    return db.execute(
+  }) async {
+    final existing = await db.getOptional(
+      '''
+      SELECT id FROM kiriman_ditolak
+      WHERE tabel = ? AND baris_id = ? AND selesai_pada IS NULL
+      LIMIT 1
+      ''',
+      [table, rowId],
+    );
+    if (existing != null) {
+      await db.execute(
+        '''
+        UPDATE kiriman_ditolak
+        SET isi_json = ?, alasan = ?, ditolak_pada = ?
+        WHERE id = ?
+        ''',
+        [payloadJson, humanizeReason(reason), createdAt, existing['id']],
+      );
+      return;
+    }
+
+    await db.execute(
       '''
       INSERT INTO kiriman_ditolak (
         id, dibuat_pada, dibuat_oleh, kode_hp,

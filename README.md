@@ -9,6 +9,7 @@ Aplikasi Flutter (Android-first) untuk pencatatan timbangan karet dan sawit yang
 - Skema data & rumus (acuan tunggal): [docs/skema-data.md](docs/skema-data.md)
 - Contoh hitungan untuk uji: [docs/contoh-hitungan.json](docs/contoh-hitungan.json)
 - Desain layar versi 2: [docs/desain/README.md](docs/desain/README.md) (buka `docs/desain/index.html` di browser)
+- Checklist konfigurasi layanan, keamanan secret, UAT sampai Go-Live: [daftar-konfigurasi.md](daftar-konfigurasi.md)
 
 ## Susunan folder dan konvensi penamaan
 
@@ -46,13 +47,22 @@ flutter run
 
 ## Mengisi alamat server lewat `--dart-define`
 
-Untuk menyambungkan aplikasi ke Supabase dan PowerSync, kirimkan tiga variabel lewat `--dart-define`:
+Untuk menyambungkan aplikasi ke Supabase dan PowerSync, salin [env.example](env.example) menjadi `.env.uat` (otomatis di-gitignore), isi nilainya, lalu jalankan dengan `--dart-define-from-file`:
+
+```bash
+cp env.example .env.uat
+flutter run --dart-define-from-file=.env.uat
+```
+
+Variabel utama yang dikirimkan:
 
 - `SUPABASE_URL`: URL proyek Supabase
 - `SUPABASE_ANON_KEY`: publishable/anon key Supabase (bukan `service_role`)
 - `POWERSYNC_URL`: URL instance PowerSync
+- `WEB_NOTA_URL`: URL dasar halaman nota web (opsional, default `https://nota.bukutimbang.id`)
+- `PLOT_QR_PUBLIC_KEY_HEX`: kunci publik Ed25519 untuk verifikasi QR lahan offline
 
-Contoh menjalankan build debug dengan server:
+Contoh menjalankan build debug dengan flag langsung:
 
 ```bash
 flutter run \

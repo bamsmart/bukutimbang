@@ -3,7 +3,7 @@ import 'package:bukutimbang/core/db/database.dart';
 import 'package:bukutimbang/core/sync/rejected_upload_repository.dart';
 import 'package:bukutimbang/core/time/clock.dart';
 import 'package:bukutimbang/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Lists server-rejected uploads stored in `kiriman_ditolak` with human-readable

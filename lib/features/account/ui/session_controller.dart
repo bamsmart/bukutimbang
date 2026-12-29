@@ -1,3 +1,7 @@
+import 'package:bukutimbang/core/config/server_config.dart';
+import 'package:bukutimbang/core/db/database.dart';
+import 'package:bukutimbang/core/sync/server_health.dart';
+import 'package:bukutimbang/core/sync/supabase_sync_transport.dart';
 import 'package:bukutimbang/features/account/data/account_repository.dart';
 import 'package:bukutimbang/features/account/domain/consent_policy.dart';
 import 'package:bukutimbang/features/account/domain/user_session.dart';
@@ -97,9 +101,41 @@ final requiredConsentVersionProvider = Provider<String>(
   (ref) => currentConsentVersion,
 );
 
-/// Online status provider used by actions that require internet (e.g. account
-/// deletion). Overridable in tests.
-final isOnlineProvider = Provider<bool>((ref) => true);
+/// Pure helper computing whether actions that require server connectivity
+/// (account deletion, accepting invitations) can proceed (`ENH-02`).
+bool computeIsOnline({
+  required bool useLocalDemoAccount,
+  required bool powerSyncConnected,
+  required bool isServerDegraded,
+}) {
+  if (isServerDegraded) return false;
+  if (useLocalDemoAccount) return true;
+  return powerSyncConnected;
+}
+
+/// Online status provider derived from `PowerSyncDatabase.statusStream` and
+/// [ServerHealthTracker] (`ENH-02`). Overridable in tests.
+final isOnlineProvider = Provider<bool>((ref) {
+  final serverConfig = ref.watch(serverConfigProvider);
+  final healthTracker = ref.watch(serverHealthTrackerProvider);
+  final connectedAsync = ref.watch(syncConnectedProvider);
+  final connected = connectedAsync.when(
+    data: (v) => v,
+    loading: () {
+      try {
+        return ref.read(databaseProvider).currentStatus.connected;
+      } catch (_) {
+        return false;
+      }
+    },
+    error: (_, _) => false,
+  );
+  return computeIsOnline(
+    useLocalDemoAccount: serverConfig.useLocalDemoAccount,
+    powerSyncConnected: connected,
+    isServerDegraded: healthTracker.state.isServerDegraded,
+  );
+});
 
 /// Optional invite route captured when the app is opened from an invitation
 /// deep link. When non-null after sign-in, routing skips the role picker.

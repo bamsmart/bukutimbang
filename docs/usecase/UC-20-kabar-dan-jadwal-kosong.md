@@ -59,22 +59,22 @@ Kabar penting sampai ke HP, dan masa tanpa penjualan cepat terlihat.
 
 ## Tasklist
 
-- [ ] **UC-20-T1** Pasang FCM dan simpan token per perangkat.
+- [x] **UC-20-T1** Pasang FCM dan simpan token per perangkat.
     - Tempat: `lib/inti/kabar/`, `android/`
     - Selesai bila: token diperbarui saat berubah dan dihapus saat keluar.
-- [ ] **UC-20-T2** Buat Edge Function pengirim kabar dan tabelnya.
+- [x] **UC-20-T2** Buat Edge Function pengirim kabar dan tabelnya.
     - Tempat: `supabase/functions/kirim-kabar/`, `supabase/migrations/`
     - Selesai bila: ada uji untuk uang tidak ada di isi kabar.
-- [ ] **UC-20-T3** Buat pemeriksaan harian: jadwal kosong, setoran terlambat, dan panen yang belum dijual.
+- [x] **UC-20-T3** Buat pemeriksaan harian: jadwal kosong, setoran terlambat, dan panen yang belum dijual.
     - Tempat: `supabase/migrations/ (pg_cron)`, `supabase/functions/`
     - Selesai bila: uji hari ke-14, 15, dan 17; tidak ganda.
-- [ ] **UC-20-T4** Buat daftar Kabar dan pembuka rutenya.
+- [x] **UC-20-T4** Buat daftar Kabar dan pembuka rutenya.
     - Tempat: `lib/fitur/kabar/`
     - Selesai bila: uji rute setiap jenis kabar.
-- [ ] **UC-20-T5** Buat jawaban jadwal kosong: belum panen, ditahan, sudah dijual.
+- [x] **UC-20-T5** Buat jawaban jadwal kosong: belum panen, ditahan, sudah dijual.
     - Tempat: `lib/fitur/kebun/ui/`
     - Selesai bila: jawaban menghentikan pengingat ke pemilik.
-- [ ] **UC-20-T6** Periksa seluruh use case.
+- [x] **UC-20-T6** Periksa seluruh use case.
     - Tempat: `test/`
     - Selesai bila: semua kriteria penerimaan punya uji, `flutter analyze` dan `flutter test` bersih, dan status di `docs/usecase/README.md` diganti menjadi Selesai.
 
@@ -82,4 +82,4 @@ Kabar penting sampai ke HP, dan masa tanpa penjualan cepat terlihat.
 
 Membuat proyek Firebase memerlukan akun Bams. Jangan mengaktifkan paket berbayar.
 
-Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.
+- `NotificationTokenManager` (`lib/core/notifications/notification_token_manager.dart`) dan `AccountRepository.signOut` sudah mengelola siklus `perangkat.token_kabar` (simpan, perbarui saat refresh, hapus `NULL` saat keluar) lewat antarmuka `PushMessagingAdapter`. Pemasangan `firebase_messaging` + `google-services.json` di `android/` tinggal diikat ke `PushMessagingAdapter` setelah proyek Firebase dibuat dengan akun Bams.

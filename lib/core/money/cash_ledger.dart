@@ -237,6 +237,16 @@ class CashLedger {
     if (original == null) {
       throw StateError('Original buku_kas row not found: $reversesId');
     }
+    if (original['jenis'] == LedgerEntryType.reversal.dbValue) {
+      throw StateError('Cannot reverse a pembalik row: $reversesId');
+    }
+    final existingReversal = await db.getOptional(
+      'SELECT id FROM buku_kas WHERE membalik_id = ? LIMIT 1',
+      [reversesId],
+    );
+    if (existingReversal != null) {
+      throw StateError('buku_kas row already reversed: $reversesId');
+    }
 
     final originalEffects = LedgerEffects(
       harvestEffect: (original['efek_panen'] as int?) ?? 0,
@@ -275,6 +285,55 @@ class CashLedger {
     );
 
     return reversedEffects;
+  }
+
+  /// Single source of truth for a member's collector debt balance (`SUM(efek_utang)`).
+  Future<int> queryMemberDebtBalance(
+    SqliteReadContext db, {
+    required String businessId,
+    required String memberId,
+  }) async {
+    final row = await db.get(
+      '''
+      SELECT COALESCE(SUM(efek_utang), 0) AS saldo_utang
+      FROM buku_kas
+      WHERE buku = 'pengepul_anggota'
+        AND bisnis_id = ?
+        AND anggota_id = ?
+      ''',
+      [businessId, memberId],
+    );
+    return (row['saldo_utang'] as int?) ?? 0;
+  }
+
+  /// Single source of truth for a member's collector deposit (`titipan`) credit,
+  /// accounting for `titipan`, `pakai_titipan`, and any `pembalik` rows that
+  /// reverse them (`ENH-10`).
+  Future<int> queryMemberDepositBalance(
+    SqliteReadContext db, {
+    required String businessId,
+    required String memberId,
+  }) async {
+    final row = await db.get(
+      '''
+      SELECT COALESCE(SUM(
+        CASE
+          WHEN b.jenis IN ('titipan', 'pakai_titipan') THEN -b.efek_panen
+          WHEN b.jenis = 'pembalik'
+            AND orig.jenis IN ('titipan', 'pakai_titipan') THEN -b.efek_panen
+          ELSE 0
+        END
+      ), 0) AS saldo_titipan
+      FROM buku_kas b
+      LEFT JOIN buku_kas orig ON orig.id = b.membalik_id
+      WHERE b.buku = 'pengepul_anggota'
+        AND b.bisnis_id = ?
+        AND b.anggota_id = ?
+      ''',
+      [businessId, memberId],
+    );
+    final raw = (row['saldo_titipan'] as int?) ?? 0;
+    return raw > 0 ? raw : 0;
   }
 
   Future<void> _insertRow(

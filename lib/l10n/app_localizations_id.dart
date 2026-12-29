@@ -310,6 +310,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get commodityRubber => 'Karet';
 
   @override
+  String get commodityOilPalm => 'Sawit';
+
+  @override
   String get commodityPalmOilComingSoon => 'Sawit (menyusul)';
 
   @override
@@ -935,4 +938,2973 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get weighingDiscardDraftButton => 'Buang draf';
+
+  @override
+  String get receiptReviewTitle => 'Periksa nota';
+
+  @override
+  String get receiptLockedTitle => 'Nota terkunci';
+
+  @override
+  String get receiptNotFound => 'Nota tidak ditemukan.';
+
+  @override
+  String get receiptNumberLabel => 'Nomor nota';
+
+  @override
+  String get receiptDraftBadge => 'Draf';
+
+  @override
+  String get receiptLockedBadge => 'Terkunci';
+
+  @override
+  String get receiptPricePendingBadge => 'Menunggu harga';
+
+  @override
+  String get receiptCancelledBadge => 'Dibatalkan';
+
+  @override
+  String receiptReplacedBanner(String number) {
+    return 'Nota ini sudah diganti oleh nota $number.';
+  }
+
+  @override
+  String get receiptMemberLabel => 'Anggota';
+
+  @override
+  String get receiptDelivererLabel => 'Diantar oleh';
+
+  @override
+  String get receiptDateLabel => 'Tanggal';
+
+  @override
+  String get receiptLocationLabel => 'Tempat';
+
+  @override
+  String get receiptWeighingsTitle => 'Rincian timbangan';
+
+  @override
+  String get receiptBrutoLabel => 'Berat kotor';
+
+  @override
+  String get receiptTaraLabel => 'Tara';
+
+  @override
+  String receiptDeductionLine(String name) {
+    return 'Potongan $name';
+  }
+
+  @override
+  String get receiptNettoLabel => 'Netto';
+
+  @override
+  String receiptPricePerKgLabel(String price) {
+    return '$price/kg';
+  }
+
+  @override
+  String get receiptPricePendingText => 'Menunggu harga';
+
+  @override
+  String get receiptAdjustmentLabel => 'Penyesuaian';
+
+  @override
+  String get receiptTotalNettoLabel => 'Total netto';
+
+  @override
+  String get receiptTotalValueLabel => 'Total nilai';
+
+  @override
+  String get receiptPaymentPaidLabel => 'Sudah dibayar';
+
+  @override
+  String get receiptPaymentRemainingLabel => 'Sisa tagihan';
+
+  @override
+  String get receiptLockButton => 'Kunci nota';
+
+  @override
+  String receiptLockedSuccess(String number) {
+    return 'Nota $number berhasil dikunci.';
+  }
+
+  @override
+  String get receiptShareButton => 'Bagikan nota';
+
+  @override
+  String get receiptShareOtherNumberButton => 'Kirim ke nomor lain';
+
+  @override
+  String get receiptShareWhatsappOpened =>
+      'WhatsApp dibuka untuk membagikan nota.';
+
+  @override
+  String get receiptShareFallbackUsed =>
+      'WhatsApp tidak tersedia. Tautan nota disalin ke menu berbagi.';
+
+  @override
+  String get receiptShareFailed => 'Gagal membuka aplikasi berbagi.';
+
+  @override
+  String get receiptShareOtherNumberTitle => 'Kirim ke nomor WhatsApp lain';
+
+  @override
+  String get receiptShareOtherNumberHint => 'Contoh: 081234567890';
+
+  @override
+  String get receiptShareSendButton => 'Kirim';
+
+  @override
+  String get receiptFeedbackSectionTitle => 'Tanggapan anggota';
+
+  @override
+  String get receiptFeedbackNone => 'Belum ditanggapi';
+
+  @override
+  String get receiptFeedbackMatched => 'Cocok';
+
+  @override
+  String get receiptFeedbackDisputed => 'Disanggah';
+
+  @override
+  String get receiptFeedbackDisputedReplied => 'Disanggah, sudah dijawab';
+
+  @override
+  String receiptFeedbackMemberReason(String reason) {
+    return 'Alasan anggota: $reason';
+  }
+
+  @override
+  String receiptFeedbackCollectorReply(String reply) {
+    return 'Penjelasan Anda: $reply';
+  }
+
+  @override
+  String get receiptReplyFieldLabel => 'Tulis penjelasan Anda';
+
+  @override
+  String get receiptReplyFieldHint =>
+      'Contoh: Potongan 5% sudah sesuai kadar air saat ditimbang';
+
+  @override
+  String get receiptReplyButton => 'Kirim penjelasan';
+
+  @override
+  String get receiptReplySaved =>
+      'Penjelasan tersimpan. Angka nota tetap tidak berubah.';
+
+  @override
+  String get collectorHomeRecentReceiptsTitle => 'Nota terbaru & tanggapan';
+
+  @override
+  String get debtSectionTitle => 'Utang anggota';
+
+  @override
+  String get debtOpenHistoryButton => 'Lihat utang & riwayat';
+
+  @override
+  String debtScreenTitle(String memberName) {
+    return 'Utang • $memberName';
+  }
+
+  @override
+  String get debtBalanceLabel => 'Saldo utang saat ini';
+
+  @override
+  String debtDepositBalanceLabel(String amount) {
+    return 'Titipan anggota: $amount';
+  }
+
+  @override
+  String get debtStateNormal => 'Normal';
+
+  @override
+  String get debtStateDisputed => 'Dipersoalkan';
+
+  @override
+  String get debtStateFrozen => 'Dibekukan';
+
+  @override
+  String get debtStateAutoDeductionOffHint =>
+      'Potong utang otomatis dimatikan (terisi Rp0 saat bayar nota).';
+
+  @override
+  String debtHeirLabel(String heirName) {
+    return 'Ahli waris: $heirName';
+  }
+
+  @override
+  String get debtAddButton => 'Tambah utang';
+
+  @override
+  String get debtPayButton => 'Bayar utang';
+
+  @override
+  String get debtManageStateButton => 'Ubah keadaan utang';
+
+  @override
+  String get debtManageStateTitle => 'Keadaan utang anggota';
+
+  @override
+  String get debtHeirFieldLabel => 'Nama ahli waris (wajib saat dibekukan)';
+
+  @override
+  String get debtStateReasonLabel => 'Catatan perubahan (opsional)';
+
+  @override
+  String get debtStateSaveButton => 'Simpan keadaan';
+
+  @override
+  String get debtStateSavedMessage => 'Keadaan utang diperbarui.';
+
+  @override
+  String get debtHistoryTitle => 'Riwayat utang';
+
+  @override
+  String get debtHistoryEmpty => 'Belum ada catatan utang atau cicilan.';
+
+  @override
+  String get debtTypeNewDebt => 'Utang baru';
+
+  @override
+  String get debtTypeOpeningBalance => 'Saldo awal utang';
+
+  @override
+  String get debtTypeCashInstallment => 'Cicilan tunai';
+
+  @override
+  String get debtTypeDebtDeduction => 'Potong utang nota';
+
+  @override
+  String get debtTypeReversal => 'Pembatalan (pembalik)';
+
+  @override
+  String debtDueDateLabel(String date) {
+    return 'Jatuh tempo: $date';
+  }
+
+  @override
+  String get debtReversedBadge => 'Sudah dibatalkan';
+
+  @override
+  String get debtReverseButton => 'Batalkan';
+
+  @override
+  String get debtReverseDialogTitle => 'Batalkan catatan ini?';
+
+  @override
+  String get debtReverseDialogBody =>
+      'Catatan lama tetap tersimpan dan baris pembalik akan dibuat agar saldo kembali.';
+
+  @override
+  String get debtReverseReasonLabel => 'Alasan pembatalan';
+
+  @override
+  String get debtReverseReasonHint => 'Contoh: Salah ketik angka';
+
+  @override
+  String get debtReverseConfirmButton => 'Buat pembalik';
+
+  @override
+  String get debtReverseSuccess => 'Baris pembalik berhasil dibuat.';
+
+  @override
+  String get debtAlreadyReversedError => 'Baris ini sudah pernah dibatalkan.';
+
+  @override
+  String get debtSendDetailWaButton => 'Kirim rincian WA';
+
+  @override
+  String get debtSendDetailWaOpened =>
+      'WhatsApp dibuka. Periksa pesan lalu tekan kirim sendiri.';
+
+  @override
+  String get debtSendDetailWaFallback =>
+      'WhatsApp tidak tersedia. Rincian utang disalin untuk dibagikan.';
+
+  @override
+  String debtViewPhotosButton(int count) {
+    return 'Foto kesepakatan ($count)';
+  }
+
+  @override
+  String get debtAddFollowUpPhotoButton => 'Tambah foto susulan';
+
+  @override
+  String get debtPhotoSavedMessage => 'Foto kesepakatan tersimpan di HP.';
+
+  @override
+  String get debtPhotosDialogTitle => 'Foto kesepakatan';
+
+  @override
+  String get debtAddScreenTitle => 'Tambah utang';
+
+  @override
+  String get debtOpeningBalanceToggle =>
+      'Utang lama sebelum pakai aplikasi (saldo awal)';
+
+  @override
+  String get debtAmountLabel => 'Jumlah (Rp)';
+
+  @override
+  String get debtAmountInvalidError => 'Masukkan jumlah lebih dari Rp0.';
+
+  @override
+  String get debtDueDateFieldLabel => 'Jatuh tempo (opsional, YYYY-MM-DD)';
+
+  @override
+  String get debtNoteFieldLabel => 'Catatan (opsional)';
+
+  @override
+  String get debtAttachPhotoButton => 'Tambah foto kesepakatan (opsional)';
+
+  @override
+  String get debtPhotoAttachedLabel => 'Foto kesepakatan siap disimpan';
+
+  @override
+  String get debtSaveNewButton => 'Simpan utang';
+
+  @override
+  String get debtSavedMessage => 'Utang berhasil dicatat.';
+
+  @override
+  String get debtPayScreenTitle => 'Bayar utang';
+
+  @override
+  String get debtPayAmountLabel => 'Jumlah pembayaran (Rp)';
+
+  @override
+  String get debtPaySourceCash => 'Tunai';
+
+  @override
+  String get debtPaySourceTransfer => 'Transfer';
+
+  @override
+  String debtPayExceedsWarning(String balance) {
+    return 'Pembayaran melebihi saldo utang ($balance).';
+  }
+
+  @override
+  String get debtPayRejectExcessOption => 'Tolak kelebihan (perbaiki angka)';
+
+  @override
+  String debtPayStoreAsDepositOption(String excess) {
+    return 'Jadikan kelebihannya titipan ($excess)';
+  }
+
+  @override
+  String get debtPaySubmitButton => 'Simpan pembayaran';
+
+  @override
+  String get debtPaySuccessMessage => 'Pembayaran utang berhasil dicatat.';
+
+  @override
+  String paymentScreenTitle(String memberName) {
+    return 'Bayar $memberName';
+  }
+
+  @override
+  String paymentReceiptMeta(String weightText, String totalText) {
+    return '$weightText, $totalText';
+  }
+
+  @override
+  String get paymentRemainingBillLabel => 'Sisa tagihan';
+
+  @override
+  String get paymentMemberDebtLabel => 'Saldo utang';
+
+  @override
+  String get paymentMemberDepositLabel => 'Titipan tersedia';
+
+  @override
+  String get paymentDebtDeductionQuestion => 'Potong utangnya berapa?';
+
+  @override
+  String paymentDebtDeductionLimitHint(String limit) {
+    return 'Batas potong utang: $limit';
+  }
+
+  @override
+  String get paymentDebtDeductionOwnerShareNote =>
+      'Bagian pemilik lahan tidak ikut dipotong utang.';
+
+  @override
+  String paymentDebtDeductionNotOffered(String state) {
+    return 'Utang sedang $state, potong utang bawaan Rp0.';
+  }
+
+  @override
+  String get paymentDebtDeductionNoneOption => 'Tidak dipotong';
+
+  @override
+  String get paymentDebtDeductionMaxOption => 'Paling banyak';
+
+  @override
+  String get paymentDebtDeductionFieldLabel => 'Potong utang (Rp)';
+
+  @override
+  String paymentDebtDeductionExceedsError(String limit) {
+    return 'Potong utang tidak boleh melebihi batas $limit.';
+  }
+
+  @override
+  String get paymentUseDepositLabel => 'Pakai titipan (Rp)';
+
+  @override
+  String get paymentUseDepositExceedsError =>
+      'Titipan yang dipakai melebihi batas yang tersedia.';
+
+  @override
+  String get paymentCashAmountLabel => 'Uang tunai / transfer (Rp)';
+
+  @override
+  String get paymentRoundingSectionLabel =>
+      'Pembulatan uang tunai (maks Rp1.000)';
+
+  @override
+  String get paymentRoundingNone => 'Tanpa pembulatan';
+
+  @override
+  String get paymentRoundingDown => 'Bulatkan turun';
+
+  @override
+  String get paymentRoundingUp => 'Bulatkan naik';
+
+  @override
+  String get paymentRoundingAmountLabel => 'Jumlah pembulatan (Rp)';
+
+  @override
+  String get paymentRoundingExceedsError =>
+      'Pembulatan tidak boleh melebihi Rp1.000.';
+
+  @override
+  String get paymentReceiverNoteLabel => 'Diterima oleh / catatan (opsional)';
+
+  @override
+  String get paymentReceiverNoteHint =>
+      'Contoh: Diterima istri atau nomor bukti transfer';
+
+  @override
+  String paymentOverpaymentTitle(String excess) {
+    return 'Kelebihan bayar $excess';
+  }
+
+  @override
+  String get paymentOverpaymentToDeposit =>
+      'Jadikan titipan untuk nota berikutnya';
+
+  @override
+  String get paymentOverpaymentToDebt => 'Jadikan utang anggota';
+
+  @override
+  String paymentHandoverHeroLabel(String memberName) {
+    return 'Serahkan uang ke $memberName';
+  }
+
+  @override
+  String paymentRemainingDebtAfter(String amount) {
+    return 'Utang setelah bayar: $amount';
+  }
+
+  @override
+  String get paymentSubmitButton => 'Simpan pembayaran';
+
+  @override
+  String get paymentSavedSuccess => 'Pembayaran berhasil dicatat.';
+
+  @override
+  String get paymentStatusUnpaid => 'Belum dibayar';
+
+  @override
+  String get paymentStatusPartial => 'Dibayar sebagian';
+
+  @override
+  String get paymentStatusPaid => 'Lunas';
+
+  @override
+  String get paymentStatusOverpaid => 'Lebih bayar';
+
+  @override
+  String get paymentPayReceiptButton => 'Bayar nota';
+
+  @override
+  String get paymentHistorySectionTitle => 'Riwayat pembayaran';
+
+  @override
+  String get paymentHistoryEmpty => 'Belum ada pembayaran untuk nota ini.';
+
+  @override
+  String get paymentCancelledBadge => 'Dibatalkan';
+
+  @override
+  String get paymentCancelButton => 'Batalkan pembayaran';
+
+  @override
+  String get paymentCancelDialogTitle => 'Batalkan pembayaran ini?';
+
+  @override
+  String get paymentCancelReasonLabel => 'Alasan pembatalan';
+
+  @override
+  String get paymentCancelReasonHint =>
+      'Contoh: Salah catat atau transfer gagal';
+
+  @override
+  String get paymentCancelConfirmButton => 'Batalkan sekarang';
+
+  @override
+  String get paymentCancelSuccess =>
+      'Pembayaran dibatalkan dengan baris pembalik.';
+
+  @override
+  String get paymentMultiScreenTitle => 'Bayar beberapa nota';
+
+  @override
+  String get paymentMultiEmpty =>
+      'Tidak ada nota belum dibayar untuk anggota ini.';
+
+  @override
+  String get paymentMultiAmountLabel => 'Jumlah uang yang dibayarkan (Rp)';
+
+  @override
+  String get paymentMultiSubmitButton => 'Bayar nota terpilih';
+
+  @override
+  String get paymentMultiAllocationPreviewTitle =>
+      'Pembagian dari nota terlama';
+
+  @override
+  String get paymentDuplicateScreenTitle => 'Mungkin dibayar dua kali';
+
+  @override
+  String get paymentDuplicateEmpty =>
+      'Tidak ada nota yang diduga dibayar dua kali.';
+
+  @override
+  String paymentDuplicateBanner(String devices, String amount) {
+    return 'Nota ini diduga dibayar dua kali dari dua HP ($devices), lebih bayar $amount.';
+  }
+
+  @override
+  String get paymentDuplicateChoiceBothPaid =>
+      'Memang dibayar dua kali (jadi titipan)';
+
+  @override
+  String get paymentDuplicateChoiceRecordedTwice =>
+      'Tercatat dua kali (batalkan satu)';
+
+  @override
+  String get paymentDuplicateResolvedSuccess =>
+      'Dugaan bayar ganda sudah diselesaikan.';
+
+  @override
+  String get pricePendingLockButton => 'Harga menyusul';
+
+  @override
+  String get pricePendingListTitle => 'Daftar harga menyusul';
+
+  @override
+  String get pricePendingEmpty => 'Tidak ada nota yang menunggu harga.';
+
+  @override
+  String get pricePendingFillSectionTitle => 'Isi harga per kualitas';
+
+  @override
+  String pricePendingPriceFieldLabel(String qualityName) {
+    return 'Harga $qualityName (Rp/kg)';
+  }
+
+  @override
+  String pricePendingAdvancePaidLabel(String amount) {
+    return 'Uang muka: $amount';
+  }
+
+  @override
+  String get pricePendingGiveAdvanceButton => 'Beri uang muka';
+
+  @override
+  String get pricePendingAdvanceDialogTitle => 'Catat uang muka';
+
+  @override
+  String get pricePendingAdvanceAmountLabel => 'Jumlah uang muka (Rp)';
+
+  @override
+  String get pricePendingAdvanceSaved => 'Uang muka berhasil dicatat.';
+
+  @override
+  String get pricePendingSubmitButton => 'Simpan harga dan kunci nota';
+
+  @override
+  String pricePendingFillSuccess(int count) {
+    return '$count nota berhasil diisi harganya.';
+  }
+
+  @override
+  String get pricePendingStillWaiting => 'Masih menunggu harga kualitas lain';
+
+  @override
+  String pricePendingOverpaidPreview(String amount) {
+    return 'Lebih bayar $amount';
+  }
+
+  @override
+  String pricePendingRemainingPreview(String amount) {
+    return 'Sisa tagihan $amount';
+  }
+
+  @override
+  String pricePendingSummaryCallout(int count, String weight) {
+    return '$count nota ($weight) masih menunggu harga';
+  }
+
+  @override
+  String get correctionScreenTitle => 'Koreksi atau batalkan nota';
+
+  @override
+  String get correctionButton => 'Koreksi / Batalkan';
+
+  @override
+  String get correctionModeFix => 'Koreksi angka / anggota';
+
+  @override
+  String get correctionModeCancelOnly => 'Batalkan nota saja';
+
+  @override
+  String get correctionReasonLabel => 'Alasan koreksi atau pembatalan (wajib)';
+
+  @override
+  String get correctionReasonHint =>
+      'Contoh: Harga salah ketik atau salah pilih anggota';
+
+  @override
+  String get correctionReasonRequiredError =>
+      'Alasan wajib diisi sebelum melanjutkan.';
+
+  @override
+  String get correctionNewPriceLabel => 'Harga per kg baru (Rp)';
+
+  @override
+  String get correctionNewMemberLabel => 'Anggota nota pengganti';
+
+  @override
+  String get correctionSubmitFixButton => 'Simpan koreksi dan kunci';
+
+  @override
+  String get correctionSubmitCancelButton => 'Batalkan nota sekarang';
+
+  @override
+  String get correctionSuccess => 'Nota berhasil dikoreksi.';
+
+  @override
+  String get correctionCancelSuccess =>
+      'Nota dibatalkan. Pembayaran yang ada dipindahkan ke titipan.';
+
+  @override
+  String get correctionChainTitle => 'Riwayat koreksi nota';
+
+  @override
+  String get correctionStatusCancelled => 'Dibatalkan';
+
+  @override
+  String get correctionStatusActive => 'Berlaku';
+
+  @override
+  String get correctionOldLabel => 'Nota lama';
+
+  @override
+  String get correctionNewLabel => 'Nota baru';
+
+  @override
+  String correctionDeltaLabel(String delta) {
+    return 'Selisih: $delta';
+  }
+
+  @override
+  String get correctionBulkTitle => 'Koreksi banyak nota';
+
+  @override
+  String correctionBulkSubmitButton(int count) {
+    return 'Koreksi $count nota sekaligus';
+  }
+
+  @override
+  String get reportsScreenTitle => 'Laporan pengepul';
+
+  @override
+  String get reportsTabSummary => 'Rekap';
+
+  @override
+  String get reportsTabUnpaid => 'Belum dibayar';
+
+  @override
+  String get reportsTabCharts => 'Grafik';
+
+  @override
+  String get reportsPeriodSession => 'Per sesi';
+
+  @override
+  String get reportsPeriodMonth => 'Per bulan';
+
+  @override
+  String get reportsPeriodRange => 'Rentang';
+
+  @override
+  String get reportsEmptyTitle => 'Belum ada nota terkunci';
+
+  @override
+  String get reportsEmptyDescription =>
+      'Mulai timbang untuk melihat rekap kg, rupiah, dan belum dibayar.';
+
+  @override
+  String get reportsStartWeighingButton => 'Timbang sekarang';
+
+  @override
+  String get reportsTotalKgLabel => 'Total berat bersih';
+
+  @override
+  String get reportsTotalValueLabel => 'Total rupiah';
+
+  @override
+  String get reportsTotalPaidLabel => 'Sudah dibayar';
+
+  @override
+  String get reportsTotalUnpaidLabel => 'Belum dibayar';
+
+  @override
+  String get reportsShowCancelledToggle => 'Tampilkan nota dibatalkan';
+
+  @override
+  String get reportsPerMemberTitle => 'Rincian per anggota';
+
+  @override
+  String get reportsMonthUpdatedBadge => 'Diperbarui';
+
+  @override
+  String get reportsUnpaidEmpty => 'Semua nota sudah lunas.';
+
+  @override
+  String get reportsUnpaidOldestHint => 'Diurutkan dari nota paling lama.';
+
+  @override
+  String get reportsChartKgTitle => 'Berat bersih per bulan (kg)';
+
+  @override
+  String get reportsChartPriceTitle => 'Harga rata-rata per bulan (Rp/kg)';
+
+  @override
+  String get reportsChartNoData => 'Belum ada data bulanan untuk ditampilkan.';
+
+  @override
+  String reportsAveragePriceLabel(String price) {
+    return 'Harga rata-rata: $price/kg';
+  }
+
+  @override
+  String get plotsOwnerHomeTitle => 'Kebun saya';
+
+  @override
+  String get plotsWorkerHomeTitle => 'Garapan saya';
+
+  @override
+  String get plotsEmptyOwnerHint =>
+      'Belum ada kebun terdaftar. Daftarkan kebun pertama Anda.';
+
+  @override
+  String get plotsEmptyWorkerHint =>
+      'Belum ada kebun garapan. Tunggu undangan dari pemilik kebun.';
+
+  @override
+  String get plotsAddButton => 'Tambah kebun';
+
+  @override
+  String get plotsRegisterTitle => 'Kebun baru';
+
+  @override
+  String get plotsStep1Question => 'Kebunnya apa?';
+
+  @override
+  String get plotsStep2Question => 'Siapa yang menggarap?';
+
+  @override
+  String get plotsStep3Question => 'Berapa bagian Anda?';
+
+  @override
+  String get plotsNameLabel => 'Nama kebun';
+
+  @override
+  String get plotsNameHint => 'Contoh: Kebun Simpang';
+
+  @override
+  String get plotsAreaLabel => 'Luas (hektare)';
+
+  @override
+  String get plotsAreaHint => 'Contoh: 2 atau 1,5';
+
+  @override
+  String get plotsPlantingYearLabel => 'Tahun tanam (opsional)';
+
+  @override
+  String get plotsAlreadyProducingLabel => 'Kebun sudah menghasilkan';
+
+  @override
+  String get plotsMaxIdleDaysLabel => 'Batas hari kosong (hari)';
+
+  @override
+  String get plotsMaxRemitDaysLabel => 'Batas hari setor (hari)';
+
+  @override
+  String get plotsCollectionPointTitle => 'Titik tempat kumpul (opsional)';
+
+  @override
+  String get plotsCollectionLatLabel => 'Garis lintang (lat)';
+
+  @override
+  String get plotsCollectionLngLabel => 'Garis bujur (lng)';
+
+  @override
+  String get plotsWorkerModeSelf => 'Saya garap sendiri';
+
+  @override
+  String get plotsWorkerModeWithApp => 'Penggarap pakai aplikasi (undang WA)';
+
+  @override
+  String get plotsWorkerModeNoPhone => 'Penggarap tanpa smartphone';
+
+  @override
+  String get plotsKnownWorkersTitle => 'Penggarap yang sudah dikenal';
+
+  @override
+  String get plotsWorkerNameLabel => 'Nama penggarap';
+
+  @override
+  String get plotsWageModeShare => 'Bagi hasil';
+
+  @override
+  String get plotsWageModeWage => 'Upah (bagian pemilik 100%)';
+
+  @override
+  String get plotsPresetHalf => 'Bagi dua (50%)';
+
+  @override
+  String get plotsPresetThird => 'Bagi tiga (1/3)';
+
+  @override
+  String get plotsPresetQuarter => 'Bagi empat (25%)';
+
+  @override
+  String get plotsPresetTwoFifths => 'Bagi lima (40%)';
+
+  @override
+  String get plotsCustomPercentLabel => 'Persentase bagian pemilik (0–100%)';
+
+  @override
+  String get plotsPercentRequiredError =>
+      'Pilih atau isi persentase bagi hasil terlebih dahulu.';
+
+  @override
+  String get plotsPayMethodViaWorker => 'Uang lewat penggarap';
+
+  @override
+  String get plotsPayMethodSeparate => 'Dibayar terpisah';
+
+  @override
+  String get plotsPaperPhotoButton =>
+      'Lampirkan foto perjanjian kertas (opsional)';
+
+  @override
+  String get plotsPaperPhotoAttached => 'Foto perjanjian kertas terlampir';
+
+  @override
+  String get plotsNextButton => 'Lanjut';
+
+  @override
+  String get plotsBackButton => 'Kembali';
+
+  @override
+  String get plotsSaveAndInviteButton => 'Simpan dan kirim undangan';
+
+  @override
+  String get plotsSavePlotButton => 'Simpan kebun';
+
+  @override
+  String get plotsSavedSuccess => 'Kebun berhasil didaftarkan.';
+
+  @override
+  String get plotsStatusWaitingWorker => 'Menunggu persetujuan penggarap';
+
+  @override
+  String get plotsStatusActive => 'Aktif';
+
+  @override
+  String plotsCodeLabel(String code) {
+    return 'Kode kebun: $code';
+  }
+
+  @override
+  String get plotsCodePendingLabel => 'Kode terbit setelah penggarap setuju';
+
+  @override
+  String get plotsAgreementTitle => 'Persetujuan penggarap';
+
+  @override
+  String get plotsAgreementMonitoringTitle => 'Aturan pemantauan dan setor';
+
+  @override
+  String plotsAgreementMonitoringBody(int remitDays, int idleDays) {
+    return 'Sebelum setuju, ketahui aturan kebun ini: batas hari setor $remitDays hari, batas hari kosong $idleDays hari, ada pemeriksaan otomatis, pengambilan lokasi saat memotret panen/kegiatan, dan kemungkinan cek acak oleh pemilik.';
+  }
+
+  @override
+  String get plotsAgreementAcceptButton => 'Setuju dan aktifkan';
+
+  @override
+  String get plotsAgreementRejectButton => 'Tolak';
+
+  @override
+  String get plotsAgreementAcceptedSuccess =>
+      'Garapan aktif dan kode kebun telah terbit.';
+
+  @override
+  String get plotsAgreementRejectedMessage =>
+      'Undangan ditolak. Pemilik kebun diberi kabar.';
+
+  @override
+  String get plotsShareRuleChangeButton => 'Ubah bagi hasil';
+
+  @override
+  String get plotsUpdateAreaButton => 'Ubah luas';
+
+  @override
+  String get plotsDetachAccountButton => 'Lepaskan akun & undang ulang';
+
+  @override
+  String get plotsPaperAgreementBadge => 'Disetujui di kertas';
+
+  @override
+  String get plotsWageBadge => 'Upah (100% pemilik)';
+
+  @override
+  String get plotQrScreenTitle => 'Kode QR kebun';
+
+  @override
+  String get plotQrShowToCollectorHint =>
+      'Tunjukkan kode ini ke pengepul saat menimbang.';
+
+  @override
+  String get plotQrCopyCodeButton => 'Salin kode';
+
+  @override
+  String get plotQrCodeCopied => 'Kode kebun disalin.';
+
+  @override
+  String get plotScanTitle => 'Hubungkan ke kebun';
+
+  @override
+  String get plotScanCameraButton => 'Pindai kode QR';
+
+  @override
+  String get plotScanManualLabel => 'Atau ketik kode kebun';
+
+  @override
+  String get plotScanManualHint => 'Contoh: K7Q2M9AB';
+
+  @override
+  String get plotScanAddCodeButton => 'Tambah kebun';
+
+  @override
+  String get plotScanInvalidCodeError =>
+      'Kode kebun tidak valid atau sudah dimatikan.';
+
+  @override
+  String get plotScanCommodityMismatchError =>
+      'Komoditas kebun tidak cocok dengan bisnis Anda. Nota tetap bisa dikunci tanpa dihubungkan.';
+
+  @override
+  String get plotScanSplitKgTitle => 'Bagi kg per kebun';
+
+  @override
+  String plotScanSplitKgMismatchError(String expectedKg) {
+    return 'Jumlah kg kebun harus sama dengan total netto ($expectedKg).';
+  }
+
+  @override
+  String plotScanDebtCapLabel(String cap) {
+    return 'Batas potong utang: $cap';
+  }
+
+  @override
+  String get plotScanSamePartyBadge => 'Pihak yang sama';
+
+  @override
+  String get plotScanRetroactiveBadge => 'Dihubungkan susulan';
+
+  @override
+  String get plotScanConfirmButton => 'Pakai kebun ini';
+
+  @override
+  String get plotOriginPromptTitle => 'Dari kebun mana?';
+
+  @override
+  String get plotOriginPromptBody =>
+      'Anggota ini pernah menjual dari kebun bagi hasil. Apakah hasil ini dari kebun bagi hasil?';
+
+  @override
+  String get plotOriginScanOption => 'Pindai kode kebun';
+
+  @override
+  String get plotOriginNotSharePlotOption => 'Bukan dari kebun bagi hasil';
+
+  @override
+  String get plotLinkRetroactiveButton => 'Hubungkan ke kebun';
+
+  @override
+  String get plotLinkRetroactiveSuccess =>
+      'Nota berhasil dihubungkan susulan ke kebun.';
+
+  @override
+  String plotLinkDebtExceededWarning(String excess) {
+    return 'Potongan utang sebelumnya melebihi bagian penggarap sebesar $excess. Pembayaran lama tidak diubah dan bagian pemilik tetap penuh.';
+  }
+
+  @override
+  String get plotLinkedSectionTitle => 'Terhubung ke kebun';
+
+  @override
+  String get plotRejectReceiptTitle => 'Tolak nota kebun';
+
+  @override
+  String get plotRejectReceiptHint =>
+      'Jelaskan mengapa nota ini bukan panen dari kebun ini.';
+
+  @override
+  String get plotRejectReasonLabel => 'Alasan penolakan';
+
+  @override
+  String get plotRejectSubmitButton => 'Tolak nota';
+
+  @override
+  String get plotRejectSuccess =>
+      'Nota ditolak dan tidak masuk hitungan kebun.';
+
+  @override
+  String get gardenHarvestButton => 'Panen';
+
+  @override
+  String get gardenSellButton => 'Jual';
+
+  @override
+  String get gardenHistoryButton => 'Riwayat';
+
+  @override
+  String get gardenNextTasksTitle => 'Pekerjaan berikutnya';
+
+  @override
+  String get gardenShareSummaryTitle => 'Bagi hasil kebun';
+
+  @override
+  String get gardenSelectPlotTitle => 'Pilih kebun';
+
+  @override
+  String get gardenSelectPlotHint =>
+      'Pilih kebun yang dipanen sebelum memotret.';
+
+  @override
+  String get gardenNearestPlotBadge => 'Kebun terdekat';
+
+  @override
+  String get gardenHarvestScreenTitle => 'Catat panen';
+
+  @override
+  String get gardenCapturePhotoButton => 'Potret hasil panen';
+
+  @override
+  String get gardenPhotoBlurryWarning =>
+      'Foto terlihat buram. Potret ulang atau kirim dengan tanda buram?';
+
+  @override
+  String get gardenPhotoRetakeButton => 'Potret ulang';
+
+  @override
+  String get gardenPhotoKeepBlurryButton => 'Tetap pakai foto ini';
+
+  @override
+  String get gardenRubberCloseUpHint =>
+      'Potret getah dari dekat agar kebersihan terlihat jelas.';
+
+  @override
+  String get gardenNoPhotoToggle => 'Catat tanpa foto (kamera bermasalah)';
+
+  @override
+  String get gardenNoPhotoReasonLabel => 'Alasan tanpa foto';
+
+  @override
+  String get gardenNoPhotoReasonRequired =>
+      'Isi alasan mengapa tidak ada foto panen.';
+
+  @override
+  String get gardenNoPhotoBadge => 'Tanpa foto';
+
+  @override
+  String get gardenRecordedLateBadge => 'Dicatat belakangan';
+
+  @override
+  String get gardenLocationUnavailableBadge => 'Lokasi tidak tersedia';
+
+  @override
+  String get gardenMockLocationBadge => 'Lokasi tiruan terdeteksi';
+
+  @override
+  String get gardenFieldWeightLabel => 'Berat di kebun (kg, opsional)';
+
+  @override
+  String get gardenUnitCountLabel => 'Jumlah keping / tandan (opsional)';
+
+  @override
+  String get gardenHarvestStateLabel => 'Keadaan panen';
+
+  @override
+  String get gardenStateAtPlot => 'Di kebun';
+
+  @override
+  String get gardenStateHeld => 'Ditahan';
+
+  @override
+  String get gardenStateSold => 'Terjual';
+
+  @override
+  String get gardenStateLost => 'Hilang';
+
+  @override
+  String get gardenLostCarrierLabel =>
+      'Nama pengangkut / keterangan kehilangan';
+
+  @override
+  String get gardenLostRequiresEvidence =>
+      'Panen hilang wajib disertai foto atau catatan kejadian.';
+
+  @override
+  String get gardenHarvestNoteLabel => 'Catatan panen (opsional)';
+
+  @override
+  String get gardenHarvestSaveButton => 'Simpan panen';
+
+  @override
+  String get gardenHarvestSaved => 'Panen berhasil dicatat.';
+
+  @override
+  String get gardenSaleScreenTitle => 'Catat penjualan';
+
+  @override
+  String get gardenSaleCameraPhotoButton => 'Foto nota (kamera)';
+
+  @override
+  String get gardenSaleGalleryPhotoButton => 'Pilih dari galeri';
+
+  @override
+  String get gardenPhotoFromGalleryBadge => 'Dari galeri';
+
+  @override
+  String get gardenMultiPlotPhotoNotice =>
+      'Foto nota menampilkan angka seluruh nota. Pastikan sebelum mengirim.';
+
+  @override
+  String get gardenCollectorNameLabel => 'Nama pengepul';
+
+  @override
+  String gardenLastDeductionOffer(String kg) {
+    return 'Potongan terakhir pengepul ini: $kg';
+  }
+
+  @override
+  String get gardenBrutoKgLabel => 'Berat kotor / bruto (kg)';
+
+  @override
+  String get gardenDeductionKgLabel => 'Potongan (kg)';
+
+  @override
+  String get gardenNettoKgLabel => 'Berat bersih / netto (kg)';
+
+  @override
+  String get gardenPricePerKgLabel =>
+      'Harga per kg (kosongkan jika menunggu harga)';
+
+  @override
+  String get gardenPricePendingLabel => 'Menunggu harga';
+
+  @override
+  String get gardenAdjustmentRupiahLabel =>
+      'Ongkos / bonus (Rp, pakai minus untuk ongkos)';
+
+  @override
+  String get gardenAdjustmentNoteLabel => 'Keterangan ongkos / bonus';
+
+  @override
+  String get gardenTotalOnReceiptLabel => 'Total di nota (Rp)';
+
+  @override
+  String get gardenCalculationMismatchBadge => 'Hitungan tidak cocok';
+
+  @override
+  String get gardenBrondolanToggle => 'Penjualan brondolan sawit';
+
+  @override
+  String get gardenBrondolanBadge => 'Brondolan';
+
+  @override
+  String get gardenQualityReasonLabel => 'Alasan potongan mutu (opsional)';
+
+  @override
+  String get gardenQualityNone => 'Normal';
+
+  @override
+  String get gardenQualityWet => 'Basah';
+
+  @override
+  String get gardenQualityContaminated => 'Tercampur tanah / kayu';
+
+  @override
+  String get gardenQualityOther => 'Lainnya';
+
+  @override
+  String get gardenLinkHarvestsTitle => 'Pilih panen yang terjual';
+
+  @override
+  String gardenRemainingKgLabel(String kg) {
+    return 'Sisa $kg';
+  }
+
+  @override
+  String get gardenMultiPlotSplitToggle => 'Bagi ke beberapa kebun';
+
+  @override
+  String get gardenHasOtherUnregisteredPlotToggle =>
+      'Sebagian dari kebun lain (di luar aplikasi)';
+
+  @override
+  String get gardenOtherPlotRemainderBadge => 'Nota ini juga memuat kebun lain';
+
+  @override
+  String get gardenSuggestEstimatedKgButton => 'Usulkan pembagian kg';
+
+  @override
+  String get gardenEstimatedKgBadge => 'Kg perkiraan';
+
+  @override
+  String gardenSplitKgMismatchError(String expectedKg) {
+    return 'Jumlah kg kebun harus sama dengan netto di nota ($expectedKg).';
+  }
+
+  @override
+  String get gardenDuplicateCollectorTitle => 'Ini penjualan yang sama?';
+
+  @override
+  String gardenDuplicateCollectorBody(String collector) {
+    return 'Pengepul $collector sudah mencatat nota pada tanggal ini. Jika sama, tidak perlu mencatat ulang.';
+  }
+
+  @override
+  String get gardenDuplicateUseExistingButton => 'Ya, penjualan yang sama';
+
+  @override
+  String get gardenDuplicateRecordNewButton => 'Bukan, catat baru';
+
+  @override
+  String get gardenSaleSubmitButton => 'Kirim laporan jual';
+
+  @override
+  String get gardenSaleSaved => 'Laporan penjualan tersimpan.';
+
+  @override
+  String get gardenHistoryTitle => 'Riwayat kebun';
+
+  @override
+  String get gardenFilterAllPlots => 'Semua kebun';
+
+  @override
+  String get gardenUnsyncedBadge => 'Belum terkirim';
+
+  @override
+  String get gardenSevenDayPrompt =>
+      'Sudah lebih dari 7 hari belum terjual. Bagaimana keadaannya?';
+
+  @override
+  String get gardenWrongPlotCancelButton => 'Salah pilih kebun';
+
+  @override
+  String get gardenWrongPlotCancelTitle => 'Batalkan karena salah kebun';
+
+  @override
+  String get gardenWrongPlotReasonLabel => 'Alasan pembatalan';
+
+  @override
+  String get gardenNoHistoryEmpty => 'Belum ada catatan panen atau penjualan.';
+
+  @override
+  String get proofStatusNeedsInspection => 'Perlu diperiksa';
+
+  @override
+  String get proofStatusPricePending => 'Menunggu harga';
+
+  @override
+  String get proofStatusVerified => 'Terverifikasi';
+
+  @override
+  String get proofStatusSufficientProof => 'Cukup bukti';
+
+  @override
+  String get proofPhotoUploadingLabel => 'Foto sedang dikirim';
+
+  @override
+  String get proofWithoutReceiptBadge => 'Tanpa nota';
+
+  @override
+  String get proofNewCollectorBadge => 'Pengepul baru';
+
+  @override
+  String get proofRubberShrinkageInfo => 'Getah menyusut saat disimpan';
+
+  @override
+  String get proofWorkerEnteredPhoneNote =>
+      'Nomor diisi penggarap. Disarankan mencari nomor pengepul sendiri.';
+
+  @override
+  String get proofCrossPlotDuplicateNote =>
+      'Nota ini mungkin sudah dipakai di catatan lain';
+
+  @override
+  String get remitScreenTitle => 'Kirim bagian pemilik';
+
+  @override
+  String get remitBankAccountTitle => 'Rekening pemilik';
+
+  @override
+  String get remitBankAccountEmptyHint =>
+      'Pemilik belum mengisi nomor rekening di aplikasi. Minta pemilik mengisinya terlebih dahulu.';
+
+  @override
+  String get remitBankRecentlyChangedBadge => 'Baru diganti';
+
+  @override
+  String get remitAmountLabel => 'Jumlah kirim (Rp)';
+
+  @override
+  String get remitForLoanLabel => 'Untuk cicilan pinjaman (Rp, opsional)';
+
+  @override
+  String get remitMethodTransfer => 'Transfer';
+
+  @override
+  String get remitMethodCash => 'Tunai';
+
+  @override
+  String get remitProofPathLabel => 'Bukti kirim';
+
+  @override
+  String get remitSendButton => 'Kirim setoran';
+
+  @override
+  String get remitSentSuccess => 'Setoran dicatat sebagai dikirim.';
+
+  @override
+  String get remitDifferentOwnersError =>
+      'Setoran untuk pemilik yang berbeda tidak dapat digabung.';
+
+  @override
+  String remitLateBadge(int days) {
+    return 'Terlambat disetor $days hari';
+  }
+
+  @override
+  String remitOverpaymentNotice(String amount) {
+    return 'Kelebihan setor $amount tersedia untuk nota berikutnya.';
+  }
+
+  @override
+  String get remitUnpaidByCollectorButton => 'Belum dibayar pengepul';
+
+  @override
+  String get remitCollectorPaidButton => 'Sudah dibayar pengepul';
+
+  @override
+  String get remitCallCollectorSuggestion =>
+      'Sudah lebih dari 14 hari belum dibayar pengepul. Disarankan menelepon pengepulnya.';
+
+  @override
+  String get remitSuggestSeparatePayment =>
+      'Terlambat disetor 3 kali. Pertimbangkan cara bayar terpisah bersama penggarap.';
+
+  @override
+  String get inspectScreenTitle => 'Periksa laporan';
+
+  @override
+  String get inspectVerifyBankReminder =>
+      'Periksa rekening bank atau uang tunai terlebih dahulu sebelum menekan Uang diterima.';
+
+  @override
+  String get inspectConfirmReceivedButton => 'Uang diterima';
+
+  @override
+  String get inspectUndoConfirmButton => 'Batalkan konfirmasi';
+
+  @override
+  String get inspectUndoReasonLabel => 'Alasan pembatalan konfirmasi';
+
+  @override
+  String get inspectDisputeButton => 'Belum terima';
+
+  @override
+  String get inspectAskWorkerButton => 'Tanyakan';
+
+  @override
+  String get inspectRejectExplanationButton => 'Belum bisa diterima';
+
+  @override
+  String get inspectExplainButton => 'Kirim penjelasan';
+
+  @override
+  String get inspectExplainHint => 'Tulis penjelasan singkat...';
+
+  @override
+  String get inspectMarkDifferentSaleButton => 'Nyatakan penjualan berbeda';
+
+  @override
+  String get oversightScreenTitle => 'Cek acak & Ringkasan 3 bulan';
+
+  @override
+  String get oversightPriceRefTitle => 'Acuan harga (khusus pemilik)';
+
+  @override
+  String get oversightPriceRefFieldLabel => 'Harga acuan per kg (Rp)';
+
+  @override
+  String get oversightSavePriceRefButton => 'Simpan acuan harga';
+
+  @override
+  String get oversightRandomCheckTitle => 'Cek acak bulan ini';
+
+  @override
+  String get oversightCheckMatchButton => 'Cocok';
+
+  @override
+  String get oversightCheckDifferentButton => 'Beda';
+
+  @override
+  String get oversightCheckUnreachableButton => 'Tidak terhubung';
+
+  @override
+  String get oversightSummaryTitle => 'Ringkasan 3 bulan';
+
+  @override
+  String get oversightEscalationTitle => 'Saran langkah bertahap';
+
+  @override
+  String get oversightEscalationStep1 =>
+      '1. Tanyakan langsung ke penggarap dengan santun.';
+
+  @override
+  String get oversightEscalationStep2 =>
+      '2. Pertimbangkan bayar terpisah dan cek acak dua nota per bulan.';
+
+  @override
+  String get oversightEscalationStep3 =>
+      '3. Kunjungi kebun dan bicarakan ulang kesepakatan bersama.';
+
+  @override
+  String get monitorNotProducingLabel => 'Belum menghasilkan';
+
+  @override
+  String monitorRestingUntilLabel(String date) {
+    return 'Istirahat sampai $date';
+  }
+
+  @override
+  String get monitorStatusTooHigh =>
+      'Terlalu tinggi, periksa apakah hasil kebun lain ikut tercatat';
+
+  @override
+  String get monitorStatusOnTrack => 'Sesuai';
+
+  @override
+  String get monitorStatusNeedsAsking => 'Perlu ditanya';
+
+  @override
+  String get monitorStatusFarBelow => 'Jauh di bawah';
+
+  @override
+  String get monitorStatusWaitingSale => 'Menunggu dijual';
+
+  @override
+  String get monitorTotalRupiahLabel => 'Total rupiah semua kebun';
+
+  @override
+  String get monitorTotalRubberKgLabel => 'Total karet';
+
+  @override
+  String get monitorTotalPalmKgLabel => 'Total sawit';
+
+  @override
+  String monitorFairYieldLabel(String kg) {
+    return 'Hasil wajar: $kg';
+  }
+
+  @override
+  String monitorActualYieldLabel(String kg) {
+    return 'Realita: $kg';
+  }
+
+  @override
+  String monitorBenchmarkPerHaLabel(String kg) {
+    return 'Patokan per ha: $kg/ha';
+  }
+
+  @override
+  String monitorPlotAverageLabel(String kg) {
+    return 'Rata-rata kebun: $kg';
+  }
+
+  @override
+  String monitorUnverifiedKgNote(String kg) {
+    return '$kg masih perlu diperiksa';
+  }
+
+  @override
+  String monitorUnsoldKgNote(String kg) {
+    return 'Menunggu dijual: $kg';
+  }
+
+  @override
+  String monitorUnsoldCountNote(int count) {
+    return '$count panen belum dijual';
+  }
+
+  @override
+  String get monitorCrossPlotShiftNote => 'Periksa pembagian kg antar kebun';
+
+  @override
+  String get monitorPlotDetailTitle => 'Rincian kebun';
+
+  @override
+  String get monitorMonthlyChartTitle => 'Perbandingan hasil wajar dan realita';
+
+  @override
+  String get monitorEditFairYieldButton => 'Ubah hasil wajar';
+
+  @override
+  String get monitorEditFairYieldLabel => 'Hasil wajar sebulan (kg)';
+
+  @override
+  String get monitorSaveFairYieldButton => 'Simpan hasil wajar';
+
+  @override
+  String get monitorAskWorkerButton => 'Tanya penggarap';
+
+  @override
+  String monitorAskWorkerWaMessage(String workerName, String plotName) {
+    return 'Halo $workerName, izin bertanya kabar hasil $plotName bulan ini. Apakah ada kendala di kebun?';
+  }
+
+  @override
+  String get monitorLowYieldReasonTitle => 'Alasan hasil rendah';
+
+  @override
+  String get monitorReasonRain => 'Hujan';
+
+  @override
+  String get monitorReasonLeafFall => 'Gugur daun';
+
+  @override
+  String get monitorReasonDisease => 'Sakit tanaman';
+
+  @override
+  String get monitorReasonPest => 'Hama';
+
+  @override
+  String get monitorReasonDamage => 'Rusak';
+
+  @override
+  String get monitorReasonFertilizing => 'Pemupukan';
+
+  @override
+  String get monitorReasonReplanting => 'Peremajaan';
+
+  @override
+  String get monitorReasonOther => 'Lainnya';
+
+  @override
+  String get monitorReasonCameraRequired =>
+      'Alasan sakit, hama, atau rusak wajib disertai foto dari kamera aplikasi.';
+
+  @override
+  String get monitorTakeReasonPhotoButton => 'Ambil foto bukti (kamera)';
+
+  @override
+  String get monitorSubmitReasonButton => 'Kirim alasan';
+
+  @override
+  String get monitorAcceptReasonButton => 'Terima alasan';
+
+  @override
+  String get monitorRejectReasonButton => 'Tolak alasan';
+
+  @override
+  String get monitorMarkerFertilizer => 'Pemupukan';
+
+  @override
+  String get monitorMarkerWorkerChange => 'Ganti penggarap';
+
+  @override
+  String get monitorPerTenancyTitle => 'Capaian per garapan';
+
+  @override
+  String get monitorOpenOversightButton => 'Cek acak & Ringkasan 3 bulan';
+
+  @override
+  String get notifScreenTitle => 'Kabar';
+
+  @override
+  String get notifEmptyTitle => 'Belum ada kabar baru';
+
+  @override
+  String get notifEmptyBody =>
+      'Semua kabar nota, setoran, dan pengingat kebun akan muncul di sini, termasuk saat pemberitahuan HP dimatikan.';
+
+  @override
+  String get notifMarkAllReadButton => 'Tandai semua dibaca';
+
+  @override
+  String get notifUnreadBadge => 'Baru';
+
+  @override
+  String get notifAnswerIdleTitle => 'Jawab jadwal kosong';
+
+  @override
+  String notifAnswerIdlePrompt(String plotName, int days) {
+    return '$plotName belum ada penjualan selama $days hari. Bagaimana keadaannya?';
+  }
+
+  @override
+  String get notifIdleOptionNotHarvested => 'Belum panen';
+
+  @override
+  String get notifIdleOptionHeld => 'Panen ditahan (menunggu harga / simpan)';
+
+  @override
+  String get notifIdleOptionAlreadySold => 'Sudah dijual';
+
+  @override
+  String get notifIdleNewTargetDateLabel =>
+      'Perkiraan tanggal jual (YYYY-MM-DD)';
+
+  @override
+  String get notifIdleNoteLabel => 'Keterangan (opsional)';
+
+  @override
+  String get notifIdleSubmitButton => 'Kirim jawaban';
+
+  @override
+  String get notifIdleSavedMessage =>
+      'Jawaban tersimpan. Pengingat untuk pemilik dihentikan.';
+
+  @override
+  String get calendarScreenTitle => 'Kalender kebun';
+
+  @override
+  String get calendarSettingsTitle => 'Atur jadwal kebun';
+
+  @override
+  String get calendarTaskDetailTitle => 'Rincian pekerjaan';
+
+  @override
+  String get calendarAddAdHocButton => 'Tambah pekerjaan di luar jadwal';
+
+  @override
+  String get calendarFilterAllPlots => 'Semua kebun';
+
+  @override
+  String get calendarStatusScheduled => 'Terjadwal';
+
+  @override
+  String get calendarStatusApproved => 'Disetujui';
+
+  @override
+  String get calendarStatusUnapproved => 'Belum disetujui';
+
+  @override
+  String get calendarStatusPostponed => 'Ditunda';
+
+  @override
+  String get calendarStatusSkipped => 'Dilewati';
+
+  @override
+  String get calendarStatusDone => 'Selesai';
+
+  @override
+  String get calendarStatusOverdue => 'Terlambat';
+
+  @override
+  String get calendarIntervalDaysLabel => 'Jarak ulang (hari)';
+
+  @override
+  String get calendarNextDateLabel => 'Tanggal berikutnya (YYYY-MM-DD)';
+
+  @override
+  String get calendarEstimatedCostLabel => 'Perkiraan biaya (Rp, opsional)';
+
+  @override
+  String get calendarActiveToggle => 'Jadwal aktif';
+
+  @override
+  String get calendarSaveScheduleButton => 'Simpan jadwal';
+
+  @override
+  String get calendarOwnerOnlyIntervalNote =>
+      'Hanya pemilik yang dapat mengubah jarak ulang dan aturan jadwal.';
+
+  @override
+  String get calendarApproveButton => 'Setujui jadwal';
+
+  @override
+  String get calendarPostponeButton => 'Tunda';
+
+  @override
+  String get calendarSkipButton => 'Lewati';
+
+  @override
+  String get calendarPostponeReasonLabel =>
+      'Alasan penundaan (misalnya hujan / kemarau)';
+
+  @override
+  String get calendarPostponeNewDateLabel => 'Tanggal baru (YYYY-MM-DD)';
+
+  @override
+  String get calendarCompleteButton => 'Selesai';
+
+  @override
+  String get calendarPhotoCameraButton => 'Ambil foto pekerjaan (kamera)';
+
+  @override
+  String get calendarPhotoCapturedBadge => 'Foto kamera terlampir';
+
+  @override
+  String get calendarCannotPhotographToggle => 'Tidak bisa memotret';
+
+  @override
+  String get calendarCannotPhotographReasonLabel =>
+      'Alasan tidak bisa memotret';
+
+  @override
+  String get calendarPhotoOrReasonRequired =>
+      'Foto pekerjaan dari kamera wajib dilampirkan, kecuali memilih tidak bisa memotret dan mengisi alasan.';
+
+  @override
+  String get calendarOutsidePlotBadge => 'Foto di luar kebun';
+
+  @override
+  String get calendarFertilizerAmountLabel =>
+      'Jumlah pupuk yang ditebar (isi sendiri)';
+
+  @override
+  String get calendarFertilizerUnitLabel => 'Satuan (misalnya karung / kg)';
+
+  @override
+  String get calendarFertilizerAmountRequired =>
+      'Isi jumlah pupuk yang ditebar (tidak diisi otomatis).';
+
+  @override
+  String get calendarRubberTappingPanelHint =>
+      'Potret juga bidang sadap beberapa pohon agar sadapan yang terlalu dalam atau terlalu sering cepat terlihat.';
+
+  @override
+  String get calendarFertilizerPhotoHint =>
+      'Potret karung pupuk dan hasil penebarannya di kebun.';
+
+  @override
+  String get calendarTaskSavedMessage => 'Pekerjaan berhasil ditandai selesai.';
+
+  @override
+  String get calendarNoTasksEmpty => 'Belum ada pekerjaan kebun terjadwal.';
+
+  @override
+  String get calendarFirstDatePendingLabel => 'Pilih tanggal pertama';
+
+  @override
+  String get calendarAdHocTaskNameLabel => 'Nama pekerjaan';
+
+  @override
+  String get calendarAdHocTaskDateLabel => 'Tanggal rencana (YYYY-MM-DD)';
+
+  @override
+  String get calendarReminderUnapprovedPrefix => 'Belum disetujui pemilik';
+
+  @override
+  String get expenseScreenTitle => 'Biaya kebun';
+
+  @override
+  String get expenseAddScreenTitle => 'Tambah biaya kebun';
+
+  @override
+  String get expenseBudgetScreenTitle => 'Anggaran dan realisasi';
+
+  @override
+  String get expensePayReimbursementTitle => 'Bayar penggantian';
+
+  @override
+  String get expenseCategoryLabel => 'Jenis biaya';
+
+  @override
+  String get expenseCategoryFertilizer => 'Pupuk';
+
+  @override
+  String get expenseCategoryHerbicide => 'Obat / herbisida';
+
+  @override
+  String get expenseCategoryTools => 'Alat dan jalan';
+
+  @override
+  String get expenseCategoryWage => 'Upah';
+
+  @override
+  String get expenseCategoryBonus => 'Bonus';
+
+  @override
+  String get expenseCategoryOther => 'Lainnya';
+
+  @override
+  String get expenseAmountLabel => 'Jumlah biaya (Rp)';
+
+  @override
+  String get expensePayDateLabel => 'Tanggal bayar (YYYY-MM-DD)';
+
+  @override
+  String get expenseUseDateLabel => 'Tanggal pakai (kosongkan jika masih stok)';
+
+  @override
+  String get expensePayerOwner => 'Dibayar pemilik';
+
+  @override
+  String get expensePayerWorker => 'Ditalangi penggarap';
+
+  @override
+  String get expenseGroupOperational => 'Operasional';
+
+  @override
+  String get expenseGroupInvestment => 'Investasi (peremajaan / alat mahal)';
+
+  @override
+  String get expenseShareOwnerAll => 'Ditanggung pemilik (100%)';
+
+  @override
+  String get expenseShareWorkerAll => 'Ditanggung penggarap (100%)';
+
+  @override
+  String get expenseShareSplit => 'Dibagi sesuai aturan';
+
+  @override
+  String get expenseShareBeforeSplit => 'Dipotong sebelum bagi hasil';
+
+  @override
+  String get expenseQuantityBoughtLabel => 'Jumlah dibeli (pupuk / obat)';
+
+  @override
+  String get expenseUnitLabel => 'Satuan (karung / liter / kg)';
+
+  @override
+  String get expensePhotoButton => 'Lampirkan foto nota belanja';
+
+  @override
+  String get expensePhotoAttachedBadge => 'Foto nota terlampir';
+
+  @override
+  String get expenseSaveButton => 'Simpan biaya';
+
+  @override
+  String get expenseSavedMessage => 'Biaya kebun tersimpan.';
+
+  @override
+  String get expenseStatusApproved => 'Disetujui';
+
+  @override
+  String get expenseStatusPending => 'Menunggu persetujuan pemilik';
+
+  @override
+  String get expenseStatusRejected => 'Ditolak';
+
+  @override
+  String get expenseApproveButton => 'Setujui';
+
+  @override
+  String get expenseRejectButton => 'Tolak';
+
+  @override
+  String get expenseRejectReasonLabel => 'Alasan penolakan';
+
+  @override
+  String get expenseDuplicatePhotoBadge => 'Foto nota sama dengan biaya lain';
+
+  @override
+  String get expenseHighUnitPriceBadge =>
+      'Harga satuan >20% di atas pembelian sebelumnya';
+
+  @override
+  String get expenseStockSectionTitle => 'Stok pupuk & obat';
+
+  @override
+  String expenseStockRemainingAlert(String remaining, String unit) {
+    return 'Sisa $remaining $unit belum dijelaskan lebih dari 30 hari setelah pemupukan.';
+  }
+
+  @override
+  String get expenseBudgetLabel => 'Anggaran';
+
+  @override
+  String get expenseActualLabel => 'Realisasi';
+
+  @override
+  String get expenseVarianceLabel => 'Selisih';
+
+  @override
+  String get expenseCostPerHaLabel => 'Biaya per hektare';
+
+  @override
+  String get expenseCostPerKgLabel => 'Biaya per kg';
+
+  @override
+  String expenseCompletedTasksCount(int count) {
+    return '$count pekerjaan selesai';
+  }
+
+  @override
+  String get expenseReimbursementBalanceLabel =>
+      'Sisa penggantian ke penggarap';
+
+  @override
+  String get expensePayReimbursementButton => 'Catat bayar penggantian';
+
+  @override
+  String get expensePayReimbursementAmountLabel =>
+      'Jumlah bayar penggantian (Rp)';
+
+  @override
+  String get expensePayReimbursementSuccess =>
+      'Pembayaran penggantian tercatat.';
+
+  @override
+  String get expenseEmptyList => 'Belum ada biaya kebun tercatat.';
+
+  @override
+  String get expenseWorkerCannotApproveNote =>
+      'Hanya pemilik yang dapat menyetujui biaya kebun.';
+
+  @override
+  String get ownerReportScreenTitle => 'Laporan penghasilan bersih';
+
+  @override
+  String get ownerReportAllPlotsOption => 'Semua kebun';
+
+  @override
+  String get ownerReportIncomeLabel => 'Pemasukan pemilik';
+
+  @override
+  String get ownerReportExpenseLabel => 'Pengeluaran operasional';
+
+  @override
+  String get ownerReportNetLabel => 'Penghasilan bersih';
+
+  @override
+  String get ownerReportCashInHandLabel => 'Sudah di tangan';
+
+  @override
+  String get ownerReportInvestmentLabel => 'Investasi (di luar bersih)';
+
+  @override
+  String get ownerReportCashModeLabel => 'Menurut tanggal bayar';
+
+  @override
+  String get ownerReportSpreadModeLabel => 'Beban merata (12 bulan)';
+
+  @override
+  String ownerReportStockDiffNote(String diff) {
+    return 'Total tahun ini berbeda $diff antara tanggal bayar dan beban merata karena ada stok pupuk/obat yang belum dipakai.';
+  }
+
+  @override
+  String ownerReportPricePendingNote(int count, String kg) {
+    return '$count nota ($kg) menunggu harga, belum dihitung.';
+  }
+
+  @override
+  String ownerReportUnverifiedNote(String amount) {
+    return 'Termasuk $amount yang masih perlu diperiksa.';
+  }
+
+  @override
+  String get ownerReportMonthlyChartTitle =>
+      'Grafik 12 bulan (ketuk bulan untuk rincian)';
+
+  @override
+  String get ownerReportMonthUpdatedBadge => 'Diperbarui';
+
+  @override
+  String get ownerReportPlotComparisonTitle =>
+      'Perbandingan kebun (urut bersih/ha)';
+
+  @override
+  String ownerReportNetPerHaLabel(String amount) {
+    return 'Bersih/ha: $amount';
+  }
+
+  @override
+  String ownerReportDrilldownTitle(String month) {
+    return 'Rincian bulan $month';
+  }
+
+  @override
+  String get ownerReportReceiptsSection => 'Nota penjualan';
+
+  @override
+  String get ownerReportExpensesSection => 'Biaya operasional';
+
+  @override
+  String get ownerReportNoEntriesMonth =>
+      'Belum ada penjualan atau biaya di bulan ini.';
+
+  @override
+  String get settlementStopScreenTitle => 'Berhentikan penggarap';
+
+  @override
+  String get settlementRequestStopTitle => 'Ajukan berhenti';
+
+  @override
+  String get settlementScreenTitle => 'Penyelesaian akhir';
+
+  @override
+  String get settlementPlotStatusTitle => 'Status kebun & penggarap';
+
+  @override
+  String get settlementStopTypeTerminate => 'Berhentikan';
+
+  @override
+  String get settlementStopTypeResign => 'Mengundurkan diri';
+
+  @override
+  String get settlementStopTypeDeceased => 'Meninggal';
+
+  @override
+  String get settlementStopDateLabel => 'Tanggal berhenti (YYYY-MM-DD)';
+
+  @override
+  String get settlementStopReasonLabel => 'Alasan (opsional)';
+
+  @override
+  String get settlementStartStopButton => 'Mulai penyelesaian & matikan kode';
+
+  @override
+  String get settlementSubmitRequestButton => 'Ajukan berhenti';
+
+  @override
+  String get settlementCancelRequestButton => 'Batalkan pengajuan berhenti';
+
+  @override
+  String get settlementFinalizeUnansweredButton =>
+      'Hentikan garapan (lewat 14 hari)';
+
+  @override
+  String get settlementRemainingShareLabel => 'Sisa bagian';
+
+  @override
+  String get settlementReimbursementLabel => 'Penggantian biaya';
+
+  @override
+  String get settlementLoanTotalLabel => 'Sisa pinjaman';
+
+  @override
+  String get settlementLoanDeductionLabel => 'Pinjaman dipotong';
+
+  @override
+  String get settlementOwnerPaysLabel => 'Dibayar pemilik ke penggarap';
+
+  @override
+  String get settlementWorkerPaysLabel => 'Dibayar penggarap ke pemilik';
+
+  @override
+  String get settlementBothMustApproveNote =>
+      'Garapan menjadi selesai setelah pemilik dan penggarap menyetujui.';
+
+  @override
+  String get settlementApproveButton => 'Setuju penyelesaian';
+
+  @override
+  String get settlementPaperApproveButton =>
+      'Setujui di kertas (tanpa akun / meninggal)';
+
+  @override
+  String get settlementPaperBadge => 'Di kertas';
+
+  @override
+  String get settlementRepresentativeLabel => 'Nama wakil / keluarga';
+
+  @override
+  String get settlementPaperPhotoButton => 'Foto persetujuan kertas';
+
+  @override
+  String get settlementDisputeButton => 'Belum sepakat';
+
+  @override
+  String get settlementObjectionLabel => 'Catatan keberatan';
+
+  @override
+  String get settlementStatusDisputed => 'Belum sepakat';
+
+  @override
+  String get settlementStatusSettling => 'Dalam penyelesaian';
+
+  @override
+  String get settlementStatusFinished => 'Selesai';
+
+  @override
+  String get settlementRecordPaymentButton => 'Catat pembayaran akhir';
+
+  @override
+  String get settlementPlotItemsTitle => 'Barang kebun';
+
+  @override
+  String get settlementAddItemLabel => 'Nama barang kebun';
+
+  @override
+  String get settlementAddItemButton => 'Tambah barang';
+
+  @override
+  String get settlementItemReturnedBadge => 'Sudah kembali';
+
+  @override
+  String get settlementMarkReturnedButton => 'Tandai kembali';
+
+  @override
+  String get settlementLateSyncBadge => 'Terkirim setelah berhenti';
+
+  @override
+  String get settlementUnansweredWarning =>
+      'Pengajuan berhenti menunggu jawaban. Pengingat dikirim hari ke-3 & ke-7; dapat dihentikan setelah 14 hari.';
+
+  @override
+  String get plotLifecycleActive => 'Aktif';
+
+  @override
+  String get plotLifecycleResting => 'Istirahat';
+
+  @override
+  String get plotLifecycleClosed => 'Berhenti';
+
+  @override
+  String get plotLifecycleTransferred => 'Pindah pemilik';
+
+  @override
+  String get plotRestingUntilLabel => 'Istirahat sampai tanggal (YYYY-MM-DD)';
+
+  @override
+  String get plotTransferConsentLabel =>
+      'Izinkan riwayat lama ikut ke pemilik baru';
+
+  @override
+  String get plotTempReplacementTitle => 'Penggarap pengganti sementara';
+
+  @override
+  String get plotTempReplacementNameLabel => 'Nama penggarap pengganti';
+
+  @override
+  String get plotTempReplacementEndDateLabel => 'Berakhir pada (YYYY-MM-DD)';
+
+  @override
+  String get plotTempReplacementSaveButton => 'Aktifkan penggarap pengganti';
+
+  @override
+  String get plotNewWorkerButton => 'Undang penggarap baru';
+
+  @override
+  String get plotSaveStatusButton => 'Simpan status kebun';
+
+  @override
+  String get staffScreenTitle => 'Petugas timbang';
+
+  @override
+  String get staffInviteButton => 'Undang petugas lewat WA';
+
+  @override
+  String get staffInviteDialogTitle => 'Undang petugas baru';
+
+  @override
+  String get staffNameLabel => 'Nama petugas';
+
+  @override
+  String get staffWaLabel => 'Nomor WhatsApp (opsional)';
+
+  @override
+  String staffInviteWaMessage(String name, String businessName, String url) {
+    return 'Halo $name, Anda diundang sebagai petugas timbang di $businessName. Buka tautan ini untuk bergabung: $url';
+  }
+
+  @override
+  String get staffActiveSectionTitle => 'Petugas aktif';
+
+  @override
+  String get staffPendingSectionTitle => 'Menunggu bergabung';
+
+  @override
+  String get staffEmptyActive => 'Belum ada petugas timbang aktif.';
+
+  @override
+  String get staffRevokeButton => 'Hentikan';
+
+  @override
+  String get staffRevokeConfirmTitle => 'Hentikan petugas?';
+
+  @override
+  String staffRevokeConfirmBody(String name) {
+    return '$name akan kehilangan akses saat HP-nya tersambung. Lanjutkan?';
+  }
+
+  @override
+  String get staffRevokedMessage => 'Akses petugas telah dihentikan.';
+
+  @override
+  String staffReceiptOfficerLabel(String name) {
+    return 'Petugas: $name';
+  }
+
+  @override
+  String get staffOfflineLimitBlockedTitle => 'Perlu tersambung dulu';
+
+  @override
+  String get staffOfflineLimitBlockedBody =>
+      'HP petugas sudah lebih dari 7 hari tanpa tersambung. Sambungkan internet dulu sebelum menimbang.';
+
+  @override
+  String staffOfflineDaysAgoLabel(int days) {
+    return 'Terakhir tersambung $days hari lalu';
+  }
+
+  @override
+  String get staffPinScreenTitle => 'PIN pengguna HP ini';
+
+  @override
+  String get staffPinSubtitle =>
+      'Satu HP dipakai bergantian? Pakai PIN masing-masing agar setiap nota tercatat atas nama petugas yang benar.';
+
+  @override
+  String get staffPinSetButton => 'Atur PIN';
+
+  @override
+  String get staffPinVerifyButton => 'Masuk dengan PIN';
+
+  @override
+  String get staffPinFieldLabel => 'Masukkan PIN (4–6 angka)';
+
+  @override
+  String get staffPinInvalidFormat => 'PIN harus 4 sampai 6 angka.';
+
+  @override
+  String get staffPinWrongError => 'PIN salah. Coba lagi.';
+
+  @override
+  String get staffPinSavedMessage => 'PIN tersimpan di HP ini.';
+
+  @override
+  String staffPinVerifiedMessage(String name) {
+    return 'Pengguna aktif berpindah ke $name.';
+  }
+
+  @override
+  String get staffCorrectionReportTitle => 'Laporan koreksi per petugas';
+
+  @override
+  String get staffCorrectionReportEmpty => 'Belum ada nota untuk dihitung.';
+
+  @override
+  String staffCorrectionTotalLabel(int count) {
+    return 'Total nota: $count';
+  }
+
+  @override
+  String staffCorrectionCorrectedLabel(int count) {
+    return 'Dikoreksi: $count';
+  }
+
+  @override
+  String staffCorrectionCancelledLabel(int count) {
+    return 'Dibatalkan: $count';
+  }
+
+  @override
+  String get staffCalibrationScreenTitle => 'Tera timbangan';
+
+  @override
+  String get staffCalibrationDateLabel => 'Tanggal tera terakhir (YYYY-MM-DD)';
+
+  @override
+  String get staffCalibrationValidUntilLabel =>
+      'Masa berlaku tera sampai (YYYY-MM-DD)';
+
+  @override
+  String get staffCalibrationValidUntilHint =>
+      'Isi tanggal habis tera sesuai surat tera Anda.';
+
+  @override
+  String get staffCalibrationReminderDaysLabel =>
+      'Ingatkan sebelum habis (hari)';
+
+  @override
+  String get staffCalibrationNoteLabel => 'Catatan tera (opsional)';
+
+  @override
+  String get staffCalibrationSaveButton => 'Simpan tanggal tera';
+
+  @override
+  String get staffCalibrationSavedMessage =>
+      'Tanggal tera timbangan tersimpan.';
+
+  @override
+  String get staffCalibrationStatusNotSet => 'Belum diisi';
+
+  @override
+  String staffCalibrationStatusValid(int days) {
+    return 'Tera masih berlaku ($days hari lagi)';
+  }
+
+  @override
+  String staffCalibrationStatusExpiringSoon(int days) {
+    return 'Tera segera habis ($days hari lagi)';
+  }
+
+  @override
+  String staffCalibrationStatusExpired(int days) {
+    return 'Masa tera sudah lewat $days hari';
+  }
+
+  @override
+  String get factorySalesScreenTitle => 'Penjualan pabrik & Laba';
+
+  @override
+  String get factorySalesRecordButton => 'Catat penjualan ke pabrik';
+
+  @override
+  String get factorySalesTotalProfitLabel => 'Total laba';
+
+  @override
+  String get factorySalesTotalLossLabel => 'Total rugi';
+
+  @override
+  String get factorySalesStockSectionTitle => 'Sisa stok per sesi';
+
+  @override
+  String factorySalesStockRemainingLabel(String kg) {
+    return 'Sisa stok: $kg';
+  }
+
+  @override
+  String get factorySalesStockEmpty => 'Belum ada stok dari nota terkunci.';
+
+  @override
+  String get factorySalesHistoryTitle => 'Riwayat penjualan pabrik';
+
+  @override
+  String get factorySalesHistoryEmpty => 'Belum ada penjualan ke pabrik.';
+
+  @override
+  String get factorySalesProvisionalBadge =>
+      'Sementara (ada nota menunggu harga)';
+
+  @override
+  String factorySalesShrinkageLabel(String kg) {
+    return 'Susut: $kg';
+  }
+
+  @override
+  String factorySalesBuyCostLabel(String amount) {
+    return 'Nilai beli: $amount';
+  }
+
+  @override
+  String factorySalesExpenseLabel(String amount) {
+    return 'Biaya: $amount';
+  }
+
+  @override
+  String factorySalesProfitLabel(String amount) {
+    return 'Laba: $amount';
+  }
+
+  @override
+  String get factorySalesRecordTitle => 'Catat penjualan pabrik';
+
+  @override
+  String get factorySalesFactoryNameLabel => 'Nama pabrik';
+
+  @override
+  String get factorySalesDateLabel => 'Tanggal jual (YYYY-MM-DD)';
+
+  @override
+  String get factorySalesAcceptedKgLabel => 'Berat diterima pabrik (kg)';
+
+  @override
+  String get factorySalesSellPriceLabel => 'Harga jual per kg (Rp)';
+
+  @override
+  String get factorySalesSelectSessionsTitle =>
+      'Pilih sesi yang dijual (isi kg)';
+
+  @override
+  String get factorySalesSessionKgLabel => 'Kg dijual dari sesi ini';
+
+  @override
+  String get factorySalesExpenseTypeLabel =>
+      'Jenis biaya (misal angkut / upah)';
+
+  @override
+  String get factorySalesExpenseAmountLabel => 'Biaya usaha (Rp, opsional)';
+
+  @override
+  String get factorySalesSaveButton => 'Simpan penjualan';
+
+  @override
+  String get factorySalesSavedMessage => 'Penjualan pabrik tersimpan.';
+
+  @override
+  String get activityScreenTitle => 'Keaktifan anggota';
+
+  @override
+  String get activityPeriodOneYearLabel => '1 tahun terakhir';
+
+  @override
+  String activityRatioLabel(int attended, int total) {
+    return '$attended dari $total kali timbang';
+  }
+
+  @override
+  String get activityEmpty =>
+      'Belum ada sesi timbang yang ditutup pada periode ini.';
+
+  @override
+  String get dueDebtsScreenTitle => 'Utang jatuh tempo';
+
+  @override
+  String get dueDebtsEmpty =>
+      'Tidak ada utang yang jatuh tempo dalam 7 hari ke depan.';
+
+  @override
+  String dueDebtsOverdueBadge(int days) {
+    return 'Lewat $days hari';
+  }
+
+  @override
+  String get dueDebtsTodayBadge => 'Jatuh tempo hari ini';
+
+  @override
+  String dueDebtsSoonBadge(int days) {
+    return 'Jatuh tempo $days hari lagi';
+  }
+
+  @override
+  String get dueDebtsDisputedNote => 'Utang sedang dipersoalkan';
+
+  @override
+  String get dueDebtsRemindButton => 'Ingatkan';
+
+  @override
+  String dueDebtsWaMessage(String memberName, String amount, String dueDate) {
+    return 'Halo $memberName, izin mengingatkan utang sebesar $amount yang jatuh tempo pada $dueDate. Terima kasih.';
+  }
+
+  @override
+  String get verifyExtScreenTitle => 'Pembenaran nota pengepul luar';
+
+  @override
+  String get verifyExtOpenButton => 'Pembenaran nota luar';
+
+  @override
+  String get verifyExtOwnerDisclaimer =>
+      'Aplikasi tidak bisa memastikan siapa yang menekan tombol di tautan. Pastikan Anda sudah menghubungi nomor pengepulnya terlebih dahulu.';
+
+  @override
+  String verifyExtCollectorPhoneLabel(String phone) {
+    return 'Nomor pengepul: $phone';
+  }
+
+  @override
+  String get verifyExtNoPhoneLabel => 'Nomor WA pengepul belum diisi';
+
+  @override
+  String get verifyExtMarkContactedButton => 'Sudah saya hubungi';
+
+  @override
+  String get verifyExtContactedBadge => 'Sudah dihubungi pemilik';
+
+  @override
+  String get verifyExtRequestButton => 'Minta pembenaran';
+
+  @override
+  String get verifyExtMustContactHint =>
+      'Hubungi nomor pengepul sekali dan tekan \"Sudah saya hubungi\" agar tombol aktif.';
+
+  @override
+  String get verifyExtLabelConfirmed => 'Dibenarkan pengepul';
+
+  @override
+  String get verifyExtLabelSelfRecorded => 'Dicatat sendiri';
+
+  @override
+  String get verifyExtWorkerUnavailable =>
+      'Tautan pembenaran hanya tersedia untuk pemilik kebun.';
+
+  @override
+  String get verifyExtEmpty =>
+      'Belum ada nota dari pengepul luar pada kebun ini.';
+
+  @override
+  String get verifyExtLinkValidityNote =>
+      'Tautan berlaku 7 hari dan hanya bisa dipakai sekali.';
+
+  @override
+  String verifyExtWaMessage(
+    String collectorName,
+    String date,
+    String netto,
+    String total,
+    String url,
+  ) {
+    return 'Halo $collectorName, mohon periksa nota tanggal $date ($netto, $total). Silakan buka tautan ini untuk konfirmasi (berlaku 7 hari, sekali pakai): $url';
+  }
+
+  @override
+  String get verifyExtApprovedSuccess =>
+      'Nomor pengepul ditandai sudah dihubungi.';
+
+  @override
+  String get exportShareButton => 'Bagikan';
+
+  @override
+  String get exportFormatTitle => 'Pilih format laporan';
+
+  @override
+  String get exportFormatSubtitle =>
+      'File dibuat langsung di HP dan bisa dibagikan walau tanpa sinyal.';
+
+  @override
+  String get exportPdfButton => 'Simpan & bagikan PDF';
+
+  @override
+  String get exportExcelButton => 'Simpan & bagikan Excel (.xlsx)';
+
+  @override
+  String exportProgressLabel(int processed, int total) {
+    return 'Menyiapkan laporan ($processed dari $total)...';
+  }
+
+  @override
+  String get exportCancelButton => 'Batal';
+
+  @override
+  String get exportCancelledMessage => 'Ekspor laporan dibatalkan.';
+
+  @override
+  String get exportSuccessMessage => 'Laporan siap dibagikan.';
+
+  @override
+  String get pointsWorkerTitle => 'Poin saya';
+
+  @override
+  String get pointsOwnerTitle => 'Poin penggarap';
+
+  @override
+  String get pointsOwnerDisclaimer =>
+      'Poin menilai kerajinan melapor. Poin tidak membuktikan semua hasil sudah dilaporkan.';
+
+  @override
+  String get pointsNotAvailable =>
+      'Poin hanya tampil untuk garapan dengan penggarap berakun.';
+
+  @override
+  String get pointsInsufficientData => 'Belum cukup data';
+
+  @override
+  String get pointsTierVeryDiligent => 'Sangat rajin';
+
+  @override
+  String get pointsTierDiligent => 'Rajin';
+
+  @override
+  String get pointsTierFair => 'Cukup';
+
+  @override
+  String get pointsTierNeedsHelp => 'Perlu dibantu';
+
+  @override
+  String get pointsHabitKabar => 'Kabar mingguan';
+
+  @override
+  String get pointsHabitPanen => 'Panen langsung dicatat';
+
+  @override
+  String get pointsHabitJual => 'Penjualan langsung dilaporkan';
+
+  @override
+  String get pointsHabitSetor => 'Setor tepat waktu';
+
+  @override
+  String get pointsHabitKerja => 'Pekerjaan kebun';
+
+  @override
+  String get pointsHabitJawab => 'Menjawab pertanyaan';
+
+  @override
+  String pointsHabitTallyLabel(int onTime, int required) {
+    return '$onTime dari $required tepat';
+  }
+
+  @override
+  String get pointsHabitNoObligation => 'Tidak ada kewajiban bulan ini';
+
+  @override
+  String get pointsMissedItemsTitle =>
+      'Catatan yang belum tepat (ketuk untuk rincian)';
+
+  @override
+  String get pointsRecordDetailTitle => 'Rincian catatan';
+
+  @override
+  String pointsAchievementSideBySide(int percent) {
+    return 'Capaian hasil bulan ini: $percent%';
+  }
+
+  @override
+  String get pointsOwnerPromiseTitle => 'Janji pemilik (dalam 3 hari)';
+
+  @override
+  String pointsOwnerPromiseRemits(int fast, int total) {
+    return 'Uang dikonfirmasi cepat: $fast dari $total setoran';
+  }
+
+  @override
+  String pointsOwnerPromiseQuestions(int fast, int total) {
+    return 'Pertanyaan dijawab cepat: $fast dari $total';
+  }
+
+  @override
+  String get pointsRelaxationSuggestion =>
+      'Sudah 3 bulan berturut-turut bernilai 90 ke atas tanpa pertanyaan terbuka. Pertimbangkan memberi kelonggaran batas hari setor, bonus, atau batas kasbon.';
+
+  @override
+  String get pointsBonusSectionTitle => 'Bonus bulanan';
+
+  @override
+  String pointsBonusMaxLabel(String amount) {
+    return 'Batas bonus sebulan: $amount';
+  }
+
+  @override
+  String pointsBonusAmountLabel(String amount) {
+    return 'Perkiraan / nilai bonus: $amount';
+  }
+
+  @override
+  String get pointsBonusStatusPending => 'Menunggu dibayar pemilik';
+
+  @override
+  String get pointsBonusStatusHeld =>
+      'Ditahan sampai pertanyaan/alasan hasil selesai';
+
+  @override
+  String get pointsBonusStatusPaid => 'Sudah dibayar';
+
+  @override
+  String get pointsBonusStatusDeclined => 'Tidak diberikan';
+
+  @override
+  String get pointsBonusSetRuleButton => 'Atur batas bonus';
+
+  @override
+  String get pointsBonusRuleDialogTitle => 'Atur batas bonus sebulan';
+
+  @override
+  String get pointsBonusRuleInputLabel =>
+      'Batas bonus sebulan (Rp, 0 berarti tanpa bonus)';
+
+  @override
+  String get pointsBonusRuleNextMonthNote =>
+      'Perubahan di tengah bulan berlaku mulai bulan berikutnya.';
+
+  @override
+  String get pointsBonusPayButton => 'Bayar bonus';
+
+  @override
+  String get pointsBonusDeclineButton => 'Tidak diberikan';
+
+  @override
+  String get pointsBonusDeclineReasonLabel => 'Alasan tidak memberikan bonus';
+
+  @override
+  String get pointsBonusPaidSuccess =>
+      'Bonus dicatat sebagai biaya kebun (100% tanggungan pemilik).';
+
+  @override
+  String get pointsWeeklyCheckinTitle => 'Kabar mingguan';
+
+  @override
+  String get pointsWeeklyCheckinEmpty =>
+      'Semua kebun sudah punya kabar minggu lalu.';
+
+  @override
+  String get pointsWeeklyNoHarvestButton => 'Tidak panen';
+
+  @override
+  String get pointsWeeklyPickReasonTitle => 'Pilih alasan tidak panen';
+
+  @override
+  String get pointsReasonRain => 'Hujan';
+
+  @override
+  String get pointsReasonSick => 'Sakit';
+
+  @override
+  String get pointsReasonHoliday => 'Libur';
+
+  @override
+  String get pointsReasonLeafFall => 'Gugur daun';
+
+  @override
+  String get pointsReasonNotRipe => 'Belum matang';
+
+  @override
+  String get pointsReasonOther => 'Lainnya';
+
+  @override
+  String get pointsWeeklySavedMessage => 'Kabar mingguan tersimpan.';
+
+  @override
+  String get pointsDialogCloseButton => 'Tutup';
+
+  @override
+  String get pointsDialogSaveButton => 'Simpan';
+
+  @override
+  String get kasbonTitle => 'Kasbon';
+
+  @override
+  String get kasbonPlotTitle => 'Kasbon kebun';
+
+  @override
+  String get kasbonBalanceLabel => 'Uang yang masih dipinjam';
+
+  @override
+  String kasbonLimitLabel(String amount) {
+    return 'Batas kasbon: $amount';
+  }
+
+  @override
+  String get kasbonNoLimitLabel => 'Batas kasbon: tanpa batas';
+
+  @override
+  String kasbonAvgShare3mLabel(String amount) {
+    return 'Rata-rata bagian penggarap 3 bulan terakhir: $amount';
+  }
+
+  @override
+  String get kasbonOverLimitBadge => 'Melewati batas';
+
+  @override
+  String get kasbonRequestButton => 'Ajukan kasbon';
+
+  @override
+  String get kasbonAmountLabel => 'Jumlah kasbon (Rp)';
+
+  @override
+  String get kasbonPurposeLabel => 'Keperluan';
+
+  @override
+  String get kasbonInstallmentLabel =>
+      'Rencana cicilan per setoran (Rp, opsional)';
+
+  @override
+  String get kasbonDueDateLabel => 'Rencana lunas (YYYY-MM-DD, opsional)';
+
+  @override
+  String get kasbonStatusRequested => 'Menunggu jawaban';
+
+  @override
+  String get kasbonStatusApproved => 'Disetujui — menunggu diserahkan';
+
+  @override
+  String get kasbonStatusRejected => 'Ditolak';
+
+  @override
+  String get kasbonStatusCancelled => 'Dibatalkan';
+
+  @override
+  String get kasbonStatusExpired => 'Kedaluwarsa (7 hari)';
+
+  @override
+  String get kasbonStatusHandedOver =>
+      'Sudah diserahkan — tunggu konfirmasi penerima';
+
+  @override
+  String get kasbonStatusDisputed => 'Berselisih';
+
+  @override
+  String get kasbonStatusReceived => 'Uang diterima';
+
+  @override
+  String get kasbonPaperBadge => 'Di kertas';
+
+  @override
+  String get kasbonOpeningBalanceBadge => 'Saldo awal';
+
+  @override
+  String get kasbonApproveButton => 'Setujui';
+
+  @override
+  String get kasbonApprovePartialButton => 'Setujui sebagian';
+
+  @override
+  String get kasbonApproveAmountLabel => 'Jumlah disetujui (Rp)';
+
+  @override
+  String get kasbonRejectButton => 'Tolak';
+
+  @override
+  String get kasbonRejectReasonLabel => 'Alasan penolakan';
+
+  @override
+  String get kasbonMarkHandedOverButton => 'Sudah diserahkan';
+
+  @override
+  String get kasbonConfirmReceivedButton => 'Uang diterima';
+
+  @override
+  String get kasbonDisputeButton => 'Belum diterima';
+
+  @override
+  String get kasbonDisputeReasonLabel => 'Keterangan belum diterima';
+
+  @override
+  String get kasbonForgiveButton => 'Anggap lunas';
+
+  @override
+  String get kasbonForgiveReasonLabel => 'Alasan anggap lunas';
+
+  @override
+  String get kasbonEmptyList => 'Belum ada permintaan kasbon.';
+
+  @override
+  String get kasbonPhotosSectionTitle => 'Foto kesepakatan';
+
+  @override
+  String get kasbonNoAgreementPhotoNote => 'Tanpa foto kesepakatan';
+
+  @override
+  String get kasbonKtpReminder =>
+      'Ingat: jangan menyertakan KTP bila tidak perlu.';
+
+  @override
+  String get kasbonAddPhotoCameraButton => 'Tambah foto (kamera)';
+
+  @override
+  String get kasbonAddPhotoGalleryButton => 'Tambah foto (galeri)';
+
+  @override
+  String get kasbonPhotoPendingUpload => 'Belum terkirim ke server';
+
+  @override
+  String get kasbonPhotoOriginCamera => 'Kamera';
+
+  @override
+  String get kasbonPhotoOriginGallery => 'Galeri';
+
+  @override
+  String kasbonInstallmentOfferHint(String amount) {
+    return 'Tawaran cicilan kasbon: $amount (boleh diubah sampai Rp0)';
+  }
+
+  @override
+  String get kasbonZeroInstallmentReasonLabel =>
+      'Alasan cicilan Rp0 (opsional)';
+
+  @override
+  String kasbonInstallmentExceedsBalanceError(String max) {
+    return 'Cicilan tidak boleh melebihi sisa kasbon ($max).';
+  }
+
+  @override
+  String get kasbonSavedMessage => 'Permintaan kasbon tersimpan.';
+
+  @override
+  String get kasbonConfirmedMessage =>
+      'Uang diterima. Saldo kasbon diperbarui.';
+
+  @override
+  String get collectorKasbonTitle => 'Permintaan kasbon anggota';
+
+  @override
+  String get collectorKasbonEmpty =>
+      'Belum ada permintaan kasbon dari anggota.';
+
+  @override
+  String collectorKasbonMemberDebtLabel(String amount) {
+    return 'Sisa utang saat ini: $amount';
+  }
+
+  @override
+  String collectorKasbonMemberSales3mLabel(String amount) {
+    return 'Nilai nota 3 bulan terakhir: $amount';
+  }
+
+  @override
+  String collectorKasbonNearestDueLabel(String date) {
+    return 'Jatuh tempo terdekat: $date';
+  }
+
+  @override
+  String get collectorKasbonBlockedDebtState =>
+      'Permintaan kasbon baru tidak dapat diajukan karena utang sedang dipersoalkan atau dibekukan.';
+
+  @override
+  String get friendlyErrorMessage =>
+      'Terjadi kendala tampilan. Silakan kembali atau buka ulang halaman ini.';
+
+  @override
+  String get routerPageNotFoundTitle => 'Halaman tidak ditemukan';
+
+  @override
+  String get routerPageNotFoundBody =>
+      'Tautan atau halaman yang Anda buka tidak tersedia. Kembali ke beranda untuk melanjutkan.';
+
+  @override
+  String get routerBackHomeButton => 'Kembali ke beranda';
+
+  @override
+  String get routerLoadingPage => 'Memuat halaman...';
+
+  @override
+  String get defaultLocationName => 'Umum';
+
+  @override
+  String get defaultExpenseFertilizer => 'Pupuk';
+
+  @override
+  String get defaultUnitSack => 'karung';
+
+  @override
+  String calendarIntervalDaysShort(int days) {
+    return '$days hr';
+  }
+
+  @override
+  String get gardenPickTenancyTitle => 'Pilih penggarap';
+
+  @override
+  String get workerNoPendingRemittance =>
+      'Belum ada nota kebun yang perlu disetor.';
+
+  @override
+  String get plotNoReportToInspect =>
+      'Belum ada laporan penjualan untuk diperiksa.';
 }

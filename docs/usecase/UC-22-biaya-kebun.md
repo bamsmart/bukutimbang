@@ -63,25 +63,25 @@ Semua biaya operasional tercatat dengan bukti dan jelas siapa yang menanggungnya
 
 ## Tasklist
 
-- [ ] **UC-22-T1** Buat `HitungBiaya` untuk R8 dan pembagian per luas.
+- [x] **UC-22-T1** Buat `HitungBiaya` untuk R8 dan pembagian per luas.
     - Tempat: `lib/fitur/biaya/domain/`
     - Selesai bila: uji empat cara tanggung dan sisa pembagian.
-- [ ] **UC-22-T2** Buat repository, persetujuan, dan baris buku kas.
+- [x] **UC-22-T2** Buat repository, persetujuan, dan baris buku kas.
     - Tempat: `lib/fitur/biaya/data/`
     - Selesai bila: uji kedua pembayar.
-- [ ] **UC-22-T3** Buat layar biaya dan persetujuan.
+- [x] **UC-22-T3** Buat layar biaya dan persetujuan.
     - Tempat: `lib/fitur/biaya/ui/`
     - Selesai bila: penggarap tidak bisa menyetujui biayanya sendiri.
-- [ ] **UC-22-T4** Buat anggaran, realisasi, dan stok.
+- [x] **UC-22-T4** Buat anggaran, realisasi, dan stok.
     - Tempat: `lib/fitur/biaya/ui/`
     - Selesai bila: biaya per hektare dan per kg cocok dengan contoh: Rp2.525.000 untuk 2 ha.
-- [ ] **UC-22-T5** Buat pembayaran penggantian.
+- [x] **UC-22-T5** Buat pembayaran penggantian.
     - Tempat: `lib/fitur/biaya/`
     - Selesai bila: saldo `efek_ganti` benar. Kasbon dikerjakan di UC-33.
-- [ ] **UC-22-T6** Tulis aturan baris dan aturan sinkron untuk tabel use case ini.
+- [x] **UC-22-T6** Tulis aturan baris dan aturan sinkron untuk tabel use case ini.
     - Tempat: `supabase/migrations/`, `powersync/`
     - Selesai bila: persetujuan dijaga di server.
-- [ ] **UC-22-T7** Periksa seluruh use case.
+- [x] **UC-22-T7** Periksa seluruh use case.
     - Tempat: `test/`
     - Selesai bila: semua kriteria penerimaan punya uji, `flutter analyze` dan `flutter test` bersih, dan status di `docs/usecase/README.md` diganti menjadi Selesai.
 

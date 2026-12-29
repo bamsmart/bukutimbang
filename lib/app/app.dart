@@ -1,7 +1,9 @@
 import 'package:bukutimbang/app/router.dart';
 import 'package:bukutimbang/app/theme.dart';
+import 'package:bukutimbang/core/notifications/device_notification_service.dart';
+import 'package:bukutimbang/core/sync/supabase_sync_transport.dart';
 import 'package:bukutimbang/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class BukuTimbangApp extends ConsumerWidget {
@@ -9,6 +11,8 @@ class BukuTimbangApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(syncLifecycleProvider);
+    ref.watch(fcmTokenLifecycleProvider);
     final router = ref.watch(routerProvider);
 
     return MaterialApp.router(

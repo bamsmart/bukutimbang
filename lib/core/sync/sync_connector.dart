@@ -63,6 +63,12 @@ abstract interface class SyncTransport {
     required Map<String, dynamic> data,
   });
 
+  Future<SyncUploadResponse> patchRow({
+    required String table,
+    required String id,
+    required Map<String, dynamic> data,
+  });
+
   Future<SyncUploadResponse> deleteRow({
     required String table,
     required String id,
@@ -125,7 +131,16 @@ class BukuTimbangConnector extends PowerSyncBackendConnector {
       switch (response) {
         case SyncUploadSuccess():
           _healthTracker.recordSuccess();
-        case SyncUploadClientRejected(:final reason):
+        case SyncUploadClientRejected(:final statusCode, :final reason):
+          // Transient auth/timeout/rate-limit 4xx codes must be retried rather
+          // than permanently moved to kiriman_ditolak.
+          if (statusCode == 401 || statusCode == 408 || statusCode == 429) {
+            _healthTracker.recordServerFailure(
+              nowUtc: _clock.nowUtc(),
+              message: reason,
+            );
+            throw TransientSyncException(reason, statusCode: statusCode);
+          }
           _healthTracker.recordSuccess();
           await _rejectedRepo.recordRejection(
             database,
@@ -155,15 +170,16 @@ class BukuTimbangConnector extends PowerSyncBackendConnector {
   }
 
   Future<SyncUploadResponse> _sendEntry(CrudEntry entry) {
-    final data = <String, dynamic>{
-      'id': entry.id,
-      ...?entry.opData,
-    };
     return switch (entry.op) {
-      UpdateType.put || UpdateType.patch => _transport.upsertRow(
+      UpdateType.put => _transport.upsertRow(
         table: entry.table,
         id: entry.id,
-        data: data,
+        data: <String, dynamic>{'id': entry.id, ...?entry.opData},
+      ),
+      UpdateType.patch => _transport.patchRow(
+        table: entry.table,
+        id: entry.id,
+        data: <String, dynamic>{...?entry.opData},
       ),
       UpdateType.delete => _transport.deleteRow(
         table: entry.table,

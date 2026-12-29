@@ -18,10 +18,11 @@ const Duration invitationValidityDuration = Duration(days: 7);
 /// 24 random bytes = 192 bits of entropy (exceeds 128-bit minimum).
 const int invitationTokenByteLength = 24;
 
-/// Allowed `undangan.jenis` values from `docs/skema-data.md`.
+/// Allowed `undangan.jenis` values from `docs/skema-data.md` (+ Phase 2 staff).
 enum InvitationKind {
   member('anggota'),
-  worker('penggarap');
+  worker('penggarap'),
+  staff('petugas');
 
   final String dbValue;
   const InvitationKind(this.dbValue);

@@ -208,6 +208,13 @@ class AccountRepository {
         throw UnsyncedChangesException(pending);
       }
     }
+    final current = await _sessionStore.readSession();
+    if (current != null && current.deviceId.isNotEmpty) {
+      await _db.execute(
+        'UPDATE perangkat SET token_kabar = NULL WHERE id = ?',
+        [current.deviceId],
+      );
+    }
     await _authClient.signOut();
     await _sessionStore.clearSession();
   }
@@ -251,6 +258,10 @@ class AccountRepository {
       await _sessionStore.writeSession(
         current.copyWith(isDeviceRevoked: true),
       );
+      // Revoke remote Supabase session as well (`ENH-20`), ignoring offline errors.
+      try {
+        await _authClient.signOut();
+      } catch (_) {}
     }
   }
 

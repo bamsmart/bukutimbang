@@ -44,13 +44,73 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
-# Secrets & environment files
+# Secrets, keys, tokens & environment files (NEVER commit to GitHub)
 .env
 .env.*
+*.env
+.dev.vars
+.dev.vars.*
+.secrets
+.secrets.*
+*secrets.json
+*secrets.yaml
+*secrets.yml
+*.token
+*.tokens
+.token
+.tokens
+*tokens.json
+!env.example
+!.env.example
+
+# Flutter --dart-define-from-file configs (UAT / staging / prod)
+dart_defines.json
+dart_defines.*.json
+dart-defines.json
+dart-defines.*.json
+env.json
+env.*.json
+config.uat.json
+config.staging.json
+config.prod.json
+!dart_defines.example.json
+!dart-defines.example.json
+
+# Signing keys, certificates & Android release keystores
 *.pem
 *.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+key.properties
+*.keystore.properties
+
+# Firebase, Google Cloud OAuth & Play Service Account credentials
 google-services.json
 GoogleService-Info.plist
+firebase_options.dart
+.firebaserc
+firebase-debug.log
+firebase-debug.*.log
+*firebase-adminsdk*.json
+*service-account*.json
+*service_account*.json
+client_secret*.json
+
+# Supabase, PowerSync & web_nota local runtime secrets
+supabase/.temp/
+supabase/.branches/
+powersync/cli.yaml
+powersync/*.local.yaml
+web_nota/config.js
+web_nota/config.*.js
+web_nota/env.js
+!web_nota/config.example.js
+
+# IDE run configurations that may contain --dart-define keys
+.vscode/launch.json
+.vscode/settings.json
 
 # Generated l10n report
 untranslated_messages.txt

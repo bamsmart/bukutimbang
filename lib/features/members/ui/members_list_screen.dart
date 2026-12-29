@@ -1,10 +1,11 @@
 import 'package:bukutimbang/app/router.dart';
 import 'package:bukutimbang/app/theme.dart';
+import 'package:bukutimbang/features/debts/ui/collector_kasbon_requests_screen.dart';
 import 'package:bukutimbang/features/members/data/member_repository.dart';
 import 'package:bukutimbang/features/members/domain/member_models.dart';
 import 'package:bukutimbang/features/members/ui/member_detail_screen.dart';
 import 'package:bukutimbang/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -83,7 +84,38 @@ class _MembersListScreenState extends ConsumerState<MembersListScreen> {
 
     return Scaffold(
       key: const Key('members_list_screen'),
-      appBar: AppBar(title: Text(l10n.membersTitle)),
+      appBar: AppBar(
+        title: Text(l10n.membersTitle),
+        actions: [
+          IconButton(
+            key: const Key('open_member_activity_button'),
+            tooltip: l10n.activityScreenTitle,
+            icon: const Icon(Icons.event_available_outlined),
+            onPressed: () => context.push(
+              memberActivityRoute,
+              extra: widget.businessId,
+            ),
+          ),
+          IconButton(
+            key: const Key('open_collector_kasbon_button'),
+            tooltip: l10n.collectorKasbonTitle,
+            icon: const Icon(Icons.request_quote_outlined),
+            onPressed: () => context.push(
+              collectorKasbonRoute,
+              extra: CollectorKasbonRequestsArgs(businessId: widget.businessId),
+            ),
+          ),
+          IconButton(
+            key: const Key('open_due_debts_button'),
+            tooltip: l10n.dueDebtsScreenTitle,
+            icon: const Icon(Icons.notifications_active_outlined),
+            onPressed: () => context.push(
+              dueDebtsRoute,
+              extra: widget.businessId,
+            ),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: Column(
           children: [

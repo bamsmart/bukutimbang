@@ -6,7 +6,7 @@ import 'package:bukutimbang/features/business/data/business_repository.dart';
 import 'package:bukutimbang/features/business/domain/business_models.dart';
 import 'package:bukutimbang/features/collector_home/ui/collector_home_screen.dart';
 import 'package:bukutimbang/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Loaded snapshot for [BusinessSettingsScreen].
@@ -446,6 +446,26 @@ class _BusinessSettingsScreenState
                               ),
                         ],
                       ),
+                    ),
+                  ),
+                  const SizedBox(height: AppTheme.cardGap),
+                  OutlinedButton.icon(
+                    key: const Key('open_staff_management_button'),
+                    icon: const Icon(Icons.badge_outlined),
+                    label: Text(l10n.staffScreenTitle),
+                    onPressed: () => context.push(
+                      staffListRoute,
+                      extra: data.business.id,
+                    ),
+                  ),
+                  const SizedBox(height: AppTheme.cardGap),
+                  OutlinedButton.icon(
+                    key: const Key('open_factory_sales_button'),
+                    icon: const Icon(Icons.local_shipping_outlined),
+                    label: Text(l10n.factorySalesScreenTitle),
+                    onPressed: () => context.push(
+                      factorySalesRoute,
+                      extra: data.business.id,
                     ),
                   ),
                 ],

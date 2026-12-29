@@ -71,34 +71,34 @@ Satu setoran tercatat cepat dan benar, termasuk beberapa timbangan dan beberapa 
 
 ## Tasklist
 
-- [ ] **UC-08-T1** Buat pengubah teks kg ke gram dan format sebaliknya.
+- [x] **UC-08-T1** Buat pengubah teks kg ke gram dan format sebaliknya.
     - Tempat: `lib/inti/berat/`
     - Selesai bila: ada uji untuk 52,4; 52.4; 0,05; 1.250; 1.250,5; kosong; huruf.
-- [ ] **UC-08-T2** Buat `HitungNota` untuk R3.
+- [x] **UC-08-T2** Buat `HitungNota` untuk R3.
     - Tempat: `lib/fitur/timbang/domain/`
     - Selesai bila: uji `R3_total_nota` dan `R2_R3_timbangan` lulus.
-- [ ] **UC-08-T3** Buat repository sesi, nota draf, dan timbangan.
+- [x] **UC-08-T3** Buat repository sesi, nota draf, dan timbangan.
     - Tempat: `lib/fitur/timbang/data/`
     - Selesai bila: satu timbangan beserta potongannya tersimpan dalam satu transaksi.
-- [ ] **UC-08-T4** Buat papan angka dan layar Timbang.
+- [x] **UC-08-T4** Buat papan angka dan layar Timbang.
     - Tempat: `lib/fitur/timbang/ui/`
     - Selesai bila: bisa dipakai satu tangan; tombol minimal 56 dp; uji widget contoh Rp1.330.000.
-- [ ] **UC-08-T5** Tambahkan foto, tara, karung, dan pengantar.
+- [x] **UC-08-T5** Tambahkan foto, tara, karung, dan pengantar.
     - Tempat: `lib/fitur/timbang/ui/`
     - Selesai bila: foto tersimpan di HP dalam mode pesawat.
-- [ ] **UC-08-T6** Buat peringatan angka janggal dan pemulihan draf.
+- [x] **UC-08-T6** Buat peringatan angka janggal dan pemulihan draf.
     - Tempat: `lib/fitur/timbang/domain/`
     - Selesai bila: uji 3 kali kebiasaan dan data kurang dari 3.
-- [ ] **UC-08-T7** Buat Daftar sesi: tempat dan tanggal.
+- [x] **UC-08-T7** Buat Daftar sesi: tempat dan tanggal.
     - Tempat: `lib/fitur/timbang/ui/`
     - Selesai bila: uji urutan dan total per sesi.
 - [ ] **UC-08-T8** Tulis aturan baris dan aturan sinkron untuk tabel use case ini.
     - Tempat: `supabase/migrations/`, `powersync/`
     - Selesai bila: bisnis lain tidak terbaca.
-- [ ] **UC-08-T9** Tambahkan harga khusus dan penyesuaian rupiah.
+- [x] **UC-08-T9** Tambahkan harga khusus dan penyesuaian rupiah.
     - Tempat: `lib/fitur/timbang/`
     - Selesai bila: `R3_total_nota` lulus, termasuk yang memakai penyesuaian; tanpa keterangan tidak bisa disimpan.
-- [ ] **UC-08-T10** Tambahkan tanggal kejadian, sesi kemarin, dan penanda setoran ganda.
+- [x] **UC-08-T10** Tambahkan tanggal kejadian, sesi kemarin, dan penanda setoran ganda.
     - Tempat: `lib/fitur/timbang/`, `supabase/migrations/`
     - Selesai bila: uji harga tanggal lama, sesi lewat tengah malam, dan dua `kode_hp`.
 - [ ] **UC-08-T11** Periksa seluruh use case.
@@ -107,4 +107,8 @@ Satu setoran tercatat cepat dan benar, termasuk beberapa timbangan dan beberapa 
 
 ## Catatan pengerjaan
 
-Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.
+- Kode fitur timbang mengikuti konvensi penamaan bahasa Inggris di `lib/features/weighing/` dan pengubah berat di `lib/core/weight/weight.dart`.
+- **UC-08-T1**: `parseKgToGram` tanpa `double` di `lib/core/weight/weight.dart` (mendukung `52,4`, `52.4`, `0,05`, `1.250` sebagai ribuan K5, `1.250,5`, serta menolak kosong/huruf/negatif).
+- **UC-08-T2, T6, T9, T10 (domain)**: `calculateWeighing`, `calculateReceiptTotals` (`R2_R3_timbangan` & `R3_total_nota` lulus termasuk penyesuaian wajib keterangan), `isUnusualWeight` (> 3x median 10 timbangan terakhir K4), `isDuplicateRapidWeighing`, `isValidBackdatedEventDate` (maks 30 hari K8), dan `findDuplicateDeviceReceiptIds` (deteksi dua `kode_hp` tanpa hapus otomatis K7).
+- **UC-08-T3, T5, T7**: `WeighingRepository` (simpan `timbangan` + `potongan_timbangan` + `antrean_foto` + total `nota` dalam satu transaksi, pemulihan draf K3, sesi kemarin, daftar sesi dengan total) dan layar `WeighingScreen` (papan angka ≥ 56 dp, K1 Rp1.330.000, K4 izin ubah potongan) + `SessionsListScreen`.
+- **UC-08-T8**: migrasi RLS `supabase/migrations/20261229000003_uc08_weighing_rls.sql` dan uji statis `test/supabase/uc08_weighing_rls_test.dart` selesai; eksekusi SQL langsung menunggu Docker & Supabase CLI. Prasyarat aplikasi untuk `UC-09` terpenuhi.

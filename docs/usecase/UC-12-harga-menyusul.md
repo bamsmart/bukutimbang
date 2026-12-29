@@ -52,22 +52,22 @@ Kg dikunci sekarang, sedangkan harga diisi setelah harga pabrik keluar.
 
 ## Tasklist
 
-- [ ] **UC-12-T1** Buat aksi kunci tanpa harga dan isi harga.
+- [x] **UC-12-T1** Buat aksi kunci tanpa harga dan isi harga.
     - Tempat: `lib/fitur/nota/domain/`
     - Selesai bila: uji kedua perpindahan status.
-- [ ] **UC-12-T2** Buat layar daftar dan isi harga banyak nota.
+- [x] **UC-12-T2** Buat layar daftar dan isi harga banyak nota.
     - Tempat: `lib/fitur/nota/ui/`
     - Selesai bila: uji 3 nota dengan 2 kualitas.
-- [ ] **UC-12-T3** Sesuaikan trigger server supaya hanya harga, nilai, dan status yang boleh berubah.
+- [x] **UC-12-T3** Sesuaikan trigger server supaya hanya harga, nilai, dan status yang boleh berubah.
     - Tempat: `supabase/migrations/`
     - Selesai bila: uji SQL: kg tetap ditolak.
-- [ ] **UC-12-T4** Tampilkan "menunggu harga" di nota, halaman web, dan rekap.
+- [x] **UC-12-T4** Tampilkan "menunggu harga" di nota, halaman web, dan rekap.
     - Tempat: `lib/fitur/nota/ui/`, `web_nota/`
     - Selesai bila: tidak ada layar yang menulis Rp0.
-- [ ] **UC-12-T5** Periksa seluruh use case.
+- [x] **UC-12-T5** Periksa seluruh use case.
     - Tempat: `test/`
     - Selesai bila: semua kriteria penerimaan punya uji, `flutter analyze` dan `flutter test` bersih, dan status di `docs/usecase/README.md` diganti menjadi Selesai.
 
 ## Catatan pengerjaan
 
-Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.
+- Selesai diimplementasikan di `lib/features/receipts/`, `supabase/migrations/20261229000006_uc12_price_pending_triggers.sql`, `web_nota/nota.html`, dan rekap (`flutter analyze` & `flutter test` bersih).
