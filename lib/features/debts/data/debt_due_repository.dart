@@ -24,7 +24,7 @@ class DebtDueRepository {
     required String businessId,
     int windowDays = 7,
   }) async {
-    final nowUtc = _clock.nowUtc();
+    final nowUtc = _clock.localToday();
     final todayYmd =
         '${nowUtc.year.toString().padLeft(4, '0')}-'
         '${nowUtc.month.toString().padLeft(2, '0')}-'

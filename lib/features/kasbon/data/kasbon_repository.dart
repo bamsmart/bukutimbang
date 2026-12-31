@@ -27,8 +27,11 @@ class KasbonRepository {
         _cashLedger = cashLedger;
 
   /// Computes remaining plot kasbon balance strictly from `buku_kas` (`SUM(efek_pinjam)`).
-  Future<int> getPlotKasbonBalance(String tenancyId) async {
-    final row = await _db.get(
+  Future<int> getPlotKasbonBalance(String tenancyId) =>
+      _plotKasbonBalance(_db, tenancyId);
+
+  Future<int> _plotKasbonBalance(SqliteReadContext db, String tenancyId) async {
+    final row = await db.get(
       '''
       SELECT COALESCE(SUM(efek_pinjam), 0) AS saldo
       FROM buku_kas
@@ -447,6 +450,13 @@ class KasbonRepository {
     final now = _clock.nowIsoUtc();
 
     await _db.writeTransaction((tx) async {
+      final fresh = await tx.getOptional(
+        'SELECT status FROM kasbon WHERE id = ?',
+        [kasbonId],
+      );
+      if (fresh?['status'] != row['status']) {
+        throw StateError('Kasbon sudah diproses');
+      }
       await tx.execute(
         '''
         UPDATE kasbon
@@ -697,16 +707,15 @@ class KasbonRepository {
         'Hanya pemilik lahan yang boleh menganggap lunas kasbon.',
       );
     }
-    final remaining = await getPlotKasbonBalance(tenancyId);
-    validateLoanInstallmentPayment(
-      forLoanAmountRupiah: amountRupiah,
-      remainingKasbonRupiah: remaining,
-    );
     if (amountRupiah <= 0) {
       throw ArgumentError('Jumlah yang dianggap lunas harus lebih dari 0.');
     }
 
     await _db.writeTransaction((tx) async {
+      validateLoanInstallmentPayment(
+        forLoanAmountRupiah: amountRupiah,
+        remainingKasbonRupiah: await _plotKasbonBalance(tx, tenancyId),
+      );
       await _cashLedger.writeEntry(
         tx,
         id: _idGenerator.nextId(),

@@ -71,16 +71,18 @@ class HitungBayar {
   /// Returns the smallest of:
   /// - `sisaUtang` (member's remaining debt balance),
   /// - `sisaTagihan` (receipt's remaining unpaid amount), and
-  /// - `totalNilai - jumlahBagianPemilik` (worker's portion; never touches
-  ///   plot owner's share).
+  /// - `totalNilai - jumlahBagianPemilik - sudahPotongUtang` (what is left of
+  ///   the worker's portion after earlier, still active deductions; never
+  ///   touches the plot owner's share).
   /// Clamped to `>= 0`.
   static int batasPotongUtang({
     required int sisaUtang,
     required int sisaTagihan,
     required int totalNilai,
     int jumlahBagianPemilik = 0,
+    int sudahPotongUtang = 0,
   }) {
-    final bagianPenggarap = totalNilai - jumlahBagianPemilik;
+    final bagianPenggarap = totalNilai - jumlahBagianPemilik - sudahPotongUtang;
     final raw = min(sisaUtang, min(sisaTagihan, bagianPenggarap));
     return raw > 0 ? raw : 0;
   }
@@ -111,6 +113,7 @@ class HitungBayar {
     required int sisaUtang,
     required int saldoTitipan,
     int jumlahBagianPemilik = 0,
+    int sudahPotongUtang = 0,
     int potongUtang = 0,
     int pakaiTitipan = 0,
     int bayarTunai = 0,
@@ -149,6 +152,7 @@ class HitungBayar {
       sisaTagihan: sisaTagihan,
       totalNilai: totalNilai,
       jumlahBagianPemilik: jumlahBagianPemilik,
+      sudahPotongUtang: sudahPotongUtang,
     );
     if (potongUtang > batasUtang) {
       throw DebtDeductionLimitExceededException(
@@ -265,6 +269,7 @@ class HitungBayar {
         sisaTagihan: target.remainingBillRupiah,
         totalNilai: target.totalValueRupiah,
         jumlahBagianPemilik: target.ownerSharesTotalRupiah,
+        sudahPotongUtang: target.debtAlreadyDeductedRupiah,
       );
 
       int debtCut;
@@ -396,6 +401,7 @@ class MultiReceiptTarget {
   final int totalValueRupiah;
   final int remainingBillRupiah;
   final int ownerSharesTotalRupiah;
+  final int debtAlreadyDeductedRupiah;
 
   const MultiReceiptTarget({
     required this.receiptId,
@@ -406,6 +412,7 @@ class MultiReceiptTarget {
     required this.totalValueRupiah,
     required this.remainingBillRupiah,
     this.ownerSharesTotalRupiah = 0,
+    this.debtAlreadyDeductedRupiah = 0,
   });
 }
 

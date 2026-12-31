@@ -103,7 +103,7 @@ final workerDashboardExtrasProvider = FutureProvider<
   final weekly = active.isEmpty || session == null
       ? 0
       : await loadOr(() async {
-          final now = ref.read(clockProvider).nowUtc();
+          final now = ref.read(clockProvider).localToday();
           final items = await ref
               .read(pointsRepositoryProvider)
               .listPendingWeeklyCheckins(
@@ -260,7 +260,7 @@ class _WorkerHomeScreenState extends ConsumerState<WorkerHomeScreen> {
   Future<void> _openPoints(List<WorkerTenancyOverview> active) async {
     final chosen = await _pickPlotIfMultiple(context, ref, active);
     if (chosen == null || !mounted) return;
-    final now = ref.read(clockProvider).nowUtc();
+    final now = ref.read(clockProvider).localToday();
     context.push(
       pointsRoute,
       extra: PointsScreenArgs(

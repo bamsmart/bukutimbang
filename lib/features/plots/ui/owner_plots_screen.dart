@@ -142,7 +142,7 @@ class OwnerPlotsScreen extends ConsumerWidget {
                 key: const Key('owner_net_report_button'),
                 onPressed: () {
                   final session = ref.read(sessionControllerProvider);
-                  final year = ref.read(clockProvider).nowUtc().year;
+                  final year = ref.read(clockProvider).localToday().year;
                   context.push(
                     ownerNetReportRoute,
                     extra: OwnerNetReportArgs(

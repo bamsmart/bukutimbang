@@ -1,3 +1,4 @@
+import 'package:bukutimbang/app/router.dart';
 import 'package:bukutimbang/app/theme.dart';
 import 'package:bukutimbang/core/money/money.dart';
 import 'package:bukutimbang/core/time/clock.dart';
@@ -9,6 +10,7 @@ import 'package:bukutimbang/features/plots/domain/plot_models.dart';
 import 'package:bukutimbang/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 /// Worker history screen with per-plot filter chips, remaining unsold harvest
 /// kg (K3), >7-day prompt, and unsynced status badges (`UC-17-T6`).
@@ -76,7 +78,6 @@ class _WorkerHistoryScreenState extends ConsumerState<WorkerHistoryScreen> {
         ],
       ),
     );
-    controller.dispose();
     if (reason == null || reason.isEmpty) return;
 
     await ref.read(gardenRepositoryProvider).cancelWrongPlotSale(
@@ -280,7 +281,32 @@ class _WorkerHistoryScreenState extends ConsumerState<WorkerHistoryScreen> {
                                               ),
                                           ],
                                         ),
-                                        if (!s.isCancelled)
+                                        // A receipt made by a collector is
+                                        // rejected with a reason (UC-16); only
+                                        // the worker's own record is cancelled.
+                                        if (s.sourceLabel == 'dari_pengepul' &&
+                                            !s.isCancelled &&
+                                            !s.isRejectedByWorker)
+                                          Align(
+                                            alignment: Alignment.centerRight,
+                                            child: TextButton(
+                                              key: Key(
+                                                'reject_receipt_${s.plotReceiptId}',
+                                              ),
+                                              onPressed: () async {
+                                                await context.push(
+                                                  rejectPlotReceiptRoute,
+                                                  extra: s.plotReceiptId,
+                                                );
+                                                if (mounted) await _load();
+                                              },
+                                              child: Text(
+                                                l10n.plotRejectReceiptTitle,
+                                              ),
+                                            ),
+                                          )
+                                        else if (!s.isCancelled &&
+                                            s.sourceLabel != 'dari_pengepul')
                                           Align(
                                             alignment: Alignment.centerRight,
                                             child: TextButton(
