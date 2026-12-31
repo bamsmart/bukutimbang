@@ -836,6 +836,7 @@ class GardenRepository {
       LEFT JOIN lahan l ON l.id = j.lahan_id
       WHERE j.lahan_id IN ($placeholders)
         AND j.aktif = 1
+        AND j.tanggal_berikutnya IS NOT NULL
       ORDER BY j.tanggal_berikutnya ASC
       LIMIT 5
       ''',

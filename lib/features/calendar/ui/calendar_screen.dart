@@ -1,4 +1,6 @@
+import 'package:bukutimbang/app/widgets/app_date_field.dart';
 import 'package:bukutimbang/core/money/money.dart';
+import 'package:bukutimbang/core/time/date_display.dart';
 import 'package:bukutimbang/features/calendar/data/calendar_repository.dart';
 import 'package:bukutimbang/features/calendar/domain/calendar_models.dart';
 import 'package:bukutimbang/features/calendar/ui/schedule_settings_screen.dart';
@@ -172,12 +174,10 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                 ),
               ),
               const SizedBox(height: 12),
-              TextField(
+              AppDateField(
                 key: const Key('adhoc_task_date_field'),
                 controller: dateCtrl,
-                decoration: InputDecoration(
-                  labelText: l10n.calendarAdHocTaskDateLabel,
-                ),
+                label: l10n.calendarAdHocTaskDateLabel,
               ),
             ],
           ),
@@ -204,13 +204,13 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                 } on FormatException {
                   if (ctx.mounted) {
                     ScaffoldMessenger.of(ctx).showSnackBar(
-                      SnackBar(content: Text(l10n.calendarAdHocTaskDateLabel)),
+                      SnackBar(content: Text(l10n.datePickerMissingError)),
                     );
                   }
                 } on ArgumentError {
                   if (ctx.mounted) {
                     ScaffoldMessenger.of(ctx).showSnackBar(
-                      SnackBar(content: Text(l10n.calendarAdHocTaskDateLabel)),
+                      SnackBar(content: Text(l10n.datePickerMissingError)),
                     );
                   }
                 }
@@ -308,8 +308,9 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                       child: ListTile(
                         title: Text(sched.taskName),
                         subtitle: Text(
-                          sched.nextDateYmd ??
-                              l10n.calendarFirstDatePendingLabel,
+                          sched.nextDateYmd == null
+                              ? l10n.calendarFirstDatePendingLabel
+                              : formatDateForPeople(sched.nextDateYmd!),
                         ),
                         trailing: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -366,7 +367,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                             if (act.plotName != null &&
                                 act.plotName!.isNotEmpty)
                               Text(act.plotName!),
-                            Text(act.plannedDateYmd),
+                            Text(formatDateForPeople(act.plannedDateYmd)),
                           ],
                         ),
                         trailing: Chip(

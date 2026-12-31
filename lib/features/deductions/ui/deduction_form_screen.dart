@@ -1,4 +1,5 @@
 import 'package:bukutimbang/app/theme.dart';
+import 'package:bukutimbang/app/widgets/app_date_field.dart';
 import 'package:bukutimbang/core/time/clock.dart';
 import 'package:bukutimbang/core/weight/weight.dart';
 import 'package:bukutimbang/features/account/ui/session_controller.dart';
@@ -330,12 +331,10 @@ class _DeductionFormScreenState extends ConsumerState<DeductionFormScreen> {
                             onChanged: (_) => setState(() {}),
                           ),
                           const SizedBox(height: 12),
-                          TextField(
+                          AppDateField(
                             key: const Key('deduction_valid_from_field'),
                             controller: _validFromController,
-                            decoration: InputDecoration(
-                              labelText: l10n.deductionFormValidFromLabel,
-                            ),
+                            label: l10n.deductionFormValidFromLabel,
                           ),
                         ],
                       ),
