@@ -92,4 +92,4 @@ Semua pekerjaan harian selesai tanpa internet, lalu terkirim sendiri tanpa hilan
 - Seluruh kriteria penerimaan aplikasi (K1–K4) sudah diuji dan lulus; prasyarat aplikasi untuk `UC-04` dan `UC-15` sudah terpenuhi.
 
 - Uji SQL dan aturan sinkron berjalan di Postgres sungguhan lewat `supabase/tests/jalankan.sh` dan `powersync/periksa.sh`.
-- Sebelum migrasi 26, setiap akun yang masuk bisa membuka dan menimpa foto bukti siapa pun. Kini foto mengikuti hak baca barisnya.
+- Sebelum migrasi 27, setiap akun yang masuk bisa membuka dan menimpa foto bukti siapa pun. Kini foto mengikuti hak baca barisnya.
