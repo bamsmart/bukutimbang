@@ -1,3 +1,4 @@
+import 'package:bukutimbang/app/widgets/app_date_field.dart';
 import 'package:bukutimbang/core/time/clock.dart';
 import 'package:bukutimbang/features/calendar/domain/calendar_models.dart';
 import 'package:bukutimbang/features/plots/domain/plot_models.dart';
@@ -58,7 +59,19 @@ class _PlotStatusScreenState extends ConsumerState<PlotStatusScreen> {
     super.dispose();
   }
 
+  void _askForDate() {
+    final l10n = AppLocalizations.of(context)!;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(l10n.datePickerMissingError)),
+    );
+  }
+
   Future<void> _saveStatus() async {
+    if (_selectedStatus == PlotStatus.resting &&
+        _restingUntilCtrl.text.trim().isEmpty) {
+      _askForDate();
+      return;
+    }
     setState(() => _saving = true);
     try {
       final repo = ref.read(settlementRepositoryProvider);
@@ -91,8 +104,9 @@ class _PlotStatusScreenState extends ConsumerState<PlotStatusScreen> {
   }
 
   Future<void> _saveTempReplacement() async {
-    if (_tempNameCtrl.text.trim().isEmpty ||
-        _tempEndDateCtrl.text.trim().isEmpty) {
+    if (_tempNameCtrl.text.trim().isEmpty) return;
+    if (_tempEndDateCtrl.text.trim().isEmpty) {
+      _askForDate();
       return;
     }
     setState(() => _saving = true);
@@ -154,13 +168,10 @@ class _PlotStatusScreenState extends ConsumerState<PlotStatusScreen> {
             ),
           ),
           if (_selectedStatus == PlotStatus.resting) ...[
-            TextField(
+            AppDateField(
               key: const Key('plot_resting_until_field'),
               controller: _restingUntilCtrl,
-              decoration: InputDecoration(
-                labelText: l10n.plotRestingUntilLabel,
-                border: const OutlineInputBorder(),
-              ),
+              label: l10n.plotRestingUntilLabel,
             ),
             const SizedBox(height: 12),
           ],
@@ -196,13 +207,10 @@ class _PlotStatusScreenState extends ConsumerState<PlotStatusScreen> {
             ),
           ),
           const SizedBox(height: 8),
-          TextField(
+          AppDateField(
             key: const Key('temp_replacement_end_date_field'),
             controller: _tempEndDateCtrl,
-            decoration: InputDecoration(
-              labelText: l10n.plotTempReplacementEndDateLabel,
-              border: const OutlineInputBorder(),
-            ),
+            label: l10n.plotTempReplacementEndDateLabel,
           ),
           const SizedBox(height: 12),
           SizedBox(

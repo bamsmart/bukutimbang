@@ -156,6 +156,18 @@ class AppLocalizationsId extends AppLocalizations {
   String get actionCancel => 'Batal';
 
   @override
+  String get datePickerUseButton => 'Pakai';
+
+  @override
+  String get datePickerClearTooltip => 'Kosongkan tanggal';
+
+  @override
+  String get datePickerEmptyHint => 'Pilih tanggal';
+
+  @override
+  String get datePickerMissingError => 'Pilih tanggalnya dulu.';
+
+  @override
   String get actionForceSignOut => 'Tetap keluar';
 
   @override
@@ -360,6 +372,103 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get collectorHomeSetupButton => 'Buat bisnis pertama';
+
+  @override
+  String get workerGreetingNoName => 'Halo';
+
+  @override
+  String workerGreeting(String name) {
+    return 'Halo, $name';
+  }
+
+  @override
+  String get workerHarvestCardTitle => 'Saya baru panen';
+
+  @override
+  String get workerHarvestCardHint => 'Foto hasilnya';
+
+  @override
+  String get workerSaleCardTitle => 'Saya sudah jual';
+
+  @override
+  String get workerSaleCardHint => 'Foto notanya';
+
+  @override
+  String get workerTodoTitle => 'Yang harus dikerjakan';
+
+  @override
+  String get workerListUnreadable =>
+      'Belum bisa dibaca. Tutup lalu buka lagi aplikasinya.';
+
+  @override
+  String get workerTodoEmpty => 'Tidak ada. Semua sudah beres.';
+
+  @override
+  String workerTodoSend(String amount, String owner) {
+    return 'Kirim $amount ke $owner';
+  }
+
+  @override
+  String workerOwnerOfPlot(String plot) {
+    return 'pemilik $plot';
+  }
+
+  @override
+  String workerSaleOn(String plot, String date) {
+    return '$plot, dijual $date';
+  }
+
+  @override
+  String workerLateDays(String plot, int days) {
+    return '$plot, terlambat $days hari';
+  }
+
+  @override
+  String workerDueToday(String plot) {
+    return '$plot, hari ini';
+  }
+
+  @override
+  String workerDueTomorrow(String plot) {
+    return '$plot, besok';
+  }
+
+  @override
+  String workerDueOn(String plot, String date) {
+    return '$plot, $date';
+  }
+
+  @override
+  String get workerTodoWeekly => 'Kabari hasil minggu lalu';
+
+  @override
+  String workerTodoAgreement(String plot) {
+    return 'Lihat aturan $plot';
+  }
+
+  @override
+  String get workerTodoAgreementHint => 'Pemilik menunggu jawaban Anda';
+
+  @override
+  String get workerNavMoney => 'Uang';
+
+  @override
+  String get workerNavPlots => 'Kebun';
+
+  @override
+  String get workerMoneyShareTitle => 'Bagian Anda dari semua penjualan';
+
+  @override
+  String get workerMoneyOwedTitle => 'Belum dikirim ke pemilik';
+
+  @override
+  String get workerMoneyOwedEmpty => 'Semua uang pemilik sudah dikirim.';
+
+  @override
+  String get workerMoneyMoreTitle => 'Lainnya';
+
+  @override
+  String get workerPlotsMoreTitle => 'Pekerjaan dan catatan';
 
   @override
   String get navHome => 'Beranda';
@@ -618,10 +727,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get priceFormRangeOption => 'Minimal 7 hari';
 
   @override
-  String get priceFormStartDateLabel => 'Mulai (YYYY-MM-DD)';
+  String get priceFormStartDateLabel => 'Mulai';
 
   @override
-  String get priceFormEndDateLabel => 'Sampai (YYYY-MM-DD)';
+  String get priceFormEndDateLabel => 'Sampai';
 
   @override
   String get priceFormLocationLabel => 'Tempat timbang';
@@ -649,8 +758,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Tanggal selesai harus sama atau setelah tanggal mulai.';
 
   @override
-  String get priceRangeInvalidDateError =>
-      'Format tanggal tidak valid. Gunakan YYYY-MM-DD.';
+  String get priceRangeInvalidDateError => 'Pilih tanggalnya dulu.';
 
   @override
   String get priceValueRequiredError =>
@@ -782,7 +890,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get deductionScopeMember => 'Anggota';
 
   @override
-  String get deductionFormValidFromLabel => 'Mulai berlaku (YYYY-MM-DD)';
+  String get deductionFormValidFromLabel => 'Mulai berlaku';
 
   @override
   String get deductionFormExampleTitle => 'Contoh untuk 100 kg (2 karung)';
@@ -1250,7 +1358,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get debtAmountInvalidError => 'Masukkan jumlah lebih dari Rp0.';
 
   @override
-  String get debtDueDateFieldLabel => 'Jatuh tempo (opsional, YYYY-MM-DD)';
+  String get debtDueDateFieldLabel => 'Jatuh tempo (boleh dikosongkan)';
 
   @override
   String get debtNoteFieldLabel => 'Catatan (opsional)';
@@ -2593,8 +2701,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get notifIdleOptionAlreadySold => 'Sudah dijual';
 
   @override
-  String get notifIdleNewTargetDateLabel =>
-      'Perkiraan tanggal jual (YYYY-MM-DD)';
+  String get notifIdleNewTargetDateLabel => 'Perkiraan tanggal jual';
 
   @override
   String get notifIdleNoteLabel => 'Keterangan (opsional)';
@@ -2646,7 +2753,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get calendarIntervalDaysLabel => 'Jarak ulang (hari)';
 
   @override
-  String get calendarNextDateLabel => 'Tanggal berikutnya (YYYY-MM-DD)';
+  String get calendarNextDateLabel => 'Tanggal berikutnya';
 
   @override
   String get calendarEstimatedCostLabel => 'Perkiraan biaya (Rp, opsional)';
@@ -2732,7 +2839,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get calendarAdHocTaskNameLabel => 'Nama pekerjaan';
 
   @override
-  String get calendarAdHocTaskDateLabel => 'Tanggal rencana (YYYY-MM-DD)';
+  String get calendarAdHocTaskDateLabel => 'Tanggal rencana';
 
   @override
   String get calendarReminderUnapprovedPrefix => 'Belum disetujui pemilik';
@@ -3100,7 +3207,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get plotLifecycleTransferred => 'Pindah pemilik';
 
   @override
-  String get plotRestingUntilLabel => 'Istirahat sampai tanggal (YYYY-MM-DD)';
+  String get plotRestingUntilLabel => 'Istirahat sampai tanggal';
 
   @override
   String get plotTransferConsentLabel =>
@@ -3113,7 +3220,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get plotTempReplacementNameLabel => 'Nama penggarap pengganti';
 
   @override
-  String get plotTempReplacementEndDateLabel => 'Berakhir pada (YYYY-MM-DD)';
+  String get plotTempReplacementEndDateLabel => 'Berakhir pada';
 
   @override
   String get plotTempReplacementSaveButton => 'Aktifkan penggarap pengganti';
@@ -3239,11 +3346,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get staffCalibrationScreenTitle => 'Tera timbangan';
 
   @override
-  String get staffCalibrationDateLabel => 'Tanggal tera terakhir (YYYY-MM-DD)';
+  String get staffCalibrationDateLabel => 'Tanggal tera terakhir';
 
   @override
-  String get staffCalibrationValidUntilLabel =>
-      'Masa berlaku tera sampai (YYYY-MM-DD)';
+  String get staffCalibrationValidUntilLabel => 'Masa berlaku tera sampai';
 
   @override
   String get staffCalibrationValidUntilHint =>
@@ -3341,7 +3447,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get factorySalesFactoryNameLabel => 'Nama pabrik';
 
   @override
-  String get factorySalesDateLabel => 'Tanggal jual (YYYY-MM-DD)';
+  String get factorySalesDateLabel => 'Tanggal jual';
 
   @override
   String get factorySalesAcceptedKgLabel => 'Berat diterima pabrik (kg)';

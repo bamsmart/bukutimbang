@@ -1,4 +1,5 @@
 import 'package:bukutimbang/app/theme.dart';
+import 'package:bukutimbang/app/widgets/app_date_field.dart';
 import 'package:bukutimbang/core/money/money.dart';
 import 'package:bukutimbang/core/time/clock.dart';
 import 'package:bukutimbang/features/account/ui/session_controller.dart';
@@ -150,23 +151,6 @@ class _PriceFormScreenState extends ConsumerState<PriceFormScreen> {
       _endDateController.text = endYmd;
       _errorMessage = null;
     });
-  }
-
-  Future<void> _pickDate(TextEditingController controller) async {
-    final now = ref.read(clockProvider).nowUtc();
-    final initial = parseYmdDate(controller.text.trim()) ?? now;
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: initial,
-      firstDate: DateTime.utc(now.year - 2, 1, 1),
-      lastDate: DateTime.utc(now.year + 2, 12, 31),
-    );
-    if (picked != null) {
-      setState(() {
-        controller.text = formatYmdDate(picked);
-        _errorMessage = null;
-      });
-    }
   }
 
   String _rangeErrorText(AppLocalizations l10n, PriceRangeError error) {
@@ -469,39 +453,19 @@ class _PriceFormScreenState extends ConsumerState<PriceFormScreen> {
                                   ],
                                 ),
                                 const SizedBox(height: 12),
-                                TextField(
+                                AppDateField(
                                   key: const Key('price_start_date_field'),
                                   controller: _startDateController,
-                                  decoration: InputDecoration(
-                                    labelText: l10n.priceFormStartDateLabel,
-                                    suffixIcon: IconButton(
-                                      onPressed: () =>
-                                          _pickDate(_startDateController),
-                                      icon: const Icon(
-                                        Icons.calendar_today_outlined,
-                                      ),
-                                    ),
-                                  ),
-                                  onChanged: (_) =>
-                                      setState(() => _errorMessage = null),
+                                  label: l10n.priceFormStartDateLabel,
+                                  onChanged: () => setState(() => _errorMessage = null),
                                 ),
                                 if (!_isTodayOnly) ...[
                                   const SizedBox(height: 12),
-                                  TextField(
+                                  AppDateField(
                                     key: const Key('price_end_date_field'),
                                     controller: _endDateController,
-                                    decoration: InputDecoration(
-                                      labelText: l10n.priceFormEndDateLabel,
-                                      suffixIcon: IconButton(
-                                        onPressed: () =>
-                                            _pickDate(_endDateController),
-                                        icon: const Icon(
-                                          Icons.calendar_today_outlined,
-                                        ),
-                                      ),
-                                    ),
-                                    onChanged: (_) =>
-                                        setState(() => _errorMessage = null),
+                                    label: l10n.priceFormEndDateLabel,
+                                    onChanged: () => setState(() => _errorMessage = null),
                                   ),
                                 ],
                               ],

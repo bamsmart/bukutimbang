@@ -1,3 +1,4 @@
+import 'package:bukutimbang/app/widgets/app_date_field.dart';
 import 'package:bukutimbang/features/account/ui/session_controller.dart';
 import 'package:bukutimbang/features/notifications/data/notification_repository.dart';
 import 'package:bukutimbang/features/notifications/domain/idle_schedule.dart';
@@ -131,13 +132,11 @@ class _AnswerIdleScreenState extends ConsumerState<AnswerIdleScreen> {
           ),
           if (_selected == IdleScheduleAnswer.held) ...[
             const SizedBox(height: 12),
-            TextField(
+            AppDateField(
               key: const Key('idle_target_date_field'),
               controller: _targetDateController,
-              decoration: InputDecoration(
-                labelText: l10n.notifIdleNewTargetDateLabel,
-                border: const OutlineInputBorder(),
-              ),
+              label: l10n.notifIdleNewTargetDateLabel,
+              canClear: true,
             ),
           ],
           const SizedBox(height: 12),

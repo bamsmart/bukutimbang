@@ -1,6 +1,7 @@
 import 'package:bukutimbang/app/router.dart';
 import 'package:bukutimbang/app/theme.dart';
 import 'package:bukutimbang/core/money/money.dart';
+import 'package:bukutimbang/core/time/date_display.dart';
 import 'package:bukutimbang/core/weight/weight.dart';
 import 'package:bukutimbang/features/factory_sales/data/factory_sales_repository.dart';
 import 'package:bukutimbang/features/factory_sales/domain/profit_calculator.dart';
@@ -147,7 +148,7 @@ class _FactorySalesScreenState extends ConsumerState<FactorySalesScreen> {
                         margin: EdgeInsets.zero,
                         child: ListTile(
                           title: Text(
-                            '${stock.dateYmd}${stock.locationName.isNotEmpty ? ' • ${stock.locationName}' : ''}',
+                            '${formatDateForPeople(stock.dateYmd)}${stock.locationName.isNotEmpty ? ' • ${stock.locationName}' : ''}',
                           ),
                           subtitle: Text(
                             l10n.factorySalesStockRemainingLabel(
@@ -198,7 +199,7 @@ class _FactorySalesScreenState extends ConsumerState<FactorySalesScreen> {
                                 children: [
                                   Expanded(
                                     child: Text(
-                                      '${sale.factoryName} • ${sale.dateYmd}',
+                                      '${sale.factoryName} • ${formatDateForPeople(sale.dateYmd)}',
                                       style: theme.textTheme.titleMedium,
                                     ),
                                   ),

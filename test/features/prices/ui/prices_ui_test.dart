@@ -13,6 +13,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
+import '../../../helpers/date_field.dart';
+
 class _FakeBusinessRepo implements BusinessRepository {
   static const _business = Business(
     id: 'biz-1',
@@ -226,7 +228,8 @@ void main() {
       await tester.pumpAndSettle();
 
       // K2: Enter a 5-day range (2026-12-28 .. 2027-01-01) -> must be rejected.
-      await tester.enterText(
+      await setDateField(
+        tester,
         find.byKey(const Key('price_end_date_field')),
         '2027-01-01',
       );
@@ -241,7 +244,8 @@ void main() {
       expect(priceRepo.plans, isEmpty);
 
       // Change end date to 7-day range (2026-12-28 .. 2027-01-03) -> accepted!
-      await tester.enterText(
+      await setDateField(
+        tester,
         find.byKey(const Key('price_end_date_field')),
         '2027-01-03',
       );

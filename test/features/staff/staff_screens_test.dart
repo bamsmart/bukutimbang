@@ -17,6 +17,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/date_field.dart';
+
 class _FixedClock implements Clock {
   final DateTime utc;
   const _FixedClock(this.utc);
@@ -205,11 +207,13 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.enterText(
+      await setDateField(
+        tester,
         find.byKey(const Key('scale_calibration_date_field')),
         '2026-01-15',
       );
-      await tester.enterText(
+      await setDateField(
+        tester,
         find.byKey(const Key('scale_calibration_valid_until_field')),
         '2027-01-10',
       );

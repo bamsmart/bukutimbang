@@ -19,6 +19,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:powersync/powersync.dart';
 
+import '../../helpers/date_field.dart';
+
 class _SeqId implements IdGenerator {
   int _n = 0;
   @override
@@ -506,7 +508,8 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('idle_opt_ditahan')));
       await tester.pumpAndSettle();
-      await tester.enterText(
+      await setDateField(
+        tester,
         find.byKey(const Key('idle_target_date_field')),
         '2026-06-25',
       );
