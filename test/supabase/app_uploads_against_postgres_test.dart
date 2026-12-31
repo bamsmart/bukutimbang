@@ -544,6 +544,22 @@ void main() {
         deviceCode: boss.code,
       ),
     );
+    final wrongMember = await lock(boss, 'nota salah berat');
+    final wrongItem = (await db.get(
+      'SELECT id FROM timbangan WHERE nota_id = ?',
+      [wrongMember],
+    ))['id'] as String;
+    await step(
+      boss,
+      'koreksi berat dan harga',
+      () => receipts.correctReceipt(
+        receiptId: wrongMember,
+        reason: 'Salah ketik berat',
+        newBrutoGramByItemId: {wrongItem: 41000},
+        actorAccountId: boss.accountId,
+        deviceCode: boss.code,
+      ),
+    );
     final r3 = await lock(boss, 'nota 3');
     await step(
       boss,
@@ -881,6 +897,90 @@ void main() {
         deviceCode: worker.code,
       ),
     );
+    final lost = await step(
+      worker,
+      'catat panen yang hilang',
+      () => garden.recordHarvest(
+        plotId: plot,
+        tenancyId: tenancy,
+        photoPath: '/tmp/panen.jpg',
+        fieldWeightGram: 20000,
+        actorAccountId: worker.accountId,
+        deviceCode: worker.code,
+      ),
+    );
+    await step(
+      worker,
+      'panen hilang',
+      () => garden.updateHarvestState(
+        harvestId: lost.id,
+        newState: HarvestState.hilang,
+        photoPath: '/tmp/hilang.jpg',
+        note: 'Dicuri',
+        actorAccountId: worker.accountId,
+        deviceCode: worker.code,
+      ),
+    );
+    await step(
+      owner,
+      'pemilik catat jual',
+      () => garden.recordExternalSale(
+        collectorName: 'Pak Jaya',
+        dateYmd: today,
+        receiptTotalNettoGram: 10000,
+        pricePerKg: 14000,
+        photoPath: '/tmp/nota-pemilik.jpg',
+        photoSource: ReceiptPhotoSource.camera,
+        plotSlices: [slice(10000)],
+        recordedByOwner: true,
+        actorAccountId: owner.accountId,
+        deviceCode: owner.code,
+      ),
+    );
+    final ownerSale = (await db.get(
+      'SELECT id FROM nota_luar WHERE dibuat_oleh = ?',
+      [owner.accountId],
+    ))['id'] as String;
+    await step(
+      worker,
+      'setujui catatan pemilik',
+      () => garden.approveOwnerRecordedSale(ownerSale),
+    );
+    await step(
+      worker,
+      'tanggal dibayar pengepul',
+      () => remittances.setCollectorPaymentDate(
+        plotReceiptId: sale,
+        receivedAtIso: '${today}T00:00:00.000Z',
+      ),
+    );
+    Future<String> sendExcuse(String rowId) => step(
+      worker,
+      'alasan terlambat',
+      () => points.submitExcuse(
+        plotId: plot,
+        tenancyId: tenancy,
+        habit: ReportingHabit.kabar,
+        tableName: 'kabar_panen',
+        rowId: rowId,
+        reason: 'Sinyal hilang',
+        actorAccountId: worker.accountId,
+        deviceCode: worker.code,
+      ),
+    );
+    final weekId = PointsRepository.weeklyExcuseRowId(tenancy, '2026-12-21');
+    for (final accept in [true, false]) {
+      final excuseId = await sendExcuse(weekId);
+      await step(
+        owner,
+        'jawab alasan',
+        () => points.respondToExcuse(
+          excuseId: excuseId,
+          accept: accept,
+          actorAccountId: owner.accountId,
+        ),
+      );
+    }
     await step(
       worker,
       'jawab jadwal kosong',
@@ -1655,6 +1755,69 @@ void main() {
       ),
     );
 
+    // Loans the owner records: new money, an old loan, and a wrong entry.
+    final given = await step(
+      owner,
+      'kasbon dicatat pemilik',
+      () => kasbon.createOwnerInitiatedKasbon(
+        tenancyId: tenancy,
+        amountRupiah: 200000,
+        purpose: 'Obat',
+        actorAccountId: owner.accountId,
+        deviceCode: owner.code,
+      ),
+    );
+    await step(
+      worker,
+      'terima kasbon pemilik',
+      () => kasbon.confirmReceived(
+        kasbonId: given.id,
+        actorAccountId: worker.accountId,
+        deviceCode: worker.code,
+      ),
+    );
+    await step(
+      owner,
+      'batalkan kasbon salah catat',
+      () => kasbon.cancelReceivedKasbonWithReversal(
+        kasbonId: given.id,
+        reason: 'Salah orang',
+        actorAccountId: owner.accountId,
+        deviceCode: owner.code,
+      ),
+    );
+    final opening = await step(
+      owner,
+      'kasbon lama',
+      () => kasbon.recordOpeningBalance(
+        tenancyId: tenancy,
+        amountRupiah: 150000,
+        oldNotePhotoPath: '/tmp/catatan-lama.jpg',
+        actorAccountId: owner.accountId,
+        deviceCode: owner.code,
+      ),
+    );
+    await step(
+      worker,
+      'setuju kasbon lama',
+      () => kasbon.confirmReceived(
+        kasbonId: opening.id,
+        actorAccountId: worker.accountId,
+        deviceCode: worker.code,
+      ),
+    );
+    final oldHarvest = await step(
+      worker,
+      'panen sebelum berhenti',
+      () => garden.recordHarvest(
+        plotId: plot,
+        tenancyId: tenancy,
+        photoPath: '/tmp/panen.jpg',
+        fieldWeightGram: 30000,
+        actorAccountId: worker.accountId,
+        deviceCode: worker.code,
+      ),
+    );
     await step(
       owner,
       'barang kebun',
@@ -1696,6 +1859,42 @@ void main() {
       ),
     );
     await step(
+      worker,
+      'penggarap setuju angka awal',
+      () => settlement.approveSettlement(tenancyId: tenancy, asOwner: false),
+    );
+    await step(
+      worker,
+      'jual panen lama',
+      () => settlement.recordPostStopSaleOfOldHarvest(
+        harvestId: oldHarvest.id,
+        saleDateYmd: today,
+        collectorName: 'Pak Jaya',
+        nettoGram: 30000,
+        pricePerKg: 14000,
+        actorAccountId: worker.accountId,
+        deviceCode: worker.code,
+      ),
+    );
+    final refreshed = await step(
+      owner,
+      'hitung ulang penyelesaian',
+      () => settlement.refreshOpenSettlement(
+        tenancyId: tenancy,
+        actorAccountId: owner.accountId,
+        deviceCode: owner.code,
+      ),
+    );
+    expect(refreshed!.isWorkerApproved, isFalse);
+    await step(
+      owner,
+      'ubah potongan pinjaman',
+      () => settlement.updateLoanDeduction(
+        tenancyId: tenancy,
+        loanDeductionRupiah: refreshed.totalLoanRupiah ~/ 2,
+      ),
+    );
+    await step(
       owner,
       'pemilik setuju selesai',
       () => settlement.approveSettlement(tenancyId: tenancy, asOwner: true),
@@ -1711,6 +1910,57 @@ void main() {
       () => settlement.recordSettlementPayment(
         tenancyId: tenancy,
         source: LedgerSource.transfer,
+        actorAccountId: owner.accountId,
+        deviceCode: owner.code,
+      ),
+    );
+
+    // A replacement worker without an account: paper loan and paper approval.
+    final spare = await step(
+      owner,
+      'penggarap pengganti',
+      () => settlement.createTemporaryReplacement(
+        plotId: plot,
+        replacementWorkerName: 'Joko',
+        ownerShareBp: 5000,
+        startDateYmd: today,
+        endDateYmd: '2030-01-01',
+        actorAccountId: owner.accountId,
+        deviceCode: owner.code,
+      ),
+    );
+    await step(
+      owner,
+      'kasbon di kertas',
+      () => kasbon.recordPaperKasbonForNoAccountWorker(
+        tenancyId: spare.tenancyId,
+        amountRupiah: 50000,
+        purpose: 'Bensin',
+        paperReceiptPhotoPath: '/tmp/kertas.jpg',
+        actorAccountId: owner.accountId,
+        deviceCode: owner.code,
+      ),
+    );
+    await step(
+      owner,
+      'hentikan pengganti',
+      () => settlement.initiateOwnerStopTenancy(
+        tenancyId: spare.tenancyId,
+        stopDateYmd: today,
+        reasonType: TenancyStopReason.resigned,
+        actorAccountId: owner.accountId,
+        deviceCode: owner.code,
+      ),
+    );
+    await step(
+      owner,
+      'pengganti setuju di kertas',
+      () => settlement.approveSettlement(
+        tenancyId: spare.tenancyId,
+        asOwner: false,
+        method: AgreementMethod.paper,
+        representativeName: 'Joko',
+        approvalPhotoPath: '/tmp/setuju.jpg',
         actorAccountId: owner.accountId,
         deviceCode: owner.code,
       ),

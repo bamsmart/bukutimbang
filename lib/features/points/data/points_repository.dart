@@ -23,6 +23,34 @@ class OwnerPromiseSummary {
   });
 }
 
+/// A worker's reason for a late record (`pengecualian_poin`).
+class LateExcuse {
+  final String id;
+  final ReportingHabit habit;
+  final String tableName;
+  final String rowId;
+  final String reason;
+  final bool isAccepted;
+  final bool isRejected;
+
+  const LateExcuse({
+    required this.id,
+    required this.habit,
+    required this.tableName,
+    required this.rowId,
+    required this.reason,
+    this.isAccepted = false,
+    this.isRejected = false,
+  });
+
+  bool get isWaiting => !isAccepted && !isRejected;
+
+  bool matches(HabitObligationDetail d) =>
+      habit == d.habit &&
+      tableName == d.excuseTableName &&
+      rowId == d.excuseKeyRowId;
+}
+
 /// Complete view model for "Poin saya" (worker) and "Poin penggarap" (owner).
 class TenancyPointsReport {
   final String plotId;
@@ -292,6 +320,35 @@ class PointsRepository {
     );
   }
 
+  /// Fixed id for a weekly report, because a missed week has no row yet.
+  static String weeklyExcuseRowId(String tenancyId, String weekMondayYmd) =>
+      const Uuid().v5(Namespace.url.value, 'kabar/$tenancyId/$weekMondayYmd');
+
+  /// Lists all excuses of a tenancy, newest first.
+  Future<List<LateExcuse>> listExcuses(String tenancyId) async {
+    final rows = await _db.getAll(
+      '''
+      SELECT * FROM pengecualian_poin
+      WHERE garapan_id = ? ORDER BY dibuat_pada DESC
+      ''',
+      [tenancyId],
+    );
+    return [
+      for (final r in rows)
+        for (final habit in ReportingHabit.values)
+          if (habit.dbValue == r['kebiasaan'])
+            LateExcuse(
+              id: r['id'] as String,
+              habit: habit,
+              tableName: r['tabel'] as String,
+              rowId: r['baris_id'] as String,
+              reason: r['alasan'] as String,
+              isAccepted: r['diterima_pada'] != null,
+              isRejected: r['ditolak_pada'] != null,
+            ),
+    ];
+  }
+
   /// Submits a late-reporting excuse (`pengecualian_poin`) by the worker.
   Future<String> submitExcuse({
     required String plotId,
@@ -303,27 +360,55 @@ class PointsRepository {
     required String actorAccountId,
     required String deviceCode,
   }) async {
+    if (reason.trim().isEmpty) throw ArgumentError('Alasan wajib diisi');
     final id = _uuid.v4();
-    await _db.execute(
-      '''
-      INSERT INTO pengecualian_poin
-        (id, dibuat_pada, dibuat_oleh, kode_hp, lahan_id, garapan_id,
-         kebiasaan, tabel, baris_id, alasan)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-      ''',
-      [
-        id,
-        _clock.nowIsoUtc(),
-        actorAccountId,
-        deviceCode,
-        plotId,
-        tenancyId,
-        habit.dbValue,
-        tableName,
-        rowId,
-        reason.trim(),
-      ],
+    final now = _clock.nowIsoUtc();
+    final plot = await _db.getOptional(
+      'SELECT nama, pemilik_akun_id FROM lahan WHERE id = ?',
+      [plotId],
     );
+    await _db.writeTransaction((tx) async {
+      await tx.execute(
+        '''
+        INSERT INTO pengecualian_poin
+          (id, dibuat_pada, dibuat_oleh, kode_hp, lahan_id, garapan_id,
+           kebiasaan, tabel, baris_id, alasan)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ''',
+        [
+          id,
+          now,
+          actorAccountId,
+          deviceCode,
+          plotId,
+          tenancyId,
+          habit.dbValue,
+          tableName,
+          rowId,
+          reason.trim(),
+        ],
+      );
+      final ownerId = plot?['pemilik_akun_id'] as String?;
+      if (ownerId == null) return;
+      await tx.execute(
+        '''
+        INSERT INTO pemberitahuan (
+          id, dibuat_pada, dibuat_oleh, kode_hp,
+          akun_id, jenis, judul, isi, rute, dibaca_pada
+        ) VALUES (?, ?, ?, ?, ?, 'alasan_terlambat', ?, ?, ?, NULL)
+        ''',
+        [
+          _uuid.v4(),
+          now,
+          actorAccountId,
+          deviceCode,
+          ownerId,
+          'Alasan terlambat • ${plot!['nama']}',
+          'Penggarap menulis alasan. Buka untuk menjawabnya.',
+          '/owner/plots/points/$tenancyId',
+        ],
+      );
+    });
     return id;
   }
 
@@ -504,7 +589,8 @@ class PointsRepository {
     var kabarOnTime = 0;
     var kabarRequired = 0;
     for (final weekMon in fullWeeks) {
-      if (excusedKeys.contains('kabar|kabar_panen|$weekMon')) continue;
+      final weekExcuseId = weeklyExcuseRowId(tenancyId, weekMon);
+      if (excusedKeys.contains('kabar|kabar_panen|$weekExcuseId')) continue;
       kabarRequired++;
       final monDate = DateTime.parse('${weekMon}T00:00:00Z');
       final sunYmd = _fmtYmd(monDate.add(const Duration(days: 6)));
@@ -558,6 +644,7 @@ class PointsRepository {
           dateYmd: weekMon,
           isOnTime: onTime,
           summary: 'Kabar minggu $weekMon',
+          excuseRowId: weekExcuseId,
         ),
       );
     }

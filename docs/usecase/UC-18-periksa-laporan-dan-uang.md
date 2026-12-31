@@ -139,6 +139,8 @@ Batas 20%, 1 km, 7 hari belum dijual, dan 3 hari setor adalah usulan untuk memul
 
 - Layar "Cek uang masuk" ditambahkan karena tombol "Uang diterima" sebelumnya tidak pernah muncul: tidak ada layar yang mengirimkan setorannya. Tersedia dari beranda pemilik, rincian lahan, dan kabar.
 - Pemeriksaan otomatis kini berjalan saat laporan dibuka. Hasilnya tampil sebagai pertanyaan, belum disimpan ke `pemeriksaan`.
-- Belum punya layar: tanggal uang diterima dari pengepul dan penyelesaian nota ganda di lahan yang sama.
+- Tanggal pengepul membayar diisi penggarap di layar setor. Batas hari setor dihitung dari tanggal itu.
+- Nota ganda di lahan yang sama ditandai server (migrasi 11) dan dijawab pemilik di laporan, jadi `resolveSamePlotDuplicate` tidak perlu tombol sendiri.
+- Pertanyaan: keadaan "belum dibayar pengepul" belum punya kolom. Yang ada hanya `nota_lahan.uang_diterima_pada`, sehingga nota tanpa tanggal tetap dihitung dari tanggal jual.
 
 Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.

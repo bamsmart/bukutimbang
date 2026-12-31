@@ -1,4 +1,5 @@
 import 'package:bukutimbang/app/theme.dart';
+import 'package:bukutimbang/app/widgets/ask_text_dialog.dart';
 import 'package:bukutimbang/core/money/money.dart';
 import 'package:bukutimbang/features/account/ui/session_controller.dart';
 import 'package:bukutimbang/features/points/data/points_repository.dart';
@@ -12,12 +13,14 @@ class PointsScreenArgs {
   final String monthYm;
   final bool isOwner;
   final TenancyPointsReport? preloadedReport;
+  final List<LateExcuse> preloadedExcuses;
 
   const PointsScreenArgs({
     required this.tenancyId,
     required this.monthYm,
     required this.isOwner,
     this.preloadedReport,
+    this.preloadedExcuses = const [],
   });
 }
 
@@ -43,6 +46,7 @@ class PointsScreen extends ConsumerStatefulWidget {
 
 class _PointsScreenState extends ConsumerState<PointsScreen> {
   TenancyPointsReport? _report;
+  List<LateExcuse> _excuses = const [];
   bool _loading = true;
   bool _busy = false;
 
@@ -51,6 +55,7 @@ class _PointsScreenState extends ConsumerState<PointsScreen> {
     super.initState();
     if (widget.args.preloadedReport != null) {
       _report = widget.args.preloadedReport;
+      _excuses = widget.args.preloadedExcuses;
       _loading = false;
     } else {
       _load();
@@ -65,9 +70,13 @@ class _PointsScreenState extends ConsumerState<PointsScreen> {
             monthYm: widget.args.monthYm,
             viewerOwnerAccountId: widget.args.isOwner ? session?.accountId : null,
           );
+      final excuses = await ref
+          .read(pointsRepositoryProvider)
+          .listExcuses(widget.args.tenancyId);
       if (!mounted) return;
       setState(() {
         _report = rep;
+        _excuses = excuses;
         _loading = false;
       });
     } catch (_) {
@@ -106,6 +115,138 @@ class _PointsScreenState extends ConsumerState<PointsScreen> {
       MonthlyBonusStatus.declined => l10n.pointsBonusStatusDeclined,
     };
   }
+
+  Future<void> _writeExcuse(HabitObligationDetail detail) async {
+    final l10n = AppLocalizations.of(context)!;
+    final report = _report!;
+    final reason = await askForText(
+      context,
+      title: l10n.pointsExcuseDialogTitle,
+      label: l10n.pointsExcuseFieldLabel,
+      missing: l10n.pointsExcuseMissing,
+      button: l10n.pointsDialogSaveButton,
+      fieldKey: const Key('points_excuse_field'),
+    );
+    if (reason == null || !mounted) return;
+    final session = ref.read(sessionControllerProvider);
+    setState(() => _busy = true);
+    try {
+      await ref
+          .read(pointsRepositoryProvider)
+          .submitExcuse(
+            plotId: report.plotId,
+            tenancyId: report.tenancyId,
+            habit: detail.habit,
+            tableName: detail.excuseTableName,
+            rowId: detail.excuseKeyRowId,
+            reason: reason,
+            actorAccountId: session?.accountId ?? 'worker-local',
+            deviceCode: session?.deviceCode ?? 'local-hp',
+          );
+      if (widget.args.preloadedReport == null) await _load();
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _respondExcuse(LateExcuse excuse, {required bool accept}) async {
+    final session = ref.read(sessionControllerProvider);
+    setState(() => _busy = true);
+    try {
+      await ref
+          .read(pointsRepositoryProvider)
+          .respondToExcuse(
+            excuseId: excuse.id,
+            accept: accept,
+            actorAccountId: session?.accountId ?? 'owner-local',
+          );
+      if (widget.args.preloadedReport == null) await _load();
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  /// The worker's own reason for [detail], or a button to write one.
+  Widget _excuseFor(AppLocalizations l10n, HabitObligationDetail detail) {
+    LateExcuse? latest;
+    for (final e in _excuses) {
+      if (e.matches(detail)) {
+        latest = e;
+        break;
+      }
+    }
+    if (latest != null) {
+      return Text(
+        latest.isRejected
+            ? l10n.pointsExcuseRejected(latest.reason)
+            : l10n.pointsExcuseWaiting(latest.reason),
+        key: Key('points_excuse_status_${detail.rowId}'),
+      );
+    }
+    if (widget.args.isOwner || _report!.isClosed) {
+      return const SizedBox.shrink();
+    }
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: TextButton(
+        key: Key('points_write_excuse_${detail.rowId}'),
+        onPressed: _busy ? null : () => _writeExcuse(detail),
+        child: Text(l10n.pointsExcuseWriteButton),
+      ),
+    );
+  }
+
+  Widget _waitingExcusesCard(
+    AppLocalizations l10n,
+    ThemeData theme,
+    List<(HabitObligationDetail, LateExcuse)> waiting,
+  ) => Card(
+    key: const Key('points_excuse_card'),
+    child: Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l10n.pointsExcuseOwnerTitle, style: theme.textTheme.titleMedium),
+          const SizedBox(height: 4),
+          Text(l10n.pointsExcuseOwnerNote),
+          for (final (detail, excuse) in waiting) ...[
+            const Divider(height: 24),
+            Text(
+              '${_habitLabel(l10n, detail.habit)} • ${detail.summary}',
+              style: theme.textTheme.titleSmall,
+            ),
+            const SizedBox(height: 4),
+            Text(excuse.reason),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(
+                  child: FilledButton(
+                    key: Key('points_excuse_accept_${excuse.id}'),
+                    onPressed: _busy
+                        ? null
+                        : () => _respondExcuse(excuse, accept: true),
+                    child: Text(l10n.pointsExcuseAcceptButton),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: OutlinedButton(
+                    key: Key('points_excuse_reject_${excuse.id}'),
+                    onPressed: _busy
+                        ? null
+                        : () => _respondExcuse(excuse, accept: false),
+                    child: Text(l10n.pointsExcuseRejectButton),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    ),
+  );
 
   Future<void> _showMissedDetail(HabitObligationDetail detail) async {
     final l10n = AppLocalizations.of(context)!;
@@ -317,6 +458,12 @@ class _PointsScreenState extends ConsumerState<PointsScreen> {
     final missed = report.details
         .where((d) => !d.isOnTime)
         .toList(growable: false);
+    final waiting = [
+      if (widget.args.isOwner && !report.isClosed)
+        for (final d in missed)
+          for (final e in _excuses)
+            if (e.isWaiting && e.matches(d)) (d, e),
+    ];
 
     return ListView(
       padding: const EdgeInsets.all(AppTheme.screenPadding),
@@ -419,6 +566,10 @@ class _PointsScreenState extends ConsumerState<PointsScreen> {
             ),
           ),
         ),
+        if (waiting.isNotEmpty) ...[
+          const SizedBox(height: AppTheme.cardGap),
+          _waitingExcusesCard(l10n, theme, waiting),
+        ],
         if (missed.isNotEmpty) ...[
           const SizedBox(height: AppTheme.cardGap),
           Card(
@@ -433,7 +584,7 @@ class _PointsScreenState extends ConsumerState<PointsScreen> {
                     style: theme.textTheme.titleMedium,
                   ),
                   const SizedBox(height: 8),
-                  for (final detail in missed)
+                  for (final detail in missed) ...[
                     ListTile(
                       key: Key('points_missed_${detail.tableName}_${detail.rowId}'),
                       contentPadding: EdgeInsets.zero,
@@ -443,6 +594,8 @@ class _PointsScreenState extends ConsumerState<PointsScreen> {
                       trailing: const Icon(Icons.chevron_right),
                       onTap: () => _showMissedDetail(detail),
                     ),
+                    _excuseFor(l10n, detail),
+                  ],
                 ],
               ),
             ),

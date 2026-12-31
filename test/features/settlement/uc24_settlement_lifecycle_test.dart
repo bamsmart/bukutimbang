@@ -441,6 +441,46 @@ void main() {
         ),
         throwsStateError,
       );
+
+      // The owner's screen recomputes: the 280.000 sale adds to what the
+      // worker owes, and the earlier approval no longer counts.
+      final tenancyId = p1.tenancy.id;
+      await settleRepo.approveSettlement(tenancyId: tenancyId, asOwner: false);
+      final fresh = (await settleRepo.refreshOpenSettlement(
+        tenancyId: tenancyId,
+        actorAccountId: 'owner-1',
+        deviceCode: 'dev-o',
+      ))!;
+      expect(fresh.remainingShareRupiah, -280000);
+      expect(fresh.ownerPaysRupiah, -280000);
+      expect(fresh.isWorkerApproved, isFalse);
+      Future<void> pay() => settleRepo.recordSettlementPayment(
+        tenancyId: tenancyId,
+        actorAccountId: 'owner-1',
+        deviceCode: 'dev-o',
+      );
+      await expectLater(pay(), throwsStateError);
+      expect(await settleRepo.workerAgreesOnPaper(tenancyId), isTrue);
+      for (final asOwner in [true, false]) {
+        await settleRepo.approveSettlement(
+          tenancyId: tenancyId,
+          asOwner: asOwner,
+        );
+      }
+      await pay();
+      await pay();
+      expect(await settleRepo.isSettlementPaid(fresh.id), isTrue);
+      final rows = await db.getAll(
+        "SELECT jumlah FROM buku_kas WHERE jenis = 'setoran_diterima'",
+      );
+      expect(rows.map((r) => r['jumlah']), [280000]);
+      await expectLater(
+        settleRepo.updateLoanDeduction(
+          tenancyId: tenancyId,
+          loanDeductionRupiah: 0,
+        ),
+        throwsStateError,
+      );
     });
 
     test('K6 + T7: Ajukan berhenti cancel before 14d, and unilateral stop after 14d -> belum_sepakat', () async {

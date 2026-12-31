@@ -319,6 +319,71 @@ class SettlementRepository {
     return row == null ? null : _mapSettlement(row);
   }
 
+  Future<TenancyStatus?> getTenancyStatus(String tenancyId) async {
+    final row = await _db.getOptional(
+      'SELECT status FROM garapan WHERE id = ?',
+      [tenancyId],
+    );
+    return row == null
+        ? null
+        : TenancyStatus.fromDbValue(row['status'] as String);
+  }
+
+  /// Whether the worker side can only agree on paper: no account, or deceased
+  /// (`UC-24-T8`). The owner then records that side with a photo.
+  Future<bool> workerAgreesOnPaper(String tenancyId) async {
+    final row = await _db.getOptional(
+      'SELECT penggarap_akun_id, cara_berhenti FROM garapan WHERE id = ?',
+      [tenancyId],
+    );
+    if (row == null) return false;
+    return row['penggarap_akun_id'] == null ||
+        row['cara_berhenti'] == TenancyStopReason.deceased.dbValue;
+  }
+
+  /// Recomputes an open settlement from `buku_kas`, because an old harvest can
+  /// still be sold after the settlement was opened (`UC-24`, K5). Approvals
+  /// given to the previous numbers are cleared. Only the owner may write the
+  /// amounts, so the worker sees the new numbers once the owner opens it.
+  Future<SettlementRecord?> refreshOpenSettlement({
+    required String tenancyId,
+    required String actorAccountId,
+    required String deviceCode,
+  }) async {
+    final current = await getSettlement(tenancyId);
+    if (current == null || current.isApprovedByBoth) return current;
+    final bal = await _loadLedgerBalances(_db, tenancyId);
+    if (bal.share == current.remainingShareRupiah &&
+        bal.reimbursement == current.reimbursementRupiah &&
+        bal.loan == current.totalLoanRupiah) {
+      return current;
+    }
+    // A full deduction stays full; an agreed smaller one is kept.
+    final deduction = current.loanDeductionRupiah == current.totalLoanRupiah
+        ? bal.loan
+        : current.loanDeductionRupiah.clamp(0, bal.loan);
+    await _db.writeTransaction((tx) async {
+      await _upsertSettlementTx(
+        tx,
+        plotId: current.plotId,
+        tenancyId: tenancyId,
+        actorAccountId: actorAccountId,
+        deviceCode: deviceCode,
+        nowIso: _clock.nowIsoUtc(),
+        loanDeductionOverride: deduction,
+      );
+      await tx.execute(
+        '''
+        UPDATE penyelesaian
+        SET disetujui_pemilik_pada = NULL, disetujui_penggarap_pada = NULL
+        WHERE id = ?
+        ''',
+        [current.id],
+      );
+    });
+    return getSettlement(tenancyId);
+  }
+
   /// Updates the agreed loan deduction on an open settlement and recomputes R14.
   Future<SettlementRecord> updateLoanDeduction({
     required String tenancyId,
@@ -327,6 +392,12 @@ class SettlementRepository {
     final current = await getSettlement(tenancyId);
     if (current == null) {
       throw StateError('Data penyelesaian tidak ditemukan: $tenancyId');
+    }
+    if (current.isApprovedByBoth) {
+      throw StateError('Penyelesaian sudah disetujui kedua pihak.');
+    }
+    if (loanDeductionRupiah > current.totalLoanRupiah) {
+      throw ArgumentError('Potongan melebihi sisa pinjaman');
     }
     final calc = calculateFinalSettlementR14(
       remainingShareRupiah: current.remainingShareRupiah,
@@ -503,6 +574,9 @@ class SettlementRepository {
     required String deviceCode,
   }) async {
     parseYmdUtc(saleDateYmd);
+    if (nettoGram <= 0 || pricePerKg <= 0) {
+      throw ArgumentError('Berat dan harga harus lebih dari nol');
+    }
     final hRow = await _db.getOptional(
       '''
       SELECT p.*, g.status AS g_status, g.berhenti AS g_berhenti
@@ -632,10 +706,18 @@ class SettlementRepository {
         ],
       );
 
-      await tx.execute(
-        "UPDATE panen SET keadaan = 'terjual' WHERE id = ?",
+      // Same rule as a normal sale: a harvest sold in part stays open.
+      final sold = await tx.get(
+        'SELECT COALESCE(SUM(gram), 0) AS total FROM panen_nota WHERE panen_id = ?',
         [harvestId],
       );
+      final fieldGram = hRow['berat_kebun_gram'] as int?;
+      if (fieldGram == null || (sold['total'] as int) >= fieldGram) {
+        await tx.execute(
+          "UPDATE panen SET keadaan = 'terjual' WHERE id = ?",
+          [harvestId],
+        );
+      }
 
       if (split.ownerShareRupiah > 0) {
         await _ledger.writeEntry(
@@ -932,7 +1014,24 @@ class SettlementRepository {
     await _cancelAllPlotReminders(plotId);
   }
 
-  /// Records final settlement payment in `buku_kas`.
+  /// Whether the final payment was already recorded for [settlementId].
+  Future<bool> isSettlementPaid(String settlementId) async {
+    final row = await _db.getOptional(
+      '''
+      SELECT id FROM riwayat_perubahan
+      WHERE tabel = 'penyelesaian' AND baris_id = ? AND kolom = 'dibayar_pada'
+      LIMIT 1
+      ''',
+      [settlementId],
+    );
+    return row != null;
+  }
+
+  /// Records final settlement payment in `buku_kas`, once.
+  ///
+  /// What the worker still owed closes as `setoran_diterima`. The opposite, a
+  /// share the owner still holds for the worker, has no `jenis` in
+  /// `docs/skema-data.md`; it is kept in the settlement row and the change log.
   Future<void> recordSettlementPayment({
     required String tenancyId,
     required String actorAccountId,
@@ -943,8 +1042,47 @@ class SettlementRepository {
     if (settlement == null) {
       throw StateError('Penyelesaian tidak ditemukan: $tenancyId');
     }
+    if (!settlement.isApprovedByBoth) {
+      throw StateError('Penyelesaian belum disetujui kedua pihak.');
+    }
+    if (await isSettlementPaid(settlement.id)) return;
     final now = _clock.nowIsoUtc();
     await _db.writeTransaction((tx) async {
+      await tx.execute(
+        '''
+        INSERT INTO riwayat_perubahan (
+          id, dibuat_pada, dibuat_oleh, kode_hp,
+          bisnis_id, lahan_id, tabel, baris_id, kolom,
+          nilai_lama, nilai_baru, alasan
+        ) VALUES (?, ?, ?, ?, NULL, ?, 'penyelesaian', ?, 'dibayar_pada', NULL, ?, ?)
+        ''',
+        [
+          _idGenerator.nextId(),
+          now,
+          actorAccountId,
+          deviceCode,
+          settlement.plotId,
+          settlement.id,
+          now,
+          'dibayar_pemilik=${settlement.ownerPaysRupiah};sumber=${source.dbValue}',
+        ],
+      );
+      if (settlement.remainingShareRupiah < 0) {
+        await _ledger.writeEntry(
+          tx,
+          id: _idGenerator.nextId(),
+          createdAt: now,
+          createdBy: actorAccountId,
+          deviceCode: deviceCode,
+          book: LedgerBook.workerOwner,
+          type: LedgerEntryType.remittanceReceived,
+          amount: -settlement.remainingShareRupiah,
+          source: source,
+          plotId: settlement.plotId,
+          tenancyId: tenancyId,
+          note: 'Penyelesaian akhir bagian pemilik',
+        );
+      }
       if (settlement.reimbursementRupiah > 0) {
         await _ledger.writeEntry(
           tx,
@@ -1042,16 +1180,11 @@ class SettlementRepository {
     }
   }
 
-  Future<SettlementRecord> _upsertSettlementTx(
-    SqliteWriteContext tx, {
-    required String plotId,
-    required String tenancyId,
-    required String actorAccountId,
-    required String deviceCode,
-    required String nowIso,
-    int? loanDeductionOverride,
-  }) async {
-    final balRow = await tx.get(
+  Future<({int share, int reimbursement, int loan})> _loadLedgerBalances(
+    SqliteReadContext ctx,
+    String tenancyId,
+  ) async {
+    final row = await ctx.get(
       '''
       SELECT COALESCE(SUM(efek_bagian), 0) AS sum_bagian,
              COALESCE(SUM(efek_ganti), 0) AS sum_ganti,
@@ -1062,12 +1195,27 @@ class SettlementRepository {
       ''',
       [tenancyId],
     );
-
-    final remainingShare = remainingShareFromLedgerSum(
-      (balRow['sum_bagian'] as int?) ?? 0,
+    final loan = row['sum_pinjam'] as int;
+    return (
+      share: remainingShareFromLedgerSum(row['sum_bagian'] as int),
+      reimbursement: row['sum_ganti'] as int,
+      loan: loan < 0 ? 0 : loan,
     );
-    final reimbursement = (balRow['sum_ganti'] as int?) ?? 0;
-    final totalLoan = ((balRow['sum_pinjam'] as int?) ?? 0).clamp(0, 1 << 62);
+  }
+
+  Future<SettlementRecord> _upsertSettlementTx(
+    SqliteWriteContext tx, {
+    required String plotId,
+    required String tenancyId,
+    required String actorAccountId,
+    required String deviceCode,
+    required String nowIso,
+    int? loanDeductionOverride,
+  }) async {
+    final bal = await _loadLedgerBalances(tx, tenancyId);
+    final remainingShare = bal.share;
+    final reimbursement = bal.reimbursement;
+    final totalLoan = bal.loan;
     final loanDeduction = loanDeductionOverride ?? totalLoan;
 
     final calc = calculateFinalSettlementR14(

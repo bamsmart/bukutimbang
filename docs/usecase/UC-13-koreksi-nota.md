@@ -87,3 +87,5 @@ Kesalahan bisa diperbaiki tanpa menghapus jejak atau uang yang sudah dibayar.
 - UC-13-T1, T2, T3, T4, T5, T6 serta seluruh uji K1–K5 selesai (`flutter analyze` & `flutter test` bersih).
 - UC-13-T4 selesai bersama ENH-03 (`PlotReceiptRepository.cancelPlotReceiptsForReceiptInTx`, `recreatePlotLinksForCorrectionInTx`, dan `finalizePendingPlotReceiptsForReceiptInTx` + uji di `test/enhancement_sanitation_test.dart`).
 - UC-13-T7 tinggal pemeriksaan akhir seluruh use case.
+- Layar koreksi sekarang bisa mengganti anggota, berat tiap timbangan, dan harga sekaligus (`correctReceipt`). Potongan persen dihitung ulang dari berat baru, dan nota lama dibatalkan dalam transaksi yang sama.
+- Pembayaran yang tertinggal di nota batal tampil di layar Bayar ganda dan bisa dijadikan titipan anggota.

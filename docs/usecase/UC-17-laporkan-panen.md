@@ -120,12 +120,14 @@ Penggarap mencatat panen dan penjualan ke pengepul mana pun, disertai bukti.
     - Tempat: `test/`
     - Selesai bila: semua kriteria penerimaan punya uji, `flutter analyze` dan `flutter test` bersih, dan status di `docs/usecase/README.md` diganti menjadi Selesai.
 
-- [ ] **UC-17-T11** Tambahkan alasan mutu "mentah" dan foto layar timbangan.
+- [x] **UC-17-T11** Tambahkan alasan mutu "mentah" dan foto layar timbangan.
     - Tempat: `lib/fitur/kebun/`, `supabase/migrations/`
     - Selesai bila: uji keduanya; panen tetap bisa disimpan tanpa foto timbangan.
 
 ## Catatan pengerjaan
 
-- `UC-17-T11`: alasan "mentah" dan `foto_timbangan_path` sudah ada di data dan ujinya. Pilihan di layar menunggu cabang `perbaikan-kesiapan-uat-2`, jadi tugasnya belum dicentang.
+- `UC-17-T11`: pilihan "Buah mentah" tampil untuk kebun sawit, dan foto layar timbangan bisa diambil setelah beratnya diisi. Fotonya tidak wajib.
+- Riwayat penggarap punya tombol untuk panen yang ditahan, dijual lagi, atau hilang. Foto panen lama tidak pernah diganti, dan pemilik mendapat kabar saat panen hilang.
+- Pemilik bisa mencatat penjualan dari rincian lahan. Penggarap mendapat kabar dan menyetujuinya di Riwayat.
 
 Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.

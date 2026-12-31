@@ -1733,7 +1733,7 @@
   "settlementWorkerPaysLabel": "Dibayar penggarap ke pemilik",
   "settlementBothMustApproveNote": "Garapan menjadi selesai setelah pemilik dan penggarap menyetujui.",
   "settlementApproveButton": "Setuju penyelesaian",
-  "settlementPaperApproveButton": "Setujui di kertas (tanpa akun / meninggal)",
+  "settlementPaperApproveButton": "Catat penggarap setuju di kertas",
   "settlementPaperBadge": "Di kertas",
   "settlementRepresentativeLabel": "Nama wakil / keluarga",
   "settlementPaperPhotoButton": "Foto persetujuan kertas",
@@ -2710,5 +2710,94 @@
   "remitCollectorPaidDateLabel": "Tanggal pengepul membayar kamu",
   "remitCollectorPaidDateHint": "Isi bila pengepul membayar belakangan. Batas hari setor dihitung dari tanggal ini.",
   "remitCollectorPaidDateSaved": "Tanggal pembayaran pengepul sudah disimpan.",
-  "remitCollectorPaidBeforeSaleError": "Tanggalnya tidak boleh sebelum hari penjualan."
+  "remitCollectorPaidBeforeSaleError": "Tanggalnya tidak boleh sebelum hari penjualan.",
+  "settlementNotFoundText": "Belum ada penyelesaian untuk penggarap ini. Penyelesaian dibuat saat penggarap berhenti.",
+  "settlementEditLoanDeductionButton": "Ubah potongan pinjaman",
+  "settlementLoanDeductionFieldLabel": "Pinjaman yang dipotong (Rp)",
+  "settlementLoanDeductionMissing": "Isi jumlahnya. Isi 0 bila tidak dipotong.",
+  "settlementLoanDeductionTooMuch": "Potongan tidak boleh lebih dari sisa pinjaman.",
+  "settlementLoanDeductionSaved": "Potongan diubah. Kedua pihak perlu menyetujui lagi.",
+  "settlementOldHarvestTitle": "Panen lama yang belum dijual",
+  "settlementOldHarvestNote": "Hanya panen sampai tanggal berhenti. Bagi hasilnya memakai aturan pada hari panen.",
+  "settlementOldHarvestRow": "Panen {date}, sisa {weight}",
+  "@settlementOldHarvestRow": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "settlementOldHarvestRowNoWeight": "Panen {date}, belum ditimbang",
+  "@settlementOldHarvestRowNoWeight": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "settlementOldHarvestSellButton": "Catat penjualan",
+  "settlementOldHarvestSaved": "Penjualan disimpan. Bagian pemilik {owner}, bagian penggarap {worker}.",
+  "@settlementOldHarvestSaved": {
+    "placeholders": {
+      "owner": {
+        "type": "String"
+      },
+      "worker": {
+        "type": "String"
+      }
+    }
+  },
+  "settlementOldHarvestCollectorLabel": "Nama pengepul",
+  "settlementOldHarvestDateLabel": "Tanggal jual",
+  "settlementOldHarvestWeightLabel": "Berat bersih (kg)",
+  "settlementOldHarvestPriceLabel": "Harga per kg (Rp)",
+  "settlementOldHarvestIncomplete": "Isi nama pengepul, berat, dan harga dengan benar.",
+  "settlementOldHarvestTooEarly": "Tanggal jual tidak boleh sebelum hari panen.",
+  "settlementPaymentHowTitle": "Dibayar dengan apa?",
+  "settlementPaymentCash": "Uang tunai",
+  "settlementPaymentTransfer": "Transfer",
+  "settlementPaymentRecorded": "Pembayaran akhir sudah dicatat.",
+  "pointsExcuseWriteButton": "Tulis alasan",
+  "pointsExcuseDialogTitle": "Kenapa terlambat?",
+  "pointsExcuseFieldLabel": "Alasan",
+  "pointsExcuseMissing": "Tulis alasannya dulu.",
+  "pointsExcuseWaiting": "Menunggu jawaban pemilik: {reason}",
+  "@pointsExcuseWaiting": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "pointsExcuseRejected": "Alasan belum diterima pemilik: {reason}",
+  "@pointsExcuseRejected": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "pointsExcuseOwnerTitle": "Alasan dari penggarap",
+  "pointsExcuseOwnerNote": "Bila diterima, catatan itu tidak ikut dinilai.",
+  "pointsExcuseAcceptButton": "Terima",
+  "pointsExcuseRejectButton": "Tidak diterima",
+  "kasbonOwnerRecordButton": "Catat uang yang dipinjam",
+  "kasbonOwnerKindNew": "Uang baru diserahkan",
+  "kasbonOwnerKindOpening": "Kasbon lama, sebelum pakai aplikasi",
+  "kasbonOwnerWaitNote": "Sisa kasbon baru bertambah setelah penggarap menekan Uang diterima.",
+  "kasbonOwnerPaperNote": "Penggarap ini belum punya akun. Foto tanda terima yang ditandatangani wajib dilampirkan.",
+  "kasbonOwnerOldNotePhotoLabel": "Foto catatan lama",
+  "kasbonOwnerPaperPhotoLabel": "Foto tanda terima",
+  "kasbonOwnerPhotoMissing": "Fotonya belum ada.",
+  "kasbonOwnerAmountMissing": "Isi jumlah uangnya.",
+  "kasbonOwnerPurposeMissing": "Isi keperluannya.",
+  "kasbonOwnerInstallmentLabel": "Cicilan yang disepakati (Rp, boleh kosong)",
+  "kasbonOwnerRecordedMessage": "Kasbon sudah dicatat.",
+  "kasbonCancelReceivedButton": "Salah catat, batalkan",
+  "kasbonCancelReceivedReasonLabel": "Apa yang salah?",
+  "kasbonCancelReceivedMissing": "Isi alasannya dulu.",
+  "kasbonCancelReceivedMessage": "Kasbon dibatalkan. Sisa kasbon sudah dihitung ulang."
 }
