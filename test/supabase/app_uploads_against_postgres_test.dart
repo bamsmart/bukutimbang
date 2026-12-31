@@ -22,8 +22,10 @@ import 'package:bukutimbang/features/debts/data/collector_kasbon_repository.dart
 import 'package:bukutimbang/features/debts/data/debt_repository.dart';
 import 'package:bukutimbang/features/deductions/data/deduction_repository.dart';
 import 'package:bukutimbang/features/deductions/domain/deduction_models.dart';
+import 'package:bukutimbang/features/expenses/data/expense_controls_repository.dart';
 import 'package:bukutimbang/features/expenses/data/expense_repository.dart';
 import 'package:bukutimbang/features/expenses/domain/expense_models.dart';
+import 'package:bukutimbang/features/expenses/domain/work_cost_models.dart';
 import 'package:bukutimbang/features/factory_sales/data/factory_sales_repository.dart';
 import 'package:bukutimbang/features/factory_sales/domain/profit_calculator.dart';
 import 'package:bukutimbang/features/garden/data/garden_repository.dart';
@@ -36,6 +38,8 @@ import 'package:bukutimbang/features/notifications/data/notification_repository.
 import 'package:bukutimbang/features/notifications/domain/idle_schedule.dart';
 import 'package:bukutimbang/features/oversight/data/oversight_repository.dart';
 import 'package:bukutimbang/features/payments/data/payment_repository.dart';
+import 'package:bukutimbang/features/plot_points/data/plot_point_repository.dart';
+import 'package:bukutimbang/features/plot_points/domain/plot_point_models.dart';
 import 'package:bukutimbang/features/plots/data/plot_receipt_repository.dart';
 import 'package:bukutimbang/features/plots/data/plot_repository.dart';
 import 'package:bukutimbang/features/plots/domain/plot_allocation.dart';
@@ -1088,6 +1092,276 @@ void main() {
         plotId: plot,
         tenancyId: tenancy,
         amountRupiah: 100000,
+        actorAccountId: owner.accountId,
+        deviceCode: owner.code,
+      ),
+    );
+    // `UC-22-T7`..`T9`.
+    final controls = ExpenseControlsRepository(
+      db: db,
+      clock: clock,
+      idGenerator: ids,
+    );
+    final rate = await step(
+      owner,
+      'tarif kerja',
+      () => controls.saveWorkRate(
+        plotId: plot,
+        workName: 'Panen',
+        unit: WorkUnit.personDay,
+        unitPriceRupiah: 100000,
+        effectiveFromYmd: today,
+        actorAccountId: owner.accountId,
+        deviceCode: owner.code,
+      ),
+    );
+    await step(
+      worker,
+      'setujui tarif',
+      () => controls.approveWorkRateAsWorker(
+        rateId: rate.id,
+        actorAccountId: worker.accountId,
+      ),
+    );
+    await step(
+      owner,
+      'batas belanja',
+      () => controls.setSpendingLimit(
+        tenancyId: tenancy,
+        actorAccountId: owner.accountId,
+        limitRupiah: 100000,
+      ),
+    );
+    await step(
+      worker,
+      'upah harian worker',
+      () => controls.recordWage(
+        plotId: plot,
+        tenancyId: tenancy,
+        workName: 'Panen',
+        unit: WorkUnit.personDay,
+        workAmount: 2,
+        unitPriceRupiah: 120000,
+        billedRupiah: 300000,
+        ownerPortionBp: 5000,
+        paidBy: ExpensePayer.worker,
+        payDateYmd: today,
+        workDateYmd: today,
+        workers: const [DailyWorkerInput(name: 'Sari', workDays: 2)],
+        photoPath: '/tmp/kerja.jpg',
+        actorAccountId: worker.accountId,
+        deviceCode: worker.code,
+      ),
+    );
+    await step(
+      owner,
+      'upah harian owner',
+      () => controls.recordWage(
+        plotId: plot,
+        tenancyId: tenancy,
+        workName: 'Panen',
+        unit: WorkUnit.personDay,
+        workAmount: 2,
+        unitPriceRupiah: 120000,
+        billedRupiah: 300000,
+        ownerPortionBp: 5000,
+        paidBy: ExpensePayer.worker,
+        payDateYmd: today,
+        workDateYmd: today,
+        workers: const [DailyWorkerInput(name: 'Sari', workDays: 2)],
+        photoPath: '/tmp/kerja.jpg',
+        actorAccountId: owner.accountId,
+        deviceCode: owner.code,
+      ),
+    );
+    Future<String> ask(String name) => step(
+      worker,
+      name,
+      () => controls.requestSpending(
+        plotId: plot,
+        tenancyId: tenancy,
+        category: 'Pupuk',
+        estimateRupiah: 900000,
+        ownerPortionBp: 5000,
+        photoPath: '/tmp/keadaan.jpg',
+        quantity: 10,
+        unit: 'karung',
+        actorAccountId: worker.accountId,
+        deviceCode: worker.code,
+      ),
+    );
+    Future<void> complete(String name, String id, [String? reason]) => step(
+      worker,
+      name,
+      () => controls.completeSpending(
+        expenseId: id,
+        amountRupiah: 950000,
+        payDateYmd: today,
+        receiptPhotoPath: '/tmp/nota-toko.jpg',
+        receiptPhotoSha256: 'abc',
+        urgentReason: reason,
+        actorAccountId: worker.accountId,
+        deviceCode: worker.code,
+      ),
+    );
+    final allowed = await ask('minta izin');
+    await step(
+      owner,
+      'izinkan belanja',
+      () => controls.answerSpending(
+        expenseId: allowed,
+        actorAccountId: owner.accountId,
+        deviceCode: owner.code,
+      ),
+    );
+    await complete('lengkapi belanja', allowed);
+    await step(
+      worker,
+      'barang kurang',
+      () => controls.confirmGoodsArrived(
+        expenseId: allowed,
+        photoPath: '/tmp/datang.jpg',
+        arrivedQuantity: 8,
+        actorAccountId: worker.accountId,
+        deviceCode: worker.code,
+      ),
+    );
+    await step(
+      owner,
+      'setujui belanja',
+      () => expenses.approveExpense(
+        expenseId: allowed,
+        actorAccountId: owner.accountId,
+        deviceCode: owner.code,
+      ),
+    );
+    final denied = await ask('minta izin lagi');
+    await step(
+      owner,
+      'tolak belanja',
+      () => controls.answerSpending(
+        expenseId: denied,
+        denyReason: 'Tunggu dulu',
+        actorAccountId: owner.accountId,
+        deviceCode: owner.code,
+      ),
+    );
+    await complete('belanja tanpa izin', denied, 'Mendesak');
+    final tool = await step(
+      owner,
+      'daftar alat',
+      () => controls.addTool(
+        plotId: plot,
+        tenancyId: tenancy,
+        name: 'Egrek',
+        photoPath: '/tmp/egrek.jpg',
+        actorAccountId: owner.accountId,
+        deviceCode: owner.code,
+      ),
+    );
+    await step(
+      worker,
+      'alat rusak',
+      () => controls.checkTool(
+        toolId: tool,
+        condition: ToolCondition.broken,
+        photoPath: '/tmp/rusak.jpg',
+        actorAccountId: worker.accountId,
+        deviceCode: worker.code,
+      ),
+    );
+    await step(
+      owner,
+      'ganti alat',
+      () => controls.addTool(
+        plotId: plot,
+        tenancyId: tenancy,
+        name: 'Egrek',
+        replacesId: tool,
+        expenseId: allowed,
+        actorAccountId: owner.accountId,
+        deviceCode: owner.code,
+      ),
+    );
+
+    // `UC-36`. Only the server creates requests.
+    final plotPoints = PlotPointRepository(
+      db: db,
+      clock: clock,
+      idGenerator: ids,
+    );
+    final checks = <String>[];
+    for (var n = 1; n <= 3; n++) {
+      final point = await step(
+        owner,
+        'pasang titik $n',
+        () => plotPoints.addPoint(
+          plotId: plot,
+          number: n,
+          lat: -1.5,
+          lng: 103.5,
+          actorAccountId: owner.accountId,
+          deviceCode: owner.code,
+        ),
+      );
+      final id = ids.nextId();
+      checks.add(id);
+      await onServer(
+        'INSERT INTO cek_titik (id, dibuat_pada, dibuat_oleh, kode_hp, '
+        'lahan_id, garapan_id, titik_id, diminta_pada, batas_pada, '
+        "lokasi_tiruan) VALUES ('$id', '$today', '${owner.accountId}', "
+        "'server', '$plot', '$tenancy', '${point.id}', '$today', "
+        "'2099-01-01', 0)",
+      );
+    }
+    await step(
+      worker,
+      'foto titik jauh',
+      () => plotPoints.answerWithPhoto(
+        checkId: checks[0],
+        photoPath: '/tmp/t1.jpg',
+        lat: -1.49,
+        lng: 103.5,
+        accuracyMeters: 20,
+        actorAccountId: worker.accountId,
+        deviceCode: worker.code,
+      ),
+    );
+    await step(
+      worker,
+      'papan hilang',
+      () => plotPoints.answerWithPhoto(
+        checkId: checks[1],
+        photoPath: '/tmp/t2.jpg',
+        boardMissing: true,
+        actorAccountId: worker.accountId,
+        deviceCode: worker.code,
+      ),
+    );
+    await step(
+      worker,
+      'titik terendam',
+      () => plotPoints.answerUnreachable(
+        checkId: checks[2],
+        problem: PointProblem.flooded,
+        actorAccountId: worker.accountId,
+      ),
+    );
+    await step(
+      owner,
+      'titik baik',
+      () => plotPoints.review(
+        checkId: checks[0],
+        actorAccountId: owner.accountId,
+        deviceCode: owner.code,
+      ),
+    );
+    await step(
+      owner,
+      'titik ditanyakan',
+      () => plotPoints.review(
+        checkId: checks[1],
+        question: 'Papannya ke mana?',
         actorAccountId: owner.accountId,
         deviceCode: owner.code,
       ),
