@@ -88,13 +88,13 @@ void main() {
 
     // 4. UC-15-T6: Plot owner receives worker invitations scoped to their own
     // plots; worker receives all of their own tenancies (`penggarap_akun_id`).
-    final ownerInviteQueries = _bucketQueries(yaml, 'plot_owner_invitations');
+    // Sync rules cannot join tables, so invitations follow their creator.
     expect(
-      ownerInviteQueries,
-      contains(
-        "SELECT * FROM undangan WHERE jenis = 'penggarap' AND target_id = bucket.garapan_id",
-      ),
+      _bucketQueries(yaml, 'user_account'),
+      contains('SELECT * FROM undangan WHERE dibuat_oleh = bucket.user_id'),
     );
+    expect(ownerQueries.where((q) => q.contains('undangan')), isEmpty);
+    expect(workerQueries.where((q) => q.contains('undangan')), isEmpty);
     expect(
       yaml,
       contains('WHERE pemilik_akun_id = request.user_id()'),

@@ -796,8 +796,7 @@ void main() {
       expect(sql, isNot(contains('kelompok_nota_id =')));
 
       final syncYaml = File('powersync/sync-rules.yaml').readAsStringSync();
-      expect(syncYaml, contains('batas_tanggal'));
-      expect(syncYaml, contains('tanggal <= bucket.batas_tanggal'));
+      expect(syncYaml, contains('SELECT * FROM panen WHERE garapan_id = bucket.garapan_id'));
       expect(syncYaml, contains('SELECT * FROM nota_luar WHERE lahan_id = bucket.lahan_id'));
     });
 

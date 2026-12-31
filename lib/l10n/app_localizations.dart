@@ -445,6 +445,18 @@ abstract class AppLocalizations {
   /// **'Server sedang bermasalah, catatan aman di HP ini'**
   String get syncServerDegradedMessage;
 
+  /// No description provided for @syncPendingOverOneDayMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Ada catatan yang lebih dari sehari belum terkirim. Sambungkan HP ke internet.'**
+  String get syncPendingOverOneDayMessage;
+
+  /// No description provided for @syncClockSkewedMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Jam HP ini tidak tepat. Perbaiki di pengaturan tanggal dan waktu HP.'**
+  String get syncClockSkewedMessage;
+
   /// No description provided for @syncActionRequiredCount.
   ///
   /// In id, this message translates to:

@@ -11,11 +11,33 @@ class SyncIndicatorState {
   final int rejectedCount;
   final bool isServerDegraded;
 
+  /// Some unsent record is older than one day (`UC-02`).
+  final bool hasPendingOverOneDay;
+
+  /// The phone clock differs from the server by more than 10 minutes (`UC-02`).
+  final bool isClockSkewed;
+
   const SyncIndicatorState({
     this.pendingCount = 0,
     this.rejectedCount = 0,
     this.isServerDegraded = false,
+    this.hasPendingOverOneDay = false,
+    this.isClockSkewed = false,
   });
+
+  SyncIndicatorState copyWith({
+    int? pendingCount,
+    int? rejectedCount,
+    bool? isServerDegraded,
+    bool? hasPendingOverOneDay,
+    bool? isClockSkewed,
+  }) => SyncIndicatorState(
+    pendingCount: pendingCount ?? this.pendingCount,
+    rejectedCount: rejectedCount ?? this.rejectedCount,
+    isServerDegraded: isServerDegraded ?? this.isServerDegraded,
+    hasPendingOverOneDay: hasPendingOverOneDay ?? this.hasPendingOverOneDay,
+    isClockSkewed: isClockSkewed ?? this.isClockSkewed,
+  );
 }
 
 /// Controller for the home-screen sync indicator.
@@ -28,27 +50,23 @@ class SyncIndicatorController extends Notifier<SyncIndicatorState> {
   SyncIndicatorState build() => initialState;
 
   void setPendingCount(int count) {
-    state = SyncIndicatorState(
-      pendingCount: count < 0 ? 0 : count,
-      rejectedCount: state.rejectedCount,
-      isServerDegraded: state.isServerDegraded,
-    );
+    state = state.copyWith(pendingCount: count < 0 ? 0 : count);
   }
 
   void setRejectedCount(int count) {
-    state = SyncIndicatorState(
-      pendingCount: state.pendingCount,
-      rejectedCount: count < 0 ? 0 : count,
-      isServerDegraded: state.isServerDegraded,
-    );
+    state = state.copyWith(rejectedCount: count < 0 ? 0 : count);
   }
 
   void setServerDegraded(bool degraded) {
-    state = SyncIndicatorState(
-      pendingCount: state.pendingCount,
-      rejectedCount: state.rejectedCount,
-      isServerDegraded: degraded,
-    );
+    state = state.copyWith(isServerDegraded: degraded);
+  }
+
+  void setPendingOverOneDay(bool value) {
+    state = state.copyWith(hasPendingOverOneDay: value);
+  }
+
+  void setClockSkewed(bool value) {
+    state = state.copyWith(isClockSkewed: value);
   }
 }
 
@@ -127,6 +145,30 @@ class SyncStatusBadge extends ConsumerWidget {
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
                 color: AppTheme.errorColor,
+              ),
+            ),
+          ],
+          if (state.hasPendingOverOneDay && !state.isServerDegraded) ...[
+            const SizedBox(height: 6),
+            Text(
+              l10n.syncPendingOverOneDayMessage,
+              key: const Key('sync_pending_over_one_day_text'),
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: fgColor,
+              ),
+            ),
+          ],
+          if (state.isClockSkewed) ...[
+            const SizedBox(height: 6),
+            Text(
+              l10n.syncClockSkewedMessage,
+              key: const Key('sync_clock_skewed_text'),
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: fgColor,
               ),
             ),
           ],

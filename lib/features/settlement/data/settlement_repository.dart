@@ -1027,7 +1027,7 @@ class SettlementRepository {
         INSERT INTO pemberitahuan (
           id, dibuat_pada, dibuat_oleh, kode_hp,
           akun_id, jenis, judul, isi, rute, dibaca_pada
-        ) VALUES (?, ?, ?, ?, ?, 'kode_berganti', ?, ?, NULL, NULL)
+        ) VALUES (?, ?, ?, ?, ?, 'kode_berganti', ?, ?, '/collector', NULL)
         ''',
         [
           _idGenerator.nextId(),

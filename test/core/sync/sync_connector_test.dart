@@ -134,58 +134,64 @@ void main() {
     );
   }
 
-  test('K1 & K2: saves 5 receipts offline, uploads idempotently without duplicates', () async {
-    for (var i = 1; i <= 5; i++) {
-      await insertReceipt('nota-00$i', 'K7QD-000$i');
-    }
+  test(
+    'K1 & K2: saves 5 receipts offline, uploads idempotently without duplicates',
+    () async {
+      for (var i = 1; i <= 5; i++) {
+        await insertReceipt('nota-00$i', 'K7QD-000$i');
+      }
 
-    final localCount = await db.get('SELECT COUNT(*) AS c FROM nota');
-    expect(localCount['c'], 5);
+      final localCount = await db.get('SELECT COUNT(*) AS c FROM nota');
+      expect(localCount['c'], 5);
 
-    final crudCount = await db.get('SELECT COUNT(*) AS c FROM ps_crud');
-    expect(crudCount['c'], 5);
+      final crudCount = await db.get('SELECT COUNT(*) AS c FROM ps_crud');
+      expect(crudCount['c'], 5);
 
-    // Upload all 5 pending transactions.
-    while (await db.getNextCrudTransaction() != null) {
-      await connector.uploadData(db);
-    }
+      // Upload all 5 pending transactions.
+      while (await db.getNextCrudTransaction() != null) {
+        await connector.uploadData(db);
+      }
 
-    expect(transport.remoteRows.length, 5);
-    expect((await db.get('SELECT COUNT(*) AS c FROM ps_crud'))['c'], 0);
+      expect(transport.remoteRows.length, 5);
+      expect((await db.get('SELECT COUNT(*) AS c FROM ps_crud'))['c'], 0);
 
-    // K2: Re-sending the same id twice keeps only 1 row on server.
-    await transport.upsertRow(
-      table: 'nota',
-      id: 'nota-001',
-      data: {'id': 'nota-001', 'nomor': 'K7QD-0001'},
-    );
-    expect(transport.remoteRows.length, 5);
-  });
+      // K2: Re-sending the same id twice keeps only 1 row on server.
+      await transport.upsertRow(
+        table: 'nota',
+        id: 'nota-001',
+        data: {'id': 'nota-001', 'nomor': 'K7QD-0001'},
+      );
+      expect(transport.remoteRows.length, 5);
+    },
+  );
 
-  test('K3: 4xx rejection moves row to kiriman_ditolak and continues queue', () async {
-    await insertReceipt('nota-bad', 'K7QD-0001');
-    await insertReceipt('nota-good', 'K7QD-0002');
+  test(
+    'K3: 4xx rejection moves row to kiriman_ditolak and continues queue',
+    () async {
+      await insertReceipt('nota-bad', 'K7QD-0001');
+      await insertReceipt('nota-good', 'K7QD-0002');
 
-    transport.responsesById['nota-bad'] = const SyncUploadClientRejected(
-      statusCode: 400,
-      reason: 'Nota sudah terkunci',
-    );
+      transport.responsesById['nota-bad'] = const SyncUploadClientRejected(
+        statusCode: 400,
+        reason: 'Nota sudah terkunci',
+      );
 
-    while (await db.getNextCrudTransaction() != null) {
-      await connector.uploadData(db);
-    }
+      while (await db.getNextCrudTransaction() != null) {
+        await connector.uploadData(db);
+      }
 
-    // Bad row moved to kiriman_ditolak with readable reason.
-    final rejected = await rejectedRepo.listOpen(db);
-    expect(rejected.length, 1);
-    expect(rejected.single.table, 'nota');
-    expect(rejected.single.rowId, 'nota-bad');
-    expect(rejected.single.reason, contains('Nota sudah terkunci'));
+      // Bad row moved to kiriman_ditolak with readable reason.
+      final rejected = await rejectedRepo.listOpen(db);
+      expect(rejected.length, 1);
+      expect(rejected.single.table, 'nota');
+      expect(rejected.single.rowId, 'nota-bad');
+      expect(rejected.single.reason, contains('Nota sudah terkunci'));
 
-    // Good row still uploaded cleanly!
-    expect(transport.remoteRows.containsKey('nota:nota-good'), isTrue);
-    expect(transport.remoteRows.containsKey('nota:nota-bad'), isFalse);
-  });
+      // Good row still uploaded cleanly!
+      expect(transport.remoteRows.containsKey('nota:nota-good'), isTrue);
+      expect(transport.remoteRows.containsKey('nota:nota-bad'), isFalse);
+    },
+  );
 
   test('5xx error keeps transaction queued and succeeds on retry', () async {
     await insertReceipt('nota-retry', 'K7QD-0009');
@@ -208,4 +214,73 @@ void main() {
     expect(transport.remoteRows.containsKey('nota:nota-retry'), isTrue);
     expect(await db.getNextCrudTransaction(), isNull);
   });
+
+  group('UC-26-T3: phone is marked as connected before uploading', () {
+    late _FakeMarker marker;
+    late List<DateTime> reported;
+
+    BukuTimbangConnector markedConnector() => BukuTimbangConnector(
+      transport: transport,
+      rejectedRepo: rejectedRepo,
+      healthTracker: healthTracker,
+      clock: clock,
+      idGenerator: SequenceIdGenerator(),
+      currentAccountId: () => 'acc-1',
+      currentDeviceCode: () => 'K7QD',
+      connectionMarker: marker,
+      onDeviceConnected: (serverNow) async => reported.add(serverNow),
+    );
+
+    setUp(() {
+      marker = _FakeMarker(() => transport.remoteRows.length);
+      reported = [];
+    });
+
+    test(
+      'marks first, once per interval, and reports the server clock',
+      () async {
+        final marked = markedConnector();
+        await insertReceipt('nota-1', 'N1');
+        await marked.uploadData(db);
+        await insertReceipt('nota-2', 'N2');
+        await marked.uploadData(db);
+
+        expect(marker.uploadedRowsAtCall, [0]);
+        expect(reported, [marker.serverNow]);
+        expect(
+          transport.remoteRows.keys,
+          containsAll(['nota:nota-1', 'nota:nota-2']),
+        );
+      },
+    );
+
+    test('a failing mark never stops the upload and is retried', () async {
+      final marked = markedConnector();
+      marker.fail = true;
+      await insertReceipt('nota-1', 'N1');
+      await marked.uploadData(db);
+      expect(transport.remoteRows, contains('nota:nota-1'));
+      expect(reported, isEmpty);
+
+      marker.fail = false;
+      await marked.markDeviceConnected();
+      expect(reported, hasLength(1));
+    });
+  });
+}
+
+class _FakeMarker implements DeviceConnectionMarker {
+  _FakeMarker(this._uploadedRows);
+
+  final int Function() _uploadedRows;
+  final serverNow = DateTime.utc(2026, 12, 28, 8);
+  final uploadedRowsAtCall = <int>[];
+  bool fail = false;
+
+  @override
+  Future<DateTime?> markDeviceConnected() async {
+    uploadedRowsAtCall.add(_uploadedRows());
+    if (fail) throw StateError('offline');
+    return serverNow;
+  }
 }

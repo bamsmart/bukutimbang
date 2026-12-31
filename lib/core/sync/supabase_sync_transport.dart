@@ -10,6 +10,8 @@ import 'package:bukutimbang/core/sync/sync_connector.dart';
 import 'package:bukutimbang/core/sync/sync_status_badge.dart';
 import 'package:bukutimbang/core/time/clock.dart';
 import 'package:bukutimbang/features/account/ui/session_controller.dart';
+import 'package:bukutimbang/core/time/clock_skew_checker.dart';
+import 'package:bukutimbang/features/staff/data/staff_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:powersync/powersync.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -133,7 +135,7 @@ SyncUploadResponse mapPostgrestErrorToSyncResponse({
 }
 
 /// Real Supabase + PowerSync transport (`ENH-01`).
-class SupabaseSyncTransport implements SyncTransport {
+class SupabaseSyncTransport implements SyncTransport, DeviceConnectionMarker {
   final SupabaseClient _client;
   final String _powerSyncUrl;
   final String Function()? _deviceCodeProvider;
@@ -170,6 +172,13 @@ class SupabaseSyncTransport implements SyncTransport {
       details: e.details,
       hint: e.hint,
     );
+  }
+
+  @override
+  Future<DateTime?> markDeviceConnected() async {
+    _attachDeviceHeader();
+    final result = await _client.rpc<Object?>('tandai_perangkat_tersambung');
+    return result is String ? DateTime.parse(result).toUtc() : null;
   }
 
   @override
@@ -371,6 +380,7 @@ final syncLifecycleProvider = Provider<void>((ref) {
   final healthTracker = ref.watch(serverHealthTrackerProvider);
   final clock = ref.watch(clockProvider);
   final idGenerator = ref.watch(idGeneratorProvider);
+  final staffRepo = ref.watch(staffRepositoryProvider);
   var disposed = false;
 
   DirectSupabaseSyncRunner? directRunner;
@@ -397,6 +407,22 @@ final syncLifecycleProvider = Provider<void>((ref) {
         currentDeviceCode: () =>
             ref.read(sessionControllerProvider)?.deviceCode ??
             session.deviceCode,
+        connectionMarker: transport,
+        onDeviceConnected: (serverNowUtc) async {
+          await staffRepo.recordDeviceConnected(
+            accountId: session.accountId,
+            deviceCode: session.deviceCode,
+          );
+          if (disposed) return;
+          ref
+              .read(syncIndicatorProvider.notifier)
+              .setClockSkewed(
+                checkDeviceClockSkew(
+                  deviceNowUtc: clock.nowUtc(),
+                  serverNowUtc: serverNowUtc,
+                ).isSkewed,
+              );
+        },
       );
 
       if (serverConfig.hasServerEndpoints) {
@@ -418,9 +444,35 @@ final syncLifecycleProvider = Provider<void>((ref) {
             }
           },
         );
+        unawaited(connector.markDeviceConnected());
         unawaited(directRunner.triggerSync());
       }
     }
+  }
+
+  // UC-02: unsent rows older than a day. `ps_crud` has no timestamp of its own,
+  // so the age comes from the creation time inside each queued insert.
+  Future<void> refreshOldestPending(int pendingCount) async {
+    DateTime? oldest;
+    if (pendingCount > 0) {
+      final row = await db.get(
+        r"""
+        SELECT MIN(json_extract(data, '$.data.dibuat_pada')) AS tertua
+        FROM ps_crud WHERE json_extract(data, '$.op') = 'PUT'
+        """,
+      );
+      oldest = DateTime.tryParse((row['tertua'] as String?) ?? '')?.toUtc();
+    }
+    if (disposed) return;
+    ref
+        .read(syncIndicatorProvider.notifier)
+        .setPendingOverOneDay(
+          healthTracker.state.shouldShowDailyUnsyncedReminder(
+            pendingCount: pendingCount,
+            oldestPendingAtUtc: oldest,
+            nowUtc: clock.nowUtc(),
+          ),
+        );
   }
 
   // Watch local pending uploads and rejected uploads so SyncStatusBadge stays live.
@@ -435,6 +487,7 @@ final syncLifecycleProvider = Provider<void>((ref) {
           Future.microtask(() {
             if (!disposed) {
               ref.read(syncIndicatorProvider.notifier).setPendingCount(total);
+              unawaited(refreshOldestPending(total));
             }
           });
           if (total > 0 && directRunner != null) {
