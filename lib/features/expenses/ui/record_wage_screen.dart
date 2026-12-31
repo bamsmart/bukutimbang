@@ -64,7 +64,7 @@ class _RecordWageScreenState extends ConsumerState<RecordWageScreen> {
   bool _saving = false;
 
   String get _today =>
-      formatYmdUtc(ref.read(clockProvider).nowUtc().toLocal());
+      formatYmdUtc(ref.read(clockProvider).localToday());
 
   @override
   void initState() {
