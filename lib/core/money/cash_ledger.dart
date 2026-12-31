@@ -40,6 +40,9 @@ enum LedgerEntryType {
   payReimbursement('bayar_penggantian'),
   loan('pinjaman'),
   payLoan('bayar_pinjaman'),
+
+  /// The owner pays out a share they still held for the worker (`UC-24`).
+  payWorkerShare('bayar_bagian_penggarap'),
   reversal('pembalik');
 
   final String dbValue;
@@ -102,6 +105,7 @@ class LedgerEffects {
       ),
       LedgerEntryType.loan => LedgerEffects(loanEffect: amount),
       LedgerEntryType.payLoan => LedgerEffects(loanEffect: -amount),
+      LedgerEntryType.payWorkerShare => LedgerEffects(shareEffect: amount),
       LedgerEntryType.reversal => throw ArgumentError(
         'Use LedgerEffects.negated() with the original row for pembalik',
       ),

@@ -30,3 +30,4 @@ SELECT uji.boleh('UPDATE penyelesaian SET disetujui_penggarap_pada=now() WHERE i
 SELECT uji.jumlah($$SELECT 1 FROM garapan WHERE id=uji.u(2) AND status='selesai'$$,1,'garapan selesai di server');
 SELECT uji.sebagai(:O,'o');
 SELECT uji.ditolak('UPDATE penyelesaian SET potong_pinjaman=0 WHERE id=uji.u(12)','ubah angka sesudah keduanya setuju');
+SELECT uji.boleh($$INSERT INTO buku_kas(id,dibuat_pada,dibuat_oleh,kode_hp,buku,lahan_id,garapan_id,jenis,jumlah,efek_bagian,sumber) VALUES (uji.u(20),now(),'00000000-0000-0000-0000-00000000000a','o','penggarap_pemilik','00000000-0000-0000-0000-000000000001',uji.u(2),'bayar_bagian_penggarap',665000,665000,'transfer')$$,'pemilik mencatat bayar bagian penggarap');
