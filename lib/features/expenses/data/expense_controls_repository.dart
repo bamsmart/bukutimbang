@@ -4,6 +4,7 @@ import 'package:bukutimbang/core/money/cash_ledger.dart';
 import 'package:bukutimbang/core/money/money.dart';
 import 'package:bukutimbang/core/time/clock.dart';
 import 'package:bukutimbang/features/calendar/domain/calendar_models.dart';
+import 'package:bukutimbang/features/expenses/data/receipt_deduction_query.dart';
 import 'package:bukutimbang/features/expenses/domain/expense_models.dart';
 import 'package:bukutimbang/features/expenses/domain/work_cost_models.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -339,24 +340,12 @@ class ExpenseControlsRepository {
     required String category,
     required String dateYmd,
   }) async {
-    if (!isHarvestOrTransportCost(category)) return false;
-    final row = await _db.getOptional(
-      '''
-      SELECT id FROM nota_lahan
-      WHERE lahan_id = ? AND penyesuaian < 0
-        AND tanggal >= ? AND tanggal <= ?
-        AND dibatalkan_pada IS NULL
-        AND ditolak_penggarap_pada IS NULL
-        AND ganda_dari_id IS NULL
-      LIMIT 1
-      ''',
-      [
-        plotId,
-        addDaysYmd(dateYmd, -kDeductedFeeWindowDays),
-        addDaysYmd(dateYmd, kDeductedFeeWindowDays),
-      ],
+    return hasPossibleReceiptDeductionIn(
+      _db,
+      plotId: plotId,
+      category: category,
+      dateYmd: dateYmd,
     );
-    return row != null;
   }
 
   // ── Spending permission (`UC-22-T8`) ───────────────────────────────────────
@@ -453,6 +442,7 @@ class ExpenseControlsRepository {
       await _notify(
         tx,
         accountId: plot['pemilik_akun_id'] as String,
+        tenancyId: tenancyId,
         type: 'izin_belanja',
         title: 'Minta izin belanja',
         body:
@@ -512,6 +502,7 @@ class ExpenseControlsRepository {
       await _notify(
         tx,
         accountId: row['dibuat_oleh'] as String,
+        tenancyId: row['garapan_id'] as String?,
         type: 'izin_belanja_dijawab',
         title: granted ? 'Belanja diizinkan' : 'Belanja tidak diizinkan',
         body: granted
@@ -671,6 +662,7 @@ class ExpenseControlsRepository {
       await _notify(
         tx,
         accountId: row['pemilik_akun_id'] as String,
+        tenancyId: tenancyId,
         type: 'biaya_menunggu',
         title: 'Biaya menunggu persetujuan',
         body:
@@ -764,6 +756,7 @@ class ExpenseControlsRepository {
       await _notify(
         tx,
         accountId: row['pemilik_akun_id'] as String,
+        tenancyId: row['garapan_id'] as String?,
         type: 'barang_tidak_sesuai',
         title: 'Barang yang datang tidak sesuai',
         body: message,
@@ -901,6 +894,7 @@ class ExpenseControlsRepository {
       await _notify(
         tx,
         accountId: row['pemilik_akun_id'] as String,
+        tenancyId: row['garapan_id'] as String?,
         type: 'keadaan_alat',
         title: 'Keadaan alat berubah',
         body:
@@ -1124,6 +1118,7 @@ class ExpenseControlsRepository {
   Future<void> _notify(
     SqliteWriteContext tx, {
     required String accountId,
+    required String? tenancyId,
     required String type,
     required String title,
     required String body,
@@ -1134,7 +1129,7 @@ class ExpenseControlsRepository {
     '''
     INSERT INTO pemberitahuan (
       id, dibuat_pada, dibuat_oleh, kode_hp, akun_id, jenis, judul, isi, rute
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, '/garden/expenses')
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
     ''',
     [
       _idGenerator.nextId(),
@@ -1145,6 +1140,9 @@ class ExpenseControlsRepository {
       type,
       title,
       body,
+      tenancyId == null
+          ? '/garden/expenses'
+          : '/garden/expenses?tenancyId=$tenancyId',
     ],
   );
 
