@@ -105,6 +105,10 @@ class HabitObligationDetail {
   final bool isExcused;
   final String summary;
 
+  /// Row a late excuse points to. A missed week has no `kabar_panen` row, so
+  /// the weekly report uses a fixed id made from the tenancy and the week.
+  final String? excuseRowId;
+
   const HabitObligationDetail({
     required this.habit,
     required this.tableName,
@@ -113,7 +117,12 @@ class HabitObligationDetail {
     required this.isOnTime,
     this.isExcused = false,
     required this.summary,
+    this.excuseRowId,
   });
+
+  String get excuseKeyRowId => excuseRowId ?? rowId;
+  String get excuseTableName =>
+      habit == ReportingHabit.kabar ? 'kabar_panen' : tableName;
 }
 
 /// Counts for a single reporting habit in a month.

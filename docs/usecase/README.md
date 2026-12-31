@@ -69,7 +69,7 @@ Tugas UC-13-T4 dikerjakan setelah UC-16, karena membutuhkan data lahan. Penanda 
 | --- | --- | --- | --- |
 | [UC-15: Daftarkan lahan dan undang penggarap](UC-15-daftarkan-lahan.md) | UC-01, UC-02 | 8 | Selesai |
 | [UC-16: Pindai kode dan hubungkan nota ke lahan](UC-16-hubungkan-nota-ke-lahan.md) | UC-09, UC-15 | 8 | Selesai |
-| [UC-17: Laporkan panen dan penjualan](UC-17-laporkan-panen.md) | UC-15 | 11 | Dikerjakan |
+| [UC-17: Laporkan panen dan penjualan](UC-17-laporkan-panen.md) | UC-15 | 11 | Selesai |
 | [UC-18: Periksa laporan dan konfirmasi uang](UC-18-periksa-laporan-dan-uang.md) | UC-16, UC-17 | 12 | Selesai |
 | [UC-19: Bandingkan hasil wajar dan realita](UC-19-hasil-wajar-dan-realita.md) | UC-18 | 7 | Selesai |
 | [UC-20: Kabar dan pengingat jadwal kosong](UC-20-kabar-dan-jadwal-kosong.md) | UC-17, UC-18 | 6 | Selesai |

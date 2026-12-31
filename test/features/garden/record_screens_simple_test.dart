@@ -52,13 +52,17 @@ class _Camera implements HarvestCameraCapture {
       const CapturedHarvestPhoto(localPath: '/none/panen.jpg');
 }
 
-WorkerTenancyOverview _tenancy(String id, String name, int ownerShareBp) =>
-    WorkerTenancyOverview(
+WorkerTenancyOverview _tenancy(
+  String id,
+  String name,
+  int ownerShareBp, {
+  PlotCommodity commodity = PlotCommodity.rubber,
+}) => WorkerTenancyOverview(
       plot: Plot(
         id: id,
         ownerAccountId: 'owner',
         name: name,
-        commodity: PlotCommodity.rubber,
+        commodity: commodity,
         areaM2: 10000,
         alreadyProducing: true,
         maxIdleDays: 14,
@@ -158,7 +162,7 @@ void main() {
       RecordHarvestScreen(args: RecordHarvestArgs(tenancy: _simpang));
 
   Widget sale(List<WorkerTenancyOverview> all) => RecordSaleScreen(
-    args: RecordSaleArgs(primaryTenancy: _simpang, allActiveTenancies: all),
+    args: RecordSaleArgs(primaryTenancy: all.first, allActiveTenancies: all),
   );
 
   group('harvest', () {
@@ -190,6 +194,22 @@ void main() {
       await tap(tester, 'harvest_save_button');
       expect(repo.harvest![#fieldWeightGram], 52400);
       expect(repo.harvest![#state], HarvestState.ditahan);
+    });
+
+    testWidgets('scale photo is offered once a weight is typed (T11)', (
+      tester,
+    ) async {
+      await show(tester, harvest());
+      await tap(tester, 'harvest_capture_photo_button');
+      await tap(tester, 'harvest_more_section');
+      expect(
+        find.byKey(const Key('harvest_scale_photo_button')),
+        findsNothing,
+      );
+      await type(tester, 'harvest_weight_field', '52,4');
+      await tap(tester, 'harvest_scale_photo_button');
+      await tap(tester, 'harvest_save_button');
+      expect(repo.harvest![#scalePhotoPath], '/none/panen.jpg');
     });
 
     testWidgets('broken camera needs a reason (K8)', (tester) async {
@@ -243,6 +263,24 @@ void main() {
       expect(repo.sale![#adjustmentRupiah], 0);
       expect(repo.sale![#dateYmd], '2027-01-05');
     });
+
+    for (final commodity in PlotCommodity.values) {
+      final isPalm = commodity != PlotCommodity.rubber;
+      testWidgets('unripe fruit offered for ${commodity.name}: $isPalm (T11)', (
+        tester,
+      ) async {
+        await show(
+          tester,
+          sale([_tenancy('k', 'Kebun', 5000, commodity: commodity)]),
+        );
+        await tap(tester, 'sale_other_section');
+        await tap(tester, 'sale_quality_reason_dropdown');
+        expect(
+          find.text('Buah mentah'),
+          isPalm ? findsWidgets : findsNothing,
+        );
+      });
+    }
 
     testWidgets('missing fields are named one by one', (tester) async {
       await show(tester, sale([_simpang]));

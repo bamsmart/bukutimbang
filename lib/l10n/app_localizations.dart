@@ -6046,7 +6046,7 @@ abstract class AppLocalizations {
   /// No description provided for @settlementPaperApproveButton.
   ///
   /// In id, this message translates to:
-  /// **'Setujui di kertas (tanpa akun / meninggal)'**
+  /// **'Catat penggarap setuju di kertas'**
   String get settlementPaperApproveButton;
 
   /// No description provided for @settlementPaperBadge.
@@ -9630,6 +9630,294 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Tanggalnya tidak boleh sebelum hari penjualan.'**
   String get remitCollectorPaidBeforeSaleError;
+
+  /// No description provided for @settlementNotFoundText.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada penyelesaian untuk penggarap ini. Penyelesaian dibuat saat penggarap berhenti.'**
+  String get settlementNotFoundText;
+
+  /// No description provided for @settlementEditLoanDeductionButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Ubah potongan pinjaman'**
+  String get settlementEditLoanDeductionButton;
+
+  /// No description provided for @settlementLoanDeductionFieldLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Pinjaman yang dipotong (Rp)'**
+  String get settlementLoanDeductionFieldLabel;
+
+  /// No description provided for @settlementLoanDeductionMissing.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi jumlahnya. Isi 0 bila tidak dipotong.'**
+  String get settlementLoanDeductionMissing;
+
+  /// No description provided for @settlementLoanDeductionTooMuch.
+  ///
+  /// In id, this message translates to:
+  /// **'Potongan tidak boleh lebih dari sisa pinjaman.'**
+  String get settlementLoanDeductionTooMuch;
+
+  /// No description provided for @settlementLoanDeductionSaved.
+  ///
+  /// In id, this message translates to:
+  /// **'Potongan diubah. Kedua pihak perlu menyetujui lagi.'**
+  String get settlementLoanDeductionSaved;
+
+  /// No description provided for @settlementOldHarvestTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Panen lama yang belum dijual'**
+  String get settlementOldHarvestTitle;
+
+  /// No description provided for @settlementOldHarvestNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Hanya panen sampai tanggal berhenti. Bagi hasilnya memakai aturan pada hari panen.'**
+  String get settlementOldHarvestNote;
+
+  /// No description provided for @settlementOldHarvestRow.
+  ///
+  /// In id, this message translates to:
+  /// **'Panen {date}, sisa {weight}'**
+  String settlementOldHarvestRow(String date, String weight);
+
+  /// No description provided for @settlementOldHarvestRowNoWeight.
+  ///
+  /// In id, this message translates to:
+  /// **'Panen {date}, belum ditimbang'**
+  String settlementOldHarvestRowNoWeight(String date);
+
+  /// No description provided for @settlementOldHarvestSellButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Catat penjualan'**
+  String get settlementOldHarvestSellButton;
+
+  /// No description provided for @settlementOldHarvestSaved.
+  ///
+  /// In id, this message translates to:
+  /// **'Penjualan disimpan. Bagian pemilik {owner}, bagian penggarap {worker}.'**
+  String settlementOldHarvestSaved(String owner, String worker);
+
+  /// No description provided for @settlementOldHarvestCollectorLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama pengepul'**
+  String get settlementOldHarvestCollectorLabel;
+
+  /// No description provided for @settlementOldHarvestDateLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal jual'**
+  String get settlementOldHarvestDateLabel;
+
+  /// No description provided for @settlementOldHarvestWeightLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Berat bersih (kg)'**
+  String get settlementOldHarvestWeightLabel;
+
+  /// No description provided for @settlementOldHarvestPriceLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga per kg (Rp)'**
+  String get settlementOldHarvestPriceLabel;
+
+  /// No description provided for @settlementOldHarvestIncomplete.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi nama pengepul, berat, dan harga dengan benar.'**
+  String get settlementOldHarvestIncomplete;
+
+  /// No description provided for @settlementOldHarvestTooEarly.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal jual tidak boleh sebelum hari panen.'**
+  String get settlementOldHarvestTooEarly;
+
+  /// No description provided for @settlementPaymentHowTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Dibayar dengan apa?'**
+  String get settlementPaymentHowTitle;
+
+  /// No description provided for @settlementPaymentCash.
+  ///
+  /// In id, this message translates to:
+  /// **'Uang tunai'**
+  String get settlementPaymentCash;
+
+  /// No description provided for @settlementPaymentTransfer.
+  ///
+  /// In id, this message translates to:
+  /// **'Transfer'**
+  String get settlementPaymentTransfer;
+
+  /// No description provided for @settlementPaymentRecorded.
+  ///
+  /// In id, this message translates to:
+  /// **'Pembayaran akhir sudah dicatat.'**
+  String get settlementPaymentRecorded;
+
+  /// No description provided for @pointsExcuseWriteButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tulis alasan'**
+  String get pointsExcuseWriteButton;
+
+  /// No description provided for @pointsExcuseDialogTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Kenapa terlambat?'**
+  String get pointsExcuseDialogTitle;
+
+  /// No description provided for @pointsExcuseFieldLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Alasan'**
+  String get pointsExcuseFieldLabel;
+
+  /// No description provided for @pointsExcuseMissing.
+  ///
+  /// In id, this message translates to:
+  /// **'Tulis alasannya dulu.'**
+  String get pointsExcuseMissing;
+
+  /// No description provided for @pointsExcuseWaiting.
+  ///
+  /// In id, this message translates to:
+  /// **'Menunggu jawaban pemilik: {reason}'**
+  String pointsExcuseWaiting(String reason);
+
+  /// No description provided for @pointsExcuseRejected.
+  ///
+  /// In id, this message translates to:
+  /// **'Alasan belum diterima pemilik: {reason}'**
+  String pointsExcuseRejected(String reason);
+
+  /// No description provided for @pointsExcuseOwnerTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Alasan dari penggarap'**
+  String get pointsExcuseOwnerTitle;
+
+  /// No description provided for @pointsExcuseOwnerNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Bila diterima, catatan itu tidak ikut dinilai.'**
+  String get pointsExcuseOwnerNote;
+
+  /// No description provided for @pointsExcuseAcceptButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Terima'**
+  String get pointsExcuseAcceptButton;
+
+  /// No description provided for @pointsExcuseRejectButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak diterima'**
+  String get pointsExcuseRejectButton;
+
+  /// No description provided for @kasbonOwnerRecordButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Catat uang yang dipinjam'**
+  String get kasbonOwnerRecordButton;
+
+  /// No description provided for @kasbonOwnerKindNew.
+  ///
+  /// In id, this message translates to:
+  /// **'Uang baru diserahkan'**
+  String get kasbonOwnerKindNew;
+
+  /// No description provided for @kasbonOwnerKindOpening.
+  ///
+  /// In id, this message translates to:
+  /// **'Kasbon lama, sebelum pakai aplikasi'**
+  String get kasbonOwnerKindOpening;
+
+  /// No description provided for @kasbonOwnerWaitNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Sisa kasbon baru bertambah setelah penggarap menekan Uang diterima.'**
+  String get kasbonOwnerWaitNote;
+
+  /// No description provided for @kasbonOwnerPaperNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Penggarap ini belum punya akun. Foto tanda terima yang ditandatangani wajib dilampirkan.'**
+  String get kasbonOwnerPaperNote;
+
+  /// No description provided for @kasbonOwnerOldNotePhotoLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto catatan lama'**
+  String get kasbonOwnerOldNotePhotoLabel;
+
+  /// No description provided for @kasbonOwnerPaperPhotoLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto tanda terima'**
+  String get kasbonOwnerPaperPhotoLabel;
+
+  /// No description provided for @kasbonOwnerPhotoMissing.
+  ///
+  /// In id, this message translates to:
+  /// **'Fotonya belum ada.'**
+  String get kasbonOwnerPhotoMissing;
+
+  /// No description provided for @kasbonOwnerAmountMissing.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi jumlah uangnya.'**
+  String get kasbonOwnerAmountMissing;
+
+  /// No description provided for @kasbonOwnerPurposeMissing.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi keperluannya.'**
+  String get kasbonOwnerPurposeMissing;
+
+  /// No description provided for @kasbonOwnerInstallmentLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Cicilan yang disepakati (Rp, boleh kosong)'**
+  String get kasbonOwnerInstallmentLabel;
+
+  /// No description provided for @kasbonOwnerRecordedMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Kasbon sudah dicatat.'**
+  String get kasbonOwnerRecordedMessage;
+
+  /// No description provided for @kasbonCancelReceivedButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Salah catat, batalkan'**
+  String get kasbonCancelReceivedButton;
+
+  /// No description provided for @kasbonCancelReceivedReasonLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Apa yang salah?'**
+  String get kasbonCancelReceivedReasonLabel;
+
+  /// No description provided for @kasbonCancelReceivedMissing.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi alasannya dulu.'**
+  String get kasbonCancelReceivedMissing;
+
+  /// No description provided for @kasbonCancelReceivedMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Kasbon dibatalkan. Sisa kasbon sudah dihitung ulang.'**
+  String get kasbonCancelReceivedMessage;
 }
 
 class _AppLocalizationsDelegate

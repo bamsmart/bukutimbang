@@ -112,3 +112,5 @@ Batas 2 hari dan 7 hari adalah usulan untuk memulai.
 
 - Konstanta batas 2 hari / 7 hari dan rata-rata 3 bulan disimpan di `KasbonConfig` (`lib/features/kasbon/domain/kasbon_models.dart`).
 - Seluruh alur kasbon kebun (R17, mesin status + penjaga peran, transaksi tunggal `diterima` + `pinjaman`, cicilan pada setoran & pembalik ganda, saldo awal, anggap lunas `bukan_uang`, tanda terima kertas, foto kesepakatan append-only + pengingat KTP, RLS + PowerSync sync rules, dan Edge Function harian `cek-kasbon`) selesai dan lulus seluruh uji (K1–K10 + `R17_tawaran_cicilan`).
+- Pemilik bisa mencatat uang yang baru diserahkan, kasbon lama dengan foto catatannya, dan tanda terima kertas untuk penggarap tanpa akun. Kasbon yang salah catat dibatalkan dengan pembalik dan alasan.
+- Permintaan yang tidak dijawab ditutup oleh Edge Function `cek-kasbon`, jadi `expireStaleRequests` tidak perlu tombol.

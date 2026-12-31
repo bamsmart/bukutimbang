@@ -1149,10 +1149,35 @@ class ReceiptRepository {
             pricePerKg: price,
           );
           netto = calc.nettoGram;
+          // The server has no UPDATE policy on this table, so the draft's lines
+          // are replaced instead of changed.
+          await tx.execute(
+            'DELETE FROM potongan_timbangan WHERE timbangan_id = ?',
+            [itemId],
+          );
           for (final (i, d) in calc.deduction.items.indexed) {
+            final old = deductionRows[i];
             await tx.execute(
-              'UPDATE potongan_timbangan SET hasil_gram = ? WHERE id = ?',
-              [d.resultGram, deductionRows[i]['id']],
+              '''
+              INSERT INTO potongan_timbangan (
+                id, dibuat_pada, dibuat_oleh, kode_hp,
+                bisnis_id, timbangan_id, nama, cara, nilai, hasil_gram,
+                alasan_diubah
+              ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+              ''',
+              [
+                _idGenerator.nextId(),
+                now,
+                actorAccountId,
+                cleanCode,
+                draft.businessId,
+                itemId,
+                old['nama'],
+                old['cara'],
+                old['nilai'],
+                d.resultGram,
+                old['alasan_diubah'],
+              ],
             );
           }
           await tx.execute(

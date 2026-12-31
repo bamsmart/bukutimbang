@@ -102,3 +102,9 @@ Akses ditutup dengan benar, hak kedua pihak dihitung, dan riwayat tidak hilang.
 ## Catatan pengerjaan
 
 Perhitungan R14 sudah membaca saldo pinjaman dari `buku_kas.efek_pinjam` (siap langsung terhubung saat UI pengajuan kasbon di UC-33 dikerjakan).
+
+- Layar Penyelesaian akhir sekarang bisa mengubah potongan pinjaman, mencatat penjualan panen lama, dan mencatat pembayaran akhir.
+- Angka penyelesaian dihitung ulang saat pemilik membuka layar. Bila angkanya berubah, persetujuan kedua pihak dikosongkan. Server menjaga aturan yang sama (migrasi 29).
+- Persetujuan kertas dicatat pemilik untuk penggarap tanpa akun atau yang meninggal, dan butuh nama wakil serta foto. Persetujuan kertas untuk pemilik yang meninggal belum ada.
+- Garapan pengganti diakhiri oleh Edge Function `cek-berhenti`, jadi `expireTemporaryReplacements` tidak perlu tombol.
+- Pertanyaan: bila pemilik masih memegang bagian penggarap (`sisa_bagian` plus), tidak ada `jenis` di `buku_kas` untuk mencatat pembayarannya. Jumlahnya disimpan di `penyelesaian` dan tanggal bayarnya di `riwayat_perubahan`, tetapi saldo `efek_bagian` belum menjadi nol.

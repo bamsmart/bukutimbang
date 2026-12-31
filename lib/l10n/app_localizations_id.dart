@@ -3336,8 +3336,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get settlementApproveButton => 'Setuju penyelesaian';
 
   @override
-  String get settlementPaperApproveButton =>
-      'Setujui di kertas (tanpa akun / meninggal)';
+  String get settlementPaperApproveButton => 'Catat penggarap setuju di kertas';
 
   @override
   String get settlementPaperBadge => 'Di kertas';
@@ -5386,4 +5385,170 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get remitCollectorPaidBeforeSaleError =>
       'Tanggalnya tidak boleh sebelum hari penjualan.';
+
+  @override
+  String get settlementNotFoundText =>
+      'Belum ada penyelesaian untuk penggarap ini. Penyelesaian dibuat saat penggarap berhenti.';
+
+  @override
+  String get settlementEditLoanDeductionButton => 'Ubah potongan pinjaman';
+
+  @override
+  String get settlementLoanDeductionFieldLabel => 'Pinjaman yang dipotong (Rp)';
+
+  @override
+  String get settlementLoanDeductionMissing =>
+      'Isi jumlahnya. Isi 0 bila tidak dipotong.';
+
+  @override
+  String get settlementLoanDeductionTooMuch =>
+      'Potongan tidak boleh lebih dari sisa pinjaman.';
+
+  @override
+  String get settlementLoanDeductionSaved =>
+      'Potongan diubah. Kedua pihak perlu menyetujui lagi.';
+
+  @override
+  String get settlementOldHarvestTitle => 'Panen lama yang belum dijual';
+
+  @override
+  String get settlementOldHarvestNote =>
+      'Hanya panen sampai tanggal berhenti. Bagi hasilnya memakai aturan pada hari panen.';
+
+  @override
+  String settlementOldHarvestRow(String date, String weight) {
+    return 'Panen $date, sisa $weight';
+  }
+
+  @override
+  String settlementOldHarvestRowNoWeight(String date) {
+    return 'Panen $date, belum ditimbang';
+  }
+
+  @override
+  String get settlementOldHarvestSellButton => 'Catat penjualan';
+
+  @override
+  String settlementOldHarvestSaved(String owner, String worker) {
+    return 'Penjualan disimpan. Bagian pemilik $owner, bagian penggarap $worker.';
+  }
+
+  @override
+  String get settlementOldHarvestCollectorLabel => 'Nama pengepul';
+
+  @override
+  String get settlementOldHarvestDateLabel => 'Tanggal jual';
+
+  @override
+  String get settlementOldHarvestWeightLabel => 'Berat bersih (kg)';
+
+  @override
+  String get settlementOldHarvestPriceLabel => 'Harga per kg (Rp)';
+
+  @override
+  String get settlementOldHarvestIncomplete =>
+      'Isi nama pengepul, berat, dan harga dengan benar.';
+
+  @override
+  String get settlementOldHarvestTooEarly =>
+      'Tanggal jual tidak boleh sebelum hari panen.';
+
+  @override
+  String get settlementPaymentHowTitle => 'Dibayar dengan apa?';
+
+  @override
+  String get settlementPaymentCash => 'Uang tunai';
+
+  @override
+  String get settlementPaymentTransfer => 'Transfer';
+
+  @override
+  String get settlementPaymentRecorded => 'Pembayaran akhir sudah dicatat.';
+
+  @override
+  String get pointsExcuseWriteButton => 'Tulis alasan';
+
+  @override
+  String get pointsExcuseDialogTitle => 'Kenapa terlambat?';
+
+  @override
+  String get pointsExcuseFieldLabel => 'Alasan';
+
+  @override
+  String get pointsExcuseMissing => 'Tulis alasannya dulu.';
+
+  @override
+  String pointsExcuseWaiting(String reason) {
+    return 'Menunggu jawaban pemilik: $reason';
+  }
+
+  @override
+  String pointsExcuseRejected(String reason) {
+    return 'Alasan belum diterima pemilik: $reason';
+  }
+
+  @override
+  String get pointsExcuseOwnerTitle => 'Alasan dari penggarap';
+
+  @override
+  String get pointsExcuseOwnerNote =>
+      'Bila diterima, catatan itu tidak ikut dinilai.';
+
+  @override
+  String get pointsExcuseAcceptButton => 'Terima';
+
+  @override
+  String get pointsExcuseRejectButton => 'Tidak diterima';
+
+  @override
+  String get kasbonOwnerRecordButton => 'Catat uang yang dipinjam';
+
+  @override
+  String get kasbonOwnerKindNew => 'Uang baru diserahkan';
+
+  @override
+  String get kasbonOwnerKindOpening => 'Kasbon lama, sebelum pakai aplikasi';
+
+  @override
+  String get kasbonOwnerWaitNote =>
+      'Sisa kasbon baru bertambah setelah penggarap menekan Uang diterima.';
+
+  @override
+  String get kasbonOwnerPaperNote =>
+      'Penggarap ini belum punya akun. Foto tanda terima yang ditandatangani wajib dilampirkan.';
+
+  @override
+  String get kasbonOwnerOldNotePhotoLabel => 'Foto catatan lama';
+
+  @override
+  String get kasbonOwnerPaperPhotoLabel => 'Foto tanda terima';
+
+  @override
+  String get kasbonOwnerPhotoMissing => 'Fotonya belum ada.';
+
+  @override
+  String get kasbonOwnerAmountMissing => 'Isi jumlah uangnya.';
+
+  @override
+  String get kasbonOwnerPurposeMissing => 'Isi keperluannya.';
+
+  @override
+  String get kasbonOwnerInstallmentLabel =>
+      'Cicilan yang disepakati (Rp, boleh kosong)';
+
+  @override
+  String get kasbonOwnerRecordedMessage => 'Kasbon sudah dicatat.';
+
+  @override
+  String get kasbonCancelReceivedButton => 'Salah catat, batalkan';
+
+  @override
+  String get kasbonCancelReceivedReasonLabel => 'Apa yang salah?';
+
+  @override
+  String get kasbonCancelReceivedMissing => 'Isi alasannya dulu.';
+
+  @override
+  String get kasbonCancelReceivedMessage =>
+      'Kasbon dibatalkan. Sisa kasbon sudah dihitung ulang.';
 }
