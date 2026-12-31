@@ -342,7 +342,7 @@ void main() {
   group('incomplete forms say what is missing', () {
     testWidgets('sale without collector and weight', (tester) async {
       await show(tester, _saleScreen);
-      await tap(tester, 'sale_submit_button');
+      await tap(tester, 'sale_next_button');
       expect(find.text('Isi nama pengepul dan berat bersih dulu.'), findsOneWidget);
     });
 

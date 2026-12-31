@@ -8,10 +8,8 @@ Diperiksa 31 Desember 2026 memakai skill `uiux-mudah-dipakai`. Yang diperiksa: k
 
 | Layar | Isi sekarang | Bingung di mana | Perbaikan | Prioritas |
 | --- | --- | --- | --- | --- |
-| Catat panen | 4 isian, 4 tombol pilihan (3 keadaan dan 1 sakelar), 2 tombol utama | Di `main`, kamera layar ini belum disambungkan: tombol "Potret hasil panen" tidak berbuat apa-apa dan tidak memberi pesan | Sambungkan ke layanan foto yang sudah dipakai layar Timbang. Bila kamera gagal, tawarkan "Catat tanpa foto" | P1 |
-| Catat penjualan | 6 isian, 4 pilihan, 3 tombol | Tombol foto kamera dan galeri juga belum disambungkan. Bila berat atau nama pengepul kosong, pesannya "Jumlah kg kebun harus sama dengan netto di nota (0 kg)" | Sambungkan foto. Beri pesan sendiri untuk berat kosong dan untuk pengepul kosong | P1 |
-| Catat penjualan | Sama | Semua pertanyaan tampil sekaligus | Dua langkah seperti desain 14 dan 15. Ongkos, brondolan, mutu, dan kebun lain masuk "Ada yang lain di nota" | P2 |
-| Catat panen | Sama | Berat, jumlah, keadaan, dan catatan ditanyakan sebelum disimpan | Foto lalu simpan, seperti desain 12 dan 13. "Isi beratnya juga" sesudah tersimpan. Hasil hilang masuk tombol sendiri | P2 |
+| Catat panen | Foto, lalu simpan. Berat, jumlah, dan catatan di "Isi beratnya juga" | Dulu 4 isian dan 4 pilihan tampil sekaligus | **Selesai** di cabang `sederhanakan-panen-jual`. Kamera rusak dan hasil hilang punya tombol sendiri | P2 |
+| Catat penjualan | Dua langkah: angka di nota, lalu "Sudah benar?" dengan bagian penggarap dan pemilik | Dulu semua pertanyaan tampil sekaligus | **Selesai** di cabang `sederhanakan-panen-jual`. Ongkos, potongan, dan mutu masuk "Ada yang lain di nota?" | P2 |
 | Beranda penggarap | 2 tombol besar, daftar pekerjaan, dan menu Beranda, Uang, Kebun, Riwayat | Dulu 10 tombol berderet | **Selesai** di cabang `sederhanakan-layar`. Menu lama pindah ke Uang dan Kebun | P2 |
 | Tambah biaya kebun | 6 isian, 2 pilihan ganda, 4 pilihan penanggung, 2 tombol | Tombol "Lampirkan foto nota belanja" tidak membuka kamera, tetapi menulis "Foto nota terlampir". Pemilik mengira ada bukti, padahal tidak ada | Sambungkan ke layanan foto. Tulis "terlampir" hanya bila fotonya benar-benar ada | P1 |
 | Tambah biaya kebun | Sama | Bila jumlah kosong, tombol Simpan diam tanpa pesan | Tulis "Jumlah belum diisi" di dekat isiannya | P1 |

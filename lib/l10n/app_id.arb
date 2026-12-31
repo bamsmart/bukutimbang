@@ -1151,6 +1151,74 @@
   "plotRejectSubmitButton": "Tolak nota",
   "plotRejectSuccess": "Nota ditolak dan tidak masuk hitungan kebun.",
 
+  "gardenHarvestPhotoTitle": "Foto hasil panennya",
+  "gardenHarvestPhotoTimeHint": "Jam ikut tersimpan. Pemilik kebun bisa melihatnya.",
+  "gardenHarvestReadyTitle": "Fotonya sudah jelas?",
+  "gardenHarvestMoreTitle": "Isi beratnya juga",
+  "gardenOptionalHint": "Boleh dilewati",
+  "gardenHarvestHeldToggle": "Belum mau dijual dulu",
+  "gardenHarvestLostButton": "Hasilnya hilang di jalan?",
+  "gardenHarvestLostTitle": "Apa yang terjadi?",
+  "gardenHarvestLostHint": "Foto atau ceritanya wajib diisi. Pemilik kebun akan melihatnya.",
+  "gardenHarvestUseCameraButton": "Kembali ke foto",
+  "gardenWeightUnreadableError": "Beratnya belum terbaca. Contoh: 52,4",
+  "gardenUnitsUnreadableError": "Jumlah keping atau tandan harus angka.",
+  "gardenSaleNumbersTitle": "Berapa angka di nota?",
+  "gardenSalePhotoOptionalHint": "Tidak ada nota? Lewati saja, nanti pemilik memeriksanya.",
+  "gardenSaleDateLabel": "Tanggal jual",
+  "gardenPriceEmptyHint": "Kosongkan bila harganya belum keluar",
+  "gardenSaleCollectorMissingError": "Isi nama pengepulnya dulu.",
+  "gardenSaleWeightMissingError": "Isi berat bersihnya dulu. Contoh: 52,4",
+  "gardenSaleDeductionUnreadableError": "Potongan beratnya belum terbaca. Contoh: 2,5",
+  "gardenSaleOtherTitle": "Ada yang lain di nota?",
+  "gardenSaleOtherHint": "Ongkos, bonus, potongan, atau mutu",
+  "gardenAdjustmentCostOption": "Ongkos",
+  "gardenAdjustmentBonusOption": "Bonus",
+  "gardenCalculationMatchLabel": "Hitungan di nota ini cocok.",
+  "gardenSaleNextButton": "Lanjut",
+  "gardenSaleSplitTitle": "Berapa kilo dari tiap kebun?",
+  "gardenSaleConfirmTitle": "Sudah benar?",
+  "gardenSaleWorkerShareLabel": "Untuk Anda",
+  "gardenSaleOwnerShareLabel": "Untuk pemilik {plot}",
+  "@gardenSaleOwnerShareLabel": {
+    "placeholders": {
+      "plot": {
+        "type": "String"
+      }
+    }
+  },
+  "gardenSplitShortLabel": "Masih kurang {kg}",
+  "@gardenSplitShortLabel": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "gardenSplitOverLabel": "Kelebihan {kg}",
+  "@gardenSplitOverLabel": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "gardenSplitRestLabel": "Sisanya {kg} dari kebun lain",
+  "@gardenSplitRestLabel": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "gardenSplitExactLabel": "Pas {kg}",
+  "@gardenSplitExactLabel": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
   "gardenHarvestButton": "Panen",
   "gardenSellButton": "Jual",
   "gardenHistoryButton": "Riwayat",
@@ -1160,32 +1228,32 @@
   "gardenSelectPlotHint": "Pilih kebun yang dipanen sebelum memotret.",
   "gardenNearestPlotBadge": "Kebun terdekat",
   "gardenHarvestScreenTitle": "Catat panen",
-  "gardenCapturePhotoButton": "Potret hasil panen",
+  "gardenCapturePhotoButton": "Ambil foto",
   "gardenPhotoBlurryWarning": "Foto terlihat buram. Potret ulang atau kirim dengan tanda buram?",
-  "gardenPhotoRetakeButton": "Potret ulang",
+  "gardenPhotoRetakeButton": "Foto ulang",
   "gardenPhotoKeepBlurryButton": "Tetap pakai foto ini",
   "gardenRubberCloseUpHint": "Potret getah dari dekat agar kebersihan terlihat jelas.",
-  "gardenNoPhotoToggle": "Catat tanpa foto (kamera bermasalah)",
-  "gardenNoPhotoReasonLabel": "Alasan tanpa foto",
+  "gardenNoPhotoToggle": "Kamera tidak bisa dipakai",
+  "gardenNoPhotoReasonLabel": "Kenapa tidak ada foto?",
   "gardenNoPhotoReasonRequired": "Isi alasan mengapa tidak ada foto panen.",
   "gardenNoPhotoBadge": "Tanpa foto",
   "gardenRecordedLateBadge": "Dicatat belakangan",
   "gardenLocationUnavailableBadge": "Lokasi tidak tersedia",
   "gardenMockLocationBadge": "Lokasi tiruan terdeteksi",
-  "gardenFieldWeightLabel": "Berat di kebun (kg, opsional)",
-  "gardenUnitCountLabel": "Jumlah keping / tandan (opsional)",
+  "gardenFieldWeightLabel": "Berat (kg)",
+  "gardenUnitCountLabel": "Jumlah keping atau tandan",
   "gardenHarvestStateLabel": "Keadaan panen",
   "gardenStateAtPlot": "Di kebun",
   "gardenStateHeld": "Ditahan",
   "gardenStateSold": "Terjual",
   "gardenStateLost": "Hilang",
-  "gardenLostCarrierLabel": "Nama pengangkut / keterangan kehilangan",
+  "gardenLostCarrierLabel": "Nama pengangkut dan ceritanya",
   "gardenLostRequiresEvidence": "Panen hilang wajib disertai foto atau catatan kejadian.",
-  "gardenHarvestNoteLabel": "Catatan panen (opsional)",
+  "gardenHarvestNoteLabel": "Catatan",
   "gardenHarvestSaveButton": "Simpan panen",
   "gardenHarvestSaved": "Panen berhasil dicatat.",
   "gardenSaleScreenTitle": "Catat penjualan",
-  "gardenSaleCameraPhotoButton": "Foto nota (kamera)",
+  "gardenSaleCameraPhotoButton": "Foto notanya",
   "gardenSaleGalleryPhotoButton": "Pilih dari galeri",
   "gardenSaleRequiredError": "Isi nama pengepul dan berat bersih dulu.",
   "gardenPhotoFromGalleryBadge": "Dari galeri",
@@ -1200,18 +1268,19 @@
     }
   },
   "gardenBrutoKgLabel": "Berat kotor / bruto (kg)",
-  "gardenDeductionKgLabel": "Potongan (kg)",
-  "gardenNettoKgLabel": "Berat bersih / netto (kg)",
-  "gardenPricePerKgLabel": "Harga per kg (kosongkan jika menunggu harga)",
+  "gardenDeductionKgLabel": "Potongan berat (kg)",
+  "gardenNettoKgLabel": "Berat bersih (kg)",
+  "gardenPricePerKgLabel": "Harga per kg",
   "gardenPricePendingLabel": "Menunggu harga",
-  "gardenAdjustmentRupiahLabel": "Ongkos / bonus (Rp, pakai minus untuk ongkos)",
-  "gardenAdjustmentNoteLabel": "Keterangan ongkos / bonus",
-  "gardenTotalOnReceiptLabel": "Total di nota (Rp)",
+  "gardenAdjustmentRupiahLabel": "Jumlahnya",
+  "gardenAdjustmentNoteLabel": "Untuk apa?",
+  "gardenTotalOnReceiptLabel": "Total di nota",
   "gardenCalculationMismatchBadge": "Hitungan tidak cocok",
+  "gardenCalculationMismatchHint": "Hitungan tidak cocok. Periksa lagi berat, harga, dan totalnya.",
   "gardenBrondolanToggle": "Penjualan brondolan sawit",
   "gardenBrondolanBadge": "Brondolan",
-  "gardenQualityReasonLabel": "Alasan potongan mutu (opsional)",
-  "gardenQualityNone": "Normal",
+  "gardenQualityReasonLabel": "Harga dipotong karena mutu?",
+  "gardenQualityNone": "Tidak dipotong",
   "gardenQualityWet": "Basah",
   "gardenQualityContaminated": "Tercampur tanah / kayu",
   "gardenQualityOther": "Lainnya",
@@ -1224,12 +1293,12 @@
       }
     }
   },
-  "gardenMultiPlotSplitToggle": "Bagi ke beberapa kebun",
-  "gardenHasOtherUnregisteredPlotToggle": "Sebagian dari kebun lain (di luar aplikasi)",
+  "gardenMultiPlotSplitToggle": "Nota ini dari beberapa kebun",
+  "gardenHasOtherUnregisteredPlotToggle": "Sebagian dari kebun yang tidak ada di aplikasi",
   "gardenOtherPlotRemainderBadge": "Nota ini juga memuat kebun lain",
-  "gardenSuggestEstimatedKgButton": "Usulkan pembagian kg",
+  "gardenSuggestEstimatedKgButton": "Bantu bagi beratnya",
   "gardenEstimatedKgBadge": "Kg perkiraan",
-  "gardenSplitKgMismatchError": "Jumlah kg kebun harus sama dengan netto di nota ({expectedKg}).",
+  "gardenSplitKgMismatchError": "Jumlah kg semua kebun harus sama dengan berat bersih di nota ({expectedKg}).",
   "@gardenSplitKgMismatchError": {
     "placeholders": {
       "expectedKg": {
