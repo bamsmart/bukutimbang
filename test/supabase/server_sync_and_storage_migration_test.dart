@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   final addedTablesSql = File(
-    'supabase/migrations/20261231000025_uc22_uc35_uc36_expense_controls.sql',
+    'supabase/migrations/20261231000028_uc22_uc35_uc36_expense_controls.sql',
   ).readAsStringSync().split('ALTER PUBLICATION powersync ADD TABLE').last;
   final migrationSql = File(
     'supabase/migrations/20261231000024_complete_server_sync_and_storage.sql',
