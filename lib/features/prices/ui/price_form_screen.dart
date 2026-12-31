@@ -102,7 +102,7 @@ class _PriceFormScreenState extends ConsumerState<PriceFormScreen> {
   @override
   void initState() {
     super.initState();
-    final today = ref.read(clockProvider).nowUtc();
+    final today = ref.read(clockProvider).localToday();
     final todayYmd = formatYmdDate(today);
     _startDateController = TextEditingController(text: todayYmd);
     _endDateController = TextEditingController(text: todayYmd);
@@ -132,7 +132,7 @@ class _PriceFormScreenState extends ConsumerState<PriceFormScreen> {
   }
 
   void _selectTodayMode() {
-    final todayYmd = formatYmdDate(ref.read(clockProvider).nowUtc());
+    final todayYmd = formatYmdDate(ref.read(clockProvider).localToday());
     setState(() {
       _isTodayOnly = true;
       _startDateController.text = todayYmd;
@@ -142,7 +142,7 @@ class _PriceFormScreenState extends ConsumerState<PriceFormScreen> {
   }
 
   void _selectRangeMode() {
-    final today = ref.read(clockProvider).nowUtc();
+    final today = ref.read(clockProvider).localToday();
     final startYmd = formatYmdDate(today);
     final endYmd = formatYmdDate(today.add(const Duration(days: 6)));
     setState(() {

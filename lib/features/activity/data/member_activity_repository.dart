@@ -26,10 +26,10 @@ class MemberActivityRepository {
     String? toYmd,
     bool activeMembersOnly = true,
   }) async {
-    final nowUtc = _clock.nowUtc();
-    final effectiveTo = toYmd ?? _formatYmd(nowUtc);
+    final today = _clock.localToday();
+    final effectiveTo = toYmd ?? _formatYmd(today);
     final effectiveFrom =
-        fromYmd ?? _formatYmd(nowUtc.subtract(const Duration(days: 365)));
+        fromYmd ?? _formatYmd(today.subtract(const Duration(days: 365)));
 
     final activeClause = activeMembersOnly ? 'AND aktif = 1' : '';
     final memberRows = await _db.getAll(

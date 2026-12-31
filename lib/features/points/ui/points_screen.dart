@@ -183,7 +183,6 @@ class _PointsScreenState extends ConsumerState<PointsScreen> {
         ],
       ),
     );
-    ctrl.dispose();
     if (confirmed == null || !mounted) return;
 
     final session = ref.read(sessionControllerProvider);
@@ -256,7 +255,6 @@ class _PointsScreenState extends ConsumerState<PointsScreen> {
         ],
       ),
     );
-    ctrl.dispose();
     if (reason == null || reason.isEmpty || !mounted) return;
 
     final session = ref.read(sessionControllerProvider);

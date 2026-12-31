@@ -78,6 +78,7 @@ import 'package:bukutimbang/features/sync/ui/action_required_screen.dart';
 import 'package:bukutimbang/features/verification/ui/external_verification_screen.dart';
 import 'package:bukutimbang/features/weighing/ui/sessions_list_screen.dart';
 import 'package:bukutimbang/features/weighing/ui/weighing_screen.dart';
+import 'package:bukutimbang/features/weighing/ui/weighing_session_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -97,6 +98,7 @@ const String deductionsRoute = '/collector/deductions';
 const String deductionFormRoute = '/collector/deductions/add';
 const String weighingRoute = '/collector/weighing';
 const String sessionsListRoute = '/collector/sessions';
+const String weighingSessionRoute = '/collector/sessions/open';
 const String receiptReviewRoute = '/collector/receipts/review';
 const String payReceiptRoute = '/collector/receipts/pay';
 const String multiPayRoute = '/collector/payments/multi';
@@ -315,6 +317,13 @@ GoRouter createRouter({
         path: sessionsListRoute,
         builder: (context, state) => SessionsListScreen(
           businessId: (state.extra as String?) ?? '',
+        ),
+      ),
+      GoRoute(
+        path: weighingSessionRoute,
+        builder: (context, state) => _withExtra<WeighingSessionArgs>(
+          state.extra,
+          (args) => WeighingSessionScreen(args: args),
         ),
       ),
       GoRoute(
@@ -1056,7 +1065,7 @@ class _PointsByIdScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(sessionControllerProvider);
     if (tenancyId.isEmpty) return const _RouteFallbackScreen();
-    final now = ref.read(clockProvider).nowUtc();
+    final now = ref.read(clockProvider).localToday();
     final ym =
         '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}';
     return PointsScreen(

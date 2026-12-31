@@ -66,11 +66,11 @@ final collectorHomeDataProvider = FutureProvider<CollectorHomeData>((ref) async 
     );
   }
 
-  final nowUtc = ref.watch(clockProvider).nowUtc();
+  final today = ref.watch(clockProvider).localToday();
   final ymd =
-      '${nowUtc.year.toString().padLeft(4, '0')}-'
-      '${nowUtc.month.toString().padLeft(2, '0')}-'
-      '${nowUtc.day.toString().padLeft(2, '0')}';
+      '${today.year.toString().padLeft(4, '0')}-'
+      '${today.month.toString().padLeft(2, '0')}-'
+      '${today.day.toString().padLeft(2, '0')}';
 
   final summary = await homeRepo.loadDailySummary(
     businessId: business.id,
@@ -553,32 +553,39 @@ class _NavItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = selected ? AppTheme.primaryColor : AppTheme.secondaryTextColor;
-    return InkWell(
-      key: buttonKey,
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-        decoration: selected
-            ? BoxDecoration(
-                color: AppTheme.lightGreenSurfaceColor,
-                borderRadius: BorderRadius.circular(16),
-              )
-            : null,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, color: color, size: 22),
-            const SizedBox(height: 2),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                color: color,
+    // Equal widths and a shrinking label keep four items on one row with a
+    // large system font.
+    return Expanded(
+      child: InkWell(
+        key: buttonKey,
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+          decoration: selected
+              ? BoxDecoration(
+                  color: AppTheme.lightGreenSurfaceColor,
+                  borderRadius: BorderRadius.circular(16),
+                )
+              : null,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, color: color, size: 22),
+              const SizedBox(height: 2),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                    color: color,
+                  ),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

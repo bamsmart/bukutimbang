@@ -103,8 +103,6 @@ class _StaffListScreenState extends ConsumerState<StaffListScreen> {
 
     final name = nameController.text.trim();
     final wa = waController.text.trim();
-    nameController.dispose();
-    waController.dispose();
 
     if (submitted != true || name.isEmpty || !mounted) return;
 

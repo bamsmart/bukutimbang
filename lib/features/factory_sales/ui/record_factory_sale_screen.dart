@@ -40,7 +40,7 @@ class _RecordFactorySaleScreenState
   @override
   void initState() {
     super.initState();
-    final now = ref.read(clockProvider).nowUtc();
+    final now = ref.read(clockProvider).localToday();
     _dateController.text =
         '${now.year.toString().padLeft(4, '0')}-'
         '${now.month.toString().padLeft(2, '0')}-'

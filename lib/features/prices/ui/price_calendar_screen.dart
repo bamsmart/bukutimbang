@@ -67,9 +67,9 @@ class _PriceCalendarScreenState extends ConsumerState<PriceCalendarScreen> {
   @override
   void initState() {
     super.initState();
-    final nowUtc = ref.read(clockProvider).nowUtc();
-    _visibleMonth = DateTime.utc(nowUtc.year, nowUtc.month, 1);
-    _selectedDateYmd = formatYmdDate(nowUtc);
+    final today = ref.read(clockProvider).localToday();
+    _visibleMonth = DateTime.utc(today.year, today.month, 1);
+    _selectedDateYmd = formatYmdDate(today);
   }
 
   void _shiftMonth(int deltaMonths) {
@@ -96,8 +96,8 @@ class _PriceCalendarScreenState extends ConsumerState<PriceCalendarScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final nowUtc = ref.watch(clockProvider).nowUtc();
-    final todayYmd = formatYmdDate(nowUtc);
+    final today = ref.watch(clockProvider).localToday();
+    final todayYmd = formatYmdDate(today);
     final dataAsync = ref.watch(priceCalendarDataProvider(widget.businessId));
 
     return Scaffold(

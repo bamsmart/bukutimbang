@@ -1038,6 +1038,63 @@ class AppLocalizationsId extends AppLocalizations {
   String get weighingPhotoAttached => 'Foto tersimpan di HP';
 
   @override
+  String get actionFailedMessage =>
+      'Tindakan belum berhasil. Periksa isian, lalu coba lagi.';
+
+  @override
+  String get weighingStartButton => 'Mulai timbang';
+
+  @override
+  String get weighingPickLocationTitle => 'Timbang di mana?';
+
+  @override
+  String get weighingNoLocation =>
+      'Belum ada tempat timbang. Tambahkan dulu di pengaturan usaha.';
+
+  @override
+  String weighingPreviousSessionTitle(String date) {
+    return 'Sesi $date belum ditutup';
+  }
+
+  @override
+  String get weighingPreviousSessionBody =>
+      'Lanjutkan sesi itu, atau buka sesi baru untuk hari ini?';
+
+  @override
+  String get weighingNewSessionButton => 'Sesi baru';
+
+  @override
+  String get weighingDraftsSectionTitle => 'Belum selesai';
+
+  @override
+  String weighingDraftCount(int count) {
+    return '$count draf belum selesai';
+  }
+
+  @override
+  String get weighingDiscardDraftBody => 'Timbangan di draf ini akan dihapus.';
+
+  @override
+  String get weighingCloseSessionButton => 'Tutup sesi';
+
+  @override
+  String get weighingCloseSessionHasDrafts =>
+      'Selesaikan atau buang draf dulu sebelum menutup sesi.';
+
+  @override
+  String get weighingSackCountInvalidError =>
+      'Jumlah karung harus angka bulat.';
+
+  @override
+  String get weighingAdjustmentInvalidError =>
+      'Penyesuaian harus angka rupiah, misalnya 5000 atau -5000.';
+
+  @override
+  String correctionNewPriceForQualityLabel(String quality) {
+    return 'Harga baru $quality (Rp/kg)';
+  }
+
+  @override
   String get weighingPhotoRequiredError =>
       'Berat melewati batas wajib foto. Ambil foto dulu sebelum selesai.';
 

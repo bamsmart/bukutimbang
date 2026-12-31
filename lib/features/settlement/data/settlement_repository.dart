@@ -194,7 +194,7 @@ class SettlementRepository {
     if (reqIso == null || reqIso.isEmpty) {
       throw StateError('Belum ada pengajuan berhenti.');
     }
-    final today = todayYmd ?? formatYmdUtc(_clock.nowUtc());
+    final today = todayYmd ?? formatYmdUtc(_clock.localToday());
     final progress = evaluateStopRequestProgress(
       requestedAtDateYmd: reqIso.substring(0, 10),
       todayYmd: today,
@@ -765,7 +765,7 @@ class SettlementRepository {
   /// Automatically expires temporary replacement tenancies whose `berhenti`
   /// end date has passed and deactivates their `kode_lahan` (`UC-24-T5`).
   Future<List<String>> expireTemporaryReplacements({String? todayYmd}) async {
-    final today = todayYmd ?? formatYmdUtc(_clock.nowUtc());
+    final today = todayYmd ?? formatYmdUtc(_clock.localToday());
     final rows = await _db.getAll(
       '''
       SELECT id, berhenti FROM garapan

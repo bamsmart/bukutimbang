@@ -98,7 +98,7 @@ class _OwnerNetReportScreenState extends ConsumerState<OwnerNetReportScreen> {
 
   Future<void> _shareReport(OwnerAnnualReport rep) async {
     final l10n = AppLocalizations.of(context)!;
-    final now = ref.read(clockProvider).nowUtc();
+    final now = ref.read(clockProvider).localToday();
     final todayYmd =
         '${now.year.toString().padLeft(4, '0')}-'
         '${now.month.toString().padLeft(2, '0')}-'

@@ -1013,10 +1013,17 @@ class PointsRepository {
     }
 
     final nowIso = _clock.nowIsoUtc();
-    final todayYmd = nowIso.substring(0, 10);
+    final todayYmd = _clock.localToday().toIso8601String().substring(0, 10);
     final expenseId = _uuid.v4();
 
     await _db.writeTransaction((tx) async {
+      final fresh = await tx.getOptional(
+        'SELECT status FROM poin_bulanan WHERE id = ?',
+        [row['id']],
+      );
+      if (fresh?['status'] != row['status']) {
+        throw StateError('Bonus sudah diproses');
+      }
       await tx.execute(
         '''
         INSERT INTO biaya_kebun
