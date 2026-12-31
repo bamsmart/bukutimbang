@@ -1,3 +1,4 @@
+import 'package:bukutimbang/core/photo/evidence_photo_picker.dart';
 import 'package:bukutimbang/features/calendar/data/calendar_repository.dart';
 import 'package:bukutimbang/features/calendar/domain/calendar_models.dart';
 import 'package:bukutimbang/l10n/app_localizations.dart';
@@ -59,6 +60,7 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
   final _postponeReasonCtrl = TextEditingController();
   final _postponeDateCtrl = TextEditingController();
   String? _errorText;
+  String? _postponeErrorText;
   bool _submitting = false;
   bool _defaultsInitialized = false;
 
@@ -82,6 +84,19 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
     _postponeReasonCtrl.dispose();
     _postponeDateCtrl.dispose();
     super.dispose();
+  }
+
+  Future<void> _takePhoto() async {
+    final photo = await pickPhotoOrExplain(
+      context,
+      () => ref.read(evidencePhotoPickerProvider).pick(fromCamera: true),
+    );
+    if (photo == null || !mounted) return;
+    setState(() {
+      _photoPath = photo.localPath;
+      _cannotPhotograph = false;
+      _errorText = null;
+    });
   }
 
   Future<void> _submitComplete() async {
@@ -158,8 +173,13 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
   }
 
   Future<void> _submitPostpone() async {
-    if (_postponeReasonCtrl.text.trim().isEmpty ||
-        _postponeDateCtrl.text.trim().isEmpty) {
+    final l10n = AppLocalizations.of(context)!;
+    if (_postponeReasonCtrl.text.trim().isEmpty) {
+      setState(() => _postponeErrorText = l10n.calendarPostponeReasonRequired);
+      return;
+    }
+    if (!isValidYmd(_postponeDateCtrl.text.trim())) {
+      setState(() => _postponeErrorText = l10n.dateFormatError);
       return;
     }
     await ref.read(calendarRepositoryProvider).postponeActivity(
@@ -236,13 +256,7 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
           ],
           OutlinedButton.icon(
             key: const Key('task_capture_photo_button'),
-            onPressed: () {
-              setState(() {
-                _photoPath = 'kamera/${act.id}.jpg';
-                _cannotPhotograph = false;
-                _errorText = null;
-              });
-            },
+            onPressed: _submitting ? null : _takePhoto,
             icon: const Icon(Icons.camera_alt),
             label: Text(
               _photoPath != null
@@ -325,6 +339,7 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
             ),
             const SizedBox(height: 12),
             TextField(
+              key: const Key('task_postpone_reason_field'),
               controller: _postponeReasonCtrl,
               decoration: InputDecoration(
                 labelText: l10n.calendarPostponeReasonLabel,
@@ -333,6 +348,7 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
             ),
             const SizedBox(height: 8),
             TextField(
+              key: const Key('task_postpone_date_field'),
               controller: _postponeDateCtrl,
               decoration: InputDecoration(
                 labelText: l10n.calendarPostponeNewDateLabel,
@@ -340,6 +356,14 @@ class _TaskDetailScreenState extends ConsumerState<TaskDetailScreen> {
               ),
             ),
             const SizedBox(height: 8),
+            if (_postponeErrorText != null) ...[
+              Text(
+                _postponeErrorText!,
+                key: const Key('task_postpone_error'),
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+              const SizedBox(height: 8),
+            ],
             OutlinedButton(
               key: const Key('task_postpone_button'),
               onPressed: _submitPostpone,

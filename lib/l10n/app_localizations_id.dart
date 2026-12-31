@@ -2210,6 +2210,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get gardenSaleGalleryPhotoButton => 'Pilih dari galeri';
 
   @override
+  String get gardenSaleRequiredError =>
+      'Isi nama pengepul dan berat bersih dulu.';
+
+  @override
   String get gardenPhotoFromGalleryBadge => 'Dari galeri';
 
   @override
@@ -2406,7 +2410,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get remitMethodCash => 'Tunai';
 
   @override
-  String get remitProofPathLabel => 'Bukti kirim';
+  String get remitProofCameraButton => 'Foto bukti kirim (kamera)';
+
+  @override
+  String get remitProofGalleryButton => 'Pilih bukti dari galeri';
 
   @override
   String get remitSendButton => 'Kirim setoran';
@@ -2782,6 +2789,9 @@ class AppLocalizationsId extends AppLocalizations {
       'Alasan penundaan (misalnya hujan / kemarau)';
 
   @override
+  String get calendarPostponeReasonRequired => 'Isi alasan penundaan dulu.';
+
+  @override
   String get calendarPostponeNewDateLabel => 'Tanggal baru (YYYY-MM-DD)';
 
   @override
@@ -2915,6 +2925,20 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get expenseUnitLabel => 'Satuan (karung / liter / kg)';
+
+  @override
+  String get expenseRequiredError =>
+      'Isi jenis biaya dan jumlahnya dulu. Jumlah harus lebih dari Rp0.';
+
+  @override
+  String get dateFormatError => 'Tanggal belum benar. Contoh: 2026-12-31.';
+
+  @override
+  String get photoAttachedLabel => 'Foto sudah terlampir';
+
+  @override
+  String get photoCaptureFailedMessage =>
+      'Foto belum terambil. Periksa izin kamera BukuTimbang di pengaturan HP, lalu coba lagi.';
 
   @override
   String get expensePhotoButton => 'Lampirkan foto nota belanja';
