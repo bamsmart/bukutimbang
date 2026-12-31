@@ -1284,6 +1284,59 @@ void main() {
       ),
     );
 
+    await step(
+      owner,
+      'batalkan belanja',
+      () => expenses.cancelApprovedExpense(
+        expenseId: allowed,
+        reason: 'Salah catat',
+        actorAccountId: owner.accountId,
+        deviceCode: owner.code,
+      ),
+    );
+    final secondPlot = await step(
+      owner,
+      'kebun kedua',
+      () => plots.registerPlotWithTenancy(
+        ownerAccountId: owner.accountId,
+        ownerName: 'Ratna',
+        deviceCode: owner.code,
+        plotName: 'Kebun Hilir',
+        commodity: PlotCommodity.rubber,
+        areaM2: 10000,
+        workerSetupMode: WorkerSetupMode.noPhone,
+        workerName: 'Joko',
+        ownerShareBp: 5000,
+      ),
+    );
+    await step(
+      owner,
+      'satu nota dua kebun',
+      () => expenses.recordSplitExpense(
+        shares: [
+          ExpensePlotShare(
+            plotId: plot,
+            tenancyId: tenancy,
+            amountRupiah: 600000,
+            ownerPortionBp: 5000,
+          ),
+          ExpensePlotShare(
+            plotId: secondPlot.plot.id,
+            tenancyId: secondPlot.tenancy.id,
+            amountRupiah: 300000,
+            ownerPortionBp: 5000,
+          ),
+        ],
+        category: 'Pupuk',
+        paidBy: ExpensePayer.owner,
+        payDateYmd: today,
+        photoPath: '/tmp/nota-dua-kebun.jpg',
+        photoSha256: 'dua-kebun',
+        actorAccountId: owner.accountId,
+        deviceCode: owner.code,
+      ),
+    );
+
     // `UC-36`. Only the server creates requests.
     final plotPoints = PlotPointRepository(
       db: db,

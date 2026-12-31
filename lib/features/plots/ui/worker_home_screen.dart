@@ -27,6 +27,7 @@ import 'package:bukutimbang/features/remittances/data/owed_remittance_query.dart
 import 'package:bukutimbang/features/remittances/domain/remittance_models.dart';
 import 'package:bukutimbang/features/remittances/ui/send_remittance_screen.dart';
 import 'package:bukutimbang/features/settlement/ui/settlement_screen.dart';
+import 'package:bukutimbang/features/plot_points/ui/plot_points_screen.dart';
 import 'package:bukutimbang/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -282,6 +283,23 @@ class _WorkerHomeScreenState extends ConsumerState<WorkerHomeScreen> {
         tenancyId: chosen.tenancy.id,
         plotName: chosen.plot.name,
         plotShareOwnerBp: chosen.activeRule?.ownerShareBp ?? 5000,
+        isOwner: false,
+        actorAccountId: session?.accountId ?? '',
+        deviceCode: session?.deviceCode ?? '',
+      ),
+    );
+  }
+
+  Future<void> _openPlotPoints(List<WorkerTenancyOverview> active) async {
+    final chosen = await _pickPlotIfMultiple(context, ref, active);
+    if (chosen == null || !mounted) return;
+    final session = ref.read(sessionControllerProvider);
+    context.push(
+      plotPointsRoute,
+      extra: PlotPointsArgs(
+        plotId: chosen.plot.id,
+        plotName: chosen.plot.name,
+        tenancyId: chosen.tenancy.id,
         isOwner: false,
         actorAccountId: session?.accountId ?? '',
         deviceCode: session?.deviceCode ?? '',
@@ -700,6 +718,12 @@ class _WorkerHomeScreenState extends ConsumerState<WorkerHomeScreen> {
               icon: Icons.calendar_month_outlined,
               title: l10n.calendarScreenTitle,
               onTap: _openCalendar,
+            ),
+            _ActionRow(
+              key: const Key('worker_plot_points_button'),
+              icon: Icons.location_on_outlined,
+              title: l10n.pointsTitle,
+              onTap: () => _openPlotPoints(active),
             ),
             _ActionRow(
               key: const Key('worker_weekly_checkin_button'),

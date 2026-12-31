@@ -11,6 +11,13 @@ String formatDateForPeople(String ymd) {
   return DateFormat('d MMMM y', 'id').format(parsed);
 }
 
+/// Shows the local date of a stored UTC moment, for example `10 Januari 2027`.
+String formatMomentForPeople(String isoUtc) {
+  final parsed = DateTime.tryParse(isoUtc.trim());
+  if (parsed == null) return isoUtc;
+  return DateFormat('d MMMM y', 'id').format(parsed.toLocal());
+}
+
 /// Whole calendar days from [today] to [ymd]. Negative when [ymd] has passed,
 /// null when [ymd] cannot be read.
 int? calendarDaysUntil(String ymd, DateTime today) {

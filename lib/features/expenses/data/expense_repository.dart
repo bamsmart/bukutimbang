@@ -3,7 +3,9 @@ import 'package:bukutimbang/core/identity/id_generator.dart';
 import 'package:bukutimbang/core/money/cash_ledger.dart';
 import 'package:bukutimbang/core/time/clock.dart';
 import 'package:bukutimbang/features/calendar/domain/calendar_models.dart';
+import 'package:bukutimbang/features/expenses/data/receipt_deduction_query.dart';
 import 'package:bukutimbang/features/expenses/domain/expense_models.dart';
+import 'package:bukutimbang/features/expenses/domain/work_cost_models.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:powersync/powersync.dart';
 import 'package:sqlite_async/sqlite_async.dart';
@@ -35,7 +37,13 @@ class ExpenseRepository {
   /// - Checks for duplicate `foto_sha256` across expenses (`K5`) and flags BOTH
   ///   the existing expense and the new expense in `pemeriksaan`.
   /// - Checks for >20% unit price jump over previous purchase of same category.
-  Future<({PlotExpense expense, List<String> duplicateExpenseIds, bool highUnitPrice})>
+  Future<
+    ({
+      PlotExpense expense,
+      List<String> duplicateExpenseIds,
+      bool highUnitPrice,
+    })
+  >
   recordExpense({
     required String plotId,
     String? tenancyId,
@@ -53,6 +61,130 @@ class ExpenseRepository {
     String? photoSha256,
     double? quantityBought,
     String? unit,
+    String? urgentReason,
+  }) async {
+    final saved = await recordSplitExpense(
+      shares: [
+        ExpensePlotShare(
+          plotId: plotId,
+          tenancyId: tenancyId,
+          amountRupiah: amountRupiah,
+          ownerPortionBp: ownerPortionBp,
+        ),
+      ],
+      activityId: activityId,
+      actorAccountId: actorAccountId,
+      deviceCode: deviceCode,
+      category: category,
+      paidBy: paidBy,
+      payDateYmd: payDateYmd,
+      useDateYmd: useDateYmd,
+      group: group,
+      photoPath: photoPath,
+      photoSha256: photoSha256,
+      quantityBought: quantityBought,
+      unit: unit,
+      urgentReason: urgentReason,
+    );
+    return saved.single;
+  }
+
+  /// Records one receipt for one or more plots in a single transaction. Each
+  /// owner only sees the row of their own plot. Rows of the same receipt share
+  /// a photo on purpose, so they do not flag each other as duplicates.
+  ///
+  /// A worker buying above `batas_belanja_tanpa_izin` must give [urgentReason]
+  /// (`K8`), which labels the expense for the owner to decide.
+  Future<
+    List<
+      ({
+        PlotExpense expense,
+        List<String> duplicateExpenseIds,
+        bool highUnitPrice,
+      })
+    >
+  >
+  recordSplitExpense({
+    required List<ExpensePlotShare> shares,
+    String? activityId,
+    required String actorAccountId,
+    required String deviceCode,
+    required String category,
+    required ExpensePayer paidBy,
+    required String payDateYmd,
+    String? useDateYmd,
+    ExpenseGroup group = ExpenseGroup.operational,
+    String? photoPath,
+    String? photoSha256,
+    double? quantityBought,
+    String? unit,
+    String? urgentReason,
+  }) async {
+    if (shares.isEmpty) throw ArgumentError('Minimal satu kebun harus dipilih');
+    if (shares.map((s) => s.plotId).toSet().length != shares.length) {
+      throw ArgumentError('Kebun yang sama dipilih dua kali');
+    }
+    final total = shares.fold<int>(0, (sum, s) => sum + s.amountRupiah);
+    final rowIds = [for (final _ in shares) _idGenerator.nextId()];
+    return _db.writeTransaction(
+      (tx) async => [
+        for (final (i, share) in shares.indexed)
+          await _recordShare(
+            tx,
+            id: rowIds[i],
+            siblingIds: rowIds,
+            plotId: share.plotId,
+            tenancyId: share.tenancyId,
+            amountRupiah: share.amountRupiah,
+            ownerPortionBp: share.ownerPortionBp,
+            activityId: activityId,
+            actorAccountId: actorAccountId,
+            deviceCode: deviceCode,
+            category: category,
+            paidBy: paidBy,
+            payDateYmd: payDateYmd,
+            useDateYmd: useDateYmd,
+            group: group,
+            photoPath: photoPath,
+            photoSha256: photoSha256,
+            quantityBought: quantityBought == null || shares.length == 1
+                ? quantityBought
+                : quantityBought * share.amountRupiah / total,
+            unit: unit,
+            urgentReason: urgentReason,
+          ),
+      ],
+    );
+  }
+
+  Future<
+    ({
+      PlotExpense expense,
+      List<String> duplicateExpenseIds,
+      bool highUnitPrice,
+    })
+  >
+  _recordShare(
+    SqliteWriteContext tx, {
+    required String id,
+    required List<String> siblingIds,
+    required String plotId,
+    required String? tenancyId,
+    required String? activityId,
+    required String actorAccountId,
+    required String deviceCode,
+    required String category,
+    required int amountRupiah,
+    required int ownerPortionBp,
+    required ExpensePayer paidBy,
+    required String payDateYmd,
+    required String? useDateYmd,
+    required ExpenseGroup group,
+    required String? photoPath,
+    required String? photoSha256,
+    required double? quantityBought,
+    required String? unit,
+    required String? urgentReason,
   }) async {
     final cleanCategory = category.trim();
     if (cleanCategory.isEmpty) {
@@ -69,7 +201,7 @@ class ExpenseRepository {
       parseYmdUtc(useDateYmd.trim());
     }
 
-    final plotRow = await _db.getOptional(
+    final plotRow = await tx.getOptional(
       'SELECT pemilik_akun_id FROM lahan WHERE id = ?',
       [plotId],
     );
@@ -77,62 +209,81 @@ class ExpenseRepository {
       throw StateError('Lahan tidak ditemukan: $plotId');
     }
     final isOwner = plotRow['pemilik_akun_id'] == actorAccountId;
+    final reason = (urgentReason?.trim().isEmpty ?? true)
+        ? null
+        : urgentReason!.trim();
+    final limitRow = isOwner || tenancyId == null
+        ? null
+        : await tx.getOptional(
+            'SELECT batas_belanja_tanpa_izin FROM garapan WHERE id = ?',
+            [tenancyId],
+          );
+    final skippedPermission = needsSpendingPermission(
+      amountRupiah: amountRupiah,
+      limitRupiah: limitRow?['batas_belanja_tanpa_izin'] as int?,
+    );
+    if (skippedPermission && reason == null) {
+      throw ArgumentError('Belanja di atas batas perlu izin atau alasan');
+    }
 
-    final id = _idGenerator.nextId();
     final now = _clock.nowIsoUtc();
     final approvedAt = isOwner ? now : null;
-    final cleanUseDate =
-        (useDateYmd?.trim().isEmpty ?? true) ? null : useDateYmd!.trim();
-    final cleanPhoto =
-        (photoPath?.trim().isEmpty ?? true) ? null : photoPath!.trim();
-    final cleanSha =
-        (photoSha256?.trim().isEmpty ?? true) ? null : photoSha256!.trim();
+    final cleanUseDate = (useDateYmd?.trim().isEmpty ?? true)
+        ? null
+        : useDateYmd!.trim();
+    final cleanPhoto = (photoPath?.trim().isEmpty ?? true)
+        ? null
+        : photoPath!.trim();
+    final cleanSha = (photoSha256?.trim().isEmpty ?? true)
+        ? null
+        : photoSha256!.trim();
     final cleanUnit = (unit?.trim().isEmpty ?? true) ? null : unit!.trim();
 
     final duplicateIds = <String>[];
     var highPrice = false;
 
-    await _db.writeTransaction((tx) async {
-      // K5: detect duplicate receipt photo hash across existing expenses
-      if (cleanSha != null) {
-        final dupRows = await tx.getAll(
-          '''
+    // K5: detect duplicate receipt photo hash across existing expenses
+    if (cleanSha != null) {
+      final dupRows = await tx.getAll(
+        '''
           SELECT id, lahan_id, garapan_id FROM biaya_kebun
-          WHERE foto_sha256 = ? AND id != ?
+          WHERE foto_sha256 = ?
+            AND id NOT IN (${List.filled(siblingIds.length, '?').join(',')})
           ''',
-          [cleanSha, id],
-        );
-        for (final d in dupRows) {
-          duplicateIds.add(d['id'] as String);
-        }
+        [cleanSha, ...siblingIds],
+      );
+      for (final d in dupRows) {
+        duplicateIds.add(d['id'] as String);
       }
+    }
 
-      // Check >20% unit price jump vs latest prior purchase of same category on plot
-      if (quantityBought != null && quantityBought > 0) {
-        final prevRow = await tx.getOptional(
-          '''
+    // Check >20% unit price jump vs latest prior purchase of same category on plot
+    if (quantityBought != null && quantityBought > 0) {
+      final prevRow = await tx.getOptional(
+        '''
           SELECT jumlah, jumlah_beli FROM biaya_kebun
           WHERE lahan_id = ?
             AND LOWER(jenis) = LOWER(?)
+            AND tanggal_bayar IS NOT NULL
             AND jumlah_beli IS NOT NULL
             AND jumlah_beli > 0
           ORDER BY tanggal_bayar DESC, dibuat_pada DESC
           LIMIT 1
           ''',
-          [plotId, cleanCategory],
+        [plotId, cleanCategory],
+      );
+      if (prevRow != null) {
+        highPrice = isUnitPriceExcessivelyHigher(
+          newAmountRupiah: amountRupiah,
+          newQuantity: quantityBought,
+          prevAmountRupiah: prevRow['jumlah'] as int,
+          prevQuantity: (prevRow['jumlah_beli'] as num).toDouble(),
         );
-        if (prevRow != null) {
-          highPrice = isUnitPriceExcessivelyHigher(
-            newAmountRupiah: amountRupiah,
-            newQuantity: quantityBought,
-            prevAmountRupiah: prevRow['jumlah'] as int,
-            prevQuantity: (prevRow['jumlah_beli'] as num).toDouble(),
-          );
-        }
       }
+    }
 
-      await tx.execute(
-        '''
+    await tx.execute(
+      '''
         INSERT INTO biaya_kebun (
           id, dibuat_pada, dibuat_oleh, kode_hp,
           lahan_id, garapan_id, kegiatan_id, jenis, jumlah,
@@ -140,116 +291,149 @@ class ExpenseRepository {
           golongan, foto_path, foto_sha256, jumlah_beli, satuan, disetujui_pada
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ''',
-        [
-          id,
-          now,
-          actorAccountId,
-          deviceCode,
-          plotId,
-          tenancyId,
-          activityId,
-          cleanCategory,
-          amountRupiah,
-          ownerPortionBp,
-          paidBy.dbValue,
-          payDateYmd,
-          cleanUseDate,
-          group.dbValue,
-          cleanPhoto,
-          cleanSha,
-          quantityBought,
-          cleanUnit,
-          approvedAt,
-        ],
-      );
+      [
+        id,
+        now,
+        actorAccountId,
+        deviceCode,
+        plotId,
+        tenancyId,
+        activityId,
+        cleanCategory,
+        amountRupiah,
+        ownerPortionBp,
+        paidBy.dbValue,
+        payDateYmd,
+        cleanUseDate,
+        group.dbValue,
+        cleanPhoto,
+        cleanSha,
+        quantityBought,
+        cleanUnit,
+        approvedAt,
+      ],
+    );
 
-      if (cleanPhoto != null) {
-        final photoQueueId = _idGenerator.nextId();
-        await tx.execute(
-          '''
+    if (cleanPhoto != null) {
+      final photoQueueId = _idGenerator.nextId();
+      await tx.execute(
+        '''
           INSERT INTO antrean_foto (
             id, dibuat_pada, dibuat_oleh, kode_hp,
             tabel, baris_id, path_hp, path_server, percobaan, terkirim_pada
           ) VALUES (?, ?, ?, ?, 'biaya_kebun', ?, ?, ?, 0, NULL)
           ''',
-          [
-            photoQueueId,
-            now,
-            actorAccountId,
-            deviceCode,
-            id,
-            cleanPhoto,
-            'biaya_kebun/$photoQueueId.jpg',
-          ],
-        );
-      }
+        [
+          photoQueueId,
+          now,
+          actorAccountId,
+          deviceCode,
+          id,
+          cleanPhoto,
+          'biaya_kebun/$photoQueueId.jpg',
+        ],
+      );
+    }
 
-      // K5: Flag BOTH previous expenses AND this new expense when duplicate photo found
-      if (duplicateIds.isNotEmpty) {
-        await _insertExpenseCheck(
-          tx,
-          plotId: plotId,
-          tenancyId: tenancyId,
-          expenseId: id,
-          checkType: 'biaya_foto_ganda',
-          message: 'Foto nota belanja sama dengan biaya lain.',
-          actorAccountId: actorAccountId,
-          deviceCode: deviceCode,
-          nowIso: now,
+    // K5: Flag BOTH previous expenses AND this new expense when duplicate photo found
+    if (duplicateIds.isNotEmpty) {
+      await _insertExpenseCheck(
+        tx,
+        plotId: plotId,
+        tenancyId: tenancyId,
+        expenseId: id,
+        checkType: 'biaya_foto_ganda',
+        message: 'Foto nota belanja sama dengan biaya lain.',
+        actorAccountId: actorAccountId,
+        deviceCode: deviceCode,
+        nowIso: now,
+      );
+      for (final oldId in duplicateIds) {
+        final oldRow = await tx.getOptional(
+          'SELECT lahan_id, garapan_id FROM biaya_kebun WHERE id = ?',
+          [oldId],
         );
-        for (final oldId in duplicateIds) {
-          final oldRow = await tx.getOptional(
-            'SELECT lahan_id, garapan_id FROM biaya_kebun WHERE id = ?',
-            [oldId],
+        if (oldRow != null) {
+          await _insertExpenseCheck(
+            tx,
+            plotId: oldRow['lahan_id'] as String,
+            tenancyId: oldRow['garapan_id'] as String?,
+            expenseId: oldId,
+            checkType: 'biaya_foto_ganda',
+            message: 'Foto nota belanja sama dengan biaya lain.',
+            actorAccountId: actorAccountId,
+            deviceCode: deviceCode,
+            nowIso: now,
           );
-          if (oldRow != null) {
-            await _insertExpenseCheck(
-              tx,
-              plotId: oldRow['lahan_id'] as String,
-              tenancyId: oldRow['garapan_id'] as String?,
-              expenseId: oldId,
-              checkType: 'biaya_foto_ganda',
-              message: 'Foto nota belanja sama dengan biaya lain.',
-              actorAccountId: actorAccountId,
-              deviceCode: deviceCode,
-              nowIso: now,
-            );
-          }
         }
       }
+    }
 
-      if (highPrice) {
-        await _insertExpenseCheck(
-          tx,
-          plotId: plotId,
-          tenancyId: tenancyId,
-          expenseId: id,
-          checkType: 'biaya_harga_satuan_tinggi',
-          message:
-              'Harga per satuan lebih dari 20% di atas pembelian sebelumnya.',
-          actorAccountId: actorAccountId,
-          deviceCode: deviceCode,
-          nowIso: now,
-        );
-      }
+    if (highPrice) {
+      await _insertExpenseCheck(
+        tx,
+        plotId: plotId,
+        tenancyId: tenancyId,
+        expenseId: id,
+        checkType: 'biaya_harga_satuan_tinggi',
+        message:
+            'Harga per satuan lebih dari 20% di atas pembelian sebelumnya.',
+        actorAccountId: actorAccountId,
+        deviceCode: deviceCode,
+        nowIso: now,
+      );
+    }
 
-      // Owner-created expense is auto-approved -> write buku_kas immediately
-      if (isOwner) {
-        await _writeExpenseLedgerIfNeeded(
-          tx,
-          expenseId: id,
-          plotId: plotId,
-          tenancyId: tenancyId,
-          amountRupiah: amountRupiah,
-          ownerPortionBp: ownerPortionBp,
-          paidBy: paidBy,
-          category: cleanCategory,
-          actorAccountId: actorAccountId,
-          deviceCode: deviceCode,
-          nowIso: now,
-        );
-      }
-    });
+    if (skippedPermission) {
+      await _insertExpenseCheck(
+        tx,
+        plotId: plotId,
+        tenancyId: tenancyId,
+        expenseId: id,
+        checkType: 'biaya_tanpa_izin',
+        message: 'Belanja dilakukan tanpa izin dulu.',
+        explanation: reason,
+        actorAccountId: actorAccountId,
+        deviceCode: deviceCode,
+        nowIso: now,
+      );
+    }
+
+    if (await hasPossibleReceiptDeductionIn(
+      tx,
+      plotId: plotId,
+      category: cleanCategory,
+      dateYmd: payDateYmd,
+    )) {
+      await _insertExpenseCheck(
+        tx,
+        plotId: plotId,
+        tenancyId: tenancyId,
+        expenseId: id,
+        checkType: 'biaya_sudah_dipotong',
+        message: 'Ongkos ini sudah dipotong di nota?',
+        actorAccountId: actorAccountId,
+        deviceCode: deviceCode,
+        nowIso: now,
+      );
+    }
+
+    // Owner-created expense is auto-approved -> write buku_kas immediately
+    if (isOwner) {
+      await _writeExpenseLedgerIfNeeded(
+        tx,
+        expenseId: id,
+        plotId: plotId,
+        tenancyId: tenancyId,
+        amountRupiah: amountRupiah,
+        ownerPortionBp: ownerPortionBp,
+        paidBy: paidBy,
+        category: cleanCategory,
+        actorAccountId: actorAccountId,
+        deviceCode: deviceCode,
+        nowIso: now,
+      );
+    }
 
     final expense = PlotExpense(
       id: id,
@@ -309,6 +493,9 @@ class ExpenseRepository {
     }
     if (row['disetujui_pada'] != null) {
       return (await getExpenseById(expenseId))!;
+    }
+    if (row['tanggal_bayar'] == null) {
+      throw StateError('Belanja ini belum dibayar, jadi belum bisa disetujui.');
     }
 
     final effectiveBp =
@@ -374,6 +561,9 @@ class ExpenseRepository {
     }
     if (row['pemilik_akun_id'] != actorAccountId) {
       throw const OwnerOnlyExpenseException();
+    }
+    if (row['tanggal_bayar'] == null) {
+      throw StateError('Permintaan izin dijawab lewat izin belanja.');
     }
     if (row['disetujui_pada'] != null) {
       throw StateError(
@@ -584,10 +774,10 @@ class ExpenseRepository {
       [plotId, year, cleanCat],
     );
     if (existing != null) {
-      await _db.execute(
-        'UPDATE anggaran_kebun SET jumlah = ? WHERE id = ?',
-        [budgetRupiah, existing['id'] as String],
-      );
+      await _db.execute('UPDATE anggaran_kebun SET jumlah = ? WHERE id = ?', [
+        budgetRupiah,
+        existing['id'] as String,
+      ]);
     } else {
       await _db.execute(
         '''
@@ -821,7 +1011,8 @@ class ExpenseRepository {
       '''
       SELECT * FROM biaya_kebun
       WHERE lahan_id = ?
-      ORDER BY tanggal_bayar DESC, dibuat_pada DESC
+      ORDER BY COALESCE(tanggal_bayar, substr(dibuat_pada, 1, 10)) DESC,
+               dibuat_pada DESC
       ''',
       [plotId],
     );
@@ -845,16 +1036,14 @@ class ExpenseRepository {
     final ids = rows.map((r) => r['id'] as String).toList();
     final placeholders = List.filled(ids.length, '?').join(',');
 
-    final historyRows = await _db.getAll(
-      '''
+    final historyRows = await _db.getAll('''
       SELECT baris_id, nilai_baru, alasan FROM riwayat_perubahan
       WHERE tabel = 'biaya_kebun' AND baris_id IN ($placeholders)
       ORDER BY dibuat_pada ASC
-      ''',
-      ids,
-    );
+      ''', ids);
     final rejectedReasons = <String, String>{};
     final cancelledIds = <String>{};
+    final deniedReasons = <String, String?>{};
     for (final h in historyRows) {
       final bid = h['baris_id'] as String;
       final newVal = h['nilai_baru'] as String?;
@@ -862,24 +1051,27 @@ class ExpenseRepository {
         rejectedReasons[bid] = (h['alasan'] as String?) ?? '';
       } else if (newVal == 'dibatalkan') {
         cancelledIds.add(bid);
+      } else if (newVal == 'tidak_diizinkan') {
+        deniedReasons[bid] = h['alasan'] as String?;
       }
     }
 
-    final checkRows = await _db.getAll(
-      '''
-      SELECT nota_lahan_id, jenis FROM pemeriksaan
-      WHERE nota_lahan_id IN ($placeholders)
-        AND jenis IN ('biaya_foto_ganda', 'biaya_harga_satuan_tinggi')
-      ''',
-      ids,
-    );
-    final dupIds = <String>{};
-    final highPriceIds = <String>{};
+    final checkRows = await _db.getAll('''
+      SELECT biaya_kebun_id, jenis, pesan, penjelasan FROM pemeriksaan
+      WHERE biaya_kebun_id IN ($placeholders)
+      ORDER BY dibuat_pada ASC, id ASC
+      ''', ids);
+    final questions = <String, List<ExpenseQuestion>>{};
     for (final c in checkRows) {
-      final eid = c['nota_lahan_id'] as String?;
-      if (eid == null) continue;
-      if (c['jenis'] == 'biaya_foto_ganda') dupIds.add(eid);
-      if (c['jenis'] == 'biaya_harga_satuan_tinggi') highPriceIds.add(eid);
+      questions
+          .putIfAbsent(c['biaya_kebun_id'] as String, () => [])
+          .add(
+            ExpenseQuestion(
+              type: c['jenis'] as String,
+              message: (c['pesan'] as String?) ?? '',
+              explanation: c['penjelasan'] as String?,
+            ),
+          );
     }
 
     return [
@@ -893,7 +1085,7 @@ class ExpenseRepository {
           amountRupiah: r['jumlah'] as int,
           ownerPortionBp: r['porsi_pemilik_bp'] as int,
           paidBy: ExpensePayer.fromDbValue(r['dibayar_oleh'] as String),
-          payDateYmd: r['tanggal_bayar'] as String,
+          payDateYmd: r['tanggal_bayar'] as String?,
           useDateYmd: r['tanggal_pakai'] as String?,
           group: ExpenseGroup.fromDbValue(r['golongan'] as String),
           photoPath: r['foto_path'] as String?,
@@ -903,8 +1095,20 @@ class ExpenseRepository {
           approvedAt: r['disetujui_pada'] as String?,
           rejectedReason: rejectedReasons[r['id'] as String],
           isCancelled: cancelledIds.contains(r['id'] as String),
-          hasDuplicatePhotoFlag: dupIds.contains(r['id'] as String),
-          hasHighUnitPriceFlag: highPriceIds.contains(r['id'] as String),
+          hasDuplicatePhotoFlag:
+              questions[r['id']]?.any((q) => q.type == 'biaya_foto_ganda') ??
+              false,
+          hasHighUnitPriceFlag:
+              questions[r['id']]?.any(
+                (q) => q.type == 'biaya_harga_satuan_tinggi',
+              ) ??
+              false,
+          permissionGrantedAt: r['izin_pada'] as String?,
+          permissionDeniedAt: r['ditolak_pada'] as String?,
+          permissionDeniedReason: deniedReasons[r['id']],
+          goodsArrivedAt: r['diterima_barang_pada'] as String?,
+          arrivalPhotoPath: r['foto_terima_path'] as String?,
+          questions: questions[r['id']] ?? const [],
           createdAt: r['dibuat_pada'] as String,
           createdBy: r['dibuat_oleh'] as String,
         ),
@@ -959,15 +1163,26 @@ class ExpenseRepository {
     required String actorAccountId,
     required String deviceCode,
     required String nowIso,
-  }) {
-    return tx.execute(
+    String? explanation,
+  }) async {
+    // `garapan_id` is required on the server, so fall back to the running one.
+    final tenancy =
+        tenancyId ??
+        (await tx.getOptional(
+              "SELECT id FROM garapan WHERE lahan_id = ? AND status = 'aktif' "
+              'ORDER BY mulai DESC LIMIT 1',
+              [plotId],
+            ))?['id']
+            as String?;
+    if (tenancy == null) return;
+    await tx.execute(
       '''
       INSERT INTO pemeriksaan (
         id, dibuat_pada, dibuat_oleh, kode_hp,
-        lahan_id, garapan_id, nota_lahan_id, kabar_panen_id,
+        lahan_id, garapan_id, biaya_kebun_id,
         jenis, pesan, dijelaskan_pada, penjelasan,
         penjelasan_ditolak_pada, alasan_ditolak
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, NULL, NULL, NULL, NULL)
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, NULL)
       ''',
       [
         _idGenerator.nextId(),
@@ -975,10 +1190,12 @@ class ExpenseRepository {
         actorAccountId,
         deviceCode,
         plotId,
-        tenancyId,
+        tenancy,
         expenseId,
         checkType,
         message,
+        explanation == null ? null : nowIso,
+        explanation,
       ],
     );
   }

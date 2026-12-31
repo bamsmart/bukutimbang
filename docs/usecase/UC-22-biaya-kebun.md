@@ -103,13 +103,13 @@ Semua biaya operasional tercatat dengan bukti dan jelas siapa yang menanggungnya
 - [x] **UC-22-T6** Tulis aturan baris dan aturan sinkron untuk tabel use case ini.
     - Tempat: `supabase/migrations/`, `powersync/`
     - Selesai bila: persetujuan dijaga di server.
-- [ ] **UC-22-T7** Buat tarif kerja, upah borongan dan harian, serta tandanya.
+- [x] **UC-22-T7** Buat tarif kerja, upah borongan dan harian, serta tandanya.
     - Tempat: `lib/fitur/biaya/`
     - Selesai bila: semua baris `R18_upah_kerja` lulus; uji nama pekerja yang jumlah harinya tidak sama, dan ongkos yang sudah dipotong di nota.
-- [ ] **UC-22-T8** Buat izin belanja, bayar toko langsung, dan serah terima barang.
+- [x] **UC-22-T8** Buat izin belanja, bayar toko langsung, dan serah terima barang.
     - Tempat: `lib/fitur/biaya/`, `supabase/migrations/`
     - Selesai bila: penggarap tidak bisa mengisi `izin_pada`; biaya tanpa `tanggal_bayar` tidak bisa disetujui dan tidak masuk laporan; stok memakai jumlah yang datang.
-- [ ] **UC-22-T9** Buat daftar alat dan cek enam bulanan.
+- [x] **UC-22-T9** Buat daftar alat dan cek enam bulanan.
     - Tempat: `lib/fitur/biaya/`
     - Selesai bila: uji alat ada, rusak, hilang, dan diganti; alat pengganti menunjuk ke alat lama.
 - [ ] **UC-22-T10** Periksa seluruh use case.
@@ -122,17 +122,14 @@ Tugas T7 sampai T9 ditambahkan 31 Desember 2026 untuk menekan kecurangan biaya. 
 
 Semua tugas memakai kamera HP, SQLite, dan server yang sudah ada. Jangan menambah layanan berbayar, misalnya pembaca nota otomatis atau pembayaran digital. Izin, foto, dan serah terima tetap bisa dicatat tanpa sinyal, lalu terkirim belakangan.
 
-Hasil membaca kode `main` (`84a4c1a`), 31 Desember 2026. Tugasnya bertanda selesai, tetapi bagian ini belum bisa dipakai dari layar:
-
-- Isi anggaran tahunan: `saveAnnualBudget` ada, tetapi belum ada layar yang memanggilnya (T4).
-- Batalkan biaya yang sudah disetujui: `cancelApprovedExpense` ada, tetapi belum ada tombolnya (T3).
-- Bagi satu nota ke beberapa kebun: `splitExpenseByPlotArea` ada, tetapi belum dipakai layar (T3).
-- Foto nota: tombolnya mengisi path palsu dan `foto_sha256` tidak pernah dikirim, sehingga tanda foto ganda (K5) tidak muncul. Ditangani di branch `perbaikan-kesiapan-uat-2`.
-
 Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.
 
-Keadaan T7 sampai T9 di branch `lengkapi-biaya-kebun`: hitungan, penyimpanan, aturan server, aturan sinkron, dan ujinya sudah ada. Tugasnya belum dicentang karena layarnya belum ada. Yang tersisa, menunggu branch `perbaikan-kesiapan-uat-2` digabung supaya tidak bentrok:
+Keadaan 31 Desember 2026: semua tugas punya layar. Anggaran, pembatalan biaya, dan pembagian satu nota ke beberapa kebun juga sudah bisa dipakai.
 
-- Layar tarif kerja, upah, izin belanja, serah terima barang, dan daftar alat, serta layar anggaran, pembatalan biaya, dan pembagian nota ke beberapa kebun.
-- `ExpenseRepository` belum mengenal biaya tanpa `tanggal_bayar`. Perbaiki pembacaannya, persetujuannya, dan stoknya sebelum layar izin belanja dibuka.
-- `ExpenseRepository._insertExpenseCheck` menyimpan id biaya di `nota_lahan_id`. Pindahkan ke `biaya_kebun_id`, dan isi `garapan_id` karena server mewajibkannya.
+Keputusan saat membuat layarnya:
+
+- Catat biaya dibuat tiga langkah: beli apa, berapa rupiah, lalu foto nota. Tanggal, jumlah barang, golongan, dan beberapa kebun ada di "Tambah rincian lain".
+- Upah dan permintaan izin dari penggarap diisi "ditanggung pemilik". Bams menyetujui aturan ini pada 31 Desember 2026. Pemilik bisa memilih pembagian lain saat menyetujui, dari "Lihat foto dan rincian".
+- Alasan mendesak ditanyakan bila bagian salah satu kebun di atas batas belanjanya, bukan jumlah seluruh nota.
+- Biaya alat pengganti dipilih dari biaya yang jenisnya memuat kata "alat".
+- Ongkos yang mungkin sudah dipotong di nota ditanyakan di kartu biayanya. Notanya sendiri belum ditampilkan di sana.

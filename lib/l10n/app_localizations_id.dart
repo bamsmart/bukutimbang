@@ -4314,4 +4314,783 @@ class AppLocalizationsId extends AppLocalizations {
   String checkRemitCardCount(int count) {
     return '$count setoran menunggu Anda periksa';
   }
+
+  @override
+  String get photoTakenRetake => 'Foto sudah diambil. Tekan untuk ganti';
+
+  @override
+  String get costAddWorker => 'Tambah nama';
+
+  @override
+  String get costAllTitle => 'Semua biaya';
+
+  @override
+  String get costAllowButton => 'Izinkan';
+
+  @override
+  String get costAmountLabel => 'Jumlah rupiah';
+
+  @override
+  String get costAmountMissing => 'Jumlah rupiah belum diisi.';
+
+  @override
+  String get costAmountQuestion => 'Berapa rupiah?';
+
+  @override
+  String get costApproveOtherShare => 'Setujui dengan pembagian lain';
+
+  @override
+  String get costArrivalButton => 'Barang sudah datang';
+
+  @override
+  String get costArrivalPhotoButton => 'Foto barang yang datang';
+
+  @override
+  String get costArrivalPhotoHint =>
+      'Jajarkan barangnya supaya bisa dihitung di foto.';
+
+  @override
+  String get costArrivalPhotoLabel => 'Foto barang datang';
+
+  @override
+  String get costArrivalPhotoMissing => 'Foto barang belum diambil.';
+
+  @override
+  String costArrivalQuestion(String barang) {
+    return 'Apakah $barang datang semua?';
+  }
+
+  @override
+  String get costArrivalSave => 'Semua datang';
+
+  @override
+  String get costArrivalSaved => 'Barang datang sudah dicatat.';
+
+  @override
+  String get costArrivedQuantityLabel => 'Jumlah yang datang';
+
+  @override
+  String get costArrivedQuantityMissing => 'Jumlah yang datang belum diisi.';
+
+  @override
+  String get costAskPermissionButton => 'Minta izin belanja';
+
+  @override
+  String get costBearOwner => 'Saya semua';
+
+  @override
+  String get costBearSplit => 'Dibagi seperti hasil kebun';
+
+  @override
+  String get costBearWorker => 'Penggarap semua';
+
+  @override
+  String get costBilledAbove =>
+      'Tagihan lebih besar dari hitungan. Pemilik akan ditanya soal ini.';
+
+  @override
+  String get costBilledLabel => 'Jumlah yang ditagih';
+
+  @override
+  String get costBilledQuestion => 'Berapa yang ditagih?';
+
+  @override
+  String get costBudgetTitle => 'Anggaran tahun ini';
+
+  @override
+  String costCalculated(String jumlah) {
+    return 'Menurut hasil kerja: $jumlah';
+  }
+
+  @override
+  String get costCancelButton => 'Batalkan biaya';
+
+  @override
+  String get costCancelQuestion => 'Batalkan biaya ini?';
+
+  @override
+  String get costCancelReasonLabel => 'Alasan dibatalkan';
+
+  @override
+  String get costCategoryChemical => 'Obat';
+
+  @override
+  String get costCategoryTool => 'Alat';
+
+  @override
+  String get costCategoryTransport => 'Ongkos angkut';
+
+  @override
+  String get costCategoryWage => 'Upah kerja';
+
+  @override
+  String get costCompleteButton => 'Isi nota belanja';
+
+  @override
+  String get costCompleteQuestion => 'Berapa harga sebenarnya?';
+
+  @override
+  String get costDenyButton => 'Jangan dulu';
+
+  @override
+  String get costDenyQuestion => 'Kenapa jangan dulu?';
+
+  @override
+  String get costDenyReasonLabel => 'Alasan untuk penggarap';
+
+  @override
+  String get costDetailButton => 'Lihat foto dan rincian';
+
+  @override
+  String get costDuplicatePhotoQuestion =>
+      'Foto notanya sama dengan biaya lain. Apakah tercatat dua kali?';
+
+  @override
+  String get costEmptyHint => 'Belum ada biaya. Tekan Catat biaya untuk mulai.';
+
+  @override
+  String get costEstimateLabel => 'Perkiraan harga';
+
+  @override
+  String costEstimateWas(String jumlah) {
+    return 'Perkiraan $jumlah';
+  }
+
+  @override
+  String get costHighPriceQuestion =>
+      'Harganya naik lebih dari 20% dari pembelian lalu. Apakah harganya memang naik?';
+
+  @override
+  String get costHowMuchWork => 'Berapa banyak hasil kerjanya?';
+
+  @override
+  String get costInvestmentSwitch => 'Untuk tanam ulang atau alat mahal';
+
+  @override
+  String get costLimitChange => 'Ubah batas';
+
+  @override
+  String costLimitForWorker(String jumlah) {
+    return 'Belanja di atas $jumlah perlu izin dulu.';
+  }
+
+  @override
+  String get costLimitNone =>
+      'Semua belanja boleh tanpa izin dulu. Pemilik tetap harus menyetujui.';
+
+  @override
+  String costLimitNotice(String jumlah) {
+    return 'Belanja di atas $jumlah perlu izin pemilik dulu.';
+  }
+
+  @override
+  String get costLimitQuestion => 'Belanja di atas berapa perlu izin?';
+
+  @override
+  String get costLimitRemove => 'Hapus batas';
+
+  @override
+  String get costLimitSave => 'Simpan batas';
+
+  @override
+  String get costLimitTitle => 'Batas belanja';
+
+  @override
+  String get costMismatchNoteLabel => 'Apa yang berbeda?';
+
+  @override
+  String get costMismatchNoteMissing => 'Tulis apa yang berbeda.';
+
+  @override
+  String get costMismatchSave => 'Simpan, tidak sesuai';
+
+  @override
+  String get costMismatchSwitch => 'Tidak sesuai';
+
+  @override
+  String get costMoreButton => 'Tambah rincian lain';
+
+  @override
+  String get costMoreTitle => 'Lainnya';
+
+  @override
+  String get costNeedsAnswerTitle => 'Menunggu jawaban Anda';
+
+  @override
+  String get costNeedsReceiptTitle => 'Sudah diizinkan, isi notanya';
+
+  @override
+  String get costNextButton => 'Lanjut';
+
+  @override
+  String get costNoIdCard => 'Cukup nama. Tidak perlu KTP.';
+
+  @override
+  String get costNoPhotoAtAll => 'Tidak ada foto.';
+
+  @override
+  String get costNoPhotoNote => 'Tanpa nota juga bisa disimpan.';
+
+  @override
+  String get costOtherButton => 'Pakai yang saya tulis';
+
+  @override
+  String get costOtherLabel => 'Tulis barang atau keperluannya';
+
+  @override
+  String get costOtherMissing => 'Tulis dulu barang atau keperluannya.';
+
+  @override
+  String get costOwnerMayChange =>
+      'Pemilik bisa mengubah pembagian ini saat menyetujui.';
+
+  @override
+  String get costPaidPer => 'Dibayar per apa?';
+
+  @override
+  String get costPayDateLabel => 'Tanggal bayar';
+
+  @override
+  String get costPayerStoreDirect => 'Saya bayar toko langsung';
+
+  @override
+  String costPriceLabel(String satuan) {
+    return 'Harga per $satuan';
+  }
+
+  @override
+  String get costPriceMissing => 'Harganya belum diisi.';
+
+  @override
+  String get costProofQuestion => 'Ada nota belanjanya?';
+
+  @override
+  String get costQuantityInvalid =>
+      'Jumlah barang belum benar. Contoh: 10 atau 2,5.';
+
+  @override
+  String get costQuantityLabel => 'Jumlah barang';
+
+  @override
+  String costQuantityLine(String barang) {
+    return 'Jumlah barang: $barang';
+  }
+
+  @override
+  String get costRateAdd => 'Tambah tarif';
+
+  @override
+  String get costRateAgreeButton => 'Saya setuju tarif ini';
+
+  @override
+  String get costRateAgreed => 'Penggarap sudah setuju.';
+
+  @override
+  String costRateFrom(String tanggal) {
+    return 'Berlaku mulai $tanggal';
+  }
+
+  @override
+  String get costRateFromLabel => 'Berlaku mulai';
+
+  @override
+  String get costRateNotAgreed => 'Menunggu persetujuan penggarap.';
+
+  @override
+  String costRatePer(String harga, String satuan) {
+    return '$harga per $satuan';
+  }
+
+  @override
+  String get costRateQuestion => 'Berapa tarif yang disepakati?';
+
+  @override
+  String get costRateSave => 'Simpan tarif';
+
+  @override
+  String get costRateSaved => 'Tarif tersimpan.';
+
+  @override
+  String get costRatesEmpty => 'Pemilik belum mengisi tarif.';
+
+  @override
+  String get costRatesEmptyOwner =>
+      'Belum ada tarif. Tanyakan harga setempat, lalu isi di sini.';
+
+  @override
+  String get costRatesListTitle => 'Tarif kerja';
+
+  @override
+  String get costRatesTitle => 'Tarif kerja dan batas belanja';
+
+  @override
+  String costReasonGiven(String alasan) {
+    return 'Alasan: $alasan';
+  }
+
+  @override
+  String get costReasonMissing => 'Alasannya belum diisi.';
+
+  @override
+  String get costReceiptPhotoButton => 'Foto nota belanja';
+
+  @override
+  String get costReceiptPhotoLabel => 'Foto nota';
+
+  @override
+  String get costReceiptPhotoMissing => 'Foto nota belum diambil.';
+
+  @override
+  String get costRecordButton => 'Catat biaya';
+
+  @override
+  String get costRejectQuestion => 'Tolak biaya ini?';
+
+  @override
+  String get costRemoveWorker => 'Hapus nama';
+
+  @override
+  String get costRequestQuestion => 'Mau belanja apa?';
+
+  @override
+  String get costRequestSend => 'Kirim permintaan izin';
+
+  @override
+  String get costRequestSent =>
+      'Permintaan izin tersimpan. Dikirim saat ada sinyal.';
+
+  @override
+  String get costSaveFailed => 'Belum tersimpan. Coba sekali lagi.';
+
+  @override
+  String get costSavedMessage =>
+      'Biaya tersimpan di HP. Dikirim saat ada sinyal.';
+
+  @override
+  String costShareForOwner(String pemilik, String penggarap) {
+    return 'Anda menanggung $pemilik, penggarap $penggarap.';
+  }
+
+  @override
+  String costShareForWorker(String pemilik, String penggarap) {
+    return 'Pemilik menanggung $pemilik, Anda $penggarap.';
+  }
+
+  @override
+  String get costSplitButton => 'Nota ini untuk beberapa kebun';
+
+  @override
+  String costSplitMismatch(String jumlah) {
+    return 'Jumlah semua kebun harus $jumlah.';
+  }
+
+  @override
+  String get costSplitOnlyOne => 'Anda baru punya satu kebun di aplikasi ini.';
+
+  @override
+  String get costSplitTitle => 'Untuk kebun mana saja?';
+
+  @override
+  String get costStageAsking => 'Menunggu izin pemilik';
+
+  @override
+  String get costStageCancelled => 'Dibatalkan';
+
+  @override
+  String get costStageDenied => 'Belum diizinkan';
+
+  @override
+  String get costStageGranted => 'Boleh dibeli';
+
+  @override
+  String get costStatePhotoButton => 'Foto keadaannya';
+
+  @override
+  String get costStatePhotoLabel => 'Foto keadaan';
+
+  @override
+  String get costStatePhotoMissing => 'Foto keadaannya belum diambil.';
+
+  @override
+  String get costUnitHectare => 'hektare';
+
+  @override
+  String get costUnitKg => 'kg';
+
+  @override
+  String get costUnitLabel => 'Satuan';
+
+  @override
+  String get costUnitPersonDay => 'orang per hari';
+
+  @override
+  String get costUnitTree => 'pohon';
+
+  @override
+  String get costUrgentReasonLabel => 'Kalau mendesak, tulis alasannya';
+
+  @override
+  String get costUrgentReasonMissing =>
+      'Minta izin dulu, atau tulis alasan mendesaknya.';
+
+  @override
+  String get costUseDateHelper => 'Kosongkan bila barangnya belum dipakai.';
+
+  @override
+  String get costUseDateLabel => 'Tanggal dipakai';
+
+  @override
+  String get costWageSave => 'Simpan upah';
+
+  @override
+  String get costWhatQuestion => 'Beli apa?';
+
+  @override
+  String get costWhoBears => 'Siapa yang menanggung?';
+
+  @override
+  String get costWhoWorked => 'Siapa yang bekerja?';
+
+  @override
+  String get costWorkAmountLabel => 'Jumlah hasil kerja';
+
+  @override
+  String get costWorkAmountMissing => 'Jumlah hasil kerja belum diisi.';
+
+  @override
+  String get costWorkDate => 'Tanggal kerja';
+
+  @override
+  String get costWorkNameLabel => 'Nama pekerjaan, misalnya semprot';
+
+  @override
+  String get costWorkNameMissing => 'Nama pekerjaan belum diisi.';
+
+  @override
+  String get costWorkPhotoButton => 'Foto saat bekerja';
+
+  @override
+  String get costWorkPhotoMissing => 'Foto saat bekerja belum diambil.';
+
+  @override
+  String get costWorkQuestion => 'Upah untuk kerja apa?';
+
+  @override
+  String get costWorkerDays => 'Hari';
+
+  @override
+  String costWorkerLine(String nama, int hari) {
+    return '$nama, $hari hari';
+  }
+
+  @override
+  String get costWorkerName => 'Nama';
+
+  @override
+  String get costWorkersMissing => 'Isi nama dan jumlah hari tiap orang.';
+
+  @override
+  String get costWorkersTitle => 'Yang bekerja';
+
+  @override
+  String budgetUsedSentence(String terpakai, String rencana) {
+    return 'Sudah terpakai $terpakai dari $rencana.';
+  }
+
+  @override
+  String budgetNotSetSentence(String terpakai) {
+    return 'Sudah terpakai $terpakai. Anggaran belum diisi.';
+  }
+
+  @override
+  String get budgetSetButton => 'Atur anggaran';
+
+  @override
+  String get budgetSetQuestion => 'Berapa anggaran setahun?';
+
+  @override
+  String get budgetCategoryLabel => 'Untuk apa?';
+
+  @override
+  String get budgetAmountLabel => 'Anggaran setahun';
+
+  @override
+  String get budgetSave => 'Simpan anggaran';
+
+  @override
+  String get budgetSaved => 'Anggaran tersimpan.';
+
+  @override
+  String get pointAdd => 'Tambah titik';
+
+  @override
+  String get pointAddHint =>
+      'Pasang papan nomor di pohon, lalu tekan simpan di sebelahnya.';
+
+  @override
+  String get pointAddQuestion => 'Nomor berapa di papannya?';
+
+  @override
+  String get pointAnswerSaved => 'Tersimpan di HP. Dikirim saat ada sinyal.';
+
+  @override
+  String get pointAskButton => 'Tanyakan';
+
+  @override
+  String get pointAskLabel => 'Pertanyaan Anda';
+
+  @override
+  String get pointAskMissing => 'Tulis dulu pertanyaannya.';
+
+  @override
+  String get pointAskSend => 'Kirim pertanyaan';
+
+  @override
+  String get pointAskTitle => 'Apa yang ingin ditanyakan?';
+
+  @override
+  String get pointBoardMissing => 'Papan tidak ada atau tidak terbaca';
+
+  @override
+  String get pointCannotReachButton => 'Tidak bisa ke titik ini';
+
+  @override
+  String get pointCannotReachQuestion => 'Kenapa tidak bisa ke sana?';
+
+  @override
+  String get pointDangerous => 'Berbahaya';
+
+  @override
+  String pointDeadline(String tanggal) {
+    return 'Paling lambat $tanggal';
+  }
+
+  @override
+  String get pointFirstPhoto => 'Ini foto pertama dari titik ini.';
+
+  @override
+  String get pointFlooded => 'Terendam air';
+
+  @override
+  String get pointGoodButton => 'Baik';
+
+  @override
+  String get pointLocationFound => 'Lokasi titik ikut disimpan.';
+
+  @override
+  String get pointLocationNone =>
+      'Lokasi tidak terbaca. Nomornya tetap bisa disimpan.';
+
+  @override
+  String pointMissedLine(int nomor, String tanggal) {
+    return 'Titik $nomor belum difoto sampai $tanggal. Ada kendala apa?';
+  }
+
+  @override
+  String get pointNeedsBoard => 'Papannya perlu dipasang lagi.';
+
+  @override
+  String pointNewPhoto(String tanggal) {
+    return 'Foto baru, $tanggal';
+  }
+
+  @override
+  String get pointNoLocation => 'Lokasinya belum tersimpan.';
+
+  @override
+  String get pointNotProof =>
+      'Foto ini menunjukkan keadaan kebun. Foto tidak bisa memastikan jumlah pupuk.';
+
+  @override
+  String get pointNotReviewed => 'Belum dilihat';
+
+  @override
+  String pointNumber(int nomor) {
+    return 'Titik nomor $nomor';
+  }
+
+  @override
+  String get pointNumberLabel => 'Nomor papan';
+
+  @override
+  String get pointNumberMissing => 'Nomor papan belum diisi.';
+
+  @override
+  String pointNumberUsed(int nomor) {
+    return 'Nomor $nomor sudah dipakai. Pilih nomor lain.';
+  }
+
+  @override
+  String get pointOldPhoto => 'Foto sebelumnya';
+
+  @override
+  String pointOldPhotoOn(String tanggal) {
+    return 'Foto sebelumnya, $tanggal';
+  }
+
+  @override
+  String get pointPhotoButton => 'Ambil foto titik';
+
+  @override
+  String get pointPhotoHint => 'Nomor papannya harus terlihat di foto.';
+
+  @override
+  String get pointPhotoMissing => 'Foto titik belum diambil.';
+
+  @override
+  String get pointPhotoQuestion => 'Pergi ke papan nomor ini';
+
+  @override
+  String get pointPhotoSave => 'Simpan foto titik';
+
+  @override
+  String get pointPhotoTitle => 'Foto titik';
+
+  @override
+  String get pointRemoveBody =>
+      'Titik ini tidak akan diminta lagi. Foto lamanya tetap ada.';
+
+  @override
+  String get pointRemoveButton => 'Berhenti pakai titik ini';
+
+  @override
+  String pointRemoveQuestion(int nomor) {
+    return 'Berhenti pakai titik nomor $nomor?';
+  }
+
+  @override
+  String get pointReviewSaved => 'Jawaban Anda tersimpan.';
+
+  @override
+  String get pointReviewed => 'Sudah dilihat';
+
+  @override
+  String get pointSave => 'Simpan titik';
+
+  @override
+  String pointSaved(int nomor) {
+    return 'Titik nomor $nomor tersimpan.';
+  }
+
+  @override
+  String get pointTreeHint =>
+      'Foto pohonnya saja. Pemilik akan tahu papannya hilang.';
+
+  @override
+  String get pointTreePhotoMissing => 'Foto pohonnya belum diambil.';
+
+  @override
+  String pointsBoards(int jumlah) {
+    return 'Papan nomor: $jumlah';
+  }
+
+  @override
+  String get pointsMissed => 'Terlewat';
+
+  @override
+  String get pointsNothingToDo => 'Belum ada titik yang perlu difoto.';
+
+  @override
+  String get pointsPhotos => 'Foto dari titik';
+
+  @override
+  String pointsSuggestion(int jumlah) {
+    return 'Sebaiknya ada $jumlah titik: 3 di dalam, 2 di batas, 1 di tempat kumpul hasil.';
+  }
+
+  @override
+  String get pointsTitle => 'Titik kebun';
+
+  @override
+  String get pointsToPhotograph => 'Perlu difoto';
+
+  @override
+  String get pointsUnreachable => 'Tidak bisa didatangi';
+
+  @override
+  String get pointsWaiting => 'Menunggu foto';
+
+  @override
+  String get toolAdd => 'Tambah alat';
+
+  @override
+  String get toolAddQuestion => 'Alat apa yang dititipkan?';
+
+  @override
+  String get toolBroken => 'Rusak';
+
+  @override
+  String get toolCheckButton => 'Cek alat ini';
+
+  @override
+  String get toolCheckQuestion => 'Bagaimana keadaan alat ini?';
+
+  @override
+  String get toolCheckSave => 'Simpan keadaan alat';
+
+  @override
+  String toolLastChecked(String tanggal) {
+    return 'Terakhir dicek $tanggal';
+  }
+
+  @override
+  String get toolLost => 'Hilang';
+
+  @override
+  String get toolNameLabel => 'Nama alat, misalnya mesin potong rumput';
+
+  @override
+  String get toolNameMissing => 'Nama alat belum diisi.';
+
+  @override
+  String get toolNeverChecked => 'Belum pernah dicek';
+
+  @override
+  String get toolPhotoButton => 'Foto alat';
+
+  @override
+  String get toolPhotoMissing => 'Foto alat belum diambil.';
+
+  @override
+  String get toolPresent => 'Ada dan bisa dipakai';
+
+  @override
+  String get toolPurchaseTitle => 'Dibeli dengan biaya yang mana?';
+
+  @override
+  String get toolReplaceButton => 'Catat alat pengganti';
+
+  @override
+  String toolReplaceQuestion(String alat) {
+    return 'Apa pengganti $alat?';
+  }
+
+  @override
+  String toolReplaces(String alat) {
+    return 'Pengganti $alat yang lama';
+  }
+
+  @override
+  String get toolReturned => 'Sudah dikembalikan';
+
+  @override
+  String get toolSave => 'Simpan alat';
+
+  @override
+  String get toolSaved => 'Alat tersimpan.';
+
+  @override
+  String toolsDue(int jumlah) {
+    return '$jumlah alat perlu dicek dan difoto lagi.';
+  }
+
+  @override
+  String get toolsEmptyOwner =>
+      'Belum ada alat. Catat alat milik Anda yang dititipkan.';
+
+  @override
+  String get toolsEmptyWorker => 'Belum ada alat yang dititipkan.';
+
+  @override
+  String get toolsTitle => 'Daftar alat';
 }

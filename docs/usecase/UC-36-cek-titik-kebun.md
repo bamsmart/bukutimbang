@@ -64,10 +64,10 @@ Pemilik melihat keadaan di dalam kebun, bukan hanya bagian yang dekat jalan.
 - [x] **UC-36-T1** Buat pemilihan titik, batas waktu, dan pemeriksaan jarak.
     - Tempat: `lib/fitur/titik/domain/`, `supabase/functions/`
     - Selesai bila: uji kurang dari 3 titik, giliran titik, dan kedua contoh jarak.
-- [ ] **UC-36-T2** Buat layar pasang titik dan foto titik.
+- [x] **UC-36-T2** Buat layar pasang titik dan foto titik.
     - Tempat: `lib/fitur/titik/ui/`
     - Selesai bila: nomor titik tampil besar, dan galeri tidak bisa dipilih.
-- [ ] **UC-36-T3** Buat layar perbandingan foto untuk pemilik.
+- [x] **UC-36-T3** Buat layar perbandingan foto untuk pemilik.
     - Tempat: `lib/fitur/titik/ui/`
     - Selesai bila: foto pertama dan titik yang terlewat tampil benar.
 - [x] **UC-36-T4** Tulis aturan baris, aturan sinkron, dan jadwal permintaan.
@@ -94,4 +94,7 @@ Pertanyaan:
 - Batas 3 hari dihitung sejak permintaan dibuat di server, karena server tidak tahu kapan HP menerimanya. Apakah batasnya perlu lebih panjang untuk penggarap yang jarang mendapat sinyal?
 - Alur utama nomor 1 menyebut memotret papan saat dipasang, tetapi `titik_kebun` tidak punya kolom foto. Yang tersimpan sekarang hanya nomor dan lokasinya.
 
-Belum selesai: layar (T2, T3) dan pemeriksaan akhir (T5).
+Belum selesai (T5):
+
+- Aplikasi belum punya pembaca lokasi HP. Titik dan foto tersimpan tanpa lokasi, sehingga pertanyaan jarak (K3) belum bisa muncul di HP sungguhan. Hitungan dan ujinya sudah ada, dan layarnya memakai `oneShotLocationProvider` yang sama dengan Catat panen.
+- Bila penggarap tidak punya akun, kabar untuk pemilik membuka beranda, bukan layar titik. Pemilik membukanya lewat rincian kebun.

@@ -360,6 +360,44 @@ int? calculateCostPerKgRupiah({
 }
 
 /// Stored `biaya_kebun` row with derived approval/anomaly metadata.
+enum ExpenseStage {
+  askingPermission,
+  permissionGranted,
+  permissionDenied,
+  waitingApproval,
+  approved,
+  rejected,
+  cancelled,
+}
+
+/// A row of `pemeriksaan` about one expense. A question, never a verdict.
+class ExpenseQuestion {
+  final String type;
+  final String message;
+  final String? explanation;
+
+  const ExpenseQuestion({
+    required this.type,
+    required this.message,
+    this.explanation,
+  });
+}
+
+/// One plot's part of a receipt (`UC-22`).
+class ExpensePlotShare {
+  final String plotId;
+  final String? tenancyId;
+  final int amountRupiah;
+  final int ownerPortionBp;
+
+  const ExpensePlotShare({
+    required this.plotId,
+    this.tenancyId,
+    required this.amountRupiah,
+    required this.ownerPortionBp,
+  });
+}
+
 class PlotExpense {
   final String id;
   final String plotId;
@@ -369,7 +407,8 @@ class PlotExpense {
   final int amountRupiah;
   final int ownerPortionBp;
   final ExpensePayer paidBy;
-  final String payDateYmd;
+  /// Null while the purchase is only a permission request (`UC-22-T8`).
+  final String? payDateYmd;
   final String? useDateYmd;
   final ExpenseGroup group;
   final String? photoPath;
@@ -381,6 +420,14 @@ class PlotExpense {
   final bool isCancelled;
   final bool hasDuplicatePhotoFlag;
   final bool hasHighUnitPriceFlag;
+  final String? permissionGrantedAt;
+  final String? permissionDeniedAt;
+  final String? permissionDeniedReason;
+  final String? goodsArrivedAt;
+  final String? arrivalPhotoPath;
+
+  /// Every question about this expense, with the answer already given.
+  final List<ExpenseQuestion> questions;
   final String createdAt;
   final String createdBy;
 
@@ -405,6 +452,12 @@ class PlotExpense {
     this.isCancelled = false,
     this.hasDuplicatePhotoFlag = false,
     this.hasHighUnitPriceFlag = false,
+    this.permissionGrantedAt,
+    this.permissionDeniedAt,
+    this.permissionDeniedReason,
+    this.goodsArrivedAt,
+    this.arrivalPhotoPath,
+    this.questions = const [],
     required this.createdAt,
     required this.createdBy,
   });
@@ -414,6 +467,28 @@ class PlotExpense {
 
   bool get isRejected =>
       rejectedReason != null && rejectedReason!.isNotEmpty && !isApproved;
+
+  bool get isPaid => payDateYmd != null;
+
+  ExpenseStage get stage {
+    if (isCancelled) return ExpenseStage.cancelled;
+    if (isApproved) return ExpenseStage.approved;
+    if (isRejected) return ExpenseStage.rejected;
+    if (isPaid) return ExpenseStage.waitingApproval;
+    if (permissionDeniedAt != null) return ExpenseStage.permissionDenied;
+    if (permissionGrantedAt != null) return ExpenseStage.permissionGranted;
+    return ExpenseStage.askingPermission;
+  }
+
+  /// Goods can be photographed on arrival once, after they are paid for.
+  bool get canConfirmArrival =>
+      isPaid &&
+      !isCancelled &&
+      !isRejected &&
+      goodsArrivedAt == null &&
+      quantityBought != null;
+
+  String get dateForList => payDateYmd ?? createdAt.substring(0, 10);
 
   bool get isStock => useDateYmd == null || useDateYmd!.isEmpty;
 
