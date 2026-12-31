@@ -32,6 +32,9 @@ class _FakeBusinessRepo implements BusinessRepository {
   Future<Business?> getPrimaryBusiness(String ownerAccountId) async => _biz;
 
   @override
+  Future<Business?> getBusinessById(String businessId) async => _biz;
+
+  @override
   Future<List<QualityGrade>> listQualities(String businessId) async => const [
     QualityGrade(
       id: 'qual-umum',

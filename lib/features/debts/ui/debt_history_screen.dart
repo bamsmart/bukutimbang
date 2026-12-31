@@ -220,8 +220,6 @@ class _DebtHistoryScreenState extends ConsumerState<DebtHistoryScreen> {
 
     final heirText = heirController.text.trim();
     final reasonText = reasonController.text.trim();
-    heirController.dispose();
-    reasonController.dispose();
 
     if (confirmed != true || !mounted) return;
     setState(() => _busy = true);
@@ -291,7 +289,6 @@ class _DebtHistoryScreenState extends ConsumerState<DebtHistoryScreen> {
         ),
       ),
     );
-    reasonController.dispose();
 
     if (reason == null || reason.isEmpty || !mounted) return;
     setState(() => _busy = true);

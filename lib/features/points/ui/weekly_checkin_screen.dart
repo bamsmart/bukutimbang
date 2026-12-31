@@ -52,7 +52,7 @@ class _WeeklyCheckinScreenState extends ConsumerState<WeeklyCheckinScreen> {
 
   String _resolvePreviousWeekMonday() {
     if (widget.args.weekMondayYmd != null) return widget.args.weekMondayYmd!;
-    final now = ref.read(clockProvider).nowUtc();
+    final now = ref.read(clockProvider).localToday();
     final lastWeek = now.subtract(const Duration(days: 7));
     return mondayOfWeekYmd(lastWeek);
   }

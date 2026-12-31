@@ -558,6 +558,36 @@
   "weighingDuplicateDeviceBadge": "Mungkin tercatat dua kali",
   "weighingAttachPhotoButton": "Tambah foto timbangan",
   "weighingPhotoAttached": "Foto tersimpan di HP",
+  "actionFailedMessage": "Tindakan belum berhasil. Periksa isian, lalu coba lagi.",
+  "weighingStartButton": "Mulai timbang",
+  "weighingPickLocationTitle": "Timbang di mana?",
+  "weighingNoLocation": "Belum ada tempat timbang. Tambahkan dulu di pengaturan usaha.",
+  "weighingPreviousSessionTitle": "Sesi {date} belum ditutup",
+  "@weighingPreviousSessionTitle": {
+    "placeholders": {
+      "date": {"type": "String"}
+    }
+  },
+  "weighingPreviousSessionBody": "Lanjutkan sesi itu, atau buka sesi baru untuk hari ini?",
+  "weighingNewSessionButton": "Sesi baru",
+  "weighingDraftsSectionTitle": "Belum selesai",
+  "weighingDraftCount": "{count} draf belum selesai",
+  "@weighingDraftCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "weighingDiscardDraftBody": "Timbangan di draf ini akan dihapus.",
+  "weighingCloseSessionButton": "Tutup sesi",
+  "weighingCloseSessionHasDrafts": "Selesaikan atau buang draf dulu sebelum menutup sesi.",
+  "weighingSackCountInvalidError": "Jumlah karung harus angka bulat.",
+  "weighingAdjustmentInvalidError": "Penyesuaian harus angka rupiah, misalnya 5000 atau -5000.",
+  "correctionNewPriceForQualityLabel": "Harga baru {quality} (Rp/kg)",
+  "@correctionNewPriceForQualityLabel": {
+    "placeholders": {
+      "quality": {"type": "String"}
+    }
+  },
   "weighingPhotoRequiredError": "Berat melewati batas wajib foto. Ambil foto dulu sebelum selesai.",
   "weighingResumeDraftTitle": "Lanjutkan draf timbangan?",
   "weighingResumeDraftBody": "Ada draf timbangan yang belum selesai ({kg}). Lanjutkan atau mulai baru?",

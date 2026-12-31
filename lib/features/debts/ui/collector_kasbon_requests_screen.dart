@@ -123,7 +123,6 @@ class _CollectorKasbonRequestsScreenState
           ],
         ),
       );
-      ctrl.dispose();
       if (approvedAmount == null || approvedAmount <= 0 || !mounted) return;
     } else if (!approve) {
       final ctrl = TextEditingController();
@@ -151,7 +150,6 @@ class _CollectorKasbonRequestsScreenState
           ],
         ),
       );
-      ctrl.dispose();
       if (reason == null || reason.isEmpty || !mounted) return;
     }
 

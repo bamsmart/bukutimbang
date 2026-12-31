@@ -30,7 +30,8 @@ class ReceiptCorrectionScreen extends ConsumerStatefulWidget {
 class _ReceiptCorrectionScreenState
     extends ConsumerState<ReceiptCorrectionScreen> {
   final _reasonController = TextEditingController();
-  final _newPriceController = TextEditingController();
+  final _priceByQuality = <String, TextEditingController>{};
+  final _qualityNames = <String, String>{};
 
   ReceiptDetail? _detail;
   _CorrectionMode _mode = _CorrectionMode.fix;
@@ -47,7 +48,9 @@ class _ReceiptCorrectionScreenState
   @override
   void dispose() {
     _reasonController.dispose();
-    _newPriceController.dispose();
+    for (final c in _priceByQuality.values) {
+      c.dispose();
+    }
     super.dispose();
   }
 
@@ -59,20 +62,35 @@ class _ReceiptCorrectionScreenState
     setState(() {
       _detail = detail;
       _loading = false;
-      final firstPrice = detail?.lines.isNotEmpty == true
-          ? detail!.lines.first.item.pricePerKg
-          : null;
-      if (firstPrice != null) {
-        _newPriceController.text = firstPrice.toString();
+      for (final line in detail?.lines ?? const <ReceiptWeighingLine>[]) {
+        final id = line.item.qualityId;
+        _qualityNames[id] = line.qualityName;
+        _priceByQuality.putIfAbsent(
+          id,
+          () => TextEditingController(
+            text: line.item.pricePerKg?.toString() ?? '',
+          ),
+        );
       }
     });
   }
 
-  int? _parseNewPrice() {
-    final digits = _newPriceController.text.replaceAll(RegExp(r'[^0-9]'), '');
-    if (digits.isEmpty) return null;
-    final parsed = int.tryParse(digits);
-    return (parsed != null && parsed > 0) ? parsed : null;
+  /// Prices to apply, or null while a field is empty or zero. When only some
+  /// changed, the rest are left out so a special price on one weighing survives.
+  Map<String, int>? _newPrices() {
+    final all = <String, int>{};
+    final changed = <String, int>{};
+    for (final entry in _priceByQuality.entries) {
+      final price = int.tryParse(entry.value.text) ?? 0;
+      if (price <= 0) return null;
+      final old = _detail?.lines
+          .firstWhere((l) => l.item.qualityId == entry.key)
+          .item
+          .pricePerKg;
+      all[entry.key] = price;
+      if (price != old) changed[entry.key] = price;
+    }
+    return changed.isEmpty ? all : changed;
   }
 
   Future<void> _submit() async {
@@ -100,13 +118,13 @@ class _ReceiptCorrectionScreenState
         );
         Navigator.of(context).pop(true);
       } else {
-        final newPrice = _parseNewPrice();
-        if (newPrice == null) return;
+        final prices = _newPrices();
+        if (prices == null || prices.isEmpty) return;
         await repo.correctMultipleReceipts(
           businessId: detail.receipt.businessId,
           receiptIds: [detail.receipt.id],
           reason: reason,
-          newPricePerKg: newPrice,
+          newPricePerKgByQualityId: prices,
           actorAccountId: session.accountId,
           deviceCode: session.deviceCode,
         );
@@ -129,11 +147,11 @@ class _ReceiptCorrectionScreenState
     final theme = Theme.of(context);
     final detail = _detail;
     final reasonEmpty = _reasonController.text.trim().isEmpty;
-    final newPrice = _parseNewPrice();
+    final hasNewPrice = _newPrices()?.isNotEmpty ?? false;
     final canSubmit =
         !_busy &&
         !reasonEmpty &&
-        (_mode == _CorrectionMode.cancelOnly || newPrice != null);
+        (_mode == _CorrectionMode.cancelOnly || hasNewPrice);
 
     return Scaffold(
       key: const Key('receipt_correction_screen'),
@@ -208,26 +226,34 @@ class _ReceiptCorrectionScreenState
                                   ),
                                 ),
                               ),
-                              if (_mode == _CorrectionMode.fix) ...[
-                                const SizedBox(height: AppTheme.cardGap),
-                                TextField(
-                                  key: const Key('correction_price_field'),
-                                  controller: _newPriceController,
-                                  keyboardType: TextInputType.number,
-                                  inputFormatters: [
-                                    FilteringTextInputFormatter.digitsOnly,
-                                  ],
-                                  onChanged: (_) => setState(() {}),
-                                  decoration: InputDecoration(
-                                    labelText: l10n.correctionNewPriceLabel,
-                                    filled: true,
-                                    fillColor: AppTheme.surfaceColor,
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(14),
+                              if (_mode == _CorrectionMode.fix)
+                                for (final (i, id)
+                                    in _priceByQuality.keys.indexed) ...[
+                                  const SizedBox(height: AppTheme.cardGap),
+                                  TextField(
+                                    key: i == 0
+                                        ? const Key('correction_price_field')
+                                        : Key('correction_price_field_$id'),
+                                    controller: _priceByQuality[id],
+                                    keyboardType: TextInputType.number,
+                                    inputFormatters: [
+                                      FilteringTextInputFormatter.digitsOnly,
+                                    ],
+                                    onChanged: (_) => setState(() {}),
+                                    decoration: InputDecoration(
+                                      labelText: _priceByQuality.length == 1
+                                          ? l10n.correctionNewPriceLabel
+                                          : l10n.correctionNewPriceForQualityLabel(
+                                              _qualityNames[id] ?? id,
+                                            ),
+                                      filled: true,
+                                      fillColor: AppTheme.surfaceColor,
+                                      border: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(14),
+                                      ),
                                     ),
                                   ),
-                                ),
-                              ],
+                                ],
                             ],
                           ),
                         ),

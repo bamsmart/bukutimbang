@@ -8,6 +8,28 @@ abstract interface class Clock {
   String nowIsoUtc() => nowUtc().toUtc().toIso8601String();
 }
 
+/// Calendar date in the phone's own time zone. A receipt weighed at 05:00 WIB
+/// belongs to that day, while the UTC date is still yesterday.
+extension ClockLocalDay on Clock {
+  /// Midnight UTC carrying the LOCAL year, month and day, ready for `YYYY-MM-DD`
+  /// formatting and day arithmetic. Not a timestamp.
+  DateTime localToday() {
+    final local = nowUtc().toLocal();
+    return DateTime.utc(local.year, local.month, local.day);
+  }
+}
+
+/// Shows a stored UTC timestamp as `YYYY-MM-DD HH:mm` in the phone's time zone.
+String formatLocalTimestamp(String iso) {
+  final parsed = DateTime.tryParse(iso);
+  if (parsed == null) return iso;
+  return parsed
+      .toLocal()
+      .toIso8601String()
+      .substring(0, 16)
+      .replaceFirst('T', ' ');
+}
+
 /// Real device clock returning UTC timestamps.
 class SystemClock implements Clock {
   const SystemClock();

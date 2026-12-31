@@ -74,6 +74,7 @@ class _InMemoryReceiptRepo implements ReceiptRepository {
     required List<String> receiptIds,
     required String reason,
     int? newPricePerKg,
+    Map<String, int> newPricePerKgByQualityId = const {},
     String? targetQualityId,
     int? weightDeltaGram,
     required String actorAccountId,

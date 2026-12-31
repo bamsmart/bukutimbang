@@ -769,7 +769,7 @@ class PlotReceiptRepository {
     }
 
     final tenancyId = row['garapan_id'] as String;
-    final today = _clock.nowIsoUtc().substring(0, 10);
+    final today = _clock.localToday().toIso8601String().substring(0, 10);
     final ruleRow = await _db.getOptional(
       '''
       SELECT bagian_pemilik_bp

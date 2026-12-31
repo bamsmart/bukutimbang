@@ -81,6 +81,7 @@ class ReceiptRepository {
       if (existing.status == ReceiptStatus.cancelled) {
         throw ReceiptLockedException(receiptId);
       }
+      _rejectCorrectionDraft(existing);
 
       final itemRows = await tx.getAll(
         '''
@@ -162,58 +163,17 @@ class ReceiptRepository {
         );
       }
 
-      if (plotAllocations.isNotEmpty) {
-        final metaRow = await tx.getOptional(
-          '''
-          SELECT b.nama AS bisnis_nama, b.komoditas AS bisnis_komoditas,
-                 s.tanggal AS sesi_tanggal
-          FROM bisnis b
-          JOIN sesi_timbang s ON s.id = ?
-          WHERE b.id = ?
-          ''',
-          [existing.sessionId, existing.businessId],
-        );
-        if (metaRow == null) {
-          throw StateError('Bisnis atau sesi timbang tidak ditemukan');
-        }
-        final totalBruto = itemRows.fold<int>(
-          0,
-          (sum, r) => sum + ((r['bruto_gram'] as int?) ?? 0),
-        );
-        final totalDeduction = itemRows.fold<int>(
-          0,
-          (sum, r) => sum + ((r['potongan_gram'] as int?) ?? 0),
-        );
-        final totalItemValue = itemRows.every((r) => r['nilai'] != null)
-            ? itemRows.fold<int>(0, (sum, r) => sum + (r['nilai'] as int))
-            : null;
-        final int? avgPricePerKg =
-            (totalItemValue != null && totals.totalNettoGram > 0)
-            ? roundHalfUp(totalItemValue * 1000, totals.totalNettoGram)
-            : null;
-
-        await PlotReceiptRepository.writePlotLinksInTx(
-          tx,
-          idGenerator: _idGenerator,
-          cashLedger: _cashLedger,
-          nowIsoUtc: now,
-          actorAccountId: actorAccountId,
-          deviceCode: cleanCode,
-          receiptId: receiptId,
-          businessCommodityRaw: metaRow['bisnis_komoditas'] as String,
-          collectorName: metaRow['bisnis_nama'] as String,
-          dateYmd: metaRow['sesi_tanggal'] as String,
-          totalNettoGram: totals.totalNettoGram,
-          totalValueRupiah: totals.totalRupiah,
-          totalBrutoGram: totalBruto,
-          totalDeductionGram: totalDeduction,
-          adjustmentRupiah: existing.adjustmentRupiah,
-          adjustmentNote: existing.adjustmentNote,
-          avgPricePerKg: avgPricePerKg,
-          plotAllocations: plotAllocations,
-          linkedRetroactively: false,
-        );
-      }
+      await _writePlotLinksOnLock(
+        tx,
+        existing: existing,
+        itemRows: itemRows,
+        totalNettoGram: totals.totalNettoGram,
+        totalValueRupiah: totals.totalRupiah,
+        plotAllocations: plotAllocations,
+        actorAccountId: actorAccountId,
+        deviceCode: cleanCode,
+        nowIso: now,
+      );
 
       if (onBeforeCommitForTest != null) {
         await onBeforeCommitForTest();
@@ -241,6 +201,73 @@ class ReceiptRepository {
     });
 
     return result;
+  }
+
+  /// Writes the plots scanned before locking as `nota_lahan`. With
+  /// [totalValueRupiah] null (`harga_menyusul`) the shares are filled in later
+  /// by [fillPendingPrices].
+  Future<void> _writePlotLinksOnLock(
+    SqliteWriteContext tx, {
+    required Receipt existing,
+    required List<Map<String, dynamic>> itemRows,
+    required int totalNettoGram,
+    required int? totalValueRupiah,
+    required List<PlotAllocationInput> plotAllocations,
+    required String actorAccountId,
+    required String deviceCode,
+    required String nowIso,
+  }) async {
+    if (plotAllocations.isEmpty) return;
+    final metaRow = await tx.getOptional(
+      '''
+      SELECT b.nama AS bisnis_nama, b.komoditas AS bisnis_komoditas,
+             s.tanggal AS sesi_tanggal
+      FROM bisnis b
+      JOIN sesi_timbang s ON s.id = ?
+      WHERE b.id = ?
+      ''',
+      [existing.sessionId, existing.businessId],
+    );
+    if (metaRow == null) {
+      throw StateError('Bisnis atau sesi timbang tidak ditemukan');
+    }
+    final totalBruto = itemRows.fold<int>(
+      0,
+      (sum, r) => sum + ((r['bruto_gram'] as int?) ?? 0),
+    );
+    final totalDeduction = itemRows.fold<int>(
+      0,
+      (sum, r) => sum + ((r['potongan_gram'] as int?) ?? 0),
+    );
+    final totalItemValue = itemRows.every((r) => r['nilai'] != null)
+        ? itemRows.fold<int>(0, (sum, r) => sum + (r['nilai'] as int))
+        : null;
+    final int? avgPricePerKg =
+        (totalItemValue != null && totalNettoGram > 0)
+        ? roundHalfUp(totalItemValue * 1000, totalNettoGram)
+        : null;
+
+    await PlotReceiptRepository.writePlotLinksInTx(
+      tx,
+      idGenerator: _idGenerator,
+      cashLedger: _cashLedger,
+      nowIsoUtc: nowIso,
+      actorAccountId: actorAccountId,
+      deviceCode: deviceCode,
+      receiptId: existing.id,
+      businessCommodityRaw: metaRow['bisnis_komoditas'] as String,
+      collectorName: metaRow['bisnis_nama'] as String,
+      dateYmd: metaRow['sesi_tanggal'] as String,
+      totalNettoGram: totalNettoGram,
+      totalValueRupiah: totalValueRupiah,
+      totalBrutoGram: totalBruto,
+      totalDeductionGram: totalDeduction,
+      adjustmentRupiah: existing.adjustmentRupiah,
+      adjustmentNote: existing.adjustmentNote,
+      avgPricePerKg: avgPricePerKg,
+      plotAllocations: plotAllocations,
+      linkedRetroactively: false,
+    );
   }
 
   /// Creates a 30-day receipt share link storing ONLY the SHA-256 hash (`UC-09-T4`).
@@ -547,6 +574,7 @@ class ReceiptRepository {
   /// Explicitly locks a draft receipt into `harga_menyusul` (`UC-12-T1`).
   Future<Receipt> lockReceiptWithoutPrice({
     required String receiptId,
+    List<PlotAllocationInput> plotAllocations = const [],
     required String actorAccountId,
     required String deviceCode,
   }) async {
@@ -568,9 +596,14 @@ class ReceiptRepository {
       )) {
         throw ReceiptLockedException(receiptId);
       }
+      _rejectCorrectionDraft(existing);
 
       final itemRows = await tx.getAll(
-        'SELECT netto_gram FROM timbangan WHERE nota_id = ?',
+        '''
+        SELECT bruto_gram, potongan_gram, netto_gram, NULL AS nilai
+        FROM timbangan
+        WHERE nota_id = ?
+        ''',
         [receiptId],
       );
       if (itemRows.isEmpty) {
@@ -606,6 +639,18 @@ class ReceiptRepository {
         WHERE id = ?
         ''',
         [assignedNumber, totalNetto, rootReceiptId, receiptId],
+      );
+
+      await _writePlotLinksOnLock(
+        tx,
+        existing: existing,
+        itemRows: itemRows,
+        totalNettoGram: totalNetto,
+        totalValueRupiah: null,
+        plotAllocations: plotAllocations,
+        actorAccountId: actorAccountId,
+        deviceCode: cleanCode,
+        nowIso: _clock.nowIsoUtc(),
       );
 
       result = Receipt(
@@ -679,8 +724,13 @@ class ReceiptRepository {
   /// Lists all `harga_menyusul` receipts for a business (`UC-12-T2`).
   Future<List<PendingPriceReceiptSummary>> listPricePendingReceipts(
     String businessId,
+  ) => _listPricePendingReceipts(_db, businessId);
+
+  Future<List<PendingPriceReceiptSummary>> _listPricePendingReceipts(
+    SqliteReadContext db,
+    String businessId,
   ) async {
-    final rows = await _db.getAll(
+    final rows = await db.getAll(
       '''
       SELECT n.id, n.nota_akar_id, n.nomor, n.anggota_id, n.total_netto_gram,
              n.penyesuaian, n.keterangan_penyesuaian,
@@ -701,7 +751,7 @@ class ReceiptRepository {
       final rootId = (r['nota_akar_id'] as String?)?.isNotEmpty == true
           ? r['nota_akar_id'] as String
           : receiptId;
-      final itemRows = await _db.getAll(
+      final itemRows = await db.getAll(
         '''
         SELECT tm.id, tm.kualitas_id, tm.netto_gram, tm.harga_per_kg,
                COALESCE(k.nama, '') AS kualitas_nama
@@ -712,7 +762,7 @@ class ReceiptRepository {
         ''',
         [receiptId],
       );
-      final advRow = await _db.getOptional(
+      final advRow = await db.getOptional(
         '''
         SELECT COALESCE(SUM(-efek_panen), 0) AS total_adv
         FROM buku_kas
@@ -761,13 +811,15 @@ class ReceiptRepository {
     required String actorAccountId,
     required String deviceCode,
   }) async {
-    final pendingAll = await listPricePendingReceipts(businessId);
-    final byId = {for (final p in pendingAll) p.receiptId: p};
     final now = _clock.nowIsoUtc();
     final cleanCode = deviceCode.trim().toUpperCase();
     final outcomes = <PriceFillOutcome>[];
 
     await _db.writeTransaction((tx) async {
+      // Read inside the transaction: a second tap must see the first one's
+      // result, otherwise `nilai_panen` is written twice.
+      final pendingAll = await _listPricePendingReceipts(tx, businessId);
+      final byId = {for (final p in pendingAll) p.receiptId: p};
       for (final receiptId in receiptIds) {
         final summary = byId[receiptId];
         if (summary == null) continue;
@@ -1400,7 +1452,7 @@ class ReceiptRepository {
       [oldReceipt.rootReceiptId],
     );
 
-    var cashToDeposit = 0;
+    final toDepositBySource = <LedgerSource, int>{};
     for (final pr in activePayRows) {
       final jenis = pr['jenis'] as String;
       final jumlah = pr['jumlah'] as int;
@@ -1414,13 +1466,29 @@ class ReceiptRepository {
         reversesId: pr['id'] as String,
         note: 'Batal: $reason',
       );
-      if ((jenis == 'bayar_tunai' || jenis == 'uang_muka') &&
-          sumber != LedgerSource.deposit.dbValue) {
-        cashToDeposit += jumlah;
+      if (sumber == LedgerSource.deposit.dbValue) {
+        await _cashLedger.reversePairedDepositUse(
+          tx,
+          id: _idGenerator.nextId(),
+          createdAt: nowIso,
+          createdBy: actorAccountId,
+          deviceCode: deviceCode,
+          paymentRowId: pr['id'] as String,
+          note: 'Batal: $reason',
+        );
+      } else if (jenis == 'bayar_tunai' || jenis == 'uang_muka') {
+        toDepositBySource.update(
+          LedgerSource.values.firstWhere(
+            (s) => s.dbValue == sumber,
+            orElse: () => LedgerSource.cash,
+          ),
+          (sum) => sum + jumlah,
+          ifAbsent: () => jumlah,
+        );
       }
     }
 
-    if (cashToDeposit > 0) {
+    for (final entry in toDepositBySource.entries) {
       await _cashLedger.writeEntry(
         tx,
         id: _idGenerator.nextId(),
@@ -1429,8 +1497,8 @@ class ReceiptRepository {
         deviceCode: deviceCode,
         book: LedgerBook.collectorMember,
         type: LedgerEntryType.deposit,
-        amount: cashToDeposit,
-        source: LedgerSource.deposit,
+        amount: entry.value,
+        source: entry.key,
         businessId: oldReceipt.businessId,
         memberId: oldReceipt.memberId,
         note: 'Titipan dari pembatalan ${oldReceipt.number}: $reason',
@@ -1444,6 +1512,7 @@ class ReceiptRepository {
     required List<String> receiptIds,
     required String reason,
     int? newPricePerKg,
+    Map<String, int> newPricePerKgByQualityId = const {},
     int? weightDeltaGram,
     required String actorAccountId,
     required String deviceCode,
@@ -1453,12 +1522,15 @@ class ReceiptRepository {
     if (receiptIds.isEmpty) {
       throw ArgumentError('Minimal satu nota harus dipilih');
     }
-    if (newPricePerKg == null && weightDeltaGram == null) {
+    if (newPricePerKg == null &&
+        newPricePerKgByQualityId.isEmpty &&
+        weightDeltaGram == null) {
       throw ArgumentError('Isi harga baru atau selisih berat');
     }
-    if (newPricePerKg != null && newPricePerKg <= 0) {
+    if ((newPricePerKg != null && newPricePerKg <= 0) ||
+        newPricePerKgByQualityId.values.any((price) => price <= 0)) {
       throw ArgumentError.value(
-        newPricePerKg,
+        newPricePerKg ?? newPricePerKgByQualityId,
         'newPricePerKg',
         'Harga baru harus lebih dari 0',
       );
@@ -1529,7 +1601,9 @@ class ReceiptRepository {
             throw ArgumentError('Netto setelah koreksi harus > 0');
           }
           final effectivePrice =
-              newPricePerKg ?? (ir['harga_per_kg'] as int?);
+              newPricePerKgByQualityId[ir['kualitas_id']] ??
+              newPricePerKg ??
+              (ir['harga_per_kg'] as int?);
           final updatedVal = effectivePrice != null
               ? roundHalfUp(updatedNetto * effectivePrice, 1000)
               : null;
@@ -1738,6 +1812,14 @@ class ReceiptRepository {
         nowIso: now,
       );
     });
+  }
+
+  /// A correction draft must go through [lockCorrectionReceipt], which also
+  /// cancels the receipt it replaces; locking it alone would count both.
+  void _rejectCorrectionDraft(Receipt receipt) {
+    if (receipt.correctsReceiptId != null) {
+      throw StateError('Draf koreksi dikunci lewat koreksi nota');
+    }
   }
 
   Future<Map<String, dynamic>?> _selectReceiptRow(

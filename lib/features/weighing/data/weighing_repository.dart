@@ -5,6 +5,7 @@ import 'package:bukutimbang/features/deductions/domain/deduction_models.dart';
 import 'package:bukutimbang/features/weighing/domain/weighing_models.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:powersync/powersync.dart';
+import 'package:sqlite_async/sqlite_async.dart';
 
 /// Exception thrown when closing a session that still has unfinished drafts.
 class SessionHasDraftsException implements Exception {
@@ -246,8 +247,11 @@ class WeighingRepository {
     return rows.map(_mapReceipt).toList(growable: false);
   }
 
-  Future<Receipt?> getReceiptById(String receiptId) async {
-    final row = await _db.getOptional(
+  Future<Receipt?> getReceiptById(String receiptId) =>
+      _receiptById(_db, receiptId);
+
+  Future<Receipt?> _receiptById(SqliteReadContext db, String receiptId) async {
+    final row = await db.getOptional(
       '''
       SELECT id, bisnis_id, sesi_id, anggota_id, nomor, status,
              total_netto_gram, penyesuaian, keterangan_penyesuaian,
@@ -259,6 +263,17 @@ class WeighingRepository {
       [receiptId],
     );
     return row == null ? null : _mapReceipt(row);
+  }
+
+  /// Loads a receipt that may still be edited. Call it inside the write
+  /// transaction so a lock or second tap in between cannot slip through.
+  Future<Receipt> _requireDraft(SqliteReadContext tx, String receiptId) async {
+    final receipt = await _receiptById(tx, receiptId);
+    if (receipt == null) throw StateError('Receipt $receiptId not found');
+    if (receipt.status != ReceiptStatus.draft) {
+      throw ReceiptLockedException(receiptId);
+    }
+    return receipt;
   }
 
   /// Adds one weighing (`timbangan`) together with all its copied deduction
@@ -280,14 +295,6 @@ class WeighingRepository {
     required String deviceCode,
     Future<void> Function()? onBeforeCommitForTest,
   }) async {
-    final receipt = await getReceiptById(receiptId);
-    if (receipt == null) {
-      throw StateError('Receipt $receiptId not found');
-    }
-    if (receipt.status != ReceiptStatus.draft) {
-      throw ReceiptLockedException(receiptId);
-    }
-
     final calc = calculateWeighing(
       brutoGram: brutoGram,
       taraGram: taraGram,
@@ -297,34 +304,36 @@ class WeighingRepository {
       pricePerKg: pricePerKg,
     );
 
-    final existingItems = await listWeighingItems(receiptId);
-    final nextSeq = existingItems.length + 1;
     final cleanPriceReason = priceReason?.trim().isEmpty ?? true
         ? null
         : priceReason!.trim();
-
-    final newNettoList = [
-      ...existingItems.map((e) => e.nettoGram),
-      calc.nettoGram,
-    ];
-    final newValuesList = [
-      ...existingItems.map((e) => e.valueRupiah),
-      calc.valueRupiah,
-    ];
-    final totals = calculateReceiptTotals(
-      itemNettoGrams: newNettoList,
-      itemValuesRupiah: newValuesList,
-      adjustmentRupiah: receipt.adjustmentRupiah,
-      adjustmentNote: receipt.adjustmentNote,
-    );
 
     final now = _clock.nowIsoUtc();
     final itemId = _idGenerator.nextId();
     final serverPhotoPath = photoLocalPath != null
         ? 'timbangan/$businessId/$itemId.jpg'
         : null;
+    late final int nextSeq;
 
     await _db.writeTransaction((tx) async {
+      final receipt = await _requireDraft(tx, receiptId);
+      final existingItems = await _weighingItems(tx, receiptId);
+      nextSeq = existingItems.length + 1;
+      final newNettoList = [
+        ...existingItems.map((e) => e.nettoGram),
+        calc.nettoGram,
+      ];
+      final newValuesList = [
+        ...existingItems.map((e) => e.valueRupiah),
+        calc.valueRupiah,
+      ];
+      final totals = calculateReceiptTotals(
+        itemNettoGrams: newNettoList,
+        itemValuesRupiah: newValuesList,
+        adjustmentRupiah: receipt.adjustmentRupiah,
+        adjustmentNote: receipt.adjustmentNote,
+      );
+
       await tx.execute(
         '''
         INSERT INTO timbangan (
@@ -381,6 +390,11 @@ class WeighingRepository {
       }
 
       if (photoLocalPath != null && serverPhotoPath != null) {
+        // The camera already queued this file under the draft; keep one row.
+        await tx.execute(
+          'DELETE FROM antrean_foto WHERE path_hp = ? AND terkirim_pada IS NULL',
+          [photoLocalPath],
+        );
         await tx.execute(
           '''
           INSERT INTO antrean_foto (
@@ -441,49 +455,44 @@ class WeighingRepository {
     String? adjustmentNote,
     String? delivererName,
   }) async {
-    final receipt = await getReceiptById(receiptId);
-    if (receipt == null) {
-      throw StateError('Receipt $receiptId not found');
-    }
-    if (receipt.status != ReceiptStatus.draft) {
-      throw ReceiptLockedException(receiptId);
-    }
+    await _db.writeTransaction((tx) async {
+      final receipt = await _requireDraft(tx, receiptId);
+      final nextAdj = adjustmentRupiah ?? receipt.adjustmentRupiah;
+      final nextNote = adjustmentRupiah != null
+          ? (adjustmentNote?.trim().isEmpty ?? true ? null : adjustmentNote!.trim())
+          : receipt.adjustmentNote;
+      final nextDeliverer = delivererName != null
+          ? (delivererName.trim().isEmpty ? null : delivererName.trim())
+          : receipt.delivererName;
 
-    final nextAdj = adjustmentRupiah ?? receipt.adjustmentRupiah;
-    final nextNote = adjustmentRupiah != null
-        ? (adjustmentNote?.trim().isEmpty ?? true ? null : adjustmentNote!.trim())
-        : receipt.adjustmentNote;
-    final nextDeliverer = delivererName != null
-        ? (delivererName.trim().isEmpty ? null : delivererName.trim())
-        : receipt.delivererName;
+      final items = await _weighingItems(tx, receiptId);
+      final totals = calculateReceiptTotals(
+        itemNettoGrams: items.map((e) => e.nettoGram).toList(),
+        itemValuesRupiah: items.map((e) => e.valueRupiah).toList(),
+        adjustmentRupiah: nextAdj,
+        adjustmentNote: nextNote,
+      );
 
-    final items = await listWeighingItems(receiptId);
-    final totals = calculateReceiptTotals(
-      itemNettoGrams: items.map((e) => e.nettoGram).toList(),
-      itemValuesRupiah: items.map((e) => e.valueRupiah).toList(),
-      adjustmentRupiah: nextAdj,
-      adjustmentNote: nextNote,
-    );
-
-    await _db.execute(
-      '''
-      UPDATE nota
-      SET penyesuaian = ?,
-          keterangan_penyesuaian = ?,
-          pengantar = ?,
-          total_netto_gram = ?,
-          total_nilai = ?
-      WHERE id = ?
-      ''',
-      [
-        nextAdj,
-        nextNote,
-        nextDeliverer,
-        totals.totalNettoGram,
-        totals.totalRupiah,
-        receiptId,
-      ],
-    );
+      await tx.execute(
+        '''
+        UPDATE nota
+        SET penyesuaian = ?,
+            keterangan_penyesuaian = ?,
+            pengantar = ?,
+            total_netto_gram = ?,
+            total_nilai = ?
+        WHERE id = ?
+        ''',
+        [
+          nextAdj,
+          nextNote,
+          nextDeliverer,
+          totals.totalNettoGram,
+          totals.totalRupiah,
+          receiptId,
+        ],
+      );
+    });
 
     return (await getReceiptById(receiptId))!;
   }
@@ -491,12 +500,9 @@ class WeighingRepository {
   /// Deletes a draft receipt and its child weighings/deductions atomically.
   /// Locked receipts are strictly rejected (K1 in UC-09).
   Future<void> deleteDraftReceipt(String receiptId) async {
-    final receipt = await getReceiptById(receiptId);
-    if (receipt == null) return;
-    if (receipt.status != ReceiptStatus.draft) {
-      throw ReceiptLockedException(receiptId);
-    }
     await _db.writeTransaction((tx) async {
+      if (await _receiptById(tx, receiptId) == null) return;
+      await _requireDraft(tx, receiptId);
       await tx.execute(
         '''
         DELETE FROM potongan_timbangan
@@ -511,8 +517,14 @@ class WeighingRepository {
 
   /// Lists all [WeighingItem]s (with their copied [CalculatedDeductionItem]s)
   /// belonging to [receiptId].
-  Future<List<WeighingItem>> listWeighingItems(String receiptId) async {
-    final rows = await _db.getAll(
+  Future<List<WeighingItem>> listWeighingItems(String receiptId) =>
+      _weighingItems(_db, receiptId);
+
+  Future<List<WeighingItem>> _weighingItems(
+    SqliteReadContext db,
+    String receiptId,
+  ) async {
+    final rows = await db.getAll(
       '''
       SELECT id, bisnis_id, nota_id, urutan, kualitas_id,
              bruto_gram, tara_gram, jumlah_karung,
@@ -528,7 +540,7 @@ class WeighingRepository {
     final items = <WeighingItem>[];
     for (final row in rows) {
       final itemId = row['id'] as String;
-      final dedRows = await _db.getAll(
+      final dedRows = await db.getAll(
         '''
         SELECT nama, cara, nilai, hasil_gram, alasan_diubah
         FROM potongan_timbangan
