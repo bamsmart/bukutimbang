@@ -1,4 +1,5 @@
 import 'package:bukutimbang/core/money/money.dart';
+import 'package:bukutimbang/core/photo/evidence_photo_picker.dart';
 import 'package:bukutimbang/features/plots/domain/plot_models.dart';
 import 'package:bukutimbang/features/settlement/data/settlement_repository.dart';
 import 'package:bukutimbang/features/settlement/domain/settlement_calculator.dart';
@@ -87,6 +88,16 @@ class _SettlementScreenState extends ConsumerState<SettlementScreen> {
     });
   }
 
+  Future<void> _takePaperPhoto() async {
+    final photo = await pickPhotoOrExplain(
+      context,
+      () => ref.read(evidencePhotoPickerProvider).pick(fromCamera: true),
+    );
+    if (photo != null && mounted) {
+      setState(() => _paperPhotoPath = photo.localPath);
+    }
+  }
+
   Future<void> _approve({required AgreementMethod method}) async {
     if (widget.onApproveOverride != null) {
       await widget.onApproveOverride!(
@@ -104,6 +115,8 @@ class _SettlementScreenState extends ConsumerState<SettlementScreen> {
           method == AgreementMethod.paper ? _repNameCtrl.text.trim() : null,
       approvalPhotoPath:
           method == AgreementMethod.paper ? _paperPhotoPath : null,
+      actorAccountId: widget.args.actorAccountId,
+      deviceCode: widget.args.deviceCode,
     );
     if (!mounted) return;
     setState(() {
@@ -231,6 +244,7 @@ class _SettlementScreenState extends ConsumerState<SettlementScreen> {
                   TextField(
                     key: const Key('settlement_rep_name_field'),
                     controller: _repNameCtrl,
+                    onChanged: (_) => setState(() {}),
                     decoration: InputDecoration(
                       labelText: l10n.settlementRepresentativeLabel,
                       border: const OutlineInputBorder(),
@@ -239,11 +253,13 @@ class _SettlementScreenState extends ConsumerState<SettlementScreen> {
                   const SizedBox(height: 8),
                   OutlinedButton.icon(
                     key: const Key('settlement_paper_photo_button'),
-                    onPressed: () => setState(
-                      () => _paperPhotoPath = 'kamera/setuju_${s.id}.jpg',
-                    ),
+                    onPressed: _takePaperPhoto,
                     icon: const Icon(Icons.camera_alt),
-                    label: Text(l10n.settlementPaperPhotoButton),
+                    label: Text(
+                      _paperPhotoPath != null
+                          ? l10n.photoAttachedLabel
+                          : l10n.settlementPaperPhotoButton,
+                    ),
                   ),
                   const SizedBox(height: 8),
                   OutlinedButton(
@@ -295,7 +311,8 @@ class _SettlementRow extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label),
+          Expanded(child: Text(label)),
+          const SizedBox(width: 12),
           Text(
             value,
             style: bold

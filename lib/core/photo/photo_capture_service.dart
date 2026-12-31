@@ -19,6 +19,12 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 /// (matches `halaman-pemilik`, `pembenaran-nota-luar`, and `daftar-konfigurasi.md`).
 const String kEvidencePhotoBucket = 'foto-bukti';
 
+/// Folder that keeps evidence photos until they are uploaded.
+Future<String> evidencePhotoDirectory() async {
+  final dir = await getApplicationSupportDirectory();
+  return p.join(dir.path, 'photos');
+}
+
 /// Uploads locally queued photos to Supabase Storage (`foto-bukti` bucket) (`ENH-05`).
 class SupabasePhotoUploader implements PhotoUploader {
   final SupabaseClient _client;
@@ -218,10 +224,7 @@ final photoQueueServiceProvider = Provider<PhotoQueueService?>((ref) {
       uploader: uploader,
       clock: ref.watch(clockProvider),
       idGenerator: ref.watch(idGeneratorProvider),
-      resolvePhotoDirectory: () async {
-        final dir = await getApplicationSupportDirectory();
-        return p.join(dir.path, 'photos');
-      },
+      resolvePhotoDirectory: evidencePhotoDirectory,
       currentAccountId: () => session?.accountId ?? '',
       currentDeviceCode: () => session?.deviceCode ?? '',
     );
