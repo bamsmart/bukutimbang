@@ -532,6 +532,10 @@ class WorkerSaleHistoryItem {
   final ReceiptPhotoSource? photoSource;
   final bool hasOtherPlotInReceipt;
   final String? photoPath;
+  final String? externalReceiptId;
+
+  /// Recorded by the plot owner and not yet agreed to by the worker.
+  final bool needsWorkerApproval;
 
   const WorkerSaleHistoryItem({
     required this.plotReceiptId,
@@ -557,6 +561,8 @@ class WorkerSaleHistoryItem {
     this.photoSource,
     this.hasOtherPlotInReceipt = false,
     this.photoPath,
+    this.externalReceiptId,
+    this.needsWorkerApproval = false,
   });
 
   bool get isPricePending => pricePerKg == null && valueRupiah == null;

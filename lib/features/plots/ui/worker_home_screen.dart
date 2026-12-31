@@ -223,6 +223,8 @@ class _WorkerHomeScreenState extends ConsumerState<WorkerHomeScreen> {
         plotReceiptId: owed.plotReceiptId,
         remainingOwnerShareRupiah: owed.remainingRupiah,
         workerShareRupiah: owed.workerShareRupiah,
+        saleDateYmd: owed.saleDateYmd,
+        collectorPaidOn: owed.moneyReceivedOn,
       ),
     );
     ref.invalidate(workerDashboardExtrasProvider);

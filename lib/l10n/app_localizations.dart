@@ -9426,6 +9426,210 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Hitungan tidak cocok. Periksa lagi berat, harga, dan totalnya.'**
   String get gardenCalculationMismatchHint;
+
+  /// No description provided for @correctionWeightSectionTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Berat tiap timbangan'**
+  String get correctionWeightSectionTitle;
+
+  /// No description provided for @correctionWeightFieldLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Timbangan {number}, {quality} (kg kotor)'**
+  String correctionWeightFieldLabel(int number, String quality);
+
+  /// No description provided for @correctionMemberChangedNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Uang yang sudah dibayar untuk nota ini menjadi titipan {member}. Bila nota ini terhubung ke kebun, hubungkan lagi dari nota yang baru.'**
+  String correctionMemberChangedNote(String member);
+
+  /// No description provided for @correctionNothingChangedError.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada yang diubah. Ubah anggota, berat, atau harganya dulu.'**
+  String get correctionNothingChangedError;
+
+  /// No description provided for @correctionFailedError.
+  ///
+  /// In id, this message translates to:
+  /// **'Koreksi belum bisa disimpan. Periksa lagi berat, tara, dan harganya.'**
+  String get correctionFailedError;
+
+  /// No description provided for @correctionAlreadyCorrectedError.
+  ///
+  /// In id, this message translates to:
+  /// **'Nota ini sudah dikoreksi atau dibatalkan dari HP lain.'**
+  String get correctionAlreadyCorrectedError;
+
+  /// No description provided for @orphanPaymentBanner.
+  ///
+  /// In id, this message translates to:
+  /// **'Nota ini sudah dibatalkan, tetapi {amount} terlanjur dibayar dari HP {device}.'**
+  String orphanPaymentBanner(String amount, String device);
+
+  /// No description provided for @orphanPaymentToDepositButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Jadikan titipan anggota'**
+  String get orphanPaymentToDepositButton;
+
+  /// No description provided for @orphanPaymentReason.
+  ///
+  /// In id, this message translates to:
+  /// **'Dibayar setelah nota dibatalkan'**
+  String get orphanPaymentReason;
+
+  /// No description provided for @gardenQualityUnripe.
+  ///
+  /// In id, this message translates to:
+  /// **'Buah mentah'**
+  String get gardenQualityUnripe;
+
+  /// No description provided for @gardenScalePhotoButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto layar timbangan'**
+  String get gardenScalePhotoButton;
+
+  /// No description provided for @gardenScalePhotoHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak wajib. Pemilik kebun lebih mudah percaya bila angkanya terlihat.'**
+  String get gardenScalePhotoHint;
+
+  /// No description provided for @gardenScalePhotoAttached.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto timbangan sudah ada'**
+  String get gardenScalePhotoAttached;
+
+  /// No description provided for @gardenHarvestStateHeldLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Ditahan, belum mau dijual'**
+  String get gardenHarvestStateHeldLabel;
+
+  /// No description provided for @gardenHarvestStateLostLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Dilaporkan hilang'**
+  String get gardenHarvestStateLostLabel;
+
+  /// No description provided for @gardenHarvestStateSaveButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan'**
+  String get gardenHarvestStateSaveButton;
+
+  /// No description provided for @gardenHarvestHoldButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Ditahan dulu'**
+  String get gardenHarvestHoldButton;
+
+  /// No description provided for @gardenHarvestReleaseButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Siap dijual lagi'**
+  String get gardenHarvestReleaseButton;
+
+  /// No description provided for @gardenHarvestMarkLostButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Hilang'**
+  String get gardenHarvestMarkLostButton;
+
+  /// No description provided for @gardenHarvestHoldNoteLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Kenapa ditahan?'**
+  String get gardenHarvestHoldNoteLabel;
+
+  /// No description provided for @gardenHarvestLostNoteLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Ceritakan kejadiannya dan siapa yang mengangkut'**
+  String get gardenHarvestLostNoteLabel;
+
+  /// No description provided for @gardenHarvestStateNoteMissing.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi keterangannya dulu.'**
+  String get gardenHarvestStateNoteMissing;
+
+  /// No description provided for @gardenHarvestStateSaved.
+  ///
+  /// In id, this message translates to:
+  /// **'Keadaan panen sudah diperbarui.'**
+  String get gardenHarvestStateSaved;
+
+  /// No description provided for @gardenAddLossPhotoTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Ada foto buktinya?'**
+  String get gardenAddLossPhotoTitle;
+
+  /// No description provided for @gardenAddLossPhotoBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto lokasi atau surat laporan membantu pemilik kebun memahami kejadiannya.'**
+  String get gardenAddLossPhotoBody;
+
+  /// No description provided for @gardenAddLossPhotoSkip.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak ada foto'**
+  String get gardenAddLossPhotoSkip;
+
+  /// No description provided for @gardenOwnerRecordedSaleNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Penjualan ini dicatat pemilik kebun. Apakah sudah benar?'**
+  String get gardenOwnerRecordedSaleNote;
+
+  /// No description provided for @gardenOwnerRecordedApproveButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Ya, benar'**
+  String get gardenOwnerRecordedApproveButton;
+
+  /// No description provided for @gardenOwnerRecordedApproved.
+  ///
+  /// In id, this message translates to:
+  /// **'Terima kasih, penjualan ini sudah kamu setujui.'**
+  String get gardenOwnerRecordedApproved;
+
+  /// No description provided for @ownerRecordSaleButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Catat penjualan'**
+  String get ownerRecordSaleButton;
+
+  /// No description provided for @remitCollectorPaidDateLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal pengepul membayar kamu'**
+  String get remitCollectorPaidDateLabel;
+
+  /// No description provided for @remitCollectorPaidDateHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi bila pengepul membayar belakangan. Batas hari setor dihitung dari tanggal ini.'**
+  String get remitCollectorPaidDateHint;
+
+  /// No description provided for @remitCollectorPaidDateSaved.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal pembayaran pengepul sudah disimpan.'**
+  String get remitCollectorPaidDateSaved;
+
+  /// No description provided for @remitCollectorPaidBeforeSaleError.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggalnya tidak boleh sebelum hari penjualan.'**
+  String get remitCollectorPaidBeforeSaleError;
 }
 
 class _AppLocalizationsDelegate

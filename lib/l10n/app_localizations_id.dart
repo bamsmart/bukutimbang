@@ -5267,4 +5267,123 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get gardenCalculationMismatchHint =>
       'Hitungan tidak cocok. Periksa lagi berat, harga, dan totalnya.';
+
+  @override
+  String get correctionWeightSectionTitle => 'Berat tiap timbangan';
+
+  @override
+  String correctionWeightFieldLabel(int number, String quality) {
+    return 'Timbangan $number, $quality (kg kotor)';
+  }
+
+  @override
+  String correctionMemberChangedNote(String member) {
+    return 'Uang yang sudah dibayar untuk nota ini menjadi titipan $member. Bila nota ini terhubung ke kebun, hubungkan lagi dari nota yang baru.';
+  }
+
+  @override
+  String get correctionNothingChangedError =>
+      'Belum ada yang diubah. Ubah anggota, berat, atau harganya dulu.';
+
+  @override
+  String get correctionFailedError =>
+      'Koreksi belum bisa disimpan. Periksa lagi berat, tara, dan harganya.';
+
+  @override
+  String get correctionAlreadyCorrectedError =>
+      'Nota ini sudah dikoreksi atau dibatalkan dari HP lain.';
+
+  @override
+  String orphanPaymentBanner(String amount, String device) {
+    return 'Nota ini sudah dibatalkan, tetapi $amount terlanjur dibayar dari HP $device.';
+  }
+
+  @override
+  String get orphanPaymentToDepositButton => 'Jadikan titipan anggota';
+
+  @override
+  String get orphanPaymentReason => 'Dibayar setelah nota dibatalkan';
+
+  @override
+  String get gardenQualityUnripe => 'Buah mentah';
+
+  @override
+  String get gardenScalePhotoButton => 'Foto layar timbangan';
+
+  @override
+  String get gardenScalePhotoHint =>
+      'Tidak wajib. Pemilik kebun lebih mudah percaya bila angkanya terlihat.';
+
+  @override
+  String get gardenScalePhotoAttached => 'Foto timbangan sudah ada';
+
+  @override
+  String get gardenHarvestStateHeldLabel => 'Ditahan, belum mau dijual';
+
+  @override
+  String get gardenHarvestStateLostLabel => 'Dilaporkan hilang';
+
+  @override
+  String get gardenHarvestStateSaveButton => 'Simpan';
+
+  @override
+  String get gardenHarvestHoldButton => 'Ditahan dulu';
+
+  @override
+  String get gardenHarvestReleaseButton => 'Siap dijual lagi';
+
+  @override
+  String get gardenHarvestMarkLostButton => 'Hilang';
+
+  @override
+  String get gardenHarvestHoldNoteLabel => 'Kenapa ditahan?';
+
+  @override
+  String get gardenHarvestLostNoteLabel =>
+      'Ceritakan kejadiannya dan siapa yang mengangkut';
+
+  @override
+  String get gardenHarvestStateNoteMissing => 'Isi keterangannya dulu.';
+
+  @override
+  String get gardenHarvestStateSaved => 'Keadaan panen sudah diperbarui.';
+
+  @override
+  String get gardenAddLossPhotoTitle => 'Ada foto buktinya?';
+
+  @override
+  String get gardenAddLossPhotoBody =>
+      'Foto lokasi atau surat laporan membantu pemilik kebun memahami kejadiannya.';
+
+  @override
+  String get gardenAddLossPhotoSkip => 'Tidak ada foto';
+
+  @override
+  String get gardenOwnerRecordedSaleNote =>
+      'Penjualan ini dicatat pemilik kebun. Apakah sudah benar?';
+
+  @override
+  String get gardenOwnerRecordedApproveButton => 'Ya, benar';
+
+  @override
+  String get gardenOwnerRecordedApproved =>
+      'Terima kasih, penjualan ini sudah kamu setujui.';
+
+  @override
+  String get ownerRecordSaleButton => 'Catat penjualan';
+
+  @override
+  String get remitCollectorPaidDateLabel => 'Tanggal pengepul membayar kamu';
+
+  @override
+  String get remitCollectorPaidDateHint =>
+      'Isi bila pengepul membayar belakangan. Batas hari setor dihitung dari tanggal ini.';
+
+  @override
+  String get remitCollectorPaidDateSaved =>
+      'Tanggal pembayaran pengepul sudah disimpan.';
+
+  @override
+  String get remitCollectorPaidBeforeSaleError =>
+      'Tanggalnya tidak boleh sebelum hari penjualan.';
 }

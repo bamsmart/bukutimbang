@@ -65,10 +65,14 @@ class RecordSaleArgs {
   final List<WorkerTenancyOverview> allActiveTenancies;
   final List<HarvestRemainingSummary> unsoldHarvests;
 
+  /// The plot owner is recording; the worker is asked to agree afterwards.
+  final bool recordedByOwner;
+
   const RecordSaleArgs({
     required this.primaryTenancy,
     required this.allActiveTenancies,
     this.unsoldHarvests = const [],
+    this.recordedByOwner = false,
   });
 }
 
@@ -433,6 +437,7 @@ class _RecordSaleScreenState extends ConsumerState<RecordSaleScreen> {
         qualityReason: _qualityReason,
         isBrondolan: _isBrondolan,
         hasUnregisteredOtherPlot: _hasOtherUnregisteredPlot,
+        recordedByOwner: widget.args.recordedByOwner,
         plotSlices: slices,
         harvestLinks: links,
         actorAccountId: session.accountId,
@@ -776,6 +781,11 @@ class _RecordSaleScreenState extends ConsumerState<RecordSaleScreen> {
                 value: QualityPenaltyReason.contaminated,
                 child: Text(l10n.gardenQualityContaminated),
               ),
+              if (isPalm)
+                DropdownMenuItem(
+                  value: QualityPenaltyReason.unripe,
+                  child: Text(l10n.gardenQualityUnripe),
+                ),
               DropdownMenuItem(
                 value: QualityPenaltyReason.other,
                 child: Text(l10n.gardenQualityOther),

@@ -6,7 +6,9 @@ import 'package:bukutimbang/core/weight/weight.dart';
 import 'package:bukutimbang/features/account/ui/session_controller.dart';
 import 'package:bukutimbang/features/calendar/ui/calendar_screen.dart';
 import 'package:bukutimbang/features/expenses/ui/expenses_screen.dart';
+import 'package:bukutimbang/features/garden/data/garden_repository.dart';
 import 'package:bukutimbang/features/garden/data/report_inspection_loader.dart';
+import 'package:bukutimbang/features/garden/ui/record_sale_screen.dart';
 import 'package:bukutimbang/features/kasbon/ui/plot_kasbon_screen.dart';
 import 'package:bukutimbang/features/monitoring/data/monitoring_repository.dart';
 import 'package:bukutimbang/features/monitoring/domain/yield_monitoring.dart';
@@ -272,6 +274,37 @@ class _PlotDetailScreenState extends ConsumerState<PlotDetailScreen> {
                 onTap: () => Navigator.of(sheetCtx).pop(td),
               ),
           ],
+        ),
+      ),
+    );
+  }
+
+  /// The owner records a sale on behalf of the worker (`UC-17`).
+  Future<void> _recordSaleAsOwner(BuildContext context) async {
+    final detail = widget.args.card.plotDetail;
+    final chosen = await _pickTenancyIfMultiple(context, detail.tenancies);
+    if (chosen == null || !context.mounted) return;
+    final harvests = await ref
+        .read(gardenRepositoryProvider)
+        .listHarvestsWithRemaining(tenancyIds: [chosen.tenancy.id]);
+    if (!context.mounted) return;
+    final tenancy = WorkerTenancyOverview(
+      plot: detail.plot,
+      tenancy: chosen.tenancy,
+      activeRule: chosen.activeRule,
+      activeCode: chosen.activeCode,
+    );
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => RecordSaleScreen(
+          args: RecordSaleArgs(
+            primaryTenancy: tenancy,
+            allActiveTenancies: [tenancy],
+            unsoldHarvests: harvests
+                .where((h) => h.hasUnsoldBalance)
+                .toList(growable: false),
+            recordedByOwner: true,
+          ),
         ),
       ),
     );
@@ -592,6 +625,18 @@ class _PlotDetailScreenState extends ConsumerState<PlotDetailScreen> {
                 label: Text(l10n.inspectScreenTitle),
               ),
             ),
+            if (card.plotDetail.tenancies.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              SizedBox(
+                height: 56,
+                child: OutlinedButton.icon(
+                  key: const Key('owner_record_sale_button'),
+                  onPressed: () => _recordSaleAsOwner(context),
+                  icon: const Icon(Icons.receipt_long_outlined),
+                  label: Text(l10n.ownerRecordSaleButton),
+                ),
+              ),
+            ],
             const SizedBox(height: 12),
             SizedBox(
               height: 56,
