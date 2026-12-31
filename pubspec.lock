@@ -4,35 +4,11 @@ packages:
   _flutterfire_internals:
     dependency: transitive
     description:
-<<<<<<< HEAD
       name: _flutterfire_internals
       sha256: "8e61ea4a9d2cbbc7de085f660b11ccb2c65f38417bb3f313cfdcf9b62b7e53a3"
       url: "https://pub.dev"
     source: hosted
     version: "1.4.0"
-=======
-      name: _fe_analyzer_shared
-      sha256: "382eb47d696a0c17fe583f2542aa5492e0d52573c817d9e3ad626a02844e5a4e"
-      url: "https://pub.dev"
-    source: hosted
-    version: "112.0.0"
-  _flutterfire_internals:
-    dependency: transitive
-    description:
-      name: _flutterfire_internals
-      sha256: "8e61ea4a9d2cbbc7de085f660b11ccb2c65f38417bb3f313cfdcf9b62b7e53a3"
-      url: "https://pub.dev"
-    source: hosted
-    version: "1.4.0"
-  analyzer:
-    dependency: transitive
-    description:
-      name: analyzer
-      sha256: "6efeb296e805e7e4b67d1685193ffb6a34eb39486b16bdfc8e38b31e59ccb946"
-      url: "https://pub.dev"
-    source: hosted
-    version: "14.8.0"
->>>>>>> bc94dc6 (finishing usecase)
   app_links:
     dependency: transitive
     description:
@@ -152,17 +128,6 @@ packages:
       sha256: f141ea4f277af142a0356955707f6556f37b03947d39d55585981a06ca437bd6
       url: "https://pub.dev"
     source: hosted
-<<<<<<< HEAD
-=======
-    version: "1.16.2"
-  cross_file:
-    dependency: transitive
-    description:
-      name: cross_file
-      sha256: f141ea4f277af142a0356955707f6556f37b03947d39d55585981a06ca437bd6
-      url: "https://pub.dev"
-    source: hosted
->>>>>>> bc94dc6 (finishing usecase)
     version: "0.3.5+5"
   crypto:
     dependency: "direct main"
@@ -424,6 +389,54 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "18.2.1"
+  google_identity_services_web:
+    dependency: transitive
+    description:
+      name: google_identity_services_web
+      sha256: "5d187c46dc59e02646e10fe82665fc3884a9b71bc1c90c2b8b749316d33ee454"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.3.3+1"
+  google_sign_in:
+    dependency: "direct main"
+    description:
+      name: google_sign_in
+      sha256: "521031b65853b4409b8213c0387d57edaad7e2a949ce6dea0d8b2afc9cb29763"
+      url: "https://pub.dev"
+    source: hosted
+    version: "7.2.0"
+  google_sign_in_android:
+    dependency: transitive
+    description:
+      name: google_sign_in_android
+      sha256: a67815e872aaaccfca83fea047c3c930d9ba0ba4aade9aaf8dfd41960a63673d
+      url: "https://pub.dev"
+    source: hosted
+    version: "7.2.20"
+  google_sign_in_ios:
+    dependency: transitive
+    description:
+      name: google_sign_in_ios
+      sha256: "89d9ad2cf80c7fdaaa0a0a6b6980cea48655fdaa45f8ee1da009f9f2db457a2e"
+      url: "https://pub.dev"
+    source: hosted
+    version: "6.4.1"
+  google_sign_in_platform_interface:
+    dependency: transitive
+    description:
+      name: google_sign_in_platform_interface
+      sha256: "7f59208c42b415a3cca203571128d6f84f885fead2d5b53eb65a9e27f2965bb5"
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.1.0"
+  google_sign_in_web:
+    dependency: transitive
+    description:
+      name: google_sign_in_web
+      sha256: d473003eeca892f96a01a64fc803378be765071cb0c265ee872c7f8683245d14
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.1.3"
   gotrue:
     dependency: transitive
     description:
@@ -528,17 +541,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.20.3"
-<<<<<<< HEAD
-=======
-  io:
-    dependency: transitive
-    description:
-      name: io
-      sha256: "2635216ca6a737e60de577ffa1a48a0bec76ca8a62917cfc1bb88c14c570646f"
-      url: "https://pub.dev"
-    source: hosted
-    version: "1.1.0"
->>>>>>> bc94dc6 (finishing usecase)
   jni:
     dependency: transitive
     description:
@@ -746,11 +748,7 @@ packages:
       sha256: "55c8a9db8b7ff3c0daac6f1072388de2a5b340a7e3b3ce144bb3948f8a371cf3"
       url: "https://pub.dev"
     source: hosted
-<<<<<<< HEAD
     version: "2.3.1"
-=======
-    version: "2.3.0"
->>>>>>> bc94dc6 (finishing usecase)
   petitparser:
     dependency: transitive
     description:
@@ -1044,17 +1042,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.2.2"
-<<<<<<< HEAD
-=======
-  test:
-    dependency: transitive
-    description:
-      name: test
-      sha256: de5d145b0afff7921e5e788a880f52d7e5f3ae24068a202f6fd3b58e4ba26323
-      url: "https://pub.dev"
-    source: hosted
-    version: "1.32.0"
->>>>>>> bc94dc6 (finishing usecase)
   test_api:
     dependency: transitive
     description:
@@ -1063,7 +1050,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.7.14"
-<<<<<<< HEAD
   timezone:
     dependency: "direct main"
     description:
@@ -1071,23 +1057,6 @@ packages:
       sha256: "9f4e5a1a0e4fef7dd3424842c0575db01bfb7a11730e8d55753fcd5c5c98767b"
       url: "https://pub.dev"
     source: hosted
-=======
-  test_core:
-    dependency: transitive
-    description:
-      name: test_core
-      sha256: "80f3fb49087454e07e7e07c67578cfdd156c8c3a5227d8b3f47c7b2d019c2e93"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.6.20"
-  timezone:
-    dependency: "direct main"
-    description:
-      name: timezone
-      sha256: "9f4e5a1a0e4fef7dd3424842c0575db01bfb7a11730e8d55753fcd5c5c98767b"
-      url: "https://pub.dev"
-    source: hosted
->>>>>>> bc94dc6 (finishing usecase)
     version: "0.11.2"
   typed_data:
     dependency: transitive
@@ -1109,17 +1078,10 @@ packages:
     dependency: transitive
     description:
       name: url_launcher_android
-<<<<<<< HEAD
       sha256: "354293f20fde990bcab1781d316f25d9b288abe9d0f05eefc544cda9e9a383cc"
       url: "https://pub.dev"
     source: hosted
     version: "6.3.36"
-=======
-      sha256: b8073b1e5173d63afe1a18985a75896d72f759d3bc1817eb1ae8d26e8527cceb
-      url: "https://pub.dev"
-    source: hosted
-    version: "6.3.35"
->>>>>>> bc94dc6 (finishing usecase)
   url_launcher_ios:
     dependency: transitive
     description:

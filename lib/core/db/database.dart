@@ -1,4 +1,5 @@
 import 'package:bukutimbang/core/db/schema.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -7,9 +8,15 @@ import 'package:powersync/powersync.dart';
 const String defaultDatabaseFileName = 'bukutimbang.db';
 
 /// Resolves the on-device SQLite file path for PowerSync.
+///
+/// On Flutter Web, PowerSync stores SQLite in browser storage by database name
+/// and does not use `path_provider`.
 Future<String> resolveDatabasePath({
   String fileName = defaultDatabaseFileName,
 }) async {
+  if (kIsWeb) {
+    return fileName;
+  }
   final dir = await getApplicationSupportDirectory();
   return p.join(dir.path, fileName);
 }

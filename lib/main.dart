@@ -10,6 +10,7 @@ import 'package:bukutimbang/core/time/clock.dart';
 import 'package:bukutimbang/features/account/data/account_repository.dart';
 import 'package:bukutimbang/features/account/data/auth_client.dart';
 import 'package:bukutimbang/features/account/data/local_session_store.dart';
+import 'package:bukutimbang/features/account/data/native_google_sign_in.dart';
 import 'package:bukutimbang/features/account/ui/session_controller.dart';
 import 'package:bukutimbang/l10n/app_localizations.dart';
 import 'package:flutter/foundation.dart';
@@ -80,7 +81,7 @@ Future<void> main() async {
   await initializeDateFormatting('id_ID');
 
   final serverConfig = ServerConfig.fromEnvironment();
-  if (serverConfig.hasServerEndpoints) {
+  if (serverConfig.hasSupabaseConfig) {
     await Supabase.initialize(
       url: serverConfig.supabaseUrl,
       publishableKey: serverConfig.supabaseAnonKey,
@@ -88,10 +89,13 @@ Future<void> main() async {
   }
 
   final localDatabase = await openLocalDatabase();
-  final sessionStore = FileSessionStore();
+  final sessionStore = createPlatformSessionStore();
   final authClient = serverConfig.useLocalDemoAccount
       ? LocalDemoAuthClient()
-      : SupabaseAuthClient(Supabase.instance.client);
+      : createSupabaseAuthClient(
+          Supabase.instance.client,
+          googleWebClientId: serverConfig.googleWebClientId,
+        );
   final accountRepo = AccountRepository(
     db: localDatabase,
     authClient: authClient,

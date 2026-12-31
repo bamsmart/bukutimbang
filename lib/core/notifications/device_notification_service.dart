@@ -156,10 +156,13 @@ final fcmTokenLifecycleProvider = Provider<void>((ref) {
       }
       final messaging = FirebaseMessaging.instance;
       await messaging.requestPermission();
+      // Keep FCM token API until Edge Functions migrate from token to FID.
+      // ignore: deprecated_member_use
       final token = await messaging.getToken();
       if (!disposed && token != null && token.isNotEmpty) {
         await saveDevicePushToken(db, deviceId: session.deviceId, token: token);
       }
+      // ignore: deprecated_member_use
       refreshSub = messaging.onTokenRefresh.listen((newToken) {
         if (!disposed && newToken.isNotEmpty) {
           unawaited(

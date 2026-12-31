@@ -14,11 +14,13 @@ import 'package:powersync/powersync.dart';
 class _FakeAuthClient implements AuthClient {
   AuthSignInResult nextSignIn;
   BackupLinkResult nextBackupLink;
+  AuthSignInSuccess? currentUser;
   int signOutCalls = 0;
 
   _FakeAuthClient({
     required this.nextSignIn,
     this.nextBackupLink = const BackupLinkSuccess('cadangan@gmail.com'),
+    this.currentUser,
   });
 
   @override
@@ -30,7 +32,15 @@ class _FakeAuthClient implements AuthClient {
   @override
   Future<void> signOut() async {
     signOutCalls++;
+    currentUser = null;
   }
+
+  @override
+  AuthSignInSuccess? currentAuthenticatedUser() => currentUser;
+
+  @override
+  Stream<AuthSignInSuccess> get authStateSignIns =>
+      const Stream<AuthSignInSuccess>.empty();
 }
 
 void main() {
@@ -328,5 +338,35 @@ void main() {
       [backupSignIn.session!.accountId],
     );
     expect(businesses.single['nama'], 'Lapak Ahmad');
+  });
+
+  test('restoreSession adopts active OAuth user after Web redirect', () async {
+    final auth = _FakeAuthClient(
+      nextSignIn: const AuthSignInCancelled(),
+      currentUser: const AuthSignInSuccess(
+        accountId: 'acc-web-001',
+        name: 'Pak Roni',
+        email: 'roni@gmail.com',
+      ),
+    );
+    final repo = AccountRepository(
+      db: db,
+      authClient: auth,
+      sessionStore: sessionStore,
+      clock: clock,
+      idGenerator: idGen,
+      generateCode: () => 'W3B1',
+    );
+
+    final restored = await repo.restoreSession();
+    expect(restored, isNotNull);
+    expect(restored!.accountId, 'acc-web-001');
+    expect(restored.name, 'Pak Roni');
+    expect(restored.deviceCode, 'W3B1');
+
+    final akunRow = await db.get('SELECT nama FROM akun WHERE id = ?', [
+      'acc-web-001',
+    ]);
+    expect(akunRow['nama'], 'Pak Roni');
   });
 }

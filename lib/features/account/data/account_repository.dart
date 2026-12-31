@@ -6,6 +6,7 @@ import 'package:bukutimbang/core/time/clock.dart';
 import 'package:bukutimbang/features/account/data/account_deletion_service.dart';
 import 'package:bukutimbang/features/account/data/auth_client.dart';
 import 'package:bukutimbang/features/account/data/local_session_store.dart';
+import 'package:bukutimbang/features/account/data/native_google_sign_in.dart';
 import 'package:bukutimbang/features/account/domain/consent_policy.dart';
 import 'package:bukutimbang/features/account/domain/user_session.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -67,12 +68,22 @@ class AccountRepository {
 
   /// Signs in with Google, upserts `akun` and `perangkat` in a single local
   /// transaction, and persists the session for offline startup.
-  Future<({AuthSignInResult result, UserSession? session})> signInWithGoogle() async {
+  Future<({AuthSignInResult result, UserSession? session})>
+  signInWithGoogle() async {
     final result = await _authClient.signInWithGoogle();
     if (result is! AuthSignInSuccess) {
       return (result: result, session: null);
     }
 
+    final session = await _persistAuthenticatedUser(result);
+    return (result: result, session: session);
+  }
+
+  /// Upserts `akun` and `perangkat` in a single local transaction and persists
+  /// the resulting [UserSession] locally.
+  Future<UserSession> _persistAuthenticatedUser(
+    AuthSignInSuccess result,
+  ) async {
     final now = _clock.nowIsoUtc();
     final deviceCode = await getOrCreateDeviceCode();
     final deviceId = await getOrCreateDeviceId();
@@ -138,12 +149,14 @@ class AccountRepository {
       name: result.name,
       deviceId: deviceId,
       deviceCode: deviceCode,
-      activeMode:
-          previous?.accountId == result.accountId ? previous?.activeMode : null,
+      activeMode: previous?.accountId == result.accountId
+          ? previous?.activeMode
+          : null,
       signedInAt: previous?.accountId == result.accountId
           ? previous!.signedInAt
           : now,
-      backupGoogleEmail: result.backupGoogleEmail ??
+      backupGoogleEmail:
+          result.backupGoogleEmail ??
           (previous?.accountId == result.accountId
               ? previous?.backupGoogleEmail
               : null),
@@ -156,14 +169,31 @@ class AccountRepository {
     );
 
     await _sessionStore.writeSession(session);
-    return (result: result, session: session);
+    return session;
   }
 
   /// Restores the last local session without requiring internet access.
-  /// Also checks whether this device has been revoked in the local `perangkat`
-  /// table.
+  ///
+  /// When no matching local session exists yet, checks whether an external
+  /// OAuth callback (e.g. Flutter Web redirect or Android deep link) already
+  /// established a Supabase session and provisions local `akun` / `perangkat`
+  /// automatically. Also checks whether this device has been revoked in the
+  /// local `perangkat` table.
   Future<UserSession?> restoreSession() async {
-    final session = await _sessionStore.readSession();
+    var session = await _sessionStore.readSession();
+    final remoteUser = _authClient.currentAuthenticatedUser();
+    if (remoteUser != null &&
+        (session == null || session.accountId != remoteUser.accountId)) {
+      session = await _persistAuthenticatedUser(remoteUser);
+    } else if (remoteUser != null &&
+        session != null &&
+        remoteUser.backupGoogleEmail != null &&
+        remoteUser.backupGoogleEmail != session.backupGoogleEmail) {
+      session = session.copyWith(
+        backupGoogleEmail: remoteUser.backupGoogleEmail,
+      );
+      await _sessionStore.writeSession(session);
+    }
     if (session == null) return null;
 
     final deviceRow = await _db.getOptional(
@@ -400,7 +430,7 @@ class AccountRepository {
 }
 
 final localSessionStoreProvider = Provider<LocalSessionStore>(
-  (ref) => FileSessionStore(),
+  (ref) => createPlatformSessionStore(),
 );
 
 final authClientProvider = Provider<AuthClient>((ref) {
@@ -408,7 +438,10 @@ final authClientProvider = Provider<AuthClient>((ref) {
   if (config.useLocalDemoAccount) {
     return LocalDemoAuthClient();
   }
-  return SupabaseAuthClient(Supabase.instance.client);
+  return createSupabaseAuthClient(
+    Supabase.instance.client,
+    googleWebClientId: config.googleWebClientId,
+  );
 });
 
 final accountRepositoryProvider = Provider<AccountRepository>((ref) {

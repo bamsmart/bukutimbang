@@ -7,8 +7,15 @@ class ServerConfig {
   final String supabaseAnonKey;
   final String powerSyncUrl;
 
-  /// True when running a debug/profile build without configured server URLs,
-  /// allowing the app to run completely locally with a demo account.
+  /// Google OAuth 2.0 Web Client ID (`GOOGLE_WEB_CLIENT_ID`).
+  ///
+  /// Required on Android when using native `google_sign_in` with Supabase
+  /// `signInWithIdToken` so Google issues an ID token matching Supabase Auth.
+  final String googleWebClientId;
+
+  /// True when running a debug/profile build without configured Supabase
+  /// credentials, allowing the app to run completely locally with a demo
+  /// account.
   final bool useLocalDemoAccount;
 
   const ServerConfig({
@@ -16,32 +23,42 @@ class ServerConfig {
     required this.supabaseAnonKey,
     required this.powerSyncUrl,
     required this.useLocalDemoAccount,
+    this.googleWebClientId = '',
   });
 
-  bool get hasServerEndpoints =>
-      supabaseUrl.isNotEmpty &&
-      supabaseAnonKey.isNotEmpty &&
-      powerSyncUrl.isNotEmpty;
+  /// True when Supabase URL and anon/publishable key are configured so live
+  /// Supabase Auth (Google login) can initialize.
+  bool get hasSupabaseConfig =>
+      supabaseUrl.isNotEmpty && supabaseAnonKey.isNotEmpty;
+
+  /// True when both Supabase and PowerSync endpoints are configured.
+  bool get hasServerEndpoints => hasSupabaseConfig && powerSyncUrl.isNotEmpty;
 
   /// Resolves configuration from compile-time `--dart-define` values.
   ///
   /// - In release builds, missing server URLs or anon key are rejected with a
   ///   [StateError].
-  /// - In debug/profile builds without server endpoints, [useLocalDemoAccount]
-  ///   is set to `true` so development works completely offline.
+  /// - In debug/profile builds:
+  ///   - If Supabase URL and anon key are present, live Supabase Auth is
+  ///     enabled (`useLocalDemoAccount == false`) even if `POWERSYNC_URL` is
+  ///     not yet set.
+  ///   - If Supabase credentials are empty, [useLocalDemoAccount] is `true` so
+  ///     development works completely offline.
   factory ServerConfig.resolve({
     required String supabaseUrl,
     required String supabaseAnonKey,
     required String powerSyncUrl,
     required bool isReleaseMode,
+    String googleWebClientId = '',
   }) {
     final trimmedSupabaseUrl = supabaseUrl.trim();
     final trimmedAnonKey = supabaseAnonKey.trim();
     final trimmedPowerSyncUrl = powerSyncUrl.trim();
+    final trimmedGoogleWebClientId = googleWebClientId.trim();
 
-    final hasAll = trimmedSupabaseUrl.isNotEmpty &&
-        trimmedAnonKey.isNotEmpty &&
-        trimmedPowerSyncUrl.isNotEmpty;
+    final hasSupabase =
+        trimmedSupabaseUrl.isNotEmpty && trimmedAnonKey.isNotEmpty;
+    final hasAll = hasSupabase && trimmedPowerSyncUrl.isNotEmpty;
 
     if (!hasAll && isReleaseMode) {
       throw StateError(
@@ -54,7 +71,8 @@ class ServerConfig {
       supabaseUrl: trimmedSupabaseUrl,
       supabaseAnonKey: trimmedAnonKey,
       powerSyncUrl: trimmedPowerSyncUrl,
-      useLocalDemoAccount: !hasAll,
+      googleWebClientId: trimmedGoogleWebClientId,
+      useLocalDemoAccount: !hasSupabase,
     );
   }
 
@@ -63,11 +81,13 @@ class ServerConfig {
     const supabaseUrl = String.fromEnvironment('SUPABASE_URL');
     const supabaseAnonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
     const powerSyncUrl = String.fromEnvironment('POWERSYNC_URL');
+    const googleWebClientId = String.fromEnvironment('GOOGLE_WEB_CLIENT_ID');
 
     return ServerConfig.resolve(
       supabaseUrl: supabaseUrl,
       supabaseAnonKey: supabaseAnonKey,
       powerSyncUrl: powerSyncUrl,
+      googleWebClientId: googleWebClientId,
       isReleaseMode: isReleaseMode ?? kReleaseMode,
     );
   }

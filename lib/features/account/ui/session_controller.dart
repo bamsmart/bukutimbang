@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bukutimbang/core/config/server_config.dart';
 import 'package:bukutimbang/core/db/database.dart';
 import 'package:bukutimbang/core/sync/server_health.dart';
@@ -135,6 +137,27 @@ final isOnlineProvider = Provider<bool>((ref) {
     powerSyncConnected: connected,
     isServerDegraded: healthTracker.state.isServerDegraded,
   );
+});
+
+/// Listens for external OAuth/deep-link sign-ins (e.g. Web redirect callback)
+/// and syncs them into [SessionController].
+final authStateSyncProvider = Provider<void>((ref) {
+  final authClient = ref.watch(authClientProvider);
+  var disposed = false;
+  final sub = authClient.authStateSignIns.listen((signedIn) {
+    if (disposed) return;
+    final current = ref.read(sessionControllerProvider);
+    if (current == null ||
+        current.accountId != signedIn.accountId ||
+        (signedIn.backupGoogleEmail != null &&
+            signedIn.backupGoogleEmail != current.backupGoogleEmail)) {
+      unawaited(ref.read(sessionControllerProvider.notifier).restore());
+    }
+  });
+  ref.onDispose(() {
+    disposed = true;
+    unawaited(sub.cancel());
+  });
 });
 
 /// Optional invite route captured when the app is opened from an invitation

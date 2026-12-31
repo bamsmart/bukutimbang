@@ -69,6 +69,13 @@ class _StubAuth implements AuthClient {
 
   @override
   Future<void> signOut() async {}
+
+  @override
+  AuthSignInSuccess? currentAuthenticatedUser() => null;
+
+  @override
+  Stream<AuthSignInSuccess> get authStateSignIns =>
+      const Stream<AuthSignInSuccess>.empty();
 }
 
 void main() {

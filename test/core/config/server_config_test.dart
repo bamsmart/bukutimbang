@@ -42,13 +42,31 @@ void main() {
         supabaseUrl: 'https://example.supabase.co',
         supabaseAnonKey: 'anon-key',
         powerSyncUrl: 'https://example.powersync.journeyapps.com',
+        googleWebClientId: '123-abc.apps.googleusercontent.com',
         isReleaseMode: true,
       );
 
+      expect(config.hasSupabaseConfig, isTrue);
       expect(config.hasServerEndpoints, isTrue);
       expect(config.useLocalDemoAccount, isFalse);
       expect(config.supabaseUrl, 'https://example.supabase.co');
       expect(config.powerSyncUrl, 'https://example.powersync.journeyapps.com');
+      expect(config.googleWebClientId, '123-abc.apps.googleusercontent.com');
+    });
+
+    test('enables live Supabase Auth in debug build even without PowerSync', () {
+      final config = ServerConfig.resolve(
+        supabaseUrl: 'https://example.supabase.co',
+        supabaseAnonKey: 'anon-key',
+        powerSyncUrl: '',
+        googleWebClientId: '123-abc.apps.googleusercontent.com',
+        isReleaseMode: false,
+      );
+
+      expect(config.hasSupabaseConfig, isTrue);
+      expect(config.hasServerEndpoints, isFalse);
+      expect(config.useLocalDemoAccount, isFalse);
+      expect(config.googleWebClientId, '123-abc.apps.googleusercontent.com');
     });
   });
 }
