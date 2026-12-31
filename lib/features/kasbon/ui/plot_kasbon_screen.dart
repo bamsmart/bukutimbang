@@ -1,9 +1,12 @@
 import 'package:bukutimbang/app/theme.dart';
+import 'package:bukutimbang/app/widgets/ask_text_dialog.dart';
 import 'package:bukutimbang/core/money/money.dart';
+import 'package:bukutimbang/core/photo/evidence_photo_picker.dart';
 import 'package:bukutimbang/core/photo/photo_capture_service.dart';
 import 'package:bukutimbang/features/account/ui/session_controller.dart';
 import 'package:bukutimbang/features/kasbon/data/kasbon_repository.dart';
 import 'package:bukutimbang/features/kasbon/domain/kasbon_models.dart';
+import 'package:bukutimbang/features/kasbon/ui/owner_kasbon_dialog.dart';
 import 'package:bukutimbang/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -448,6 +451,107 @@ class _PlotKasbonScreenState extends ConsumerState<PlotKasbonScreen> {
     }
   }
 
+  Future<String?> _takeEvidencePhoto() async {
+    if (widget.args.onPickPhoto != null) {
+      return widget.args.onPickPhoto!(PhotoOrigin.camera);
+    }
+    final photo = await pickPhotoOrExplain(
+      context,
+      () => ref.read(evidencePhotoPickerProvider).pick(fromCamera: true),
+    );
+    return photo?.localPath;
+  }
+
+  Future<void> _openOwnerRecordDialog(PlotKasbonSummary summary) async {
+    final l10n = AppLocalizations.of(context)!;
+    final entry = await showDialog<OwnerKasbonEntry>(
+      context: context,
+      builder: (_) => OwnerKasbonDialog(
+        workerHasAccount: summary.workerHasAccount,
+        tenancyIsActive: summary.tenancyIsActive,
+        onTakePhoto: _takeEvidencePhoto,
+      ),
+    );
+    if (entry == null || !mounted) return;
+    final session = ref.read(sessionControllerProvider);
+    final actor = session?.accountId ?? 'owner-local';
+    final device = session?.deviceCode ?? 'local-hp';
+    final repo = ref.read(kasbonRepositoryProvider);
+    setState(() => _busy = true);
+    try {
+      switch (entry.kind) {
+        case OwnerKasbonKind.newLoan:
+          await repo.createOwnerInitiatedKasbon(
+            tenancyId: summary.tenancyId,
+            amountRupiah: entry.amountRupiah,
+            purpose: entry.purpose,
+            installmentRupiah: entry.installmentRupiah,
+            actorAccountId: actor,
+            deviceCode: device,
+          );
+        case OwnerKasbonKind.openingBalance:
+          await repo.recordOpeningBalance(
+            tenancyId: summary.tenancyId,
+            amountRupiah: entry.amountRupiah,
+            oldNotePhotoPath: entry.photoPath!,
+            note: entry.purpose,
+            installmentRupiah: entry.installmentRupiah,
+            actorAccountId: actor,
+            deviceCode: device,
+          );
+        case OwnerKasbonKind.paper:
+          await repo.recordPaperKasbonForNoAccountWorker(
+            tenancyId: summary.tenancyId,
+            amountRupiah: entry.amountRupiah,
+            purpose: entry.purpose,
+            paperReceiptPhotoPath: entry.photoPath!,
+            installmentRupiah: entry.installmentRupiah,
+            actorAccountId: actor,
+            deviceCode: device,
+          );
+      }
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.kasbonOwnerRecordedMessage)),
+      );
+      if (widget.args.preloadedSummary == null) await _load();
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _cancelReceived(KasbonRecord record) async {
+    final l10n = AppLocalizations.of(context)!;
+    final reason = await askForText(
+      context,
+      title: l10n.kasbonCancelReceivedButton,
+      label: l10n.kasbonCancelReceivedReasonLabel,
+      missing: l10n.kasbonCancelReceivedMissing,
+      button: l10n.pointsDialogSaveButton,
+      fieldKey: const Key('kasbon_cancel_received_field'),
+    );
+    if (reason == null || !mounted) return;
+    final session = ref.read(sessionControllerProvider);
+    setState(() => _busy = true);
+    try {
+      await ref
+          .read(kasbonRepositoryProvider)
+          .cancelReceivedKasbonWithReversal(
+            kasbonId: record.id,
+            reason: reason,
+            actorAccountId: session?.accountId ?? 'owner-local',
+            deviceCode: session?.deviceCode ?? 'local-hp',
+          );
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.kasbonCancelReceivedMessage)),
+      );
+      if (widget.args.preloadedSummary == null) await _load();
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -532,6 +636,19 @@ class _PlotKasbonScreenState extends ConsumerState<PlotKasbonScreen> {
                             icon: const Icon(Icons.add),
                             label: Text(l10n.kasbonRequestButton),
                           ),
+                        ),
+                        const SizedBox(height: AppTheme.cardGap),
+                      ],
+                      if (widget.args.isOwner &&
+                          (summary.tenancyIsActive ||
+                              summary.workerHasAccount)) ...[
+                        OutlinedButton.icon(
+                          key: const Key('kasbon_owner_record_button'),
+                          onPressed: _busy
+                              ? null
+                              : () => _openOwnerRecordDialog(summary),
+                          icon: const Icon(Icons.add),
+                          label: Text(l10n.kasbonOwnerRecordButton),
                         ),
                         const SizedBox(height: AppTheme.cardGap),
                       ],
@@ -654,6 +771,13 @@ class _PlotKasbonScreenState extends ConsumerState<PlotKasbonScreen> {
                 ),
               ),
             ],
+
+            if (widget.args.isOwner && req.status == KasbonStatus.received)
+              OutlinedButton(
+                key: Key('kasbon_cancel_received_${req.id}'),
+                onPressed: _busy ? null : () => _cancelReceived(req),
+                child: Text(l10n.kasbonCancelReceivedButton),
+              ),
 
             // Worker-only receipt confirmation / dispute controls
             if (!widget.args.isOwner &&

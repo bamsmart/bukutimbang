@@ -120,3 +120,5 @@ Bobot, batas sebutan, dan batas hari adalah usulan untuk memulai. Simpan sebagai
 
 - Semua konstanta bobot, sebutan, dan batas hari disimpan di `PointsConfig` pada `lib/features/points/domain/points_calculator.dart`.
 - Kueri kewajiban, kabar mingguan 2 ketukan offline, layar Poin saya / Poin penggarap, pembayaran bonus 100% tanggungan pemilik (langsung mengurangi penghasilan bersih pemilik di UC-23), migrasi RLS + trigger immutability `poin_bulanan`, dan Edge Function idempoten `tutup-poin-bulanan` selesai dan lulus seluruh uji (K1–K9 + `R16_poin`).
+- Penggarap menulis alasan terlambat dari daftar yang terlewat, dan pemilik menerima atau menolaknya di layar poin. Pemilik mendapat kabar saat alasan masuk.
+- Minggu tanpa kabar tidak punya baris `kabar_panen`, jadi `pengecualian_poin.baris_id` memakai UUID tetap dari garapan dan tanggal Senin minggu itu.

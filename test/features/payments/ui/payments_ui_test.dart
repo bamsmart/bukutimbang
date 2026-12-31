@@ -8,6 +8,8 @@ import 'package:bukutimbang/features/payments/data/payment_repository.dart';
 import 'package:bukutimbang/features/payments/domain/payment_models.dart';
 import 'package:bukutimbang/features/payments/ui/duplicate_payments_screen.dart';
 import 'package:bukutimbang/features/payments/ui/pay_receipt_screen.dart';
+import 'package:bukutimbang/features/receipts/data/receipt_repository.dart';
+import 'package:bukutimbang/features/receipts/domain/correction.dart';
 import 'package:bukutimbang/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -93,6 +95,30 @@ class _InMemoryPaymentRepo implements PaymentRepository {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
+class _FakeReceiptRepo implements ReceiptRepository {
+  List<OrphanedPaymentOnCancelledReceipt> orphans;
+  String? convertedReceiptId;
+  _FakeReceiptRepo(this.orphans);
+
+  @override
+  Future<List<OrphanedPaymentOnCancelledReceipt>>
+  listOrphanedPaymentsOnCancelledReceipts(String businessId) async => orphans;
+
+  @override
+  Future<void> convertOrphanedPaymentToDeposit({
+    required String receiptId,
+    required String reason,
+    required String actorAccountId,
+    required String deviceCode,
+  }) async {
+    convertedReceiptId = receiptId;
+    orphans = const [];
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 void main() {
   const session = UserSession(
     accountId: 'acc-collector',
@@ -105,13 +131,20 @@ void main() {
     consentAcceptedAt: '2026-12-28T00:00:00Z',
   );
 
-  Widget wrap(Widget child, _InMemoryPaymentRepo repo) {
+  Widget wrap(
+    Widget child,
+    _InMemoryPaymentRepo repo, {
+    _FakeReceiptRepo? receipts,
+  }) {
     return ProviderScope(
       overrides: [
         sessionControllerProvider.overrideWith(
           () => _TestSessionController(session),
         ),
         paymentRepositoryProvider.overrideWithValue(repo),
+        receiptRepositoryProvider.overrideWithValue(
+          receipts ?? _FakeReceiptRepo(const []),
+        ),
       ],
       child: MaterialApp(
         theme: AppTheme.light(),
@@ -222,6 +255,57 @@ void main() {
 
     expect(repo.lastCashPaid, 1100000);
     expect(repo.lastOverpaymentAction, OverpaymentAction.deposit);
+  });
+
+  testWidgets('UC-13-T6: pembayaran di nota batal bisa jadi titipan', (
+    tester,
+  ) async {
+    final receipts = _FakeReceiptRepo(const [
+      OrphanedPaymentOnCancelledReceipt(
+        receiptId: 'n-batal',
+        rootReceiptId: 'n-batal',
+        receiptNumber: 'HP01-0009',
+        memberId: 'mem-1',
+        memberName: 'Pak Darto',
+        paymentDeviceCode: 'HP01',
+        cancellationDeviceCode: 'HP02',
+        paidAmountRupiah: 250000,
+        paymentRowIds: ['r9'],
+      ),
+    ]);
+    await tester.pumpWidget(
+      wrap(
+        const DuplicatePaymentsScreen(businessId: 'biz-1'),
+        _InMemoryPaymentRepo(
+          summary: const ReceiptPaymentSummary(
+            receiptId: 'n-batal',
+            businessId: 'biz-1',
+            rootReceiptId: 'n-batal',
+            receiptNumber: 'HP01-0009',
+            memberId: 'mem-1',
+            memberName: 'Pak Darto',
+            memberDebtState: DebtState.normal,
+            totalNettoGram: 0,
+            totalValueRupiah: 0,
+            ownerSharesTotalRupiah: 0,
+            totalPaidRupiah: 250000,
+            remainingBillRupiah: 0,
+            status: ReceiptPaymentStatus.overpaid,
+            memberDebtBalanceRupiah: 0,
+            memberDepositBalanceRupiah: 0,
+            maxDebtDeductionRupiah: 0,
+            paymentGroups: [],
+          ),
+        ),
+        receipts: receipts,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('250.000'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('orphan_to_deposit_n-batal')));
+    await tester.pumpAndSettle();
+    expect(receipts.convertedReceiptId, 'n-batal');
+    expect(find.byKey(const Key('orphan_payment_n-batal')), findsNothing);
   });
 
   testWidgets('UC-11-T4: DuplicatePaymentsScreen lets owner choose deposit or reversal', (tester) async {

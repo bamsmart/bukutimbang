@@ -289,6 +289,8 @@ void main() {
             ownerPaysRupiah: 665000,
             createdAt: '2026-07-10T10:00:00Z',
           ),
+          // Only a worker without an account (or deceased) agrees on paper.
+          preloadedWorkerOnPaper: true,
           onApproveOverride: (_, _, photo) async => sent = photo,
         ),
       );
