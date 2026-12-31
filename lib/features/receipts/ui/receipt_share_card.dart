@@ -333,14 +333,17 @@ class _SubRow extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          Text(
-            value,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              fontWeight: bold ? FontWeight.w700 : FontWeight.w500,
-              color: bold
-                  ? AppTheme.textColor
-                  : AppTheme.secondaryTextColor,
-              fontFeatures: const [FontFeature.tabularFigures()],
+          Flexible(
+            child: Text(
+              value,
+              textAlign: TextAlign.end,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                fontWeight: bold ? FontWeight.w700 : FontWeight.w500,
+                color: bold
+                    ? AppTheme.textColor
+                    : AppTheme.secondaryTextColor,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
             ),
           ),
         ],

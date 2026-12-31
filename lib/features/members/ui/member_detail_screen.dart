@@ -505,6 +505,36 @@ class _MemberDetailScreenState extends ConsumerState<MemberDetailScreen> {
                                             l10n.debtOpenHistoryButton,
                                           ),
                                         ),
+                                        if (_balance.unpaidReceiptCount >
+                                            0) ...[
+                                          const SizedBox(height: 12),
+                                          OutlinedButton.icon(
+                                            key: const Key(
+                                              'member_multi_pay_button',
+                                            ),
+                                            onPressed: _saving
+                                                ? null
+                                                : () async {
+                                                    await context.push(
+                                                      multiPayRoute,
+                                                      extra: MemberDebtArgs(
+                                                        businessId:
+                                                            widget.businessId,
+                                                        memberId: member.id,
+                                                      ),
+                                                    );
+                                                    if (mounted) {
+                                                      await _load();
+                                                    }
+                                                  },
+                                            icon: const Icon(
+                                              Icons.payments_outlined,
+                                            ),
+                                            label: Text(
+                                              l10n.paymentMultiScreenTitle,
+                                            ),
+                                          ),
+                                        ],
                                       ],
                                     ),
                                   ),

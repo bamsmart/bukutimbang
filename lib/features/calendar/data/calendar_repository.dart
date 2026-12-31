@@ -24,7 +24,7 @@ class CalendarRepository {
        _clock = clock,
        _reminderScheduler = reminderScheduler;
 
-  String _todayYmd() => formatYmdUtc(_clock.nowUtc());
+  String _todayYmd() => formatYmdUtc(_clock.localToday());
 
   /// Seeds default recurring schedules for a plot based on its [commodity]
   /// (`UC-21-T2`, `K1`). Idempotent: skips if the plot already has schedules.

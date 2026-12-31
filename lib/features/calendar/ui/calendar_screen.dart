@@ -156,74 +156,69 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     final nameCtrl = TextEditingController();
     final dateCtrl = TextEditingController();
     bool? created;
-    try {
-      created = await showDialog<bool>(
-        context: context,
-        builder: (ctx) => AlertDialog(
-          title: Text(l10n.calendarAddAdHocButton),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                key: const Key('adhoc_task_name_field'),
-                controller: nameCtrl,
-                decoration: InputDecoration(
-                  labelText: l10n.calendarAdHocTaskNameLabel,
-                ),
+    created = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.calendarAddAdHocButton),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              key: const Key('adhoc_task_name_field'),
+              controller: nameCtrl,
+              decoration: InputDecoration(
+                labelText: l10n.calendarAdHocTaskNameLabel,
               ),
-              const SizedBox(height: 12),
-              TextField(
-                key: const Key('adhoc_task_date_field'),
-                controller: dateCtrl,
-                decoration: InputDecoration(
-                  labelText: l10n.calendarAdHocTaskDateLabel,
-                ),
-              ),
-            ],
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(ctx).pop(false),
-              child: Text(l10n.plotsBackButton),
             ),
-            FilledButton(
-              onPressed: () async {
-                if (nameCtrl.text.trim().isEmpty ||
-                    dateCtrl.text.trim().isEmpty) {
-                  return;
-                }
-                try {
-                  await ref.read(calendarRepositoryProvider).createActivity(
-                    plotId: targetPlotId,
-                    taskName: nameCtrl.text.trim(),
-                    plannedDateYmd: dateCtrl.text.trim(),
-                    actorAccountId: widget.args.actorAccountId,
-                    deviceCode: widget.args.deviceCode,
-                  );
-                  if (ctx.mounted) Navigator.of(ctx).pop(true);
-                } on FormatException {
-                  if (ctx.mounted) {
-                    ScaffoldMessenger.of(ctx).showSnackBar(
-                      SnackBar(content: Text(l10n.calendarAdHocTaskDateLabel)),
-                    );
-                  }
-                } on ArgumentError {
-                  if (ctx.mounted) {
-                    ScaffoldMessenger.of(ctx).showSnackBar(
-                      SnackBar(content: Text(l10n.calendarAdHocTaskDateLabel)),
-                    );
-                  }
-                }
-              },
-              child: Text(l10n.calendarSaveScheduleButton),
+            const SizedBox(height: 12),
+            TextField(
+              key: const Key('adhoc_task_date_field'),
+              controller: dateCtrl,
+              decoration: InputDecoration(
+                labelText: l10n.calendarAdHocTaskDateLabel,
+              ),
             ),
           ],
         ),
-      );
-    } finally {
-      nameCtrl.dispose();
-      dateCtrl.dispose();
-    }
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(l10n.plotsBackButton),
+          ),
+          FilledButton(
+            onPressed: () async {
+              if (nameCtrl.text.trim().isEmpty ||
+                  dateCtrl.text.trim().isEmpty) {
+                return;
+              }
+              try {
+                await ref.read(calendarRepositoryProvider).createActivity(
+                  plotId: targetPlotId,
+                  taskName: nameCtrl.text.trim(),
+                  plannedDateYmd: dateCtrl.text.trim(),
+                  actorAccountId: widget.args.actorAccountId,
+                  deviceCode: widget.args.deviceCode,
+                );
+                if (ctx.mounted) Navigator.of(ctx).pop(true);
+              } on FormatException {
+                if (ctx.mounted) {
+                  ScaffoldMessenger.of(ctx).showSnackBar(
+                    SnackBar(content: Text(l10n.calendarAdHocTaskDateLabel)),
+                  );
+                }
+              } on ArgumentError {
+                if (ctx.mounted) {
+                  ScaffoldMessenger.of(ctx).showSnackBar(
+                    SnackBar(content: Text(l10n.calendarAdHocTaskDateLabel)),
+                  );
+                }
+              }
+            },
+            child: Text(l10n.calendarSaveScheduleButton),
+          ),
+        ],
+      ),
+    );
     if (created == true && mounted) {
       await _load();
     }

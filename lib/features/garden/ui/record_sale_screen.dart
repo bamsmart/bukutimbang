@@ -197,7 +197,11 @@ class _RecordSaleScreenState extends ConsumerState<RecordSaleScreen> {
       return;
     }
 
-    final todayYmd = ref.read(clockProvider).nowIsoUtc().substring(0, 10);
+    final todayYmd = ref
+        .read(clockProvider)
+        .localToday()
+        .toIso8601String()
+        .substring(0, 10);
     final repo = ref.read(gardenRepositoryProvider);
 
     // Check duplicate collector sale on same plot & date (`UC-17`).

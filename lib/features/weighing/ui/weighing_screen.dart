@@ -120,7 +120,7 @@ class _WeighingScreenState extends ConsumerState<WeighingScreen> {
     final priceRepo = ref.read(priceRepositoryProvider);
     final weighingRepo = ref.read(weighingRepositoryProvider);
 
-    final business = await businessRepo.getPrimaryBusiness(session.accountId);
+    final business = await businessRepo.getBusinessById(widget.args.businessId);
     final qualities = (await businessRepo.listQualities(widget.args.businessId))
         .where((q) => q.isActive)
         .toList(growable: false);
@@ -135,22 +135,15 @@ class _WeighingScreenState extends ConsumerState<WeighingScreen> {
       memberId: widget.args.memberId,
     );
 
-    Receipt draft;
-    if (widget.args.existingDraftReceiptId != null) {
-      draft = (await weighingRepo.getReceiptById(
-        widget.args.existingDraftReceiptId!,
-      ))!;
-    } else {
-      draft = await weighingRepo.createDraftReceipt(
-        businessId: widget.args.businessId,
-        sessionId: widget.args.sessionId,
-        memberId: widget.args.memberId,
-        actorAccountId: session.accountId,
-        deviceCode: session.deviceCode,
-      );
-    }
-
-    final items = await weighingRepo.listWeighingItems(draft.id);
+    // A new draft is only written with its first weighing, so opening this
+    // screen and going back leaves nothing behind.
+    final draftId = widget.args.existingDraftReceiptId;
+    final draft = draftId == null
+        ? null
+        : await weighingRepo.getReceiptById(draftId);
+    final items = draft == null
+        ? const <WeighingItem>[]
+        : await weighingRepo.listWeighingItems(draft.id);
     for (final item in items) {
       if (item.pricePerKg != null) {
         _lockedPriceByQuality.putIfAbsent(item.qualityId, () => item.pricePerKg!);
@@ -166,6 +159,13 @@ class _WeighingScreenState extends ConsumerState<WeighingScreen> {
       _recentMemberWeights = recentWeights;
       _draft = draft;
       _items = items;
+      if (draft != null) {
+        _delivererController.text = draft.delivererName ?? '';
+        _adjustmentNoteController.text = draft.adjustmentNote ?? '';
+        if (draft.adjustmentRupiah != 0) {
+          _adjustmentController.text = '${draft.adjustmentRupiah}';
+        }
+      }
       _selectedQualityId = qualities.isNotEmpty ? qualities.first.id : null;
       _isLoading = false;
     });
@@ -269,7 +269,7 @@ class _WeighingScreenState extends ConsumerState<WeighingScreen> {
   }
 
   Future<void> _addWeighing() async {
-    if (_isSubmitting || _draft == null || _selectedQualityId == null) return;
+    if (_isSubmitting || _isLoading || _selectedQualityId == null) return;
     final l10n = AppLocalizations.of(context)!;
     final session = ref.read(sessionControllerProvider);
     if (session == null) return;
@@ -290,7 +290,11 @@ class _WeighingScreenState extends ConsumerState<WeighingScreen> {
 
     final sackCount = _sackController.text.trim().isEmpty
         ? 0
-        : (int.tryParse(_sackController.text.trim()) ?? 0);
+        : (int.tryParse(_sackController.text.trim()) ?? -1);
+    if (sackCount < 0) {
+      setState(() => _errorMessage = l10n.weighingSackCountInvalidError);
+      return;
+    }
 
     // K4: Check > 3x unusual weight against member median.
     if (isUnusualWeight(
@@ -338,6 +342,15 @@ class _WeighingScreenState extends ConsumerState<WeighingScreen> {
     });
 
     try {
+      _draft ??= await ref
+          .read(weighingRepositoryProvider)
+          .createDraftReceipt(
+            businessId: widget.args.businessId,
+            sessionId: widget.args.sessionId,
+            memberId: widget.args.memberId,
+            actorAccountId: session.accountId,
+            deviceCode: session.deviceCode,
+          );
       final item = await ref
           .read(weighingRepositoryProvider)
           .addWeighingItem(
@@ -401,7 +414,11 @@ class _WeighingScreenState extends ConsumerState<WeighingScreen> {
 
     // Apply adjustment & deliverer if entered.
     final rawAdj = _adjustmentController.text.replaceAll(RegExp(r'[\s.]'), '');
-    final adj = rawAdj.isEmpty ? 0 : (int.tryParse(rawAdj) ?? 0);
+    final adj = rawAdj.isEmpty ? 0 : int.tryParse(rawAdj);
+    if (adj == null) {
+      setState(() => _errorMessage = l10n.weighingAdjustmentInvalidError);
+      return;
+    }
     final adjNote = _adjustmentNoteController.text.trim();
     if (adj != 0 && adjNote.isEmpty) {
       setState(() => _errorMessage = l10n.weighingAdjustmentNoteRequired);
@@ -423,7 +440,15 @@ class _WeighingScreenState extends ConsumerState<WeighingScreen> {
         _errorMessage = null;
       });
       if (context.canPop()) {
-        context.push(receiptReviewRoute, extra: updated.id);
+        await context.push(receiptReviewRoute, extra: updated.id);
+        final after = await ref
+            .read(weighingRepositoryProvider)
+            .getReceiptById(updated.id);
+        // Locked meanwhile: this draft can no longer be edited, so go back to
+        // the session and let the user pick the next member.
+        if (mounted && after?.status != ReceiptStatus.draft) {
+          Navigator.of(context).pop();
+        }
       }
     } on ArgumentError catch (e) {
       if (!mounted) return;

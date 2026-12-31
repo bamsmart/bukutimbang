@@ -91,6 +91,30 @@ class PaymentRepository {
     return (row['total_pemilik'] as int?) ?? 0;
   }
 
+  /// Debt deductions still in force (not reversed) on one receipt, counted
+  /// against R6 however many times the receipt is paid.
+  Future<int> _queryActiveDebtDeductions(
+    SqliteReadContext db, {
+    required String businessId,
+    required String rootReceiptId,
+  }) async {
+    final row = await db.get(
+      '''
+      SELECT COALESCE(SUM(b.jumlah), 0) AS total
+      FROM buku_kas b
+      WHERE b.buku = 'pengepul_anggota'
+        AND b.bisnis_id = ?
+        AND b.nota_akar_id = ?
+        AND b.jenis = 'potong_utang'
+        AND NOT EXISTS (
+          SELECT 1 FROM buku_kas rev WHERE rev.membalik_id = b.id
+        )
+      ''',
+      [businessId, rootReceiptId],
+    );
+    return row['total'] as int;
+  }
+
   /// Loads complete payment summary, R6 debt limit, R7 status, payment history
   /// groups, and any duplicate payment alert for [receiptId].
   Future<ReceiptPaymentSummary?> getReceiptPaymentSummary(
@@ -128,6 +152,11 @@ class PaymentRepository {
     );
 
     final ownerShares = await _queryOwnerSharesForReceipt(db, receiptId);
+    final debtDeducted = await _queryActiveDebtDeductions(
+      db,
+      businessId: businessId,
+      rootReceiptId: rootReceiptId,
+    );
     final debtBalance = await _queryDebtBalance(
       db,
       businessId: businessId,
@@ -252,6 +281,7 @@ class PaymentRepository {
             sisaTagihan: remainingBill,
             totalNilai: totalValue,
             jumlahBagianPemilik: ownerShares,
+            sudahPotongUtang: debtDeducted,
           );
 
     final activeGroups = paymentGroups
@@ -324,6 +354,11 @@ class PaymentRepository {
         sisaUtang: summary.memberDebtBalanceRupiah,
         saldoTitipan: summary.memberDepositBalanceRupiah,
         jumlahBagianPemilik: summary.ownerSharesTotalRupiah,
+        sudahPotongUtang: await _queryActiveDebtDeductions(
+          tx,
+          businessId: summary.businessId,
+          rootReceiptId: summary.rootReceiptId,
+        ),
         potongUtang: debtDeductionRupiah,
         pakaiTitipan: depositUsedRupiah,
         bayarTunai: cashOrTransferRupiah,
@@ -574,6 +609,11 @@ class PaymentRepository {
             totalValueRupiah: totalVal,
             remainingBillRupiah: rem,
             ownerSharesTotalRupiah: ownerShares,
+            debtAlreadyDeductedRupiah: await _queryActiveDebtDeductions(
+              tx,
+              businessId: businessId,
+              rootReceiptId: rootId,
+            ),
           ),
         );
       }
@@ -823,48 +863,28 @@ class PaymentRepository {
         throw StateError('Nota tidak ditemukan: $receiptId');
       }
 
-      var rows = await tx.getAll(
-        '''
-        SELECT id, jenis, jumlah, sumber
-        FROM buku_kas
-        WHERE bisnis_id = ?
-          AND buku = 'pengepul_anggota'
-          AND kelompok_bayar_id = ?
-          AND jenis != 'pembalik'
-        ''',
-        [businessId, targetPaymentGroupId],
-      );
-      if (rows.isEmpty) {
-        rows = await tx.getAll(
-          '''
-          SELECT id, jenis, jumlah, sumber
-          FROM buku_kas
-          WHERE bisnis_id = ?
-            AND buku = 'pengepul_anggota'
-            AND id = ?
-            AND jenis != 'pembalik'
-          ''',
-          [businessId, targetPaymentGroupId],
-        );
-      }
-      if (rows.isEmpty) {
-        throw StateError('Pembayaran tidak ditemukan: $targetPaymentGroupId');
-      }
-
+      // Only the rows that paid this receipt. The rest of the group (another
+      // receipt, or an excess already kept as titipan/utang) stays as it is.
       final activeRows = await tx.getAll(
         '''
         SELECT b.id, b.jenis, b.jumlah, b.sumber
         FROM buku_kas b
         WHERE b.bisnis_id = ?
           AND b.buku = 'pengepul_anggota'
+          AND b.nota_akar_id = ?
           AND (b.kelompok_bayar_id = ? OR b.id = ?)
-          AND b.jenis != 'pembalik'
+          AND b.jenis NOT IN ('pembalik', 'nilai_panen')
           AND NOT EXISTS (
             SELECT 1 FROM buku_kas rev
             WHERE rev.membalik_id = b.id
           )
         ''',
-        [businessId, targetPaymentGroupId, targetPaymentGroupId],
+        [
+          businessId,
+          summary.rootReceiptId,
+          targetPaymentGroupId,
+          targetPaymentGroupId,
+        ],
       );
       if (activeRows.isEmpty) {
         throw AlreadyReversedException(targetPaymentGroupId);
@@ -893,6 +913,15 @@ class PaymentRepository {
           createdBy: actorAccountId,
           deviceCode: deviceCode,
           reversesId: id,
+          note: cleanReason,
+        );
+        await _cashLedger.reversePairedDepositUse(
+          tx,
+          id: _idGenerator.nextId(),
+          createdAt: now,
+          createdBy: actorAccountId,
+          deviceCode: deviceCode,
+          paymentRowId: id,
           note: cleanReason,
         );
       }
@@ -1050,6 +1079,81 @@ class PaymentRepository {
             paymentGroupId: groupId,
             note: cleanNote,
           );
+        }
+      }
+
+      // Payments taken from the member's deposit go back to the deposit, no
+      // matter which [action] was picked: no new money left the collector.
+      if (remainingToSplit > 0) {
+        final depositPays = await tx.getAll(
+          '''
+          SELECT b.id, b.jumlah
+          FROM buku_kas b
+          WHERE b.bisnis_id = ?
+            AND b.buku = 'pengepul_anggota'
+            AND b.nota_akar_id = ?
+            AND b.jenis = 'bayar_tunai'
+            AND b.sumber = 'titipan'
+            AND NOT EXISTS (
+              SELECT 1 FROM buku_kas rev
+              WHERE rev.membalik_id = b.id
+            )
+          ORDER BY b.dibuat_pada DESC
+          ''',
+          [businessId, summary.rootReceiptId],
+        );
+
+        for (final row in depositPays) {
+          if (remainingToSplit <= 0) break;
+          final rowId = row['id'] as String;
+          final rowAmount = row['jumlah'] as int;
+          final reason = cleanNote ?? 'Kembalikan titipan berlebih';
+
+          await _cashLedger.writeReversal(
+            tx,
+            id: _idGenerator.nextId(),
+            createdAt: now,
+            createdBy: actorAccountId,
+            deviceCode: deviceCode,
+            reversesId: rowId,
+            note: reason,
+          );
+          await _cashLedger.reversePairedDepositUse(
+            tx,
+            id: _idGenerator.nextId(),
+            createdAt: now,
+            createdBy: actorAccountId,
+            deviceCode: deviceCode,
+            paymentRowId: rowId,
+            note: reason,
+          );
+
+          final keepOnReceipt = max(0, rowAmount - remainingToSplit);
+          remainingToSplit -= rowAmount - keepOnReceipt;
+          if (keepOnReceipt == 0) continue;
+          for (final type in [
+            LedgerEntryType.useDeposit,
+            LedgerEntryType.cashPayment,
+          ]) {
+            await _cashLedger.writeEntry(
+              tx,
+              id: _idGenerator.nextId(),
+              createdAt: now,
+              createdBy: actorAccountId,
+              deviceCode: deviceCode,
+              book: LedgerBook.collectorMember,
+              type: type,
+              amount: keepOnReceipt,
+              source: LedgerSource.deposit,
+              businessId: businessId,
+              memberId: summary.memberId,
+              rootReceiptId: type == LedgerEntryType.cashPayment
+                  ? summary.rootReceiptId
+                  : null,
+              paymentGroupId: groupId,
+              note: cleanNote,
+            );
+          }
         }
       }
 
@@ -1219,6 +1323,11 @@ class PaymentRepository {
           totalValueRupiah: row['total_nilai'] as int,
           remainingBillRupiah: rem,
           ownerSharesTotalRupiah: ownerShares,
+          debtAlreadyDeductedRupiah: await _queryActiveDebtDeductions(
+            _db,
+            businessId: businessId,
+            rootReceiptId: rootId,
+          ),
         ),
       );
     }

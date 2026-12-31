@@ -8,6 +8,24 @@ import 'package:bukutimbang/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+final _messengerKey = GlobalKey<ScaffoldMessengerState>();
+
+/// Tells the user that a tapped action failed. Screens that save with
+/// `try/finally` would otherwise stop silently and look as if they had saved.
+void showActionFailedMessage() {
+  final messenger = _messengerKey.currentState;
+  if (messenger == null) return;
+  messenger
+    ..hideCurrentSnackBar()
+    ..showSnackBar(
+      SnackBar(
+        content: Text(
+          lookupAppLocalizations(const Locale('id')).actionFailedMessage,
+        ),
+      ),
+    );
+}
+
 class BukuTimbangApp extends ConsumerWidget {
   const BukuTimbangApp({super.key});
 
@@ -20,6 +38,7 @@ class BukuTimbangApp extends ConsumerWidget {
     final router = ref.watch(routerProvider);
 
     return MaterialApp.router(
+      scaffoldMessengerKey: _messengerKey,
       onGenerateTitle: (context) => AppLocalizations.of(context)!.appName,
       theme: AppTheme.light(),
       routerConfig: router,

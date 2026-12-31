@@ -26,7 +26,7 @@ class PlotRepository {
        _clock = clock;
 
   String _todayYmd() {
-    final now = _clock.nowUtc();
+    final now = _clock.localToday();
     return '${now.year.toString().padLeft(4, '0')}-'
         '${now.month.toString().padLeft(2, '0')}-'
         '${now.day.toString().padLeft(2, '0')}';

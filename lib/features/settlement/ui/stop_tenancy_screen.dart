@@ -57,7 +57,7 @@ class _StopTenancyScreenState extends ConsumerState<StopTenancyScreen> {
   @override
   void initState() {
     super.initState();
-    _stopDateCtrl.text = formatYmdUtc(ref.read(clockProvider).nowUtc());
+    _stopDateCtrl.text = formatYmdUtc(ref.read(clockProvider).localToday());
     if (widget.preloadedItems != null) {
       _items = widget.preloadedItems!;
     } else {

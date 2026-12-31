@@ -99,7 +99,7 @@ class _OversightSummaryScreenState
         0;
     if (price <= 0) return;
     final session = ref.read(sessionControllerProvider);
-    final now = ref.read(clockProvider).nowUtc();
+    final now = ref.read(clockProvider).localToday();
     final todayYmd =
         '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
     final saved = await ref.read(oversightRepositoryProvider).savePriceReference(

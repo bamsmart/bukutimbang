@@ -7056,6 +7056,96 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Belum ada laporan penjualan untuk diperiksa.'**
   String get plotNoReportToInspect;
+
+  /// No description provided for @actionFailedMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Tindakan belum berhasil. Periksa isian, lalu coba lagi.'**
+  String get actionFailedMessage;
+
+  /// No description provided for @weighingStartButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Mulai timbang'**
+  String get weighingStartButton;
+
+  /// No description provided for @weighingPickLocationTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Timbang di mana?'**
+  String get weighingPickLocationTitle;
+
+  /// No description provided for @weighingNoLocation.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada tempat timbang. Tambahkan dulu di pengaturan usaha.'**
+  String get weighingNoLocation;
+
+  /// No description provided for @weighingPreviousSessionTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Sesi {date} belum ditutup'**
+  String weighingPreviousSessionTitle(String date);
+
+  /// No description provided for @weighingPreviousSessionBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Lanjutkan sesi itu, atau buka sesi baru untuk hari ini?'**
+  String get weighingPreviousSessionBody;
+
+  /// No description provided for @weighingNewSessionButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Sesi baru'**
+  String get weighingNewSessionButton;
+
+  /// No description provided for @weighingDraftsSectionTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum selesai'**
+  String get weighingDraftsSectionTitle;
+
+  /// No description provided for @weighingDraftCount.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} draf belum selesai'**
+  String weighingDraftCount(int count);
+
+  /// No description provided for @weighingDiscardDraftBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Timbangan di draf ini akan dihapus.'**
+  String get weighingDiscardDraftBody;
+
+  /// No description provided for @weighingCloseSessionButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tutup sesi'**
+  String get weighingCloseSessionButton;
+
+  /// No description provided for @weighingCloseSessionHasDrafts.
+  ///
+  /// In id, this message translates to:
+  /// **'Selesaikan atau buang draf dulu sebelum menutup sesi.'**
+  String get weighingCloseSessionHasDrafts;
+
+  /// No description provided for @weighingSackCountInvalidError.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah karung harus angka bulat.'**
+  String get weighingSackCountInvalidError;
+
+  /// No description provided for @weighingAdjustmentInvalidError.
+  ///
+  /// In id, this message translates to:
+  /// **'Penyesuaian harus angka rupiah, misalnya 5000 atau -5000.'**
+  String get weighingAdjustmentInvalidError;
+
+  /// No description provided for @correctionNewPriceForQualityLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga baru {quality} (Rp/kg)'**
+  String correctionNewPriceForQualityLabel(String quality);
 }
 
 class _AppLocalizationsDelegate

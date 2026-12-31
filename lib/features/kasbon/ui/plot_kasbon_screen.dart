@@ -179,9 +179,6 @@ class _PlotKasbonScreenState extends ConsumerState<PlotKasbonScreen> {
     final installment = int.tryParse(
       installmentCtrl.text.replaceAll(RegExp(r'[^0-9]'), ''),
     );
-    amountCtrl.dispose();
-    purposeCtrl.dispose();
-    installmentCtrl.dispose();
 
     if (submitted != true || amount <= 0 || purpose.isEmpty || !mounted) return;
     final session = ref.read(sessionControllerProvider);
@@ -246,7 +243,6 @@ class _PlotKasbonScreenState extends ConsumerState<PlotKasbonScreen> {
           ],
         ),
       );
-      ctrl.dispose();
       if (approvedAmount == null || approvedAmount <= 0 || !mounted) return;
     } else if (!approve) {
       final ctrl = TextEditingController();
@@ -275,7 +271,6 @@ class _PlotKasbonScreenState extends ConsumerState<PlotKasbonScreen> {
           ],
         ),
       );
-      ctrl.dispose();
       if (reason == null || reason.isEmpty || !mounted) return;
     }
 
@@ -358,7 +353,6 @@ class _PlotKasbonScreenState extends ConsumerState<PlotKasbonScreen> {
         ],
       ),
     );
-    ctrl.dispose();
     if (reason == null || reason.isEmpty || !mounted) return;
 
     final session = ref.read(sessionControllerProvider);
@@ -436,7 +430,6 @@ class _PlotKasbonScreenState extends ConsumerState<PlotKasbonScreen> {
         ],
       ),
     );
-    ctrl.dispose();
     if (reason == null || reason.isEmpty || !mounted) return;
 
     final session = ref.read(sessionControllerProvider);

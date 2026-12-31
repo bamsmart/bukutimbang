@@ -104,33 +104,29 @@ class _ExpensesScreenState extends ConsumerState<ExpensesScreen> {
     final l10n = AppLocalizations.of(context)!;
     final ctrl = TextEditingController();
     String? reason;
-    try {
-      reason = await showDialog<String>(
-        context: context,
-        builder: (ctx) => AlertDialog(
-          title: Text(l10n.expenseRejectButton),
-          content: TextField(
-            key: const Key('reject_expense_reason_field'),
-            controller: ctrl,
-            decoration: InputDecoration(
-              labelText: l10n.expenseRejectReasonLabel,
-            ),
+    reason = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.expenseRejectButton),
+        content: TextField(
+          key: const Key('reject_expense_reason_field'),
+          controller: ctrl,
+          decoration: InputDecoration(
+            labelText: l10n.expenseRejectReasonLabel,
           ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(ctx).pop(),
-              child: Text(l10n.plotsBackButton),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.of(ctx).pop(ctrl.text.trim()),
-              child: Text(l10n.expenseRejectButton),
-            ),
-          ],
         ),
-      );
-    } finally {
-      ctrl.dispose();
-    }
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: Text(l10n.plotsBackButton),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(ctrl.text.trim()),
+            child: Text(l10n.expenseRejectButton),
+          ),
+        ],
+      ),
+    );
     if (reason == null || reason.isEmpty) return;
     if (widget.onRejectOverride != null) {
       await widget.onRejectOverride!(e.id, reason);
@@ -167,7 +163,7 @@ class _ExpensesScreenState extends ConsumerState<ExpensesScreen> {
                       args: BudgetActualArgs(
                         plotId: widget.args.plotId,
                         plotName: widget.args.plotName,
-                        year: ref.read(clockProvider).nowUtc().year,
+                        year: ref.read(clockProvider).localToday().year,
                         actorAccountId: widget.args.actorAccountId,
                         deviceCode: widget.args.deviceCode,
                       ),

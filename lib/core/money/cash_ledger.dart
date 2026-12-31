@@ -287,6 +287,52 @@ class CashLedger {
     return reversedEffects;
   }
 
+  /// Reverses the `pakai_titipan` row paired with [paymentRowId] when that row
+  /// is a `bayar_tunai` funded from the member's deposit, so the deposit comes
+  /// back together with the reversed payment. Does nothing for other rows.
+  ///
+  /// The pair carries no `nota_akar_id` on the `pakai_titipan` side, so it is
+  /// matched by `kelompok_bayar_id` and `jumlah`.
+  Future<bool> reversePairedDepositUse(
+    SqliteWriteContext db, {
+    required String id,
+    required String createdAt,
+    required String createdBy,
+    required String deviceCode,
+    required String paymentRowId,
+    String? note,
+  }) async {
+    final pair = await db.getOptional(
+      '''
+      SELECT pakai.id
+      FROM buku_kas bayar
+      JOIN buku_kas pakai
+        ON pakai.kelompok_bayar_id = bayar.kelompok_bayar_id
+       AND pakai.jumlah = bayar.jumlah
+       AND pakai.jenis = 'pakai_titipan'
+      WHERE bayar.id = ?
+        AND bayar.jenis = 'bayar_tunai'
+        AND bayar.sumber = 'titipan'
+        AND NOT EXISTS (
+          SELECT 1 FROM buku_kas rev WHERE rev.membalik_id = pakai.id
+        )
+      LIMIT 1
+      ''',
+      [paymentRowId],
+    );
+    if (pair == null) return false;
+    await writeReversal(
+      db,
+      id: id,
+      createdAt: createdAt,
+      createdBy: createdBy,
+      deviceCode: deviceCode,
+      reversesId: pair['id'] as String,
+      note: note,
+    );
+    return true;
+  }
+
   /// Single source of truth for a member's collector debt balance (`SUM(efek_utang)`).
   Future<int> queryMemberDebtBalance(
     SqliteReadContext db, {

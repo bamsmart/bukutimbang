@@ -77,6 +77,15 @@ Future<void> main() async {
     ErrorWidget.builder = _buildFriendlyErrorWidget;
   }
 
+  // Uncaught async errors end up here, mostly from a tapped action.
+  PlatformDispatcher.instance.onError = (error, stack) {
+    FlutterError.reportError(
+      FlutterErrorDetails(exception: error, stack: stack),
+    );
+    showActionFailedMessage();
+    return true;
+  };
+
   Intl.defaultLocale = 'id_ID';
   await initializeDateFormatting('id_ID');
 

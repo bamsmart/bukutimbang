@@ -1,6 +1,7 @@
 import 'package:bukutimbang/app/router.dart';
 import 'package:bukutimbang/app/theme.dart';
 import 'package:bukutimbang/core/money/money.dart';
+import 'package:bukutimbang/core/time/clock.dart';
 import 'package:bukutimbang/core/weight/weight.dart';
 import 'package:bukutimbang/features/account/ui/session_controller.dart';
 import 'package:bukutimbang/features/business/data/business_repository.dart';
@@ -197,11 +198,8 @@ class _ReceiptReviewScreenState extends ConsumerState<ReceiptReviewScreen> {
     }
   }
 
-  Future<void> _lockReceipt() async {
-    final session = ref.read(sessionControllerProvider);
-    final detail = _detail;
-    if (session == null || detail == null || _busy) return;
-
+  /// Returns whether locking may go on.
+  Future<bool> _confirmPlotOrigin() async {
     // UC-16-T2: If this member has previously sold from a share-crop plot and
     // no code has been scanned yet, ask "Dari kebun mana?" before locking.
     if (_pendingPlotAllocations.isEmpty &&
@@ -227,14 +225,23 @@ class _ReceiptReviewScreenState extends ConsumerState<ReceiptReviewScreen> {
           ],
         ),
       );
-      if (!mounted || choice == null) return;
+      if (!mounted || choice == null) return false;
       if (choice == 'scan') {
         await _selectPlotsBeforeLock();
-        return;
+        return false;
       }
       // Saved locally on collector's device only; NEVER sent to plot owner.
       setState(() => _confirmedNotSharePlot = true);
     }
+    return true;
+  }
+
+  Future<void> _lockReceipt() async {
+    final session = ref.read(sessionControllerProvider);
+    final detail = _detail;
+    if (session == null || detail == null || _busy) return;
+
+    if (!await _confirmPlotOrigin() || !mounted) return;
 
     setState(() => _busy = true);
     try {
@@ -267,6 +274,7 @@ class _ReceiptReviewScreenState extends ConsumerState<ReceiptReviewScreen> {
     final session = ref.read(sessionControllerProvider);
     final detail = _detail;
     if (session == null || detail == null || _busy) return;
+    if (!await _confirmPlotOrigin() || !mounted) return;
 
     setState(() => _busy = true);
     try {
@@ -274,6 +282,7 @@ class _ReceiptReviewScreenState extends ConsumerState<ReceiptReviewScreen> {
           .read(receiptRepositoryProvider)
           .lockReceiptWithoutPrice(
             receiptId: detail.receipt.id,
+            plotAllocations: _pendingPlotAllocations,
             actorAccountId: session.accountId,
             deviceCode: session.deviceCode,
           );
@@ -338,8 +347,6 @@ class _ReceiptReviewScreenState extends ConsumerState<ReceiptReviewScreen> {
     );
     final rawAmount = int.tryParse(amountController.text.trim()) ?? 0;
     final note = noteController.text.trim();
-    amountController.dispose();
-    noteController.dispose();
 
     if (confirmed != true || rawAmount <= 0 || !mounted) return;
     setState(() => _busy = true);
@@ -368,6 +375,8 @@ class _ReceiptReviewScreenState extends ConsumerState<ReceiptReviewScreen> {
     if (session == null || detail == null || _busy) return;
 
     final l10n = AppLocalizations.of(context)!;
+    // Dialog controllers are never disposed here: the dialog still uses them
+    // while it animates out, and disposing early crashes the screen.
     final reasonController = TextEditingController();
     final reason = await showDialog<String>(
       context: context,
@@ -394,7 +403,6 @@ class _ReceiptReviewScreenState extends ConsumerState<ReceiptReviewScreen> {
         ],
       ),
     );
-    reasonController.dispose();
 
     if (reason == null || !mounted) return;
     setState(() => _busy = true);
@@ -412,6 +420,28 @@ class _ReceiptReviewScreenState extends ConsumerState<ReceiptReviewScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.paymentCancelSuccess)),
       );
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _resolveOverpaid(OverpaymentAction action) async {
+    final session = ref.read(sessionControllerProvider);
+    final detail = _detail;
+    if (session == null || detail == null || _busy) return;
+    setState(() => _busy = true);
+    try {
+      await ref
+          .read(paymentRepositoryProvider)
+          .resolveOverpaidReceipt(
+            businessId: detail.receipt.businessId,
+            receiptId: detail.receipt.id,
+            action: action,
+            actorAccountId: session.accountId,
+            deviceCode: session.deviceCode,
+          );
+      ref.invalidate(collectorHomeDataProvider);
+      await _load();
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -492,7 +522,6 @@ class _ReceiptReviewScreenState extends ConsumerState<ReceiptReviewScreen> {
         ],
       ),
     );
-    controller.dispose();
     if (number != null && mounted) {
       await _shareReceipt(overrideWhatsapp: number);
     }
@@ -651,10 +680,12 @@ class _ReceiptReviewScreenState extends ConsumerState<ReceiptReviewScreen> {
                                           mainAxisAlignment:
                                               MainAxisAlignment.spaceBetween,
                                           children: [
-                                            Text(
-                                              l10n.receiptFeedbackSectionTitle,
-                                              style:
-                                                  theme.textTheme.titleMedium,
+                                            Flexible(
+                                              child: Text(
+                                                l10n.receiptFeedbackSectionTitle,
+                                                style:
+                                                    theme.textTheme.titleMedium,
+                                              ),
                                             ),
                                             ReceiptFeedbackBadge(
                                               key: const Key(
@@ -779,9 +810,11 @@ class _ReceiptReviewScreenState extends ConsumerState<ReceiptReviewScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  l10n.paymentHistorySectionTitle,
-                  style: theme.textTheme.titleMedium,
+                Flexible(
+                  child: Text(
+                    l10n.paymentHistorySectionTitle,
+                    style: theme.textTheme.titleMedium,
+                  ),
                 ),
                 Text(
                   _paymentStatusLabel(l10n, summary.status),
@@ -804,6 +837,34 @@ class _ReceiptReviewScreenState extends ConsumerState<ReceiptReviewScreen> {
                   fontWeight: FontWeight.w700,
                 ),
               ),
+            if (summary.totalValueRupiah != null &&
+                summary.remainingBillRupiah < 0) ...[
+              Text(
+                l10n.paymentOverpaymentTitle(
+                  formatRupiah(-summary.remainingBillRupiah),
+                ),
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: AppTheme.errorColor,
+                ),
+              ),
+              const SizedBox(height: 8),
+              OutlinedButton(
+                key: const Key('overpaid_to_deposit_button'),
+                onPressed: _busy
+                    ? null
+                    : () => _resolveOverpaid(OverpaymentAction.deposit),
+                child: Text(l10n.paymentOverpaymentToDeposit),
+              ),
+              const SizedBox(height: 8),
+              OutlinedButton(
+                key: const Key('overpaid_to_debt_button'),
+                onPressed: _busy
+                    ? null
+                    : () => _resolveOverpaid(OverpaymentAction.memberDebt),
+                child: Text(l10n.paymentOverpaymentToDebt),
+              ),
+            ],
             const SizedBox(height: 10),
             if (summary.paymentGroups.isEmpty)
               Text(
@@ -829,7 +890,7 @@ class _ReceiptReviewScreenState extends ConsumerState<ReceiptReviewScreen> {
                             ),
                           ),
                           Text(
-                            '${group.deviceCode} • ${group.createdAt}',
+                            '${group.deviceCode} • ${formatLocalTimestamp(group.createdAt)}',
                             style: theme.textTheme.bodySmall,
                           ),
                         ],
@@ -857,6 +918,11 @@ class _ReceiptReviewScreenState extends ConsumerState<ReceiptReviewScreen> {
         ),
       ),
     );
+  }
+
+  Future<void> _openCorrection() async {
+    await context.push(receiptCorrectionRoute, extra: widget.receiptId);
+    if (mounted) await _load();
   }
 
   Widget _buildBottomActions(
@@ -939,6 +1005,12 @@ class _ReceiptReviewScreenState extends ConsumerState<ReceiptReviewScreen> {
               ),
             ],
           ),
+          const SizedBox(height: 8),
+          OutlinedButton(
+            key: const Key('correct_receipt_button'),
+            onPressed: _busy ? null : _openCorrection,
+            child: Text(l10n.correctionButton),
+          ),
         ],
       );
     }
@@ -996,15 +1068,7 @@ class _ReceiptReviewScreenState extends ConsumerState<ReceiptReviewScreen> {
               Expanded(
                 child: OutlinedButton(
                   key: const Key('correct_receipt_button'),
-                  onPressed: _busy
-                      ? null
-                      : () async {
-                          await context.push(
-                            receiptCorrectionRoute,
-                            extra: detail.receipt.id,
-                          );
-                          await _load();
-                        },
+                  onPressed: _busy ? null : _openCorrection,
                   child: Text(l10n.correctionButton),
                 ),
               ),

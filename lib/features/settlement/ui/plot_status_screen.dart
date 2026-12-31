@@ -62,7 +62,7 @@ class _PlotStatusScreenState extends ConsumerState<PlotStatusScreen> {
     setState(() => _saving = true);
     try {
       final repo = ref.read(settlementRepositoryProvider);
-      final today = formatYmdUtc(ref.read(clockProvider).nowUtc());
+      final today = formatYmdUtc(ref.read(clockProvider).localToday());
       if (_selectedStatus == PlotStatus.resting) {
         await repo.setPlotResting(
           plotId: widget.args.plotId,
@@ -101,7 +101,7 @@ class _PlotStatusScreenState extends ConsumerState<PlotStatusScreen> {
         plotId: widget.args.plotId,
         replacementWorkerName: _tempNameCtrl.text.trim(),
         ownerShareBp: widget.args.defaultOwnerShareBp,
-        startDateYmd: formatYmdUtc(ref.read(clockProvider).nowUtc()),
+        startDateYmd: formatYmdUtc(ref.read(clockProvider).localToday()),
         endDateYmd: _tempEndDateCtrl.text.trim(),
         actorAccountId: widget.args.actorAccountId,
         deviceCode: widget.args.deviceCode,

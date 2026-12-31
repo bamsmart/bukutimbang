@@ -321,6 +321,11 @@ class ExpenseRepository {
     final paidBy = ExpensePayer.fromDbValue(row['dibayar_oleh'] as String);
 
     await _db.writeTransaction((tx) async {
+      final fresh = await tx.getOptional(
+        'SELECT disetujui_pada FROM biaya_kebun WHERE id = ?',
+        [expenseId],
+      );
+      if (fresh?['disetujui_pada'] != null) return;
       await tx.execute(
         '''
         UPDATE biaya_kebun
@@ -626,7 +631,7 @@ class ExpenseRepository {
       throw StateError('Lahan tidak ditemukan: $plotId');
     }
     final areaM2 = plotRow['luas_m2'] as int;
-    final today = todayYmd ?? formatYmdUtc(_clock.nowUtc());
+    final today = todayYmd ?? formatYmdUtc(_clock.localToday());
     final yearPrefix = '${year.toString().padLeft(4, '0')}-%';
 
     final budgetRows = await _db.getAll(
@@ -744,7 +749,7 @@ class ExpenseRepository {
     required String plotId,
     String? todayYmd,
   }) async {
-    final today = todayYmd ?? formatYmdUtc(_clock.nowUtc());
+    final today = todayYmd ?? formatYmdUtc(_clock.localToday());
     final boughtRows = await _db.getAll(
       '''
       SELECT jenis, COALESCE(satuan, 'karung') AS satuan,

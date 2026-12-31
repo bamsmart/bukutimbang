@@ -15,6 +15,7 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace = "com.yubana.bukutimbang"
+    // flutter_local_notifications needs at least 37 and desugaring.
     compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 

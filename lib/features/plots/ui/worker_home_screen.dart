@@ -266,7 +266,7 @@ class WorkerHomeScreen extends ConsumerWidget {
                             activeTenancies,
                           );
                           if (chosen == null || !context.mounted) return;
-                          final now = ref.read(clockProvider).nowUtc();
+                          final now = ref.read(clockProvider).localToday();
                           final ym =
                               '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}';
                           context.push(

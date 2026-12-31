@@ -69,7 +69,7 @@ class _CollectorReportsScreenState extends ConsumerState<CollectorReportsScreen>
       vsync: this,
       initialIndex: widget.initialTabIndex.clamp(0, 2),
     );
-    final now = ref.read(clockProvider).nowUtc();
+    final now = ref.read(clockProvider).localToday();
     _selectedYearMonth =
         '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}';
     _rangeStartYmd = '$_selectedYearMonth-01';
@@ -86,7 +86,7 @@ class _CollectorReportsScreenState extends ConsumerState<CollectorReportsScreen>
 
   Future<void> _loadAll() async {
     final repo = ref.read(collectorReportRepositoryProvider);
-    final now = ref.read(clockProvider).nowUtc();
+    final now = ref.read(clockProvider).localToday();
     final sessions = await repo.listSessions(widget.businessId);
     final sessionId = _selectedSessionId ??
         (sessions.isNotEmpty ? sessions.first.id : null);
@@ -125,7 +125,7 @@ class _CollectorReportsScreenState extends ConsumerState<CollectorReportsScreen>
 
   Future<void> _shareReport() async {
     final l10n = AppLocalizations.of(context)!;
-    final now = ref.read(clockProvider).nowUtc();
+    final now = ref.read(clockProvider).localToday();
     final todayYmd =
         '${now.year.toString().padLeft(4, '0')}-'
         '${now.month.toString().padLeft(2, '0')}-'
@@ -156,6 +156,18 @@ class _CollectorReportsScreenState extends ConsumerState<CollectorReportsScreen>
       appBar: AppBar(
         title: Text(l10n.reportsScreenTitle),
         actions: [
+          IconButton(
+            key: const Key('open_duplicate_payments_button'),
+            tooltip: AppLocalizations.of(context)!.paymentDuplicateScreenTitle,
+            icon: const Icon(Icons.content_copy_outlined),
+            onPressed: () async {
+              await context.push(
+                duplicatePaymentsRoute,
+                extra: widget.businessId,
+              );
+              if (mounted) await _loadAll();
+            },
+          ),
           if (!_loading)
             TextButton.icon(
               key: const Key('collector_report_share_button'),

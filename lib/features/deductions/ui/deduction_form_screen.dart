@@ -79,7 +79,7 @@ class _DeductionFormScreenState extends ConsumerState<DeductionFormScreen> {
   void initState() {
     super.initState();
     _validFromController = TextEditingController(
-      text: formatYmdDate(ref.read(clockProvider).nowUtc()),
+      text: formatYmdDate(ref.read(clockProvider).localToday()),
     );
   }
 

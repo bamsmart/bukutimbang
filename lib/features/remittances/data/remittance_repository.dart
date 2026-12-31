@@ -320,6 +320,13 @@ class RemittanceRepository {
     var overpaymentExcess = 0;
 
     await _db.writeTransaction((tx) async {
+      final fresh = await tx.getOptional(
+        'SELECT status FROM setoran WHERE id = ?',
+        [remittanceId],
+      );
+      if (fresh?['status'] != row['status']) {
+        throw StateError('Setoran sudah diproses');
+      }
       await tx.execute(
         '''
         UPDATE setoran

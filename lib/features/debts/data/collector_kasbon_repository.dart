@@ -390,6 +390,13 @@ class CollectorKasbonRepository {
     final now = _clock.nowIsoUtc();
 
     await _db.writeTransaction((tx) async {
+      final fresh = await tx.getOptional(
+        'SELECT status FROM kasbon WHERE id = ?',
+        [kasbonId],
+      );
+      if (fresh?['status'] != row['status']) {
+        throw StateError('Kasbon sudah diproses');
+      }
       await tx.execute(
         '''
         UPDATE kasbon
