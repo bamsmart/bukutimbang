@@ -32,6 +32,7 @@ const Map<String, String> photoColumnByTable = {
 /// matching column is found by its stored local path.
 const Map<String, List<String>> extraPhotoColumnsByTable = {
   'biaya_kebun': ['foto_terima_path'],
+  'panen': ['foto_timbangan_path'],
 };
 
 /// Represents a row in the device-only `antrean_foto` table.

@@ -14,7 +14,7 @@ void main() {
         'supabase/migrations/20261229000018_uc27_factory_sales.sql',
       ).readAsStringSync();
       final uc22Sql = File(
-        'supabase/migrations/20261231000025_uc22_uc35_uc36_expense_controls.sql',
+        'supabase/migrations/20261231000028_uc22_uc35_uc36_expense_controls.sql',
       ).readAsStringSync();
       final clientUploadSql = File(
         'supabase/migrations/20261231000026_fix_rejected_client_uploads.sql',

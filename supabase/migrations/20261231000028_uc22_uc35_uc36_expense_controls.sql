@@ -788,6 +788,7 @@ END
 $$;
 
 -- ── 6. Folder foto baru ─────────────────────────────────────────────────────
+-- Aturan baca dan kirim ulang di migrasi 27 berlaku untuk semua folder.
 DO $$
 BEGIN
   IF to_regclass('storage.objects') IS NOT NULL THEN
@@ -804,24 +805,6 @@ BEGIN
         )
         AND public.perangkat_pemanggil_aktif()
       );
-
-    DROP POLICY IF EXISTS foto_bukti_update_authenticated ON storage.objects;
-    CREATE POLICY foto_bukti_update_authenticated
-      ON storage.objects FOR UPDATE TO authenticated
-      USING (
-        bucket_id = 'foto-bukti'
-        AND (storage.foldername(name))[1] IN (
-          'timbangan', 'panen', 'nota_luar', 'nota_lahan', 'biaya_kebun',
-          'kegiatan_kebun', 'foto_kesepakatan', 'cek_lapangan', 'setoran',
-          'kasbon', 'patokan_hasil', 'aturan_bagi', 'penyelesaian',
-          'barang_kebun', 'cek_titik', 'kejadian_alat'
-        )
-        AND public.perangkat_pemanggil_aktif()
-      )
-      WITH CHECK (
-        bucket_id = 'foto-bukti'
-        AND public.perangkat_pemanggil_aktif()
-      );
   END IF;
 END
 $$;
@@ -834,3 +817,20 @@ ALTER PUBLICATION powersync ADD TABLE
   public.kejadian_alat,
   public.titik_kebun,
   public.cek_titik;
+
+-- ── 8. HP yang dikeluarkan tertutup, sama dengan tabel lain di migrasi 26 ───
+DO $$
+DECLARE
+  t text;
+BEGIN
+  FOREACH t IN ARRAY ARRAY[
+    'tarif_kerja', 'pekerja_biaya', 'alat_kebun', 'kejadian_alat',
+    'titik_kebun', 'cek_titik'
+  ] LOOP
+    EXECUTE format(
+      'CREATE POLICY hanya_hp_aktif ON public.%I AS RESTRICTIVE FOR ALL '
+      'TO authenticated USING (public.perangkat_pemanggil_aktif()) '
+      'WITH CHECK (public.perangkat_pemanggil_aktif())', t);
+  END LOOP;
+END;
+$$;

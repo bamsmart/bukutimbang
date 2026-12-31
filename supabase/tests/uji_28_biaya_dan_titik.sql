@@ -1,17 +1,12 @@
--- Uji perilaku server untuk migrasi 25 (UC-22, UC-35, UC-36).
--- Jalankan hanya di database Postgres sementara yang kosong, sesudah semua
--- migrasi, dengan skema `auth` dan `storage` tiruan. JANGAN di database Supabase:
--- berkas ini menulis dan menghapus baris contoh.
---   psql -d uji -f supabase/tests/uc22_uc36_expense_controls.sql
--- Setiap baris NOTICE harus diawali "OK".
+-- UC-22, UC-35, UC-36: aturan server migrasi 28. Jalankan lewat jalankan.sh.
 \set ON_ERROR_STOP 1
 \set QUIET 1
 CREATE FUNCTION public.masuk(u uuid, hp text) RETURNS void LANGUAGE plpgsql AS $$ BEGIN
- PERFORM set_config('request.jwt.claim.sub',u::text,false), set_config('request.jwt.claim.role','authenticated',false), set_config('request.headers',json_build_object('x-kode-hp',hp)::text,false); END $$;
+ PERFORM uji.sebagai(u, hp); END $$;
 CREATE FUNCTION public.harus_gagal(q text, nama text) RETURNS void LANGUAGE plpgsql AS $$ DECLARE n int; BEGIN
- BEGIN EXECUTE q; GET DIAGNOSTICS n=ROW_COUNT; EXCEPTION WHEN others THEN RAISE NOTICE 'OK ditolak: % (%)',nama,SQLERRM; RETURN; END;
- IF n=0 THEN RAISE NOTICE 'OK 0 baris: %',nama; ELSE RAISE EXCEPTION 'LOLOS: %',nama; END IF; END $$;
-CREATE FUNCTION public.cek(b boolean, nama text) RETURNS void LANGUAGE plpgsql AS $$ BEGIN IF b IS NOT TRUE THEN RAISE EXCEPTION 'SALAH: %',nama; END IF; RAISE NOTICE 'OK %',nama; END $$;
+ BEGIN EXECUTE q; GET DIAGNOSTICS n=ROW_COUNT; EXCEPTION WHEN others THEN RAISE NOTICE 'lulus: ditolak: % (%)',nama,SQLERRM; RETURN; END;
+ IF n=0 THEN RAISE NOTICE 'lulus: 0 baris: %',nama; ELSE RAISE EXCEPTION 'LOLOS: %',nama; END IF; END $$;
+CREATE FUNCTION public.cek(b boolean, nama text) RETURNS void LANGUAGE plpgsql AS $$ BEGIN IF b IS NOT TRUE THEN RAISE EXCEPTION 'SALAH: %',nama; END IF; RAISE NOTICE 'lulus: %',nama; END $$;
 \set O '''00000000-0000-0000-0000-00000000000a'''
 \set W '''00000000-0000-0000-0000-00000000000b'''
 \set L '''00000000-0000-0000-0000-000000000001'''
@@ -53,7 +48,7 @@ SELECT cek((SELECT count(*)=0 FROM cek_titik),'belum ada titik terpilih');
 SELECT harus_gagal($$INSERT INTO cek_titik(id,dibuat_pada,dibuat_oleh,kode_hp,lahan_id,garapan_id,titik_id,diminta_pada,batas_pada) SELECT gen_random_uuid(),now(),auth.uid(),'w',lahan_id,'00000000-0000-0000-0000-000000000002',id,now(),now() FROM titik_kebun LIMIT 1$$,'penggarap membuat permintaan');
 INSERT INTO kegiatan_kebun(id,dibuat_pada,dibuat_oleh,kode_hp,lahan_id,pekerjaan,rencana,selesai,status) VALUES ('00000000-0000-0000-0000-000000000040',now(),:W,'w',:L,'Penyemprotan','2026-06-01','2026-06-01','selesai');
 SELECT cek((SELECT count(*)=3 AND count(DISTINCT titik_id)=3 AND bool_and(kegiatan_id IS NOT NULL) FROM cek_titik),'K2: 3 titik setelah semprot');
-RESET ROLE; SELECT set_config('request.jwt.claim.sub','',false);
+RESET ROLE; SELECT set_config('request.jwt.claims','',false);
 SELECT cek(kirim_cek_titik_bulanan()=0,'bulanan digabung ke permintaan terbuka');
 UPDATE cek_titik SET batas_pada=now()-interval '1 hour', diminta_pada=now()-interval '3 days 1 hour';
 SELECT cek(tandai_cek_titik_terlewat()=3 ,'3 terlewat ditanyakan'); SELECT cek(tandai_cek_titik_terlewat()=0,'tidak ditanyakan dua kali');
@@ -67,7 +62,7 @@ UPDATE cek_titik SET alasan='terendam' WHERE id=(SELECT id FROM cek_titik WHERE 
 SELECT cek((SELECT count(*)=4 AND count(DISTINCT titik_id)=4 FROM cek_titik),'satu titik pengganti, berbeda');
 SELECT masuk('00000000-0000-0000-0000-00000000000c','x');
 SELECT cek((SELECT count(*) FROM biaya_kebun)+(SELECT count(*) FROM tarif_kerja)+(SELECT count(*) FROM cek_titik)+(SELECT count(*) FROM titik_kebun)+(SELECT count(*) FROM pekerja_biaya)=0,'orang lain tidak melihat apa pun');
-RESET ROLE; SELECT set_config('request.jwt.claim.sub','',false);
+RESET ROLE; SELECT set_config('request.jwt.claims','',false);
 DELETE FROM cek_titik; SELECT cek(kirim_cek_titik_bulanan()=3,'K1: bulanan 3 titik'); SELECT cek(kirim_cek_titik_bulanan()=0,'satu permintaan per bulan');
 DELETE FROM cek_titik; UPDATE lahan SET status='istirahat'; SELECT cek(kirim_cek_titik_bulanan()=0,'lahan istirahat dilewati');
 UPDATE lahan SET status='aktif'; UPDATE titik_kebun SET aktif=0 WHERE nomor>2;

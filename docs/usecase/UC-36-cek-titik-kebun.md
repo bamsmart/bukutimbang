@@ -85,7 +85,7 @@ Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.
 
 Keputusan saat mengerjakan T1 dan T4:
 
-- Pemilihan titik ditulis sebagai fungsi database, bukan `supabase/functions/`, supaya berjalan dengan penjadwal yang sudah ada tanpa biaya tambahan. Uji servernya ada di `supabase/tests/uc22_uc36_expense_controls.sql`.
+- Pemilihan titik ditulis sebagai fungsi database, bukan `supabase/functions/`, supaya berjalan dengan penjadwal yang sudah ada tanpa biaya tambahan. Uji servernya ada di `supabase/tests/uji_28_biaya_dan_titik.sql`.
 - Baik dan Tanyakan disimpan di `riwayat_perubahan` (`tabel` = `cek_titik`, `kolom` = `penilaian`), karena tabel `cek_titik` tidak punya kolom untuk itu.
 - Titik perlu dipasang ulang bila jawaban terakhirnya `papan_tidak_ada`. Tandanya hilang setelah titik itu difoto lagi dengan papannya.
 
