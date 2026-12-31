@@ -48,8 +48,12 @@ git grep -nE "AIza[0-9A-Za-z_-]{35}|sb_secret_[0-9A-Za-z_-]+|sbp_[0-9A-Za-z]+|--
   - `JWT Secret` (atau JWKS URL proyek untuk PowerSync)
   - `Database Password`
 - [ ] Uji migrasi secara lokal menggunakan Docker + Supabase CLI (`supabase start`) untuk menuntaskan `UC-00-T11`.
-- [ ] Jalankan seluruh **26 file migrasi** di `supabase/migrations/` secara berurutan (`supabase db push`):
-  - `20261228000000_initial_schema.sql` s.d. `20261229000022_security_and_integrity_fixes.sql`
+- [ ] Jalankan seluruh **27 file migrasi** di `supabase/migrations/` secara berurutan (`supabase db push`):
+  - `20261228000000_initial_schema.sql` s.d. `20261230000023_device_allowlist_hardening.sql`
+  - **Otomatis lewat GitHub Actions:** gunakan workflow `.github/workflows/supabase-migrate.yml` (berjalan otomatis saat `supabase/migrations/**` berubah di `main`, dry-run pada PR, atau dijalankan manual lewat `workflow_dispatch`) dengan mengisi GitHub Actions Secrets berikut:
+    - `SUPABASE_ACCESS_TOKEN` (Personal Access Token dari Supabase Account → Access Tokens)
+    - `SUPABASE_DB_PASSWORD` (Database Password proyek Supabase)
+    - `SUPABASE_PROJECT_REF` (Project Reference ID di Settings → General; bisa ditaruh di Secrets atau Variables)
 - [ ] Aktifkan PostgreSQL extensions berikut:
   - `pg_cron`
   - `pg_net`

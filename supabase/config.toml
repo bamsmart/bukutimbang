@@ -1,0 +1,4 @@
+# Konfigurasi minimal Supabase CLI untuk BukuTimbang.
+# Nilai proyek target (remote) disuplai melalui argumen `--remote=<project-ref>`
+# atau variabel lingkungan `SUPABASE_PROJECT_ID` saat menjalankan migrasi.
+project_id = "bukutimbang"
