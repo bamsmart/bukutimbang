@@ -1099,13 +1099,7 @@
   "plotSettingsAreaTitle": "Luas kebun",
   "plotSettingsAreaQuestion": "Berapa luas kebun sekarang?",
   "plotSettingsAreaExplain": "Sekarang tercatat {area}. Luas baru berlaku mulai bulan ini. Bulan yang lalu tidak berubah.",
-  "@plotSettingsAreaExplain": {
-    "placeholders": {
-      "area": {
-        "type": "String"
-      }
-    }
-  },
+  "@plotSettingsAreaExplain": {"placeholders": {"area": {"type": "String"}}},
   "plotSettingsAreaReasonTypo": "Dulu salah isi",
   "plotSettingsAreaReasonAdded": "Kebun bertambah",
   "plotSettingsAreaReasonSold": "Sebagian kebun dijual",
@@ -1114,87 +1108,30 @@
   "plotSettingsAreaSave": "Simpan luas baru",
   "plotSettingsAreaSaved": "Luas kebun sudah diubah.",
   "plotSettingsShareLine": "Bagian Anda sekarang {share}",
-  "@plotSettingsShareLine": {
-    "placeholders": {
-      "share": {
-        "type": "String"
-      }
-    }
-  },
+  "@plotSettingsShareLine": {"placeholders": {"share": {"type": "String"}}},
   "plotSettingsShareWaiting": "Usulan {share} menunggu persetujuan {name}",
-  "@plotSettingsShareWaiting": {
-    "placeholders": {
-      "share": {
-        "type": "String"
-      },
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@plotSettingsShareWaiting": {"placeholders": {"share": {"type": "String"}, "name": {"type": "String"}}},
   "plotSettingsShareWorkerAsks": "Penggarap mengusulkan bagian Anda {share}",
-  "@plotSettingsShareWorkerAsks": {
-    "placeholders": {
-      "share": {
-        "type": "String"
-      }
-    }
-  },
+  "@plotSettingsShareWorkerAsks": {"placeholders": {"share": {"type": "String"}}},
   "plotSettingsApproveShare": "Setujui bagian Anda {share}",
-  "@plotSettingsApproveShare": {
-    "placeholders": {
-      "share": {
-        "type": "String"
-      }
-    }
-  },
+  "@plotSettingsApproveShare": {"placeholders": {"share": {"type": "String"}}},
   "plotSettingsShareExplain": "Bagian yang lama tetap berlaku sampai {name} setuju.",
-  "@plotSettingsShareExplain": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@plotSettingsShareExplain": {"placeholders": {"name": {"type": "String"}}},
   "plotSettingsPaperExplain": "{name} belum punya akun. Potret perjanjian baru yang sudah ditandatangani.",
-  "@plotSettingsPaperExplain": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@plotSettingsPaperExplain": {"placeholders": {"name": {"type": "String"}}},
   "plotSettingsPaperPhotoButton": "Potret perjanjian",
   "plotSettingsPaperPhotoRequired": "Bagi hasil belum berubah, karena perjanjiannya belum dipotret.",
   "plotSettingsShareSame": "Bagian ini sama dengan yang sekarang. Pilih yang lain.",
   "plotSettingsShareSend": "Kirim usulan ke {name}",
-  "@plotSettingsShareSend": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@plotSettingsShareSend": {"placeholders": {"name": {"type": "String"}}},
   "plotSettingsShareProposed": "Usulan dikirim. Bagian lama berlaku sampai {name} setuju.",
-  "@plotSettingsShareProposed": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@plotSettingsShareProposed": {"placeholders": {"name": {"type": "String"}}},
   "plotSettingsShareSaved": "Bagi hasil baru sudah berlaku.",
   "plotSettingsResendInviteButton": "Kirim ulang undangan WA",
   "plotSettingsInviteToAppButton": "Undang ke aplikasi lewat WA",
   "plotSettingsDetachButton": "Ganti akun penggarap",
   "plotSettingsDetachTitle": "Ganti akun {name}?",
-  "@plotSettingsDetachTitle": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@plotSettingsDetachTitle": {"placeholders": {"name": {"type": "String"}}},
   "plotSettingsDetachBody": "Akun yang lama tidak bisa membuka kebun ini lagi. Catatan dan uangnya tetap. Undangan baru dikirim lewat WA.",
   "plotSettingsDetachConfirm": "Ganti dan undang ulang",
   "plotSettingsReinviteReason": "Diundang ulang oleh pemilik",
@@ -1202,51 +1139,15 @@
   "plotSettingsWorkerNameMissing": "Nama penggarap belum diisi.",
   "plotSettingsSaveWorkerButton": "Simpan penggarap",
   "plotSettingsWorkerAdded": "{name} sudah ditambahkan.",
-  "@plotSettingsWorkerAdded": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "@plotSettingsWorkerAdded": {"placeholders": {"name": {"type": "String"}}},
   "plotSettingsInviteWaMessage": "Halo {name}, Anda diundang menggarap {plotName} lewat BukuTimbang. Buka tautan ini untuk membaca pembagian hasil dan menyetujuinya: {url}",
-  "@plotSettingsInviteWaMessage": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "plotName": {
-        "type": "String"
-      },
-      "url": {
-        "type": "String"
-      }
-    }
-  },
+  "@plotSettingsInviteWaMessage": {"placeholders": {"name": {"type": "String"}, "plotName": {"type": "String"}, "url": {"type": "String"}}},
   "plotsShareChangeTitle": "Bagi hasil baru",
   "plotsShareChangeQuestion": "Pemilik mengusulkan bagi hasil baru",
   "plotsShareChangeNow": "Sekarang: Anda {workerShare}, pemilik {ownerShare}",
-  "@plotsShareChangeNow": {
-    "placeholders": {
-      "workerShare": {
-        "type": "String"
-      },
-      "ownerShare": {
-        "type": "String"
-      }
-    }
-  },
+  "@plotsShareChangeNow": {"placeholders": {"workerShare": {"type": "String"}, "ownerShare": {"type": "String"}}},
   "plotsShareChangeNew": "Usulan: Anda {workerShare}, pemilik {ownerShare}",
-  "@plotsShareChangeNew": {
-    "placeholders": {
-      "workerShare": {
-        "type": "String"
-      },
-      "ownerShare": {
-        "type": "String"
-      }
-    }
-  },
+  "@plotsShareChangeNew": {"placeholders": {"workerShare": {"type": "String"}, "ownerShare": {"type": "String"}}},
   "plotsShareChangeAccept": "Setuju bagi hasil baru",
   "plotsShareChangeDecline": "Belum setuju",
   "plotsShareChangeAccepted": "Bagi hasil baru sudah berlaku.",
@@ -1312,32 +1213,32 @@
   "gardenSelectPlotHint": "Pilih kebun yang dipanen sebelum memotret.",
   "gardenNearestPlotBadge": "Kebun terdekat",
   "gardenHarvestScreenTitle": "Catat panen",
-  "gardenCapturePhotoButton": "Potret hasil panen",
+  "gardenCapturePhotoButton": "Ambil foto",
   "gardenPhotoBlurryWarning": "Foto terlihat buram. Potret ulang atau kirim dengan tanda buram?",
-  "gardenPhotoRetakeButton": "Potret ulang",
+  "gardenPhotoRetakeButton": "Foto ulang",
   "gardenPhotoKeepBlurryButton": "Tetap pakai foto ini",
   "gardenRubberCloseUpHint": "Potret getah dari dekat agar kebersihan terlihat jelas.",
-  "gardenNoPhotoToggle": "Catat tanpa foto (kamera bermasalah)",
-  "gardenNoPhotoReasonLabel": "Alasan tanpa foto",
+  "gardenNoPhotoToggle": "Kamera tidak bisa dipakai",
+  "gardenNoPhotoReasonLabel": "Kenapa tidak ada foto?",
   "gardenNoPhotoReasonRequired": "Isi alasan mengapa tidak ada foto panen.",
   "gardenNoPhotoBadge": "Tanpa foto",
   "gardenRecordedLateBadge": "Dicatat belakangan",
   "gardenLocationUnavailableBadge": "Lokasi tidak tersedia",
   "gardenMockLocationBadge": "Lokasi tiruan terdeteksi",
-  "gardenFieldWeightLabel": "Berat di kebun (kg, opsional)",
-  "gardenUnitCountLabel": "Jumlah keping / tandan (opsional)",
+  "gardenFieldWeightLabel": "Berat (kg)",
+  "gardenUnitCountLabel": "Jumlah keping atau tandan",
   "gardenHarvestStateLabel": "Keadaan panen",
   "gardenStateAtPlot": "Di kebun",
   "gardenStateHeld": "Ditahan",
   "gardenStateSold": "Terjual",
   "gardenStateLost": "Hilang",
-  "gardenLostCarrierLabel": "Nama pengangkut / keterangan kehilangan",
+  "gardenLostCarrierLabel": "Nama pengangkut dan ceritanya",
   "gardenLostRequiresEvidence": "Panen hilang wajib disertai foto atau catatan kejadian.",
-  "gardenHarvestNoteLabel": "Catatan panen (opsional)",
+  "gardenHarvestNoteLabel": "Catatan",
   "gardenHarvestSaveButton": "Simpan panen",
   "gardenHarvestSaved": "Panen berhasil dicatat.",
   "gardenSaleScreenTitle": "Catat penjualan",
-  "gardenSaleCameraPhotoButton": "Foto nota (kamera)",
+  "gardenSaleCameraPhotoButton": "Foto notanya",
   "gardenSaleGalleryPhotoButton": "Pilih dari galeri",
   "gardenSaleRequiredError": "Isi nama pengepul dan berat bersih dulu.",
   "gardenPhotoFromGalleryBadge": "Dari galeri",
@@ -1352,18 +1253,18 @@
     }
   },
   "gardenBrutoKgLabel": "Berat kotor / bruto (kg)",
-  "gardenDeductionKgLabel": "Potongan (kg)",
-  "gardenNettoKgLabel": "Berat bersih / netto (kg)",
-  "gardenPricePerKgLabel": "Harga per kg (kosongkan jika menunggu harga)",
+  "gardenDeductionKgLabel": "Potongan berat (kg)",
+  "gardenNettoKgLabel": "Berat bersih (kg)",
+  "gardenPricePerKgLabel": "Harga per kg",
   "gardenPricePendingLabel": "Menunggu harga",
-  "gardenAdjustmentRupiahLabel": "Ongkos / bonus (Rp, pakai minus untuk ongkos)",
-  "gardenAdjustmentNoteLabel": "Keterangan ongkos / bonus",
-  "gardenTotalOnReceiptLabel": "Total di nota (Rp)",
+  "gardenAdjustmentRupiahLabel": "Jumlahnya",
+  "gardenAdjustmentNoteLabel": "Untuk apa?",
+  "gardenTotalOnReceiptLabel": "Total di nota",
   "gardenCalculationMismatchBadge": "Hitungan tidak cocok",
   "gardenBrondolanToggle": "Penjualan brondolan sawit",
   "gardenBrondolanBadge": "Brondolan",
-  "gardenQualityReasonLabel": "Alasan potongan mutu (opsional)",
-  "gardenQualityNone": "Normal",
+  "gardenQualityReasonLabel": "Harga dipotong karena mutu?",
+  "gardenQualityNone": "Tidak dipotong",
   "gardenQualityWet": "Basah",
   "gardenQualityContaminated": "Tercampur tanah / kayu",
   "gardenQualityOther": "Lainnya",
@@ -1376,12 +1277,12 @@
       }
     }
   },
-  "gardenMultiPlotSplitToggle": "Bagi ke beberapa kebun",
-  "gardenHasOtherUnregisteredPlotToggle": "Sebagian dari kebun lain (di luar aplikasi)",
+  "gardenMultiPlotSplitToggle": "Nota ini dari beberapa kebun",
+  "gardenHasOtherUnregisteredPlotToggle": "Sebagian dari kebun yang tidak ada di aplikasi",
   "gardenOtherPlotRemainderBadge": "Nota ini juga memuat kebun lain",
-  "gardenSuggestEstimatedKgButton": "Usulkan pembagian kg",
+  "gardenSuggestEstimatedKgButton": "Bantu bagi beratnya",
   "gardenEstimatedKgBadge": "Kg perkiraan",
-  "gardenSplitKgMismatchError": "Jumlah kg kebun harus sama dengan netto di nota ({expectedKg}).",
+  "gardenSplitKgMismatchError": "Jumlah kg semua kebun harus sama dengan berat bersih di nota ({expectedKg}).",
   "@gardenSplitKgMismatchError": {
     "placeholders": {
       "expectedKg": {
@@ -2357,40 +2258,13 @@
   "inspectReceiptPhotoLabel": "Foto nota",
   "checkRemitTitle": "Cek uang masuk",
   "checkRemitFrom": "Dari {worker}, {plot}",
-  "@checkRemitFrom": {
-    "placeholders": {
-      "worker": {
-        "type": "String"
-      },
-      "plot": {
-        "type": "String"
-      }
-    }
-  },
+  "@checkRemitFrom": {"placeholders": {"worker": {"type": "String"}, "plot": {"type": "String"}}},
   "checkRemitSentTransfer": "Ditransfer {date}",
-  "@checkRemitSentTransfer": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
+  "@checkRemitSentTransfer": {"placeholders": {"date": {"type": "String"}}},
   "checkRemitSentCash": "Dibayar tunai {date}",
-  "@checkRemitSentCash": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
+  "@checkRemitSentCash": {"placeholders": {"date": {"type": "String"}}},
   "checkRemitLoanPart": "Termasuk cicilan pinjaman {amount}",
-  "@checkRemitLoanPart": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
+  "@checkRemitLoanPart": {"placeholders": {"amount": {"type": "String"}}},
   "checkRemitSalesTitle": "Untuk penjualan",
   "checkRemitProofLabel": "Bukti kirim",
   "checkRemitNoProof": "Tidak ada foto bukti kirim.",
@@ -2410,21 +2284,9 @@
   "checkRemitFailed": "Belum tersimpan. Coba sekali lagi.",
   "checkRemitNotFound": "Setoran ini belum ada di HP Anda. Coba lagi saat ada sinyal.",
   "checkRemitCardTitle": "Cek uang masuk {amount}",
-  "@checkRemitCardTitle": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
+  "@checkRemitCardTitle": {"placeholders": {"amount": {"type": "String"}}},
   "checkRemitCardCount": "{count} setoran menunggu Anda periksa",
-  "@checkRemitCardCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@checkRemitCardCount": {"placeholders": {"count": {"type": "int"}}},
   "photoTakenRetake": "Foto sudah diambil. Tekan untuk ganti",
   "costAddWorker": "Tambah nama",
   "costAllTitle": "Semua biaya",
@@ -2439,13 +2301,7 @@
   "costArrivalPhotoLabel": "Foto barang datang",
   "costArrivalPhotoMissing": "Foto barang belum diambil.",
   "costArrivalQuestion": "Apakah {barang} datang semua?",
-  "@costArrivalQuestion": {
-    "placeholders": {
-      "barang": {
-        "type": "String"
-      }
-    }
-  },
+  "@costArrivalQuestion": {"placeholders": {"barang": {"type": "String"}}},
   "costArrivalSave": "Semua datang",
   "costArrivalSaved": "Barang datang sudah dicatat.",
   "costArrivedQuantityLabel": "Jumlah yang datang",
@@ -2459,13 +2315,7 @@
   "costBilledQuestion": "Berapa yang ditagih?",
   "costBudgetTitle": "Anggaran tahun ini",
   "costCalculated": "Menurut hasil kerja: {jumlah}",
-  "@costCalculated": {
-    "placeholders": {
-      "jumlah": {
-        "type": "String"
-      }
-    }
-  },
+  "@costCalculated": {"placeholders": {"jumlah": {"type": "String"}}},
   "costCancelButton": "Batalkan biaya",
   "costCancelQuestion": "Batalkan biaya ini?",
   "costCancelReasonLabel": "Alasan dibatalkan",
@@ -2483,34 +2333,16 @@
   "costEmptyHint": "Belum ada biaya. Tekan Catat biaya untuk mulai.",
   "costEstimateLabel": "Perkiraan harga",
   "costEstimateWas": "Perkiraan {jumlah}",
-  "@costEstimateWas": {
-    "placeholders": {
-      "jumlah": {
-        "type": "String"
-      }
-    }
-  },
+  "@costEstimateWas": {"placeholders": {"jumlah": {"type": "String"}}},
   "costHighPriceQuestion": "Harganya naik lebih dari 20% dari pembelian lalu. Apakah harganya memang naik?",
   "costHowMuchWork": "Berapa banyak hasil kerjanya?",
   "costInvestmentSwitch": "Untuk tanam ulang atau alat mahal",
   "costLimitChange": "Ubah batas",
   "costLimitForWorker": "Belanja di atas {jumlah} perlu izin dulu.",
-  "@costLimitForWorker": {
-    "placeholders": {
-      "jumlah": {
-        "type": "String"
-      }
-    }
-  },
+  "@costLimitForWorker": {"placeholders": {"jumlah": {"type": "String"}}},
   "costLimitNone": "Semua belanja boleh tanpa izin dulu. Pemilik tetap harus menyetujui.",
   "costLimitNotice": "Belanja di atas {jumlah} perlu izin pemilik dulu.",
-  "@costLimitNotice": {
-    "placeholders": {
-      "jumlah": {
-        "type": "String"
-      }
-    }
-  },
+  "@costLimitNotice": {"placeholders": {"jumlah": {"type": "String"}}},
   "costLimitQuestion": "Belanja di atas berapa perlu izin?",
   "costLimitRemove": "Hapus batas",
   "costLimitSave": "Simpan batas",
@@ -2535,49 +2367,22 @@
   "costPayDateLabel": "Tanggal bayar",
   "costPayerStoreDirect": "Saya bayar toko langsung",
   "costPriceLabel": "Harga per {satuan}",
-  "@costPriceLabel": {
-    "placeholders": {
-      "satuan": {
-        "type": "String"
-      }
-    }
-  },
+  "@costPriceLabel": {"placeholders": {"satuan": {"type": "String"}}},
   "costPriceMissing": "Harganya belum diisi.",
   "costProofQuestion": "Ada nota belanjanya?",
   "costQuantityInvalid": "Jumlah barang belum benar. Contoh: 10 atau 2,5.",
   "costQuantityLabel": "Jumlah barang",
   "costQuantityLine": "Jumlah barang: {barang}",
-  "@costQuantityLine": {
-    "placeholders": {
-      "barang": {
-        "type": "String"
-      }
-    }
-  },
+  "@costQuantityLine": {"placeholders": {"barang": {"type": "String"}}},
   "costRateAdd": "Tambah tarif",
   "costRateAgreeButton": "Saya setuju tarif ini",
   "costRateAgreed": "Penggarap sudah setuju.",
   "costRateFrom": "Berlaku mulai {tanggal}",
-  "@costRateFrom": {
-    "placeholders": {
-      "tanggal": {
-        "type": "String"
-      }
-    }
-  },
+  "@costRateFrom": {"placeholders": {"tanggal": {"type": "String"}}},
   "costRateFromLabel": "Berlaku mulai",
   "costRateNotAgreed": "Menunggu persetujuan penggarap.",
   "costRatePer": "{harga} per {satuan}",
-  "@costRatePer": {
-    "placeholders": {
-      "harga": {
-        "type": "String"
-      },
-      "satuan": {
-        "type": "String"
-      }
-    }
-  },
+  "@costRatePer": {"placeholders": {"harga": {"type": "String"}, "satuan": {"type": "String"}}},
   "costRateQuestion": "Berapa tarif yang disepakati?",
   "costRateSave": "Simpan tarif",
   "costRateSaved": "Tarif tersimpan.",
@@ -2586,13 +2391,7 @@
   "costRatesListTitle": "Tarif kerja",
   "costRatesTitle": "Tarif kerja dan batas belanja",
   "costReasonGiven": "Alasan: {alasan}",
-  "@costReasonGiven": {
-    "placeholders": {
-      "alasan": {
-        "type": "String"
-      }
-    }
-  },
+  "@costReasonGiven": {"placeholders": {"alasan": {"type": "String"}}},
   "costReasonMissing": "Alasannya belum diisi.",
   "costReceiptPhotoButton": "Foto nota belanja",
   "costReceiptPhotoLabel": "Foto nota",
@@ -2606,36 +2405,12 @@
   "costSaveFailed": "Belum tersimpan. Coba sekali lagi.",
   "costSavedMessage": "Biaya tersimpan di HP. Dikirim saat ada sinyal.",
   "costShareForOwner": "Anda menanggung {pemilik}, penggarap {penggarap}.",
-  "@costShareForOwner": {
-    "placeholders": {
-      "pemilik": {
-        "type": "String"
-      },
-      "penggarap": {
-        "type": "String"
-      }
-    }
-  },
+  "@costShareForOwner": {"placeholders": {"pemilik": {"type": "String"}, "penggarap": {"type": "String"}}},
   "costShareForWorker": "Pemilik menanggung {pemilik}, Anda {penggarap}.",
-  "@costShareForWorker": {
-    "placeholders": {
-      "pemilik": {
-        "type": "String"
-      },
-      "penggarap": {
-        "type": "String"
-      }
-    }
-  },
+  "@costShareForWorker": {"placeholders": {"pemilik": {"type": "String"}, "penggarap": {"type": "String"}}},
   "costSplitButton": "Nota ini untuk beberapa kebun",
   "costSplitMismatch": "Jumlah semua kebun harus {jumlah}.",
-  "@costSplitMismatch": {
-    "placeholders": {
-      "jumlah": {
-        "type": "String"
-      }
-    }
-  },
+  "@costSplitMismatch": {"placeholders": {"jumlah": {"type": "String"}}},
   "costSplitOnlyOne": "Anda baru punya satu kebun di aplikasi ini.",
   "costSplitTitle": "Untuk kebun mana saja?",
   "costStageAsking": "Menunggu izin pemilik",
@@ -2668,38 +2443,14 @@
   "costWorkQuestion": "Upah untuk kerja apa?",
   "costWorkerDays": "Hari",
   "costWorkerLine": "{nama}, {hari} hari",
-  "@costWorkerLine": {
-    "placeholders": {
-      "nama": {
-        "type": "String"
-      },
-      "hari": {
-        "type": "int"
-      }
-    }
-  },
+  "@costWorkerLine": {"placeholders": {"nama": {"type": "String"}, "hari": {"type": "int"}}},
   "costWorkerName": "Nama",
   "costWorkersMissing": "Isi nama dan jumlah hari tiap orang.",
   "costWorkersTitle": "Yang bekerja",
   "budgetUsedSentence": "Sudah terpakai {terpakai} dari {rencana}.",
-  "@budgetUsedSentence": {
-    "placeholders": {
-      "terpakai": {
-        "type": "String"
-      },
-      "rencana": {
-        "type": "String"
-      }
-    }
-  },
+  "@budgetUsedSentence": {"placeholders": {"terpakai": {"type": "String"}, "rencana": {"type": "String"}}},
   "budgetNotSetSentence": "Sudah terpakai {terpakai}. Anggaran belum diisi.",
-  "@budgetNotSetSentence": {
-    "placeholders": {
-      "terpakai": {
-        "type": "String"
-      }
-    }
-  },
+  "@budgetNotSetSentence": {"placeholders": {"terpakai": {"type": "String"}}},
   "budgetSetButton": "Atur anggaran",
   "budgetSetQuestion": "Berapa anggaran setahun?",
   "budgetCategoryLabel": "Untuk apa?",
@@ -2720,68 +2471,29 @@
   "pointCannotReachQuestion": "Kenapa tidak bisa ke sana?",
   "pointDangerous": "Berbahaya",
   "pointDeadline": "Paling lambat {tanggal}",
-  "@pointDeadline": {
-    "placeholders": {
-      "tanggal": {
-        "type": "String"
-      }
-    }
-  },
+  "@pointDeadline": {"placeholders": {"tanggal": {"type": "String"}}},
   "pointFirstPhoto": "Ini foto pertama dari titik ini.",
   "pointFlooded": "Terendam air",
   "pointGoodButton": "Baik",
   "pointLocationFound": "Lokasi titik ikut disimpan.",
   "pointLocationNone": "Lokasi tidak terbaca. Nomornya tetap bisa disimpan.",
   "pointMissedLine": "Titik {nomor} belum difoto sampai {tanggal}. Ada kendala apa?",
-  "@pointMissedLine": {
-    "placeholders": {
-      "nomor": {
-        "type": "int"
-      },
-      "tanggal": {
-        "type": "String"
-      }
-    }
-  },
+  "@pointMissedLine": {"placeholders": {"nomor": {"type": "int"}, "tanggal": {"type": "String"}}},
   "pointNeedsBoard": "Papannya perlu dipasang lagi.",
   "pointNewPhoto": "Foto baru, {tanggal}",
-  "@pointNewPhoto": {
-    "placeholders": {
-      "tanggal": {
-        "type": "String"
-      }
-    }
-  },
+  "@pointNewPhoto": {"placeholders": {"tanggal": {"type": "String"}}},
   "pointNoLocation": "Lokasinya belum tersimpan.",
   "pointNotProof": "Foto ini menunjukkan keadaan kebun. Foto tidak bisa memastikan jumlah pupuk.",
   "pointNotReviewed": "Belum dilihat",
   "pointNumber": "Titik nomor {nomor}",
-  "@pointNumber": {
-    "placeholders": {
-      "nomor": {
-        "type": "int"
-      }
-    }
-  },
+  "@pointNumber": {"placeholders": {"nomor": {"type": "int"}}},
   "pointNumberLabel": "Nomor papan",
   "pointNumberMissing": "Nomor papan belum diisi.",
   "pointNumberUsed": "Nomor {nomor} sudah dipakai. Pilih nomor lain.",
-  "@pointNumberUsed": {
-    "placeholders": {
-      "nomor": {
-        "type": "int"
-      }
-    }
-  },
+  "@pointNumberUsed": {"placeholders": {"nomor": {"type": "int"}}},
   "pointOldPhoto": "Foto sebelumnya",
   "pointOldPhotoOn": "Foto sebelumnya, {tanggal}",
-  "@pointOldPhotoOn": {
-    "placeholders": {
-      "tanggal": {
-        "type": "String"
-      }
-    }
-  },
+  "@pointOldPhotoOn": {"placeholders": {"tanggal": {"type": "String"}}},
   "pointPhotoButton": "Ambil foto titik",
   "pointPhotoHint": "Nomor papannya harus terlihat di foto.",
   "pointPhotoMissing": "Foto titik belum diambil.",
@@ -2791,45 +2503,21 @@
   "pointRemoveBody": "Titik ini tidak akan diminta lagi. Foto lamanya tetap ada.",
   "pointRemoveButton": "Berhenti pakai titik ini",
   "pointRemoveQuestion": "Berhenti pakai titik nomor {nomor}?",
-  "@pointRemoveQuestion": {
-    "placeholders": {
-      "nomor": {
-        "type": "int"
-      }
-    }
-  },
+  "@pointRemoveQuestion": {"placeholders": {"nomor": {"type": "int"}}},
   "pointReviewSaved": "Jawaban Anda tersimpan.",
   "pointReviewed": "Sudah dilihat",
   "pointSave": "Simpan titik",
   "pointSaved": "Titik nomor {nomor} tersimpan.",
-  "@pointSaved": {
-    "placeholders": {
-      "nomor": {
-        "type": "int"
-      }
-    }
-  },
+  "@pointSaved": {"placeholders": {"nomor": {"type": "int"}}},
   "pointTreeHint": "Foto pohonnya saja. Pemilik akan tahu papannya hilang.",
   "pointTreePhotoMissing": "Foto pohonnya belum diambil.",
   "pointsBoards": "Papan nomor: {jumlah}",
-  "@pointsBoards": {
-    "placeholders": {
-      "jumlah": {
-        "type": "int"
-      }
-    }
-  },
+  "@pointsBoards": {"placeholders": {"jumlah": {"type": "int"}}},
   "pointsMissed": "Terlewat",
   "pointsNothingToDo": "Belum ada titik yang perlu difoto.",
   "pointsPhotos": "Foto dari titik",
   "pointsSuggestion": "Sebaiknya ada {jumlah} titik: 3 di dalam, 2 di batas, 1 di tempat kumpul hasil.",
-  "@pointsSuggestion": {
-    "placeholders": {
-      "jumlah": {
-        "type": "int"
-      }
-    }
-  },
+  "@pointsSuggestion": {"placeholders": {"jumlah": {"type": "int"}}},
   "pointsTitle": "Titik kebun",
   "pointsToPhotograph": "Perlu difoto",
   "pointsUnreachable": "Tidak bisa didatangi",
@@ -2841,13 +2529,7 @@
   "toolCheckQuestion": "Bagaimana keadaan alat ini?",
   "toolCheckSave": "Simpan keadaan alat",
   "toolLastChecked": "Terakhir dicek {tanggal}",
-  "@toolLastChecked": {
-    "placeholders": {
-      "tanggal": {
-        "type": "String"
-      }
-    }
-  },
+  "@toolLastChecked": {"placeholders": {"tanggal": {"type": "String"}}},
   "toolLost": "Hilang",
   "toolNameLabel": "Nama alat, misalnya mesin potong rumput",
   "toolNameMissing": "Nama alat belum diisi.",
@@ -2858,32 +2540,14 @@
   "toolPurchaseTitle": "Dibeli dengan biaya yang mana?",
   "toolReplaceButton": "Catat alat pengganti",
   "toolReplaceQuestion": "Apa pengganti {alat}?",
-  "@toolReplaceQuestion": {
-    "placeholders": {
-      "alat": {
-        "type": "String"
-      }
-    }
-  },
+  "@toolReplaceQuestion": {"placeholders": {"alat": {"type": "String"}}},
   "toolReplaces": "Pengganti {alat} yang lama",
-  "@toolReplaces": {
-    "placeholders": {
-      "alat": {
-        "type": "String"
-      }
-    }
-  },
+  "@toolReplaces": {"placeholders": {"alat": {"type": "String"}}},
   "toolReturned": "Sudah dikembalikan",
   "toolSave": "Simpan alat",
   "toolSaved": "Alat tersimpan.",
   "toolsDue": "{jumlah} alat perlu dicek dan difoto lagi.",
-  "@toolsDue": {
-    "placeholders": {
-      "jumlah": {
-        "type": "int"
-      }
-    }
-  },
+  "@toolsDue": {"placeholders": {"jumlah": {"type": "int"}}},
   "toolsEmptyOwner": "Belum ada alat. Catat alat milik Anda yang dititipkan.",
   "toolsEmptyWorker": "Belum ada alat yang dititipkan.",
   "toolsTitle": "Daftar alat",
@@ -2894,9 +2558,7 @@
   "weighingPreviousSessionTitle": "Sesi {date} belum ditutup",
   "@weighingPreviousSessionTitle": {
     "placeholders": {
-      "date": {
-        "type": "String"
-      }
+      "date": {"type": "String"}
     }
   },
   "weighingPreviousSessionBody": "Lanjutkan sesi itu, atau buka sesi baru untuk hari ini?",
@@ -2905,9 +2567,7 @@
   "weighingDraftCount": "{count} draf belum selesai",
   "@weighingDraftCount": {
     "placeholders": {
-      "count": {
-        "type": "int"
-      }
+      "count": {"type": "int"}
     }
   },
   "weighingDiscardDraftBody": "Timbangan di draf ini akan dihapus.",
@@ -2918,9 +2578,76 @@
   "correctionNewPriceForQualityLabel": "Harga baru {quality} (Rp/kg)",
   "@correctionNewPriceForQualityLabel": {
     "placeholders": {
-      "quality": {
+      "quality": {"type": "String"}
+    }
+  },
+  "gardenHarvestPhotoTitle": "Foto hasil panennya",
+  "gardenHarvestPhotoTimeHint": "Jam ikut tersimpan. Pemilik kebun bisa melihatnya.",
+  "gardenHarvestReadyTitle": "Fotonya sudah jelas?",
+  "gardenHarvestMoreTitle": "Isi beratnya juga",
+  "gardenOptionalHint": "Boleh dilewati",
+  "gardenHarvestHeldToggle": "Belum mau dijual dulu",
+  "gardenHarvestLostButton": "Hasilnya hilang di jalan?",
+  "gardenHarvestLostTitle": "Apa yang terjadi?",
+  "gardenHarvestLostHint": "Foto atau ceritanya wajib diisi. Pemilik kebun akan melihatnya.",
+  "gardenHarvestUseCameraButton": "Kembali ke foto",
+  "gardenWeightUnreadableError": "Beratnya belum terbaca. Contoh: 52,4",
+  "gardenUnitsUnreadableError": "Jumlah keping atau tandan harus angka.",
+  "gardenSaleNumbersTitle": "Berapa angka di nota?",
+  "gardenSalePhotoOptionalHint": "Tidak ada nota? Lewati saja, nanti pemilik memeriksanya.",
+  "gardenSaleDateLabel": "Tanggal jual",
+  "gardenPriceEmptyHint": "Kosongkan bila harganya belum keluar",
+  "gardenSaleCollectorMissingError": "Isi nama pengepulnya dulu.",
+  "gardenSaleWeightMissingError": "Isi berat bersihnya dulu. Contoh: 52,4",
+  "gardenSaleDeductionUnreadableError": "Potongan beratnya belum terbaca. Contoh: 2,5",
+  "gardenSaleOtherTitle": "Ada yang lain di nota?",
+  "gardenSaleOtherHint": "Ongkos, bonus, potongan, atau mutu",
+  "gardenAdjustmentCostOption": "Ongkos",
+  "gardenAdjustmentBonusOption": "Bonus",
+  "gardenCalculationMatchLabel": "Hitungan di nota ini cocok.",
+  "gardenSaleNextButton": "Lanjut",
+  "gardenSaleSplitTitle": "Berapa kilo dari tiap kebun?",
+  "gardenSaleConfirmTitle": "Sudah benar?",
+  "gardenSaleWorkerShareLabel": "Untuk Anda",
+  "gardenSaleOwnerShareLabel": "Untuk pemilik {plot}",
+  "@gardenSaleOwnerShareLabel": {
+    "placeholders": {
+      "plot": {
         "type": "String"
       }
     }
-  }
+  },
+  "gardenSplitShortLabel": "Masih kurang {kg}",
+  "@gardenSplitShortLabel": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "gardenSplitOverLabel": "Kelebihan {kg}",
+  "@gardenSplitOverLabel": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "gardenSplitRestLabel": "Sisanya {kg} dari kebun lain",
+  "@gardenSplitRestLabel": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "gardenSplitExactLabel": "Pas {kg}",
+  "@gardenSplitExactLabel": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "gardenCalculationMismatchHint": "Hitungan tidak cocok. Periksa lagi berat, harga, dan totalnya."
 }

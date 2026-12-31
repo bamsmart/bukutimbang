@@ -17,6 +17,7 @@ class AppDateField extends ConsumerWidget {
     this.helperText,
     this.enabled = true,
     this.canClear = false,
+    this.lastDate,
     this.onChanged,
   });
 
@@ -27,6 +28,9 @@ class AppDateField extends ConsumerWidget {
 
   /// Shows a clear button. Use it only when the date may stay empty.
   final bool canClear;
+
+  /// Latest date that can be picked, for example today for past events.
+  final DateTime? lastDate;
   final VoidCallback? onChanged;
 
   Future<void> _pick(BuildContext context, WidgetRef ref) async {
@@ -34,14 +38,17 @@ class AppDateField extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final now = ref.read(clockProvider).nowUtc().toLocal();
     final current = DateTime.tryParse(controller.text.trim());
-    final initial = current ?? DateTime(now.year, now.month, now.day);
+    final wanted = current ?? DateTime(now.year, now.month, now.day);
+    final initial = lastDate != null && wanted.isAfter(lastDate!)
+        ? lastDate!
+        : wanted;
     final firstYear = initial.year < now.year - 5 ? initial.year : now.year - 5;
     final lastYear = initial.year > now.year + 5 ? initial.year : now.year + 5;
     final picked = await showDatePicker(
       context: context,
       initialDate: initial,
       firstDate: DateTime(firstYear),
-      lastDate: DateTime(lastYear, 12, 31),
+      lastDate: lastDate ?? DateTime(lastYear, 12, 31),
       initialEntryMode: DatePickerEntryMode.calendarOnly,
       helpText: label,
       confirmText: l10n.datePickerUseButton,

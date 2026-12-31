@@ -4144,7 +4144,7 @@ abstract class AppLocalizations {
   /// No description provided for @gardenCapturePhotoButton.
   ///
   /// In id, this message translates to:
-  /// **'Potret hasil panen'**
+  /// **'Ambil foto'**
   String get gardenCapturePhotoButton;
 
   /// No description provided for @gardenPhotoBlurryWarning.
@@ -4156,7 +4156,7 @@ abstract class AppLocalizations {
   /// No description provided for @gardenPhotoRetakeButton.
   ///
   /// In id, this message translates to:
-  /// **'Potret ulang'**
+  /// **'Foto ulang'**
   String get gardenPhotoRetakeButton;
 
   /// No description provided for @gardenPhotoKeepBlurryButton.
@@ -4174,13 +4174,13 @@ abstract class AppLocalizations {
   /// No description provided for @gardenNoPhotoToggle.
   ///
   /// In id, this message translates to:
-  /// **'Catat tanpa foto (kamera bermasalah)'**
+  /// **'Kamera tidak bisa dipakai'**
   String get gardenNoPhotoToggle;
 
   /// No description provided for @gardenNoPhotoReasonLabel.
   ///
   /// In id, this message translates to:
-  /// **'Alasan tanpa foto'**
+  /// **'Kenapa tidak ada foto?'**
   String get gardenNoPhotoReasonLabel;
 
   /// No description provided for @gardenNoPhotoReasonRequired.
@@ -4216,13 +4216,13 @@ abstract class AppLocalizations {
   /// No description provided for @gardenFieldWeightLabel.
   ///
   /// In id, this message translates to:
-  /// **'Berat di kebun (kg, opsional)'**
+  /// **'Berat (kg)'**
   String get gardenFieldWeightLabel;
 
   /// No description provided for @gardenUnitCountLabel.
   ///
   /// In id, this message translates to:
-  /// **'Jumlah keping / tandan (opsional)'**
+  /// **'Jumlah keping atau tandan'**
   String get gardenUnitCountLabel;
 
   /// No description provided for @gardenHarvestStateLabel.
@@ -4258,7 +4258,7 @@ abstract class AppLocalizations {
   /// No description provided for @gardenLostCarrierLabel.
   ///
   /// In id, this message translates to:
-  /// **'Nama pengangkut / keterangan kehilangan'**
+  /// **'Nama pengangkut dan ceritanya'**
   String get gardenLostCarrierLabel;
 
   /// No description provided for @gardenLostRequiresEvidence.
@@ -4270,7 +4270,7 @@ abstract class AppLocalizations {
   /// No description provided for @gardenHarvestNoteLabel.
   ///
   /// In id, this message translates to:
-  /// **'Catatan panen (opsional)'**
+  /// **'Catatan'**
   String get gardenHarvestNoteLabel;
 
   /// No description provided for @gardenHarvestSaveButton.
@@ -4294,7 +4294,7 @@ abstract class AppLocalizations {
   /// No description provided for @gardenSaleCameraPhotoButton.
   ///
   /// In id, this message translates to:
-  /// **'Foto nota (kamera)'**
+  /// **'Foto notanya'**
   String get gardenSaleCameraPhotoButton;
 
   /// No description provided for @gardenSaleGalleryPhotoButton.
@@ -4342,19 +4342,19 @@ abstract class AppLocalizations {
   /// No description provided for @gardenDeductionKgLabel.
   ///
   /// In id, this message translates to:
-  /// **'Potongan (kg)'**
+  /// **'Potongan berat (kg)'**
   String get gardenDeductionKgLabel;
 
   /// No description provided for @gardenNettoKgLabel.
   ///
   /// In id, this message translates to:
-  /// **'Berat bersih / netto (kg)'**
+  /// **'Berat bersih (kg)'**
   String get gardenNettoKgLabel;
 
   /// No description provided for @gardenPricePerKgLabel.
   ///
   /// In id, this message translates to:
-  /// **'Harga per kg (kosongkan jika menunggu harga)'**
+  /// **'Harga per kg'**
   String get gardenPricePerKgLabel;
 
   /// No description provided for @gardenPricePendingLabel.
@@ -4366,19 +4366,19 @@ abstract class AppLocalizations {
   /// No description provided for @gardenAdjustmentRupiahLabel.
   ///
   /// In id, this message translates to:
-  /// **'Ongkos / bonus (Rp, pakai minus untuk ongkos)'**
+  /// **'Jumlahnya'**
   String get gardenAdjustmentRupiahLabel;
 
   /// No description provided for @gardenAdjustmentNoteLabel.
   ///
   /// In id, this message translates to:
-  /// **'Keterangan ongkos / bonus'**
+  /// **'Untuk apa?'**
   String get gardenAdjustmentNoteLabel;
 
   /// No description provided for @gardenTotalOnReceiptLabel.
   ///
   /// In id, this message translates to:
-  /// **'Total di nota (Rp)'**
+  /// **'Total di nota'**
   String get gardenTotalOnReceiptLabel;
 
   /// No description provided for @gardenCalculationMismatchBadge.
@@ -4402,13 +4402,13 @@ abstract class AppLocalizations {
   /// No description provided for @gardenQualityReasonLabel.
   ///
   /// In id, this message translates to:
-  /// **'Alasan potongan mutu (opsional)'**
+  /// **'Harga dipotong karena mutu?'**
   String get gardenQualityReasonLabel;
 
   /// No description provided for @gardenQualityNone.
   ///
   /// In id, this message translates to:
-  /// **'Normal'**
+  /// **'Tidak dipotong'**
   String get gardenQualityNone;
 
   /// No description provided for @gardenQualityWet.
@@ -4444,13 +4444,13 @@ abstract class AppLocalizations {
   /// No description provided for @gardenMultiPlotSplitToggle.
   ///
   /// In id, this message translates to:
-  /// **'Bagi ke beberapa kebun'**
+  /// **'Nota ini dari beberapa kebun'**
   String get gardenMultiPlotSplitToggle;
 
   /// No description provided for @gardenHasOtherUnregisteredPlotToggle.
   ///
   /// In id, this message translates to:
-  /// **'Sebagian dari kebun lain (di luar aplikasi)'**
+  /// **'Sebagian dari kebun yang tidak ada di aplikasi'**
   String get gardenHasOtherUnregisteredPlotToggle;
 
   /// No description provided for @gardenOtherPlotRemainderBadge.
@@ -4462,7 +4462,7 @@ abstract class AppLocalizations {
   /// No description provided for @gardenSuggestEstimatedKgButton.
   ///
   /// In id, this message translates to:
-  /// **'Usulkan pembagian kg'**
+  /// **'Bantu bagi beratnya'**
   String get gardenSuggestEstimatedKgButton;
 
   /// No description provided for @gardenEstimatedKgBadge.
@@ -4474,7 +4474,7 @@ abstract class AppLocalizations {
   /// No description provided for @gardenSplitKgMismatchError.
   ///
   /// In id, this message translates to:
-  /// **'Jumlah kg kebun harus sama dengan netto di nota ({expectedKg}).'**
+  /// **'Jumlah kg semua kebun harus sama dengan berat bersih di nota ({expectedKg}).'**
   String gardenSplitKgMismatchError(String expectedKg);
 
   /// No description provided for @gardenDuplicateCollectorTitle.
@@ -9222,6 +9222,210 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Harga baru {quality} (Rp/kg)'**
   String correctionNewPriceForQualityLabel(String quality);
+
+  /// No description provided for @gardenHarvestPhotoTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto hasil panennya'**
+  String get gardenHarvestPhotoTitle;
+
+  /// No description provided for @gardenHarvestPhotoTimeHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Jam ikut tersimpan. Pemilik kebun bisa melihatnya.'**
+  String get gardenHarvestPhotoTimeHint;
+
+  /// No description provided for @gardenHarvestReadyTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Fotonya sudah jelas?'**
+  String get gardenHarvestReadyTitle;
+
+  /// No description provided for @gardenHarvestMoreTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi beratnya juga'**
+  String get gardenHarvestMoreTitle;
+
+  /// No description provided for @gardenOptionalHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Boleh dilewati'**
+  String get gardenOptionalHint;
+
+  /// No description provided for @gardenHarvestHeldToggle.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum mau dijual dulu'**
+  String get gardenHarvestHeldToggle;
+
+  /// No description provided for @gardenHarvestLostButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Hasilnya hilang di jalan?'**
+  String get gardenHarvestLostButton;
+
+  /// No description provided for @gardenHarvestLostTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Apa yang terjadi?'**
+  String get gardenHarvestLostTitle;
+
+  /// No description provided for @gardenHarvestLostHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto atau ceritanya wajib diisi. Pemilik kebun akan melihatnya.'**
+  String get gardenHarvestLostHint;
+
+  /// No description provided for @gardenHarvestUseCameraButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Kembali ke foto'**
+  String get gardenHarvestUseCameraButton;
+
+  /// No description provided for @gardenWeightUnreadableError.
+  ///
+  /// In id, this message translates to:
+  /// **'Beratnya belum terbaca. Contoh: 52,4'**
+  String get gardenWeightUnreadableError;
+
+  /// No description provided for @gardenUnitsUnreadableError.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah keping atau tandan harus angka.'**
+  String get gardenUnitsUnreadableError;
+
+  /// No description provided for @gardenSaleNumbersTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Berapa angka di nota?'**
+  String get gardenSaleNumbersTitle;
+
+  /// No description provided for @gardenSalePhotoOptionalHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak ada nota? Lewati saja, nanti pemilik memeriksanya.'**
+  String get gardenSalePhotoOptionalHint;
+
+  /// No description provided for @gardenSaleDateLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal jual'**
+  String get gardenSaleDateLabel;
+
+  /// No description provided for @gardenPriceEmptyHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Kosongkan bila harganya belum keluar'**
+  String get gardenPriceEmptyHint;
+
+  /// No description provided for @gardenSaleCollectorMissingError.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi nama pengepulnya dulu.'**
+  String get gardenSaleCollectorMissingError;
+
+  /// No description provided for @gardenSaleWeightMissingError.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi berat bersihnya dulu. Contoh: 52,4'**
+  String get gardenSaleWeightMissingError;
+
+  /// No description provided for @gardenSaleDeductionUnreadableError.
+  ///
+  /// In id, this message translates to:
+  /// **'Potongan beratnya belum terbaca. Contoh: 2,5'**
+  String get gardenSaleDeductionUnreadableError;
+
+  /// No description provided for @gardenSaleOtherTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Ada yang lain di nota?'**
+  String get gardenSaleOtherTitle;
+
+  /// No description provided for @gardenSaleOtherHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Ongkos, bonus, potongan, atau mutu'**
+  String get gardenSaleOtherHint;
+
+  /// No description provided for @gardenAdjustmentCostOption.
+  ///
+  /// In id, this message translates to:
+  /// **'Ongkos'**
+  String get gardenAdjustmentCostOption;
+
+  /// No description provided for @gardenAdjustmentBonusOption.
+  ///
+  /// In id, this message translates to:
+  /// **'Bonus'**
+  String get gardenAdjustmentBonusOption;
+
+  /// No description provided for @gardenCalculationMatchLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Hitungan di nota ini cocok.'**
+  String get gardenCalculationMatchLabel;
+
+  /// No description provided for @gardenSaleNextButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Lanjut'**
+  String get gardenSaleNextButton;
+
+  /// No description provided for @gardenSaleSplitTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Berapa kilo dari tiap kebun?'**
+  String get gardenSaleSplitTitle;
+
+  /// No description provided for @gardenSaleConfirmTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Sudah benar?'**
+  String get gardenSaleConfirmTitle;
+
+  /// No description provided for @gardenSaleWorkerShareLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Untuk Anda'**
+  String get gardenSaleWorkerShareLabel;
+
+  /// No description provided for @gardenSaleOwnerShareLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Untuk pemilik {plot}'**
+  String gardenSaleOwnerShareLabel(String plot);
+
+  /// No description provided for @gardenSplitShortLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Masih kurang {kg}'**
+  String gardenSplitShortLabel(String kg);
+
+  /// No description provided for @gardenSplitOverLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Kelebihan {kg}'**
+  String gardenSplitOverLabel(String kg);
+
+  /// No description provided for @gardenSplitRestLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Sisanya {kg} dari kebun lain'**
+  String gardenSplitRestLabel(String kg);
+
+  /// No description provided for @gardenSplitExactLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Pas {kg}'**
+  String gardenSplitExactLabel(String kg);
+
+  /// No description provided for @gardenCalculationMismatchHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Hitungan tidak cocok. Periksa lagi berat, harga, dan totalnya.'**
+  String get gardenCalculationMismatchHint;
 }
 
 class _AppLocalizationsDelegate
