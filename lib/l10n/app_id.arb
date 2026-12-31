@@ -2649,5 +2649,66 @@
       }
     }
   },
-  "gardenCalculationMismatchHint": "Hitungan tidak cocok. Periksa lagi berat, harga, dan totalnya."
+  "gardenCalculationMismatchHint": "Hitungan tidak cocok. Periksa lagi berat, harga, dan totalnya.",
+  "correctionWeightSectionTitle": "Berat tiap timbangan",
+  "correctionWeightFieldLabel": "Timbangan {number}, {quality} (kg kotor)",
+  "@correctionWeightFieldLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "quality": {
+        "type": "String"
+      }
+    }
+  },
+  "correctionMemberChangedNote": "Uang yang sudah dibayar untuk nota ini menjadi titipan {member}. Bila nota ini terhubung ke kebun, hubungkan lagi dari nota yang baru.",
+  "@correctionMemberChangedNote": {
+    "placeholders": {
+      "member": {
+        "type": "String"
+      }
+    }
+  },
+  "correctionNothingChangedError": "Belum ada yang diubah. Ubah anggota, berat, atau harganya dulu.",
+  "correctionFailedError": "Koreksi belum bisa disimpan. Periksa lagi berat, tara, dan harganya.",
+  "correctionAlreadyCorrectedError": "Nota ini sudah dikoreksi atau dibatalkan dari HP lain.",
+  "orphanPaymentBanner": "Nota ini sudah dibatalkan, tetapi {amount} terlanjur dibayar dari HP {device}.",
+  "@orphanPaymentBanner": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "orphanPaymentToDepositButton": "Jadikan titipan anggota",
+  "orphanPaymentReason": "Dibayar setelah nota dibatalkan",
+  "gardenQualityUnripe": "Buah mentah",
+  "gardenScalePhotoButton": "Foto layar timbangan",
+  "gardenScalePhotoHint": "Tidak wajib. Pemilik kebun lebih mudah percaya bila angkanya terlihat.",
+  "gardenScalePhotoAttached": "Foto timbangan sudah ada",
+  "gardenHarvestStateHeldLabel": "Ditahan, belum mau dijual",
+  "gardenHarvestStateLostLabel": "Dilaporkan hilang",
+  "gardenHarvestStateSaveButton": "Simpan",
+  "gardenHarvestHoldButton": "Ditahan dulu",
+  "gardenHarvestReleaseButton": "Siap dijual lagi",
+  "gardenHarvestMarkLostButton": "Hilang",
+  "gardenHarvestHoldNoteLabel": "Kenapa ditahan?",
+  "gardenHarvestLostNoteLabel": "Ceritakan kejadiannya dan siapa yang mengangkut",
+  "gardenHarvestStateNoteMissing": "Isi keterangannya dulu.",
+  "gardenHarvestStateSaved": "Keadaan panen sudah diperbarui.",
+  "gardenAddLossPhotoTitle": "Ada foto buktinya?",
+  "gardenAddLossPhotoBody": "Foto lokasi atau surat laporan membantu pemilik kebun memahami kejadiannya.",
+  "gardenAddLossPhotoSkip": "Tidak ada foto",
+  "gardenOwnerRecordedSaleNote": "Penjualan ini dicatat pemilik kebun. Apakah sudah benar?",
+  "gardenOwnerRecordedApproveButton": "Ya, benar",
+  "gardenOwnerRecordedApproved": "Terima kasih, penjualan ini sudah kamu setujui.",
+  "ownerRecordSaleButton": "Catat penjualan",
+  "remitCollectorPaidDateLabel": "Tanggal pengepul membayar kamu",
+  "remitCollectorPaidDateHint": "Isi bila pengepul membayar belakangan. Batas hari setor dihitung dari tanggal ini.",
+  "remitCollectorPaidDateSaved": "Tanggal pembayaran pengepul sudah disimpan.",
+  "remitCollectorPaidBeforeSaleError": "Tanggalnya tidak boleh sebelum hari penjualan."
 }

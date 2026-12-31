@@ -1,3 +1,4 @@
+import 'package:bukutimbang/app/widgets/app_date_field.dart';
 import 'package:bukutimbang/core/money/money.dart';
 import 'package:bukutimbang/core/photo/evidence_photo_picker.dart';
 import 'package:bukutimbang/core/time/clock.dart';
@@ -22,6 +23,10 @@ class SendRemittanceArgs {
   final int? preloadedAgreedInstallmentRupiah;
   final int? workerShareRupiah;
 
+  /// Sale date of the receipt; null hides the collector payment date.
+  final String? saleDateYmd;
+  final String? collectorPaidOn;
+
   const SendRemittanceArgs({
     required this.plotId,
     required this.tenancyId,
@@ -31,6 +36,8 @@ class SendRemittanceArgs {
     this.preloadedRemainingKasbonRupiah,
     this.preloadedAgreedInstallmentRupiah,
     this.workerShareRupiah,
+    this.saleDateYmd,
+    this.collectorPaidOn,
   });
 }
 
@@ -57,6 +64,8 @@ class _SendRemittanceScreenState extends ConsumerState<SendRemittanceScreen> {
   late final TextEditingController _amountController;
   late final TextEditingController _loanController;
   final _zeroReasonController = TextEditingController();
+  final _collectorPaidController = TextEditingController();
+  String? _collectorPaidError;
   String? _proofPath;
   RemittanceMethod _method = RemittanceMethod.transfer;
   OwnerBankAccount? _bankAccount;
@@ -69,6 +78,10 @@ class _SendRemittanceScreenState extends ConsumerState<SendRemittanceScreen> {
   @override
   void initState() {
     super.initState();
+    final paidOn = widget.args.collectorPaidOn;
+    if (paidOn != null && paidOn.length >= 10) {
+      _collectorPaidController.text = paidOn.substring(0, 10);
+    }
     _remainingKasbonRupiah = widget.args.preloadedRemainingKasbonRupiah ?? 0;
     final agreed = widget.args.preloadedAgreedInstallmentRupiah ?? 0;
     final workerShare = widget.args.workerShareRupiah ??
@@ -147,6 +160,7 @@ class _SendRemittanceScreenState extends ConsumerState<SendRemittanceScreen> {
     _amountController.dispose();
     _loanController.dispose();
     _zeroReasonController.dispose();
+    _collectorPaidController.dispose();
     super.dispose();
   }
 
@@ -156,6 +170,28 @@ class _SendRemittanceScreenState extends ConsumerState<SendRemittanceScreen> {
       () => ref.read(evidencePhotoPickerProvider).pick(fromCamera: fromCamera),
     );
     if (photo != null && mounted) setState(() => _proofPath = photo.localPath);
+  }
+
+  Future<void> _saveCollectorPaidDate() async {
+    final l10n = AppLocalizations.of(context)!;
+    final ymd = _collectorPaidController.text.trim();
+    if (ymd.isNotEmpty && ymd.compareTo(widget.args.saleDateYmd!) < 0) {
+      setState(
+        () => _collectorPaidError = l10n.remitCollectorPaidBeforeSaleError,
+      );
+      return;
+    }
+    await ref
+        .read(remittanceRepositoryProvider)
+        .setCollectorPaymentDate(
+          plotReceiptId: widget.args.plotReceiptId,
+          receivedAtIso: ymd.isEmpty ? null : '${ymd}T00:00:00.000Z',
+        );
+    if (!mounted) return;
+    setState(() => _collectorPaidError = null);
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l10n.remitCollectorPaidDateSaved)));
   }
 
   Future<void> _submit() async {
@@ -310,6 +346,28 @@ class _SendRemittanceScreenState extends ConsumerState<SendRemittanceScreen> {
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
             ),
+          if (widget.args.saleDateYmd != null &&
+              widget.args.plotReceiptId.isNotEmpty) ...[
+            AppDateField(
+              key: const Key('remit_collector_paid_date_field'),
+              controller: _collectorPaidController,
+              label: l10n.remitCollectorPaidDateLabel,
+              helperText: l10n.remitCollectorPaidDateHint,
+              canClear: true,
+              lastDate: ref.read(clockProvider).localToday(),
+              onChanged: _saveCollectorPaidDate,
+            ),
+            if (_collectorPaidError != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(
+                  _collectorPaidError!,
+                  key: const Key('remit_collector_paid_error'),
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              ),
+            const SizedBox(height: 16),
+          ],
           if (_offeredInstallmentRupiah > 0)
             Padding(
               padding: const EdgeInsets.only(bottom: 12),

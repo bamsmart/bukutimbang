@@ -1,11 +1,13 @@
 import 'package:bukutimbang/core/db/database.dart';
 import 'package:bukutimbang/core/identity/id_generator.dart';
 import 'package:bukutimbang/core/money/cash_ledger.dart';
+import 'package:bukutimbang/core/photo/photo_queue.dart';
 import 'package:bukutimbang/core/time/clock.dart';
 import 'package:bukutimbang/features/garden/domain/harvest_models.dart';
 import 'package:bukutimbang/features/plots/domain/plot_allocation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:powersync/powersync.dart';
+import 'package:sqlite_async/sqlite_async.dart';
 
 /// Repository for UC-17 (`panen`, `panen_nota`, `nota_luar`, `nota_lahan`,
 /// `pemeriksaan`, `buku_kas(bagian_pemilik)`, `antrean_foto`, and worker
@@ -148,32 +150,13 @@ class GardenRepository {
           ],
         );
 
-        final plotRow = await tx.getOptional(
-          'SELECT pemilik_akun_id, nama FROM lahan WHERE id = ?',
-          [plotId],
+        await _notifyOwnerHarvestLost(
+          tx,
+          plotId: plotId,
+          now: now,
+          actorAccountId: actorAccountId,
+          deviceCode: deviceCode,
         );
-        if (plotRow != null) {
-          final ownerAcc = plotRow['pemilik_akun_id'] as String;
-          final plotName = (plotRow['nama'] as String?) ?? '';
-          await tx.execute(
-            '''
-            INSERT INTO pemberitahuan (
-              id, dibuat_pada, dibuat_oleh, kode_hp,
-              akun_id, jenis, judul, isi, rute, dibaca_pada
-            ) VALUES (?, ?, ?, ?, ?, 'panen_hilang', ?, ?, ?, NULL)
-            ''',
-            [
-              _idGenerator.nextId(),
-              now,
-              actorAccountId,
-              deviceCode,
-              ownerAcc,
-              'Kabar panen • $plotName',
-              'Ada panen yang dilaporkan hilang di $plotName.',
-              '/owner/plots/$plotId',
-            ],
-          );
-        }
       }
     });
 
@@ -197,6 +180,63 @@ class GardenRepository {
     );
   }
 
+  Future<void> _notifyOwnerHarvestLost(
+    SqliteWriteContext tx, {
+    required String plotId,
+    required String now,
+    required String actorAccountId,
+    required String deviceCode,
+  }) async {
+    final plotRow = await tx.getOptional(
+      'SELECT pemilik_akun_id, nama FROM lahan WHERE id = ?',
+      [plotId],
+    );
+    final ownerId = plotRow?['pemilik_akun_id'] as String?;
+    if (ownerId == null || ownerId == actorAccountId) return;
+    final plotName = (plotRow?['nama'] as String?) ?? '';
+    await _insertNotification(
+      tx,
+      now: now,
+      actorAccountId: actorAccountId,
+      deviceCode: deviceCode,
+      receiverAccountId: ownerId,
+      type: 'panen_hilang',
+      title: 'Kabar panen • $plotName',
+      body: 'Ada panen yang dilaporkan hilang di $plotName.',
+      route: '/owner/plots/$plotId',
+    );
+  }
+
+  Future<void> _insertNotification(
+    SqliteWriteContext tx, {
+    required String now,
+    required String actorAccountId,
+    required String deviceCode,
+    required String receiverAccountId,
+    required String type,
+    required String title,
+    required String body,
+    required String route,
+  }) => tx.execute(
+    '''
+    INSERT INTO pemberitahuan (
+      id, dibuat_pada, dibuat_oleh, kode_hp,
+      akun_id, jenis, judul, isi, rute, dibaca_pada
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NULL)
+    ''',
+    [
+      _idGenerator.nextId(),
+      now,
+      actorAccountId,
+      deviceCode,
+      receiverAccountId,
+      type,
+      title,
+      body,
+      route,
+    ],
+  );
+
   /// Updates an existing harvest's state (e.g. `di_kebun` -> `ditahan` or `hilang`).
   Future<void> updateHarvestState({
     required String harvestId,
@@ -213,9 +253,13 @@ class GardenRepository {
     if (existing == null) {
       throw StateError('Harvest $harvestId not found');
     }
-    final effectivePhoto = (photoPath != null && photoPath.trim().isNotEmpty)
+    // A photo taken at harvest time is evidence, so it is never replaced.
+    final existingPhoto = existing['foto_path'] as String?;
+    final addedPhoto =
+        existingPhoto == null && photoPath != null && photoPath.trim().isNotEmpty
         ? photoPath.trim()
-        : existing['foto_path'] as String?;
+        : null;
+    final effectivePhoto = existingPhoto ?? addedPhoto;
     final effectiveNote = (note != null && note.trim().isNotEmpty)
         ? note.trim()
         : existing['catatan'] as String?;
@@ -234,6 +278,18 @@ class GardenRepository {
         'UPDATE panen SET keadaan = ?, foto_path = ?, catatan = ? WHERE id = ?',
         [newState.dbValue, effectivePhoto, effectiveNote, harvestId],
       );
+      if (addedPhoto != null) {
+        await queueRecordPhoto(
+          tx,
+          id: _idGenerator.nextId(),
+          createdAt: now,
+          createdBy: actorAccountId,
+          deviceCode: deviceCode,
+          table: 'panen',
+          rowId: harvestId,
+          localPath: addedPhoto,
+        );
+      }
       if (newState == HarvestState.hilang) {
         await tx.execute(
           '''
@@ -255,6 +311,13 @@ class GardenRepository {
             now,
             effectiveNote,
           ],
+        );
+        await _notifyOwnerHarvestLost(
+          tx,
+          plotId: plotId,
+          now: now,
+          actorAccountId: actorAccountId,
+          deviceCode: deviceCode,
         );
       }
     });
@@ -337,6 +400,28 @@ class GardenRepository {
 
     await _db.writeTransaction((tx) async {
       final plotReceiptIdByPlotId = <String, String>{};
+
+      if (recordedByOwner) {
+        for (final slice in plotSlices) {
+          final worker = await tx.getOptional(
+            'SELECT penggarap_akun_id FROM garapan WHERE id = ?',
+            [slice.tenancyId],
+          );
+          final workerId = worker?['penggarap_akun_id'] as String?;
+          if (workerId == null || workerId == actorAccountId) continue;
+          await _insertNotification(
+            tx,
+            now: now,
+            actorAccountId: actorAccountId,
+            deviceCode: deviceCode,
+            receiverAccountId: workerId,
+            type: 'nota_masuk',
+            title: 'Penjualan dicatat pemilik • ${slice.plotName}',
+            body: 'Buka Riwayat untuk memeriksa dan menyetujuinya.',
+            route: '/worker',
+          );
+        }
+      }
 
       for (var i = 0; i < plotSlices.length; i++) {
         final slice = plotSlices[i];
@@ -775,6 +860,10 @@ class GardenRepository {
              nlu.foto_asal,
              nlu.kelompok_nota_id,
              nlu.netto_nota_gram,
+             (nlu.id IS NOT NULL
+               AND nlu.disetujui_penggarap_pada IS NULL
+               AND nlu.dibuat_oleh = l.pemilik_akun_id
+             ) AS dicatat_pemilik,
              EXISTS(
                SELECT 1 FROM pemeriksaan pm
                WHERE pm.nota_lahan_id = nl.id AND pm.jenis = 'hitungan_tidak_cocok'
@@ -822,6 +911,8 @@ class GardenRepository {
             ),
             hasOtherPlotInReceipt: r['kelompok_nota_id'] != null,
             photoPath: r['foto_path'] as String?,
+            externalReceiptId: r['nota_luar_id'] as String?,
+            needsWorkerApproval: r['dicatat_pemilik'] == 1,
           ),
         )
         .toList(growable: false);

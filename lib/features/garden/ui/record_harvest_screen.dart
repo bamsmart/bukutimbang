@@ -114,6 +114,7 @@ class _RecordHarvestScreenState extends ConsumerState<RecordHarvestScreen> {
   final _noteController = TextEditingController();
 
   String? _photoPath;
+  String? _scalePhotoPath;
   bool _photoBlurry = false;
   bool _withoutPhoto = false;
   OneShotLocationReading? _location;
@@ -174,6 +175,15 @@ class _RecordHarvestScreenState extends ConsumerState<RecordHarvestScreen> {
     });
   }
 
+  Future<void> _captureScalePhoto() async {
+    final captured = await pickPhotoOrExplain(
+      context,
+      ref.read(harvestCameraCaptureProvider).captureFromCamera,
+    );
+    if (!mounted || captured == null) return;
+    setState(() => _scalePhotoPath = captured.localPath);
+  }
+
   Future<void> _save() async {
     final session = ref.read(sessionControllerProvider);
     if (session == null || _saving) return;
@@ -226,6 +236,7 @@ class _RecordHarvestScreenState extends ConsumerState<RecordHarvestScreen> {
         timeIso: nowIso,
         photoPath: effectivePhoto,
         fieldWeightGram: fieldWeightGram,
+        scalePhotoPath: fieldWeightGram == null ? null : _scalePhotoPath,
         unitCount: unitCount,
         lat: _location?.isAvailable == true ? _location!.lat : null,
         lng: _location?.isAvailable == true ? _location!.lng : null,
@@ -447,6 +458,34 @@ class _RecordHarvestScreenState extends ConsumerState<RecordHarvestScreen> {
     decoration: InputDecoration(labelText: l10n.gardenFieldWeightLabel),
   );
 
+  Widget _scalePhotoOffer(AppLocalizations l10n) => Padding(
+    padding: const EdgeInsets.only(top: 8),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        OutlinedButton.icon(
+          key: const Key('harvest_scale_photo_button'),
+          onPressed: _saving ? null : _captureScalePhoto,
+          icon: Icon(
+            _scalePhotoPath == null
+                ? Icons.photo_camera_outlined
+                : Icons.check,
+          ),
+          label: Text(
+            _scalePhotoPath == null
+                ? l10n.gardenScalePhotoButton
+                : l10n.gardenScalePhotoAttached,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          l10n.gardenScalePhotoHint,
+          style: Theme.of(context).textTheme.bodyMedium,
+        ),
+      ],
+    ),
+  );
+
   Widget _noteField(String label) => TextField(
     key: const Key('harvest_note_field'),
     controller: _noteController,
@@ -479,6 +518,12 @@ class _RecordHarvestScreenState extends ConsumerState<RecordHarvestScreen> {
       childrenPadding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
       children: [
         _weightField(l10n),
+        ListenableBuilder(
+          listenable: _weightController,
+          builder: (context, _) => _weightController.text.trim().isEmpty
+              ? const SizedBox.shrink()
+              : _scalePhotoOffer(l10n),
+        ),
         const SizedBox(height: AppTheme.cardGap),
         TextField(
           key: const Key('harvest_unit_count_field'),
