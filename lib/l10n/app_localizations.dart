@@ -4303,6 +4303,12 @@ abstract class AppLocalizations {
   /// **'Pilih dari galeri'**
   String get gardenSaleGalleryPhotoButton;
 
+  /// No description provided for @gardenSaleRequiredError.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi nama pengepul dan berat bersih dulu.'**
+  String get gardenSaleRequiredError;
+
   /// No description provided for @gardenPhotoFromGalleryBadge.
   ///
   /// In id, this message translates to:
@@ -4663,11 +4669,17 @@ abstract class AppLocalizations {
   /// **'Tunai'**
   String get remitMethodCash;
 
-  /// No description provided for @remitProofPathLabel.
+  /// No description provided for @remitProofCameraButton.
   ///
   /// In id, this message translates to:
-  /// **'Bukti kirim'**
-  String get remitProofPathLabel;
+  /// **'Foto bukti kirim (kamera)'**
+  String get remitProofCameraButton;
+
+  /// No description provided for @remitProofGalleryButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih bukti dari galeri'**
+  String get remitProofGalleryButton;
 
   /// No description provided for @remitSendButton.
   ///
@@ -5341,6 +5353,12 @@ abstract class AppLocalizations {
   /// **'Alasan penundaan (misalnya hujan / kemarau)'**
   String get calendarPostponeReasonLabel;
 
+  /// No description provided for @calendarPostponeReasonRequired.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi alasan penundaan dulu.'**
+  String get calendarPostponeReasonRequired;
+
   /// No description provided for @calendarPostponeNewDateLabel.
   ///
   /// In id, this message translates to:
@@ -5598,6 +5616,30 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Satuan (karung / liter / kg)'**
   String get expenseUnitLabel;
+
+  /// No description provided for @expenseRequiredError.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi jenis biaya dan jumlahnya dulu. Jumlah harus lebih dari Rp0.'**
+  String get expenseRequiredError;
+
+  /// No description provided for @dateFormatError.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal belum benar. Contoh: 2026-12-31.'**
+  String get dateFormatError;
+
+  /// No description provided for @photoAttachedLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto sudah terlampir'**
+  String get photoAttachedLabel;
+
+  /// No description provided for @photoCaptureFailedMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto belum terambil. Periksa izin kamera BukuTimbang di pengaturan HP, lalu coba lagi.'**
+  String get photoCaptureFailedMessage;
 
   /// No description provided for @expensePhotoButton.
   ///

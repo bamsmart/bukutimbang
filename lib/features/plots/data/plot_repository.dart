@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:bukutimbang/core/db/database.dart';
 import 'package:bukutimbang/core/identity/id_generator.dart';
+import 'package:bukutimbang/core/photo/photo_queue.dart';
 import 'package:bukutimbang/core/time/clock.dart';
 import 'package:bukutimbang/features/calendar/domain/calendar_models.dart';
 import 'package:bukutimbang/features/plots/domain/plot_code.dart';
@@ -215,6 +216,19 @@ class PlotRepository {
           cleanPhotoPath,
         ],
       );
+
+      if (cleanPhotoPath != null) {
+        await queueRecordPhoto(
+          tx,
+          id: _idGenerator.nextId(),
+          createdAt: now,
+          createdBy: ownerAccountId,
+          deviceCode: deviceCode,
+          table: 'aturan_bagi',
+          rowId: ruleId,
+          localPath: cleanPhotoPath,
+        );
+      }
 
       if (isWaiting) {
         // K2: Do NOT issue kode_lahan before worker agrees. Create invite instead.

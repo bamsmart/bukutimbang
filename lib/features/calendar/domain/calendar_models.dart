@@ -163,6 +163,11 @@ DateTime parseYmdUtc(String ymd) {
   );
 }
 
+/// True for a real calendar date typed as `YYYY-MM-DD`.
+bool isValidYmd(String ymd) =>
+    RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(ymd) &&
+    formatYmdUtc(parseYmdUtc(ymd)) == ymd;
+
 /// Formats a UTC [DateTime] as `YYYY-MM-DD`.
 String formatYmdUtc(DateTime dt) {
   final utc = dt.toUtc();

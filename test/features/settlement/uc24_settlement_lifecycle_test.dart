@@ -370,6 +370,11 @@ void main() {
       expect(afterBoth.settlement.isApprovedByBoth, isTrue);
       expect(afterBoth.settlement.hasPaperApproval, isTrue);
       expect(afterBoth.settlement.representativeName, 'Siti (istri)');
+      final queuedPhoto = await db.get(
+        "SELECT baris_id, path_hp FROM antrean_foto WHERE tabel = 'penyelesaian'",
+      );
+      expect(queuedPhoto['baris_id'], afterBoth.settlement.id);
+      expect(queuedPhoto['path_hp'], 'kamera/kertas_setuju.jpg');
     });
 
     test('K5 + T8: post-stop sale of pre-stop harvest uses old share rule; post-stop harvest rejected', () async {
