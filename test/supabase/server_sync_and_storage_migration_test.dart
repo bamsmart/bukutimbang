@@ -4,12 +4,15 @@ import 'package:bukutimbang/core/db/schema.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  final addedTablesSql = File(
+    'supabase/migrations/20261231000025_uc22_uc35_uc36_expense_controls.sql',
+  ).readAsStringSync().split('ALTER PUBLICATION powersync ADD TABLE').last;
   final migrationSql = File(
     'supabase/migrations/20261231000024_complete_server_sync_and_storage.sql',
   ).readAsStringSync();
 
   test(
-    'PUBLICATION powersync includes all 49 synced tables and zero local-only tables',
+    'PUBLICATION powersync includes all 55 synced tables and zero local-only tables',
     () {
       expect(migrationSql, contains('CREATE PUBLICATION powersync'));
 
@@ -22,11 +25,12 @@ void main() {
           .map((table) => table.name)
           .toList();
 
-      expect(syncedTables.length, 49);
+      expect(syncedTables.length, 55);
       for (final table in syncedTables) {
         expect(
-          migrationSql,
-          contains("'$table'"),
+          migrationSql.contains("'$table'") ||
+              RegExp('public\\.$table[,;]').hasMatch(addedTablesSql),
+          isTrue,
           reason: 'PUBLICATION powersync must include synced table $table',
         );
       }

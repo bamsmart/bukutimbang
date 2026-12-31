@@ -22,6 +22,15 @@ const Map<String, String> photoColumnByTable = {
   'patokan_hasil': 'foto_alasan_path',
   'aturan_bagi': 'foto_persetujuan_path',
   'penyelesaian': 'foto_persetujuan_path',
+  'barang_kebun': 'foto_path',
+  'cek_titik': 'foto_path',
+  'kejadian_alat': 'foto_path',
+};
+
+/// Additional photo columns for tables that hold more than one photo. The
+/// matching column is found by its stored local path.
+const Map<String, List<String>> extraPhotoColumnsByTable = {
+  'biaya_kebun': ['foto_terima_path'],
 };
 
 /// Represents a row in the device-only `antrean_foto` table.
@@ -202,10 +211,15 @@ class PhotoQueueService {
           );
           final photoCol = photoColumnByTable[item.table];
           if (photoCol != null && item.localPath != item.serverPath) {
-            await tx.execute(
-              'UPDATE ${item.table} SET $photoCol = ? WHERE id = ? AND $photoCol = ?',
-              [item.serverPath, item.rowId, item.localPath],
-            );
+            for (final col in [
+              photoCol,
+              ...?extraPhotoColumnsByTable[item.table],
+            ]) {
+              await tx.execute(
+                'UPDATE ${item.table} SET $col = ? WHERE id = ? AND $col = ?',
+                [item.serverPath, item.rowId, item.localPath],
+              );
+            }
           }
         });
         uploadedCount++;

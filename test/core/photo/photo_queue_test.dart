@@ -93,6 +93,42 @@ void main() {
     expect(await serviceAfterRestart.listPending(), isEmpty);
   });
 
+  test('UC-22: foto nota dan foto barang datang mengisi kolomnya masing-masing', () async {
+    final service = PhotoQueueService(
+      db: db,
+      compressor: const PassThroughPhotoCompressor(),
+      uploader: _FakePhotoUploader(),
+      clock: clock,
+      idGenerator: SequenceIdGenerator(),
+      resolvePhotoDirectory: () async => p.join(tempDir.path, 'photos'),
+      currentAccountId: () => 'acc-1',
+      currentDeviceCode: () => 'K7QD',
+    );
+    final bytes = Uint8List.fromList([0xFF, 0xD8, 0xFF, 0xD9]);
+    final receipt = await service.enqueue(
+      table: 'biaya_kebun',
+      rowId: 'b-1',
+      rawBytes: bytes,
+    );
+    final goods = await service.enqueue(
+      table: 'biaya_kebun',
+      rowId: 'b-1',
+      rawBytes: bytes,
+    );
+    await db.execute(
+      'INSERT INTO biaya_kebun (id, foto_path, foto_terima_path) '
+      'VALUES (?, ?, ?)',
+      ['b-1', receipt.localPath, goods.localPath],
+    );
+    expect(await service.processPending(), 2);
+    final row = await db.get(
+      "SELECT foto_path, foto_terima_path FROM biaya_kebun WHERE id = 'b-1'",
+    );
+    expect(row['foto_path'], receipt.serverPath);
+    expect(row['foto_terima_path'], goods.serverPath);
+    expect(receipt.serverPath, isNot(goods.serverPath));
+  });
+
   test('UC-02-T6: storage checker flags low memory and aggressive photo shrink', () {
     final plenty = evaluateStorageSpace(freeBytes: 500 * 1024 * 1024);
     expect(plenty.isLowStorage, isFalse);

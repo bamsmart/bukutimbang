@@ -53,7 +53,7 @@ void main() {
 
   test('all table and column names match docs/skema-data.md', () {
     final fromDocs = _parseSchemaFromDocs();
-    expect(fromDocs.length, 51);
+    expect(fromDocs.length, 57);
 
     final fromSchema = {
       for (final table in appSchema.tables) table.name: table,

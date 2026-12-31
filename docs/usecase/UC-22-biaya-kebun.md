@@ -130,3 +130,9 @@ Hasil membaca kode `main` (`84a4c1a`), 31 Desember 2026. Tugasnya bertanda seles
 - Foto nota: tombolnya mengisi path palsu dan `foto_sha256` tidak pernah dikirim, sehingga tanda foto ganda (K5) tidak muncul. Ditangani di branch `perbaikan-kesiapan-uat-2`.
 
 Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.
+
+Keadaan T7 sampai T9 di branch `lengkapi-biaya-kebun`: hitungan, penyimpanan, aturan server, aturan sinkron, dan ujinya sudah ada. Tugasnya belum dicentang karena layarnya belum ada. Yang tersisa, menunggu branch `perbaikan-kesiapan-uat-2` digabung supaya tidak bentrok:
+
+- Layar tarif kerja, upah, izin belanja, serah terima barang, dan daftar alat, serta layar anggaran, pembatalan biaya, dan pembagian nota ke beberapa kebun.
+- `ExpenseRepository` belum mengenal biaya tanpa `tanggal_bayar`. Perbaiki pembacaannya, persetujuannya, dan stoknya sebelum layar izin belanja dibuka.
+- `ExpenseRepository._insertExpenseCheck` menyimpan id biaya di `nota_lahan_id`. Pindahkan ke `biaya_kebun_id`, dan isi `garapan_id` karena server mewajibkannya.

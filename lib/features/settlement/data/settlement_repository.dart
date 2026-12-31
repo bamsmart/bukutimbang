@@ -268,8 +268,8 @@ class SettlementRepository {
       '''
       INSERT INTO barang_kebun (
         id, dibuat_pada, dibuat_oleh, kode_hp,
-        lahan_id, garapan_id, nama, kembali_pada
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, NULL)
+        lahan_id, garapan_id, nama, keadaan, kembali_pada
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, 'ada', NULL)
       ''',
       [id, now, actorAccountId, deviceCode, plotId, tenancyId, clean],
     );
