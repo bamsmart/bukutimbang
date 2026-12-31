@@ -244,7 +244,11 @@ class _PlotSettingsScreenState extends ConsumerState<PlotSettingsScreen> {
     });
   }
 
-  String _today() => ref.read(clockProvider).nowIsoUtc().substring(0, 10);
+  String _today() => ref
+      .read(clockProvider)
+      .localToday()
+      .toIso8601String()
+      .substring(0, 10);
 
   @override
   Widget build(BuildContext context) {

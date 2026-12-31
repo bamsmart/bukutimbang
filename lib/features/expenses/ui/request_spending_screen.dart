@@ -159,7 +159,7 @@ class _CompleteSpendingScreenState
   @override
   void initState() {
     super.initState();
-    _date.text = formatYmdUtc(ref.read(clockProvider).nowUtc().toLocal());
+    _date.text = formatYmdUtc(ref.read(clockProvider).localToday());
   }
 
   @override

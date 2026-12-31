@@ -921,7 +921,7 @@ class _TenancyByLinkScreenState extends ConsumerState<_TenancyByLinkScreen> {
       WHERE ${id.isEmpty ? "g.penggarap_akun_id = ? AND g.status = 'aktif'" : 'g.id = ?'}
       ''',
       [
-        formatYmdUtc(ref.read(clockProvider).nowUtc().toLocal()),
+        formatYmdUtc(ref.read(clockProvider).localToday()),
         if (id.isEmpty)
           ref.read(sessionControllerProvider)?.accountId ?? ''
         else

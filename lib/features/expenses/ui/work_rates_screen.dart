@@ -211,7 +211,7 @@ class _AddWorkRateScreenState extends ConsumerState<AddWorkRateScreen> {
   @override
   void initState() {
     super.initState();
-    _from.text = formatYmdUtc(ref.read(clockProvider).nowUtc().toLocal());
+    _from.text = formatYmdUtc(ref.read(clockProvider).localToday());
   }
 
   @override

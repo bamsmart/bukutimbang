@@ -95,9 +95,7 @@ class _AddExpenseScreenState extends ConsumerState<AddExpenseScreen> {
   void initState() {
     super.initState();
     _paidBy = widget.args.isOwner ? ExpensePayer.owner : ExpensePayer.worker;
-    _payDateCtrl.text = formatYmdUtc(
-      ref.read(clockProvider).nowUtc().toLocal(),
-    );
+    _payDateCtrl.text = formatYmdUtc(ref.read(clockProvider).localToday());
   }
 
   @override

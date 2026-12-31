@@ -544,7 +544,7 @@ class StaffRepository {
     String businessId,
   ) async {
     final calibration = await loadScaleCalibration(businessId);
-    final now = _clock.nowUtc();
+    final now = _clock.localToday();
     final todayYmd =
         '${now.year.toString().padLeft(4, '0')}-'
         '${now.month.toString().padLeft(2, '0')}-'
