@@ -1029,9 +1029,8 @@ class SettlementRepository {
 
   /// Records final settlement payment in `buku_kas`, once.
   ///
-  /// What the worker still owed closes as `setoran_diterima`. The opposite, a
-  /// share the owner still holds for the worker, has no `jenis` in
-  /// `docs/skema-data.md`; it is kept in the settlement row and the change log.
+  /// What the worker still owed closes as `setoran_diterima`; a share the owner
+  /// still held for the worker closes as `bayar_bagian_penggarap`.
   Future<void> recordSettlementPayment({
     required String tenancyId,
     required String actorAccountId,
@@ -1067,7 +1066,8 @@ class SettlementRepository {
           'dibayar_pemilik=${settlement.ownerPaysRupiah};sumber=${source.dbValue}',
         ],
       );
-      if (settlement.remainingShareRupiah < 0) {
+      if (settlement.remainingShareRupiah != 0) {
+        final ownerHoldsShare = settlement.remainingShareRupiah > 0;
         await _ledger.writeEntry(
           tx,
           id: _idGenerator.nextId(),
@@ -1075,12 +1075,16 @@ class SettlementRepository {
           createdBy: actorAccountId,
           deviceCode: deviceCode,
           book: LedgerBook.workerOwner,
-          type: LedgerEntryType.remittanceReceived,
-          amount: -settlement.remainingShareRupiah,
+          type: ownerHoldsShare
+              ? LedgerEntryType.payWorkerShare
+              : LedgerEntryType.remittanceReceived,
+          amount: settlement.remainingShareRupiah.abs(),
           source: source,
           plotId: settlement.plotId,
           tenancyId: tenancyId,
-          note: 'Penyelesaian akhir bagian pemilik',
+          note: ownerHoldsShare
+              ? 'Penyelesaian akhir bagian penggarap'
+              : 'Penyelesaian akhir bagian pemilik',
         );
       }
       if (settlement.reimbursementRupiah > 0) {

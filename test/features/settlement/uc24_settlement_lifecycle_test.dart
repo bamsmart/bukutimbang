@@ -375,6 +375,30 @@ void main() {
       );
       expect(queuedPhoto['baris_id'], afterBoth.settlement.id);
       expect(queuedPhoto['path_hp'], 'kamera/kertas_setuju.jpg');
+
+      // The owner held Rp665.000 for the worker: paying it closes the share
+      // balance to exactly zero, and a second tap writes nothing more.
+      for (var i = 0; i < 2; i++) {
+        await settleRepo.recordSettlementPayment(
+          tenancyId: p1.tenancy.id,
+          actorAccountId: 'owner-1',
+          deviceCode: 'dev-o',
+        );
+      }
+      final sharePaid = await db.getAll(
+        "SELECT jumlah, efek_bagian FROM buku_kas WHERE jenis = 'bayar_bagian_penggarap'",
+      );
+      expect(sharePaid, hasLength(1));
+      expect(sharePaid.single['jumlah'], 665000);
+      expect(sharePaid.single['efek_bagian'], 665000);
+      final left = await db.get(
+        '''
+        SELECT SUM(efek_bagian) AS bagian, SUM(efek_ganti) AS ganti, SUM(efek_pinjam) AS pinjam
+        FROM buku_kas WHERE garapan_id = ?
+        ''',
+        [p1.tenancy.id],
+      );
+      expect([left['bagian'], left['ganti'], left['pinjam']], [0, 0, 0]);
     });
 
     test('K5 + T8: post-stop sale of pre-stop harvest uses old share rule; post-stop harvest rejected', () async {

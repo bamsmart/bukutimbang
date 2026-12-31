@@ -40,11 +40,12 @@ void main() {
       ),
       LedgerEntryType.loan: const LedgerEffects(loanEffect: amount),
       LedgerEntryType.payLoan: const LedgerEffects(loanEffect: -amount),
+      LedgerEntryType.payWorkerShare: const LedgerEffects(shareEffect: amount),
     };
 
-    test('covers all 19 jenis values in docs/skema-data.md', () {
-      expect(LedgerEntryType.values.length, 19);
-      expect(expectedByType.length, 18); // all non-reversal types
+    test('covers all 19 jenis values in docs/skema-data.md and bayar_bagian_penggarap', () {
+      expect(LedgerEntryType.values.length, 20);
+      expect(expectedByType.length, 19); // all non-reversal types
     });
 
     for (final entry in expectedByType.entries) {
