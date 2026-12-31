@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:bukutimbang/app/theme.dart';
+import 'package:bukutimbang/core/photo/evidence_photo_picker.dart';
 import 'package:bukutimbang/core/time/clock.dart';
 import 'package:bukutimbang/core/weight/weight.dart';
 import 'package:bukutimbang/features/account/ui/session_controller.dart';
@@ -28,15 +29,28 @@ abstract class SalePhotoPicker {
   Future<PickedSalePhoto?> pickPhoto(ReceiptPhotoSource source);
 }
 
-class _UnavailableSalePhotoPicker implements SalePhotoPicker {
-  const _UnavailableSalePhotoPicker();
+class _DeviceSalePhotoPicker implements SalePhotoPicker {
+  final EvidencePhotoPicker _picker;
+
+  const _DeviceSalePhotoPicker(this._picker);
 
   @override
-  Future<PickedSalePhoto?> pickPhoto(ReceiptPhotoSource source) async => null;
+  Future<PickedSalePhoto?> pickPhoto(ReceiptPhotoSource source) async {
+    final photo = await _picker.pick(
+      fromCamera: source == ReceiptPhotoSource.camera,
+    );
+    return photo == null
+        ? null
+        : PickedSalePhoto(
+            localPath: photo.localPath,
+            source: source,
+            bytes: photo.bytes,
+          );
+  }
 }
 
 final salePhotoPickerProvider = Provider<SalePhotoPicker>(
-  (_) => const _UnavailableSalePhotoPicker(),
+  (ref) => _DeviceSalePhotoPicker(ref.watch(evidencePhotoPickerProvider)),
 );
 
 /// Arguments for [RecordSaleScreen].
@@ -140,7 +154,10 @@ class _RecordSaleScreenState extends ConsumerState<RecordSaleScreen> {
   }
 
   Future<void> _pickPhoto(ReceiptPhotoSource source) async {
-    final picked = await ref.read(salePhotoPickerProvider).pickPhoto(source);
+    final picked = await pickPhotoOrExplain(
+      context,
+      () => ref.read(salePhotoPickerProvider).pickPhoto(source),
+    );
     if (!mounted || picked == null) return;
     setState(() => _photo = picked);
   }
@@ -193,7 +210,7 @@ class _RecordSaleScreenState extends ConsumerState<RecordSaleScreen> {
 
     final netto = parseKgToGram(_nettoController.text.trim());
     if (netto == null || netto <= 0 || _collectorController.text.trim().isEmpty) {
-      setState(() => _errorText = l10n.gardenSplitKgMismatchError('0 kg'));
+      setState(() => _errorText = l10n.gardenSaleRequiredError);
       return;
     }
 
@@ -392,6 +409,17 @@ class _RecordSaleScreenState extends ConsumerState<RecordSaleScreen> {
                         ),
                       ],
                     ),
+                    if (_photo?.source == ReceiptPhotoSource.camera) ...[
+                      const SizedBox(height: 6),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Chip(
+                          key: const Key('sale_photo_attached_badge'),
+                          avatar: const Icon(Icons.check, size: 18),
+                          label: Text(l10n.photoAttachedLabel),
+                        ),
+                      ),
+                    ],
                     if (_photo?.source == ReceiptPhotoSource.gallery) ...[
                       const SizedBox(height: 6),
                       Align(
@@ -527,6 +555,7 @@ class _RecordSaleScreenState extends ConsumerState<RecordSaleScreen> {
 
                     DropdownButtonFormField<QualityPenaltyReason?>(
                       key: const Key('sale_quality_reason_dropdown'),
+                      isExpanded: true,
                       initialValue: _qualityReason,
                       decoration: InputDecoration(
                         labelText: l10n.gardenQualityReasonLabel,

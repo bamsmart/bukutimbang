@@ -2,6 +2,7 @@ import 'package:bukutimbang/core/db/database.dart';
 import 'package:bukutimbang/core/identity/id_generator.dart';
 import 'package:bukutimbang/core/money/cash_ledger.dart';
 import 'package:bukutimbang/core/notifications/local_reminder_scheduler.dart';
+import 'package:bukutimbang/core/photo/photo_queue.dart';
 import 'package:bukutimbang/core/time/clock.dart';
 import 'package:bukutimbang/features/calendar/domain/calendar_models.dart';
 import 'package:bukutimbang/features/plots/domain/plot_code.dart';
@@ -357,6 +358,8 @@ class SettlementRepository {
     AgreementMethod method = AgreementMethod.app,
     String? representativeName,
     String? approvalPhotoPath,
+    String? actorAccountId,
+    String? deviceCode,
   }) async {
     if (method == AgreementMethod.paper) {
       if (representativeName == null || representativeName.trim().isEmpty) {
@@ -418,6 +421,19 @@ class SettlementRepository {
         'SELECT * FROM penyelesaian WHERE id = ?',
         [existing.id],
       );
+      final cleanPhoto = approvalPhotoPath?.trim() ?? '';
+      if (cleanPhoto.isNotEmpty) {
+        await queueRecordPhoto(
+          tx,
+          id: _idGenerator.nextId(),
+          createdAt: now,
+          createdBy: actorAccountId ?? updatedRow['dibuat_oleh'] as String,
+          deviceCode: deviceCode ?? updatedRow['kode_hp'] as String,
+          table: 'penyelesaian',
+          rowId: existing.id,
+          localPath: cleanPhoto,
+        );
+      }
       final updated = _mapSettlement(updatedRow);
       if (updated.isApprovedByBoth) {
         await tx.execute(

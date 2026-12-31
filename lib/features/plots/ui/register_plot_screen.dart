@@ -1,4 +1,5 @@
 import 'package:bukutimbang/app/theme.dart';
+import 'package:bukutimbang/core/photo/evidence_photo_picker.dart';
 import 'package:bukutimbang/features/account/ui/session_controller.dart';
 import 'package:bukutimbang/features/plots/data/plot_repository.dart';
 import 'package:bukutimbang/features/plots/domain/plot_models.dart';
@@ -204,6 +205,16 @@ class _RegisterPlotScreenState extends ConsumerState<RegisterPlotScreen> {
       Navigator.of(context).pop(result);
     } finally {
       if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _takePaperPhoto() async {
+    final photo = await pickPhotoOrExplain(
+      context,
+      () => ref.read(evidencePhotoPickerProvider).pick(fromCamera: true),
+    );
+    if (photo != null && mounted) {
+      setState(() => _paperPhotoPath = photo.localPath);
     }
   }
 
@@ -487,9 +498,7 @@ class _RegisterPlotScreenState extends ConsumerState<RegisterPlotScreen> {
           const SizedBox(height: 12),
           OutlinedButton.icon(
             key: const Key('plot_paper_photo_button'),
-            onPressed: () => setState(() {
-              _paperPhotoPath = 'local/perjanjian_kertas.jpg';
-            }),
+            onPressed: _busy ? null : _takePaperPhoto,
             icon: const Icon(Icons.photo_camera_outlined),
             label: Text(
               _paperPhotoPath != null
