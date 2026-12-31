@@ -129,11 +129,7 @@ Keadaan 31 Desember 2026: semua tugas punya layar. Anggaran, pembatalan biaya, d
 Keputusan saat membuat layarnya:
 
 - Catat biaya dibuat tiga langkah: beli apa, berapa rupiah, lalu foto nota. Tanggal, jumlah barang, golongan, dan beberapa kebun ada di "Tambah rincian lain".
-- Upah dan permintaan izin dari penggarap diisi "ditanggung pemilik". Pemilik bisa memilih pembagian lain saat menyetujui, dari "Lihat foto dan rincian".
+- Upah dan permintaan izin dari penggarap diisi "ditanggung pemilik". Bams menyetujui aturan ini pada 31 Desember 2026. Pemilik bisa memilih pembagian lain saat menyetujui, dari "Lihat foto dan rincian".
 - Alasan mendesak ditanyakan bila bagian salah satu kebun di atas batas belanjanya, bukan jumlah seluruh nota.
 - Biaya alat pengganti dipilih dari biaya yang jenisnya memuat kata "alat".
 - Ongkos yang mungkin sudah dipotong di nota ditanyakan di kartu biayanya. Notanya sendiri belum ditampilkan di sana.
-
-Pertanyaan:
-
-- Apakah upah dan belanja yang diminta penggarap memang ditanggung pemilik dulu, atau mengikuti pembagian hasil kebun?
