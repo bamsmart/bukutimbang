@@ -957,6 +957,15 @@ void main() {
         ownerStatement: 'Belum masuk',
       ),
     );
+    final mistyped = await send('kirim uang salah isi');
+    await step(
+      worker,
+      'batalkan setoran',
+      () => remittances.cancelSentRemittanceByWorker(
+        remittanceId: mistyped,
+        actorAccountId: worker.accountId,
+      ),
+    );
 
     await step(
       owner,

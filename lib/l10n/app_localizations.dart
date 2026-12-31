@@ -7512,6 +7512,180 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Belum ada laporan penjualan untuk diperiksa.'**
   String get plotNoReportToInspect;
+
+  /// No description provided for @evidencePhotoLoading.
+  ///
+  /// In id, this message translates to:
+  /// **'Membuka foto…'**
+  String get evidencePhotoLoading;
+
+  /// No description provided for @evidencePhotoNeedsSignal.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto belum bisa dibuka. Coba lagi saat ada sinyal.'**
+  String get evidencePhotoNeedsSignal;
+
+  /// No description provided for @evidencePhotoNotSent.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto masih di HP pengirim dan belum terkirim.'**
+  String get evidencePhotoNotSent;
+
+  /// No description provided for @inspectReceiptPhotoLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto nota'**
+  String get inspectReceiptPhotoLabel;
+
+  /// No description provided for @checkRemitTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Cek uang masuk'**
+  String get checkRemitTitle;
+
+  /// No description provided for @checkRemitFrom.
+  ///
+  /// In id, this message translates to:
+  /// **'Dari {worker}, {plot}'**
+  String checkRemitFrom(String worker, String plot);
+
+  /// No description provided for @checkRemitSentTransfer.
+  ///
+  /// In id, this message translates to:
+  /// **'Ditransfer {date}'**
+  String checkRemitSentTransfer(String date);
+
+  /// No description provided for @checkRemitSentCash.
+  ///
+  /// In id, this message translates to:
+  /// **'Dibayar tunai {date}'**
+  String checkRemitSentCash(String date);
+
+  /// No description provided for @checkRemitLoanPart.
+  ///
+  /// In id, this message translates to:
+  /// **'Termasuk cicilan pinjaman {amount}'**
+  String checkRemitLoanPart(String amount);
+
+  /// No description provided for @checkRemitSalesTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Untuk penjualan'**
+  String get checkRemitSalesTitle;
+
+  /// No description provided for @checkRemitProofLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Bukti kirim'**
+  String get checkRemitProofLabel;
+
+  /// No description provided for @checkRemitNoProof.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak ada foto bukti kirim.'**
+  String get checkRemitNoProof;
+
+  /// No description provided for @checkRemitBankReminder.
+  ///
+  /// In id, this message translates to:
+  /// **'Buka rekening Anda dulu. Apakah uangnya sudah masuk?'**
+  String get checkRemitBankReminder;
+
+  /// No description provided for @checkRemitCashReminder.
+  ///
+  /// In id, this message translates to:
+  /// **'Apakah uang tunainya sudah Anda pegang?'**
+  String get checkRemitCashReminder;
+
+  /// No description provided for @checkRemitQuestionButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum masuk, tanyakan'**
+  String get checkRemitQuestionButton;
+
+  /// No description provided for @checkRemitQuestionTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanyakan ke penggarap'**
+  String get checkRemitQuestionTitle;
+
+  /// No description provided for @checkRemitQuestionHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Misalnya: belum masuk sampai hari ini'**
+  String get checkRemitQuestionHint;
+
+  /// No description provided for @checkRemitReasonMissing.
+  ///
+  /// In id, this message translates to:
+  /// **'Tulis dulu keterangannya.'**
+  String get checkRemitReasonMissing;
+
+  /// No description provided for @checkRemitReasonSave.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan'**
+  String get checkRemitReasonSave;
+
+  /// No description provided for @checkRemitStatusSent.
+  ///
+  /// In id, this message translates to:
+  /// **'Menunggu pemilik memeriksa uangnya'**
+  String get checkRemitStatusSent;
+
+  /// No description provided for @checkRemitStatusReceived.
+  ///
+  /// In id, this message translates to:
+  /// **'Uang sudah diterima pemilik'**
+  String get checkRemitStatusReceived;
+
+  /// No description provided for @checkRemitStatusDisputed.
+  ///
+  /// In id, this message translates to:
+  /// **'Pemilik bilang uangnya belum masuk'**
+  String get checkRemitStatusDisputed;
+
+  /// No description provided for @checkRemitStatusCancelled.
+  ///
+  /// In id, this message translates to:
+  /// **'Setoran ini dibatalkan'**
+  String get checkRemitStatusCancelled;
+
+  /// No description provided for @checkRemitCancelExplain.
+  ///
+  /// In id, this message translates to:
+  /// **'Salah isi? Batalkan lalu catat lagi.'**
+  String get checkRemitCancelExplain;
+
+  /// No description provided for @checkRemitCancelButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Batalkan setoran'**
+  String get checkRemitCancelButton;
+
+  /// No description provided for @checkRemitFailed.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum tersimpan. Coba sekali lagi.'**
+  String get checkRemitFailed;
+
+  /// No description provided for @checkRemitNotFound.
+  ///
+  /// In id, this message translates to:
+  /// **'Setoran ini belum ada di HP Anda. Coba lagi saat ada sinyal.'**
+  String get checkRemitNotFound;
+
+  /// No description provided for @checkRemitCardTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Cek uang masuk {amount}'**
+  String checkRemitCardTitle(String amount);
+
+  /// No description provided for @checkRemitCardCount.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} setoran menunggu Anda periksa'**
+  String checkRemitCardCount(int count);
 }
 
 class _AppLocalizationsDelegate

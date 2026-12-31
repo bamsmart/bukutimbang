@@ -1,5 +1,6 @@
 import 'package:bukutimbang/app/home_screen.dart';
 import 'package:bukutimbang/app/theme.dart';
+import 'package:bukutimbang/core/db/database.dart';
 import 'package:bukutimbang/core/time/clock.dart';
 import 'package:bukutimbang/features/account/domain/consent_policy.dart';
 import 'package:bukutimbang/features/account/domain/user_session.dart';
@@ -40,6 +41,7 @@ import 'package:bukutimbang/features/expenses/ui/expenses_screen.dart';
 import 'package:bukutimbang/features/expenses/ui/pay_reimbursement_screen.dart';
 import 'package:bukutimbang/features/factory_sales/ui/factory_sales_screen.dart';
 import 'package:bukutimbang/features/factory_sales/ui/record_factory_sale_screen.dart';
+import 'package:bukutimbang/features/garden/data/report_inspection_loader.dart';
 import 'package:bukutimbang/features/garden/ui/inspect_report_screen.dart';
 import 'package:bukutimbang/features/garden/ui/reject_plot_receipt_screen.dart';
 import 'package:bukutimbang/features/kasbon/ui/plot_kasbon_screen.dart';
@@ -61,6 +63,7 @@ import 'package:bukutimbang/features/prices/ui/price_form_screen.dart';
 import 'package:bukutimbang/features/receipts/ui/price_pending_list_screen.dart';
 import 'package:bukutimbang/features/receipts/ui/receipt_correction_screen.dart';
 import 'package:bukutimbang/features/receipts/ui/receipt_review_screen.dart';
+import 'package:bukutimbang/features/remittances/ui/check_remittance_screen.dart';
 import 'package:bukutimbang/features/remittances/ui/send_remittance_screen.dart';
 import 'package:bukutimbang/features/settlement/ui/plot_status_screen.dart';
 import 'package:bukutimbang/features/settlement/ui/settlement_screen.dart';
@@ -110,6 +113,11 @@ const String plotQrRoute = '/plots/qr';
 const String rejectPlotReceiptRoute = '/garden/reject-receipt';
 const String sendRemittanceRoute = '/remittances/send';
 const String inspectReportRoute = '/garden/inspect';
+const String checkRemittanceRoute = '/remittances/check/:remittanceId';
+
+/// Path of the page where one remittance is checked and confirmed.
+String checkRemittancePath(String remittanceId) =>
+    '/remittances/check/$remittanceId';
 const String oversightSummaryRoute = '/oversight/summary';
 const String plotDetailRoute = '/owner/plots/detail';
 const String plotSettingsRoute = '/owner/plots/settings';
@@ -434,6 +442,7 @@ GoRouter createRouter({
         builder: (context, state) => _withExtra<SendRemittanceArgs>(
           state.extra,
           (args) => SendRemittanceScreen(args: args),
+          orElse: () => const _ModeHomeScreen(),
         ),
       ),
       GoRoute(
@@ -441,6 +450,15 @@ GoRouter createRouter({
         builder: (context, state) => _withExtra<InspectReportArgs>(
           state.extra,
           (args) => InspectReportScreen(args: args),
+          orElse: () => _InspectReportByIdScreen(
+            plotReceiptId: state.uri.queryParameters['receiptId'],
+          ),
+        ),
+      ),
+      GoRoute(
+        path: checkRemittanceRoute,
+        builder: (context, state) => CheckRemittanceScreen(
+          remittanceId: state.pathParameters['remittanceId'] ?? '',
         ),
       ),
       GoRoute(
@@ -463,14 +481,20 @@ GoRouter createRouter({
       ),
       GoRoute(
         path: answerIdleRoute,
-        builder: (context, state) => AnswerIdleScreen(
-          args: (state.extra as AnswerIdleArgs?) ??
-              const AnswerIdleArgs(
-                plotId: '',
-                tenancyId: '',
-                plotName: '',
-                idleDays: 14,
+        builder: (context, state) => _withExtra<AnswerIdleArgs>(
+          state.extra,
+          (args) => AnswerIdleScreen(args: args),
+          orElse: () => _TenancyByLinkScreen(
+            tenancyId: state.uri.queryParameters['tenancyId'],
+            builder: (tenancy, _) => AnswerIdleScreen(
+              args: AnswerIdleArgs(
+                plotId: tenancy.plotId,
+                tenancyId: tenancy.tenancyId,
+                plotName: tenancy.plotName,
+                idleDays: tenancy.maxIdleDays,
               ),
+            ),
+          ),
         ),
       ),
       GoRoute(
@@ -478,6 +502,9 @@ GoRouter createRouter({
         builder: (context, state) => _withExtra<CalendarScreenArgs>(
           state.extra,
           (args) => CalendarScreen(args: args),
+          orElse: () => _CalendarByLinkScreen(
+            plotId: state.uri.queryParameters['plotId'],
+          ),
         ),
       ),
       GoRoute(
@@ -534,6 +561,21 @@ GoRouter createRouter({
         builder: (context, state) => _withExtra<StopTenancyArgs>(
           state.extra,
           (args) => StopTenancyScreen(args: args),
+          orElse: () => _TenancyByLinkScreen(
+            tenancyId: state.uri.queryParameters['tenancyId'],
+            builder: (tenancy, session) => StopTenancyScreen(
+              args: StopTenancyArgs(
+                plotId: tenancy.plotId,
+                tenancyId: tenancy.tenancyId,
+                plotName: tenancy.plotName,
+                workerName: tenancy.workerName,
+                isOwner: tenancy.ownerAccountId == session.accountId,
+                stopRequestedAtIso: tenancy.stopRequestedAt,
+                actorAccountId: session.accountId,
+                deviceCode: session.deviceCode,
+              ),
+            ),
+          ),
         ),
       ),
       GoRoute(
@@ -693,11 +735,173 @@ GoRouter createRouter({
   );
 }
 
-Widget _withExtra<T>(Object? extra, Widget Function(T args) builder) {
+Widget _withExtra<T>(
+  Object? extra,
+  Widget Function(T args) builder, {
+  Widget Function()? orElse,
+}) {
   if (extra is T) {
     return builder(extra);
   }
-  return const _RouteFallbackScreen();
+  return orElse?.call() ?? const _RouteFallbackScreen();
+}
+
+/// Home of the current mode. Used when a notification has no single target,
+/// for example "the owner changed their bank account": the worker picks the
+/// sale to pay from there.
+class _ModeHomeScreen extends ConsumerWidget {
+  const _ModeHomeScreen();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) =>
+      switch (ref.watch(sessionControllerProvider)?.activeMode) {
+        AppMode.owner => const OwnerPlotsScreen(),
+        AppMode.worker => const WorkerHomeScreen(),
+        _ => const _RouteFallbackScreen(),
+      };
+}
+
+class _LinkLoadingScreen extends StatelessWidget {
+  const _LinkLoadingScreen();
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(),
+    body: const Center(child: CircularProgressIndicator()),
+  );
+}
+
+/// Opens a report from a notification that only carries its id. Older
+/// notifications carry none and land on the home screen.
+class _InspectReportByIdScreen extends ConsumerStatefulWidget {
+  final String? plotReceiptId;
+  const _InspectReportByIdScreen({required this.plotReceiptId});
+
+  @override
+  ConsumerState<_InspectReportByIdScreen> createState() =>
+      _InspectReportByIdScreenState();
+}
+
+class _InspectReportByIdScreenState
+    extends ConsumerState<_InspectReportByIdScreen> {
+  late final Future<InspectReportArgs?> _args = _load();
+
+  Future<InspectReportArgs?> _load() async {
+    final id = widget.plotReceiptId;
+    if (id == null || id.isEmpty) return null;
+    return loadInspectReportArgs(
+      ref.read(databaseProvider),
+      plotReceiptId: id,
+      accountId: ref.read(sessionControllerProvider)?.accountId ?? '',
+      nowUtc: ref.read(clockProvider).nowUtc(),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder(
+    future: _args,
+    builder: (context, snapshot) {
+      if (snapshot.connectionState != ConnectionState.done) {
+        return const _LinkLoadingScreen();
+      }
+      final args = snapshot.data;
+      return args == null
+          ? const _ModeHomeScreen()
+          : InspectReportScreen(args: args);
+    },
+  );
+}
+
+class _CalendarByLinkScreen extends ConsumerWidget {
+  final String? plotId;
+  const _CalendarByLinkScreen({required this.plotId});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final session = ref.watch(sessionControllerProvider);
+    if (session == null) return const _RouteFallbackScreen();
+    return CalendarScreen(
+      args: CalendarScreenArgs(
+        plotId: plotId,
+        isOwner: session.activeMode == AppMode.owner,
+        actorAccountId: session.accountId,
+        deviceCode: session.deviceCode,
+      ),
+    );
+  }
+}
+
+typedef _LinkedTenancy = ({
+  String tenancyId,
+  String plotId,
+  String plotName,
+  String workerName,
+  String ownerAccountId,
+  int maxIdleDays,
+  String? stopRequestedAt,
+});
+
+/// Opens a page about one tenancy from a notification. Without an id it only
+/// guesses when the worker has exactly one active plot.
+class _TenancyByLinkScreen extends ConsumerStatefulWidget {
+  final String? tenancyId;
+  final Widget Function(_LinkedTenancy tenancy, UserSession session) builder;
+  const _TenancyByLinkScreen({required this.tenancyId, required this.builder});
+
+  @override
+  ConsumerState<_TenancyByLinkScreen> createState() =>
+      _TenancyByLinkScreenState();
+}
+
+class _TenancyByLinkScreenState extends ConsumerState<_TenancyByLinkScreen> {
+  late final Future<_LinkedTenancy?> _tenancy = _load();
+
+  Future<_LinkedTenancy?> _load() async {
+    final id = widget.tenancyId ?? '';
+    final rows = await ref.read(databaseProvider).getAll(
+      '''
+      SELECT g.id, g.lahan_id, g.nama_penggarap, g.diajukan_berhenti_pada,
+             l.nama, l.pemilik_akun_id, l.batas_hari_kosong
+      FROM garapan g
+      JOIN lahan l ON l.id = g.lahan_id
+      WHERE ${id.isEmpty ? "g.penggarap_akun_id = ? AND g.status = 'aktif'" : 'g.id = ?'}
+      ''',
+      [
+        if (id.isEmpty)
+          ref.read(sessionControllerProvider)?.accountId ?? ''
+        else
+          id,
+      ],
+    );
+    if (rows.length != 1) return null;
+    final row = rows.single;
+    return (
+      tenancyId: row['id'] as String,
+      plotId: row['lahan_id'] as String,
+      plotName: row['nama'] as String,
+      workerName: (row['nama_penggarap'] as String?) ?? '',
+      ownerAccountId: row['pemilik_akun_id'] as String,
+      maxIdleDays: (row['batas_hari_kosong'] as int?) ?? 14,
+      stopRequestedAt: row['diajukan_berhenti_pada'] as String?,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final session = ref.watch(sessionControllerProvider);
+    return FutureBuilder(
+      future: _tenancy,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const _LinkLoadingScreen();
+        }
+        final tenancy = snapshot.data;
+        return tenancy == null || session == null
+            ? const _ModeHomeScreen()
+            : widget.builder(tenancy, session);
+      },
+    );
+  }
 }
 
 class _RouteFallbackScreen extends ConsumerWidget {

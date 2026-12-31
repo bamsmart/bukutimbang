@@ -107,3 +107,20 @@ FROM (VALUES
 ) v(a, t, n);
 SELECT uji.jumlah('SELECT 1 FROM uji.turun(uji.u(5), ''kegiatan_kebun'') k WHERE k = uji.u(410)', 1, 'penggarap lama hanya menerima pekerjaan di masanya');
 SELECT uji.jumlah('SELECT 1 FROM uji.turun(uji.u(6), ''kegiatan_kebun'') k WHERE k = uji.u(414)', 1, 'penggarap baru hanya menerima pekerjaan di masanya');
+
+-- Foto bukti mengikuti barisnya: hanya pihak kebun itu yang bisa membukanya.
+UPDATE garapan SET penggarap_akun_id = uji.u(5) WHERE id = uji.u(401);
+SELECT uji.sebagai(uji.u(5), 'HP5');
+SELECT uji.boleh(uji.kirim('nota_luar', uji.u(460), jsonb_build_object('lahan_id', uji.u(400), 'garapan_id', uji.u(401), 'nama_pengepul', 'X', 'tanggal', '2026-03-06', 'netto_gram', 1000, 'penyesuaian', 0, 'foto_path', '/hp/nota.jpg')), 'nota luar dengan foto di HP');
+SELECT uji.boleh(uji.kirim('nota_lahan', uji.u(461), jsonb_build_object('lahan_id', uji.u(400), 'garapan_id', uji.u(401), 'nota_luar_id', uji.u(460), 'tanggal', '2026-03-06', 'nama_pengepul', 'X', 'netto_gram', 1000,
+  'label_sumber', 'dicatat_sendiri', 'kg_perkiraan', 0, 'penyesuaian', 0, 'pihak_sama', 0, 'dihubungkan_susulan', 0, 'foto_path', '/hp/nota.jpg')), 'nota lahan dengan foto di HP');
+SELECT uji.boleh('INSERT INTO storage.objects (bucket_id, name, owner_id) VALUES (''foto-bukti'', ''nota_luar/a.jpg'', auth.uid()::text)', 'penggarap mengirim foto');
+SELECT uji.boleh('UPDATE nota_luar SET foto_path = ''nota_luar/a.jpg'' WHERE id = uji.u(460)', 'path foto diganti setelah terkirim');
+SELECT uji.jumlah('SELECT 1 FROM storage.objects', 1, 'penggarap membuka fotonya');
+SELECT uji.sebagai(uji.u(4), 'HP4');
+SELECT uji.jumlah('SELECT 1 FROM nota_lahan WHERE foto_path = ''nota_luar/a.jpg''', 1, 'nota lahan pemilik menunjuk foto di server');
+SELECT uji.jumlah('SELECT 1 FROM storage.objects', 1, 'pemilik membuka foto nota kebunnya');
+SELECT uji.ditolak('UPDATE storage.objects SET metadata = ''{}''', 'pemilik tidak bisa menimpa foto penggarap');
+SELECT uji.sebagai(uji.u(2), 'HP2');
+SELECT uji.jumlah('SELECT 1 FROM storage.objects', 0, 'akun lain tidak bisa membuka foto');
+SELECT uji.server();

@@ -137,4 +137,8 @@ Pemilik tahu laporan mana yang bisa dipercaya dan uang mana yang benar-benar sud
 
 Batas 20%, 1 km, 7 hari belum dijual, dan 3 hari setor adalah usulan untuk memulai. Simpan sebagai konstanta bernama supaya mudah diganti setelah uji lapangan.
 
+- Layar "Cek uang masuk" ditambahkan karena tombol "Uang diterima" sebelumnya tidak pernah muncul: tidak ada layar yang mengirimkan setorannya. Tersedia dari beranda pemilik, rincian lahan, dan kabar.
+- Pemeriksaan otomatis kini berjalan saat laporan dibuka. Hasilnya tampil sebagai pertanyaan, belum disimpan ke `pemeriksaan`.
+- Belum punya layar: tanggal uang diterima dari pengepul dan penyelesaian nota ganda di lahan yang sama.
+
 Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.

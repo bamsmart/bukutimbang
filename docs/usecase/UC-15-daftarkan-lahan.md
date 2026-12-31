@@ -105,3 +105,5 @@ Pemilik mendaftarkan kebunnya, menyepakati bagi hasil, dan memberi penggarap aks
 ## Catatan pengerjaan
 
 - Selesai diimplementasikan di `lib/features/plots/`, `supabase/functions/terima-undangan/index.ts`, `supabase/migrations/20261229000008_uc15_plots_rls.sql`, dan `powersync/sync-rules.yaml` (`flutter analyze` & `flutter test` bersih).
+
+- Layar "Atur kebun" menyambungkan ubah luas, usulan bagi hasil, ganti akun, dan penggarap kedua. Titik kumpul belum punya tombol karena aplikasi belum memakai layanan lokasi.

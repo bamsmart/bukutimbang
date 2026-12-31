@@ -74,7 +74,7 @@ Anggota bisa langsung ditimbang walau belum punya akun, lalu diundang lewat WA.
 - [x] **UC-05-T5** Buat halaman konfirmasi.
     - Tempat: `web_nota/`
     - Selesai bila: halaman berfungsi di layar 360 px.
-- [ ] **UC-05-T6** Tulis aturan baris dan aturan sinkron untuk tabel use case ini.
+- [x] **UC-05-T6** Tulis aturan baris dan aturan sinkron untuk tabel use case ini.
     - Tempat: `supabase/migrations/`, `powersync/`
     - Selesai bila: anggota bisnis lain tidak terbaca.
 - [x] **UC-05-T7** Buat Lepaskan akun dan penonaktifan anggota yang masih punya saldo.
@@ -93,3 +93,6 @@ Anggota bisa langsung ditimbang walau belum punya akun, lalu diundang lewat WA.
 - **UC-05-T4 & T5**: Edge Function `supabase/functions/terima-undangan/index.ts` (sah, kedaluwarsa 410, dipakai dua kali 409 dengan update kondisional `diterima_pada IS NULL`), halaman konfirmasi responsif 360px `web_nota/undangan.html`, dan uji kontrak `test/supabase/terima_undangan_function_test.dart` selesai.
 - **UC-05-T6 & T7**: migrasi RLS `supabase/migrations/20261228000003_uc05_members_rls.sql` (isolasi per bisnis, tanpa DELETE, pencabutan akses server otomatis saat `akun_id = NULL`), bucket `business_member_invitations` di `powersync/sync-rules.yaml`, fitur `unlinkAccount` (K4) dan `deactivateMember` dengan peringatan saldo dari `buku_kas` (K5) selesai beserta uji unit, repository, dan widget.
 - Eksekusi langsung Edge Function dan RLS SQL terhadap Supabase lokal/cloud menunggu Docker & Supabase CLI (sama seperti UC-01–UC-04), sehingga T4, T6, dan T8 akan dicentang penuh bersama pengujian server; seluruh prasyarat aplikasi untuk `UC-07`, `UC-08`, dan `UC-10` sudah terpenuhi.
+
+- Uji SQL dan aturan sinkron berjalan di Postgres sungguhan lewat `supabase/tests/jalankan.sh` dan `powersync/periksa.sh`.
+- `UC-05-T4` tetap terbuka: Edge Function `terima-undangan` belum diuji berjalan, baru diperiksa isinya.

@@ -126,4 +126,6 @@ Penggarap mencatat panen dan penjualan ke pengepul mana pun, disertai bukti.
 
 ## Catatan pengerjaan
 
+- `UC-17-T11`: alasan "mentah" dan `foto_timbangan_path` sudah ada di data dan ujinya. Pilihan di layar menunggu cabang `perbaikan-kesiapan-uat-2`, jadi tugasnya belum dicentang.
+
 Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.

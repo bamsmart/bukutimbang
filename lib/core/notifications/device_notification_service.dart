@@ -36,6 +36,10 @@ class FlutterLocalNotificationAdapter implements LocalNotificationAdapter {
   final FlutterLocalNotificationsPlugin _plugin;
   final Clock _clock;
   bool _initialized = false;
+  bool _permissionAsked = false;
+
+  /// Opens the page named in a tapped reminder.
+  void Function(String route)? onOpenRoute;
 
   FlutterLocalNotificationAdapter({
     FlutterLocalNotificationsPlugin? plugin,
@@ -54,8 +58,31 @@ class FlutterLocalNotificationAdapter implements LocalNotificationAdapter {
       android: androidSettings,
       iOS: darwinSettings,
     );
-    await _plugin.initialize(settings: settings);
+    await _plugin.initialize(
+      settings: settings,
+      onDidReceiveNotificationResponse: (response) => _open(response.payload),
+    );
     _initialized = true;
+    final launch = await _plugin.getNotificationAppLaunchDetails();
+    if (launch?.didNotificationLaunchApp ?? false) {
+      _open(launch?.notificationResponse?.payload);
+    }
+  }
+
+  void _open(String? route) {
+    if (route != null && route.startsWith('/')) onOpenRoute?.call(route);
+  }
+
+  /// Android 13+ hides reminders until the user agrees. Asked once, when there
+  /// is a real reminder to set.
+  Future<void> _askPermissionOnce() async {
+    if (_permissionAsked) return;
+    _permissionAsked = true;
+    await _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
+        ?.requestNotificationsPermission();
   }
 
   @override
@@ -72,6 +99,7 @@ class FlutterLocalNotificationAdapter implements LocalNotificationAdapter {
     final scheduled = tz.TZDateTime(tz.UTC, y, m, d, 0, 0);
     final now = tz.TZDateTime.from(_clock.nowUtc(), tz.UTC);
     if (!scheduled.isAfter(now)) return;
+    await _askPermissionOnce();
 
     const details = NotificationDetails(
       android: AndroidNotificationDetails(
