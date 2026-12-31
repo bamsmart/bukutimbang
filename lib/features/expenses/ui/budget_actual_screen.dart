@@ -1,3 +1,5 @@
+import 'package:bukutimbang/app/widgets/app_screen_parts.dart';
+import 'package:bukutimbang/app/widgets/app_step_form.dart';
 import 'package:bukutimbang/core/money/money.dart';
 import 'package:bukutimbang/features/expenses/data/expense_repository.dart';
 import 'package:bukutimbang/features/expenses/domain/expense_models.dart';
@@ -65,6 +67,19 @@ class _BudgetActualScreenState extends ConsumerState<BudgetActualScreen> {
     });
   }
 
+  Future<void> _setBudget([String? category, int? amount]) async {
+    await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => SetBudgetScreen(
+          args: widget.args,
+          initialCategory: category,
+          initialAmountRupiah: amount,
+        ),
+      ),
+    );
+    if (mounted && widget.preloadedSummary == null) await _load();
+  }
+
   String _formatQty(double v) =>
       v == v.roundToDouble() ? v.round().toString() : v.toStringAsFixed(1);
 
@@ -76,7 +91,12 @@ class _BudgetActualScreenState extends ConsumerState<BudgetActualScreen> {
 
     return Scaffold(
       key: const Key('budget_actual_screen'),
-      appBar: AppBar(title: Text(l10n.expenseBudgetScreenTitle)),
+      appBar: AppBar(title: Text(l10n.costBudgetTitle)),
+      bottomNavigationBar: AppBottomButtons(
+        primaryKey: const Key('set_budget_button'),
+        primaryLabel: l10n.budgetSetButton,
+        onPrimary: _setBudget,
+      ),
       body: _loading || s == null
           ? const Center(child: CircularProgressIndicator())
           : ListView(
@@ -92,15 +112,20 @@ class _BudgetActualScreenState extends ConsumerState<BudgetActualScreen> {
                           '${widget.args.plotName} • ${s.year}',
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
+                        const SizedBox(height: 8),
+                        Text(
+                          s.totalBudgetRupiah > 0
+                              ? l10n.budgetUsedSentence(
+                                  formatRupiah(s.totalActualRupiah),
+                                  formatRupiah(s.totalBudgetRupiah),
+                                )
+                              : l10n.budgetNotSetSentence(
+                                  formatRupiah(s.totalActualRupiah),
+                                ),
+                          key: const Key('budget_used_sentence'),
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
                         const SizedBox(height: 12),
-                        _MetricRow(
-                          label: l10n.expenseBudgetLabel,
-                          value: formatRupiah(s.totalBudgetRupiah),
-                        ),
-                        _MetricRow(
-                          label: l10n.expenseActualLabel,
-                          value: formatRupiah(s.totalActualRupiah),
-                        ),
                         _MetricRow(
                           key: const Key('budget_variance_row'),
                           label: l10n.expenseVarianceLabel,
@@ -132,11 +157,23 @@ class _BudgetActualScreenState extends ConsumerState<BudgetActualScreen> {
                 for (final c in s.categories)
                   Card(
                     child: ListTile(
+                      key: Key('budget_category_${c.category}'),
                       title: Text(c.category),
                       subtitle: Text(
-                        '${l10n.expenseBudgetLabel}: ${formatRupiah(c.budgetRupiah)} • ${l10n.expenseActualLabel}: ${formatRupiah(c.actualRupiah)}',
+                        c.budgetRupiah > 0
+                            ? l10n.budgetUsedSentence(
+                                formatRupiah(c.actualRupiah),
+                                formatRupiah(c.budgetRupiah),
+                              )
+                            : l10n.budgetNotSetSentence(
+                                formatRupiah(c.actualRupiah),
+                              ),
                       ),
-                      trailing: Text(formatRupiah(c.varianceRupiah)),
+                      trailing: const Icon(Icons.edit_outlined),
+                      onTap: () => _setBudget(
+                        c.category,
+                        c.budgetRupiah > 0 ? c.budgetRupiah : null,
+                      ),
                     ),
                   ),
                 if (s.stockItems.isNotEmpty) ...[
@@ -188,8 +225,11 @@ class _MetricRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      child: SizedBox(
+        width: double.infinity,
+        child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        spacing: 12,
         children: [
           Text(label),
           Text(
@@ -198,6 +238,129 @@ class _MetricRow extends StatelessWidget {
           ),
         ],
       ),
+      ),
+    );
+  }
+}
+
+/// Fills in one category of the yearly budget (`UC-22-T4`).
+class SetBudgetScreen extends ConsumerStatefulWidget {
+  final BudgetActualArgs args;
+  final String? initialCategory;
+  final int? initialAmountRupiah;
+
+  const SetBudgetScreen({
+    super.key,
+    required this.args,
+    this.initialCategory,
+    this.initialAmountRupiah,
+  });
+
+  @override
+  ConsumerState<SetBudgetScreen> createState() => _SetBudgetScreenState();
+}
+
+class _SetBudgetScreenState extends ConsumerState<SetBudgetScreen> {
+  late final _category = TextEditingController(text: widget.initialCategory);
+  late final _amount = TextEditingController(
+    text: widget.initialAmountRupiah?.toString(),
+  );
+  String? _error;
+  bool _saving = false;
+
+  @override
+  void dispose() {
+    _category.dispose();
+    _amount.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    final l10n = AppLocalizations.of(context)!;
+    final amount = parseTypedRupiah(_amount.text);
+    final missing = _category.text.trim().isEmpty
+        ? l10n.costOtherMissing
+        : amount == null
+        ? l10n.costAmountMissing
+        : null;
+    if (missing != null) {
+      setState(() => _error = missing);
+      return;
+    }
+    setState(() {
+      _saving = true;
+      _error = null;
+    });
+    try {
+      await ref
+          .read(expenseRepositoryProvider)
+          .saveAnnualBudget(
+            plotId: widget.args.plotId,
+            year: widget.args.year,
+            category: _category.text,
+            budgetRupiah: amount!,
+            actorAccountId: widget.args.actorAccountId,
+            deviceCode: widget.args.deviceCode,
+          );
+      if (!mounted) return;
+      showSavedMessage(context, l10n.budgetSaved);
+      Navigator.of(context).pop(true);
+    } catch (_) {
+      if (mounted) setState(() => _error = l10n.costSaveFailed);
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return AppStepForm(
+      key: const Key('set_budget_screen'),
+      title: '${widget.args.plotName} ${widget.args.year}',
+      question: l10n.budgetSetQuestion,
+      buttonKey: const Key('save_budget_button'),
+      buttonLabel: l10n.budgetSave,
+      errorText: _error,
+      onPressed: _saving ? null : _save,
+      children: [
+        Text(l10n.budgetCategoryLabel),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final name in [
+              l10n.expenseCategoryFertilizer,
+              l10n.costCategoryChemical,
+              l10n.costCategoryTool,
+              l10n.costCategoryTransport,
+            ])
+              ChoiceChip(
+                label: Text(name),
+                selected: _category.text == name,
+                onSelected: (_) => setState(() => _category.text = name),
+              ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        TextField(
+          key: const Key('budget_category_field'),
+          controller: _category,
+          decoration: InputDecoration(labelText: l10n.costOtherLabel),
+          onChanged: (_) => setState(() {}),
+        ),
+        const SizedBox(height: 12),
+        TextField(
+          key: const Key('budget_amount_field'),
+          controller: _amount,
+          keyboardType: TextInputType.number,
+          decoration: InputDecoration(
+            labelText: l10n.budgetAmountLabel,
+            prefixText: 'Rp',
+          ),
+        ),
+      ],
     );
   }
 }

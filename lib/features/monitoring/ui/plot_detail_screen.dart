@@ -18,6 +18,7 @@ import 'package:bukutimbang/features/settlement/ui/plot_status_screen.dart';
 import 'package:bukutimbang/features/settlement/ui/settlement_screen.dart';
 import 'package:bukutimbang/features/settlement/ui/stop_tenancy_screen.dart';
 import 'package:bukutimbang/features/verification/ui/external_verification_screen.dart';
+import 'package:bukutimbang/features/plot_points/ui/plot_points_screen.dart';
 import 'package:bukutimbang/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -551,6 +552,34 @@ class _PlotDetailScreenState extends ConsumerState<PlotDetailScreen> {
                 },
                 icon: const Icon(Icons.payments_outlined),
                 label: Text(l10n.expenseScreenTitle),
+              ),
+            ),
+            const SizedBox(height: 12),
+            SizedBox(
+              height: 56,
+              child: OutlinedButton.icon(
+                key: const Key('open_plot_points_button'),
+                onPressed: () async {
+                  final chosen = await _pickTenancyIfMultiple(
+                    context,
+                    card.plotDetail.tenancies,
+                  );
+                  if (!context.mounted) return;
+                  final session = ref.read(sessionControllerProvider);
+                  context.push(
+                    plotPointsRoute,
+                    extra: PlotPointsArgs(
+                      plotId: plot.id,
+                      plotName: plot.name,
+                      tenancyId: chosen?.tenancy.id,
+                      isOwner: true,
+                      actorAccountId: session?.accountId ?? '',
+                      deviceCode: session?.deviceCode ?? '',
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.location_on_outlined),
+                label: Text(l10n.pointsTitle),
               ),
             ),
             const SizedBox(height: 12),

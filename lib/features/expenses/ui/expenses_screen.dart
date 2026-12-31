@@ -1,13 +1,24 @@
+import 'package:bukutimbang/app/theme.dart';
+import 'package:bukutimbang/app/widgets/app_screen_parts.dart';
+import 'package:bukutimbang/app/widgets/app_step_form.dart';
+import 'package:bukutimbang/app/widgets/ask_text_dialog.dart';
 import 'package:bukutimbang/core/money/money.dart';
 import 'package:bukutimbang/core/time/clock.dart';
+import 'package:bukutimbang/core/time/date_display.dart';
+import 'package:bukutimbang/features/expenses/data/expense_controls_repository.dart';
 import 'package:bukutimbang/features/expenses/data/expense_repository.dart';
 import 'package:bukutimbang/features/expenses/domain/expense_models.dart';
 import 'package:bukutimbang/features/expenses/ui/add_expense_screen.dart';
 import 'package:bukutimbang/features/expenses/ui/budget_actual_screen.dart';
+import 'package:bukutimbang/features/expenses/ui/expense_detail_screen.dart';
+import 'package:bukutimbang/features/expenses/ui/expense_labels.dart';
 import 'package:bukutimbang/features/expenses/ui/pay_reimbursement_screen.dart';
+import 'package:bukutimbang/features/expenses/ui/request_spending_screen.dart';
+import 'package:bukutimbang/features/expenses/ui/tools_screen.dart';
+import 'package:bukutimbang/features/expenses/ui/work_rates_screen.dart';
 import 'package:bukutimbang/l10n/app_localizations.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ExpensesScreenArgs {
   final String plotId;
@@ -27,9 +38,18 @@ class ExpensesScreenArgs {
     required this.actorAccountId,
     required this.deviceCode,
   });
+
+  AddExpenseArgs get forForms => AddExpenseArgs(
+    plotId: plotId,
+    tenancyId: tenancyId,
+    plotShareOwnerBp: plotShareOwnerBp,
+    isOwner: isOwner,
+    actorAccountId: actorAccountId,
+    deviceCode: deviceCode,
+  );
 }
 
-/// Plantation expenses & owner approval screen (`UC-22-T3`).
+/// Plantation expenses & owner approval screen (`UC-22-T3`, `T8`).
 /// Workers can record expenses, but Approve/Reject buttons are ONLY shown to
 /// the plot owner (server RLS + repo also enforce this).
 class ExpensesScreen extends ConsumerStatefulWidget {
@@ -37,7 +57,8 @@ class ExpensesScreen extends ConsumerStatefulWidget {
   final List<PlotExpense>? preloadedExpenses;
   final int? preloadedReimbursementBalance;
   final Future<void> Function(String expenseId)? onApproveOverride;
-  final Future<void> Function(String expenseId, String reason)? onRejectOverride;
+  final Future<void> Function(String expenseId, String reason)?
+  onRejectOverride;
 
   const ExpensesScreen({
     super.key,
@@ -55,7 +76,9 @@ class ExpensesScreen extends ConsumerStatefulWidget {
 class _ExpensesScreenState extends ConsumerState<ExpensesScreen> {
   List<PlotExpense> _expenses = const [];
   int _reimbursementBalance = 0;
+  int? _limit;
   bool _loading = true;
+  bool _busy = false;
 
   @override
   void initState() {
@@ -70,301 +93,411 @@ class _ExpensesScreenState extends ConsumerState<ExpensesScreen> {
   }
 
   Future<void> _load() async {
-    setState(() => _loading = true);
+    if (widget.preloadedExpenses != null) return;
+    final args = widget.args;
     final repo = ref.read(expenseRepositoryProvider);
-    final list = await repo.listExpensesForPlot(widget.args.plotId);
-    final bal = await repo.getReimbursementBalance(
-      plotId: widget.args.plotId,
-      tenancyId: widget.args.tenancyId,
+    final list = await repo.listExpensesForPlot(args.plotId);
+    final balance = await repo.getReimbursementBalance(
+      plotId: args.plotId,
+      tenancyId: args.tenancyId,
     );
+    final limit = args.tenancyId == null
+        ? null
+        : await ref
+              .read(expenseControlsRepositoryProvider)
+              .getSpendingLimit(args.tenancyId!);
     if (!mounted) return;
     setState(() {
       _expenses = list;
-      _reimbursementBalance = bal;
+      _reimbursementBalance = balance;
+      _limit = limit;
       _loading = false;
     });
   }
 
-  Future<void> _approve(PlotExpense e) async {
-    if (!widget.args.isOwner) return;
-    if (widget.onApproveOverride != null) {
-      await widget.onApproveOverride!(e.id);
-    } else {
-      await ref.read(expenseRepositoryProvider).approveExpense(
-        expenseId: e.id,
-        actorAccountId: widget.args.actorAccountId,
-        deviceCode: widget.args.deviceCode,
-      );
+  /// Runs one answer at a time and explains when it could not be saved.
+  Future<void> _run(Future<void> Function() action) async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      await action();
       await _load();
+    } catch (_) {
+      if (mounted) {
+        showSavedMessage(context, AppLocalizations.of(context)!.costSaveFailed);
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
     }
   }
 
-  Future<void> _reject(PlotExpense e) async {
-    if (!widget.args.isOwner) return;
-    final l10n = AppLocalizations.of(context)!;
-    final ctrl = TextEditingController();
-    String? reason;
-    try {
-      reason = await showDialog<String>(
-        context: context,
-        builder: (ctx) => AlertDialog(
-          title: Text(l10n.expenseRejectButton),
-          content: TextField(
-            key: const Key('reject_expense_reason_field'),
-            controller: ctrl,
-            decoration: InputDecoration(
-              labelText: l10n.expenseRejectReasonLabel,
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(ctx).pop(),
-              child: Text(l10n.plotsBackButton),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.of(ctx).pop(ctrl.text.trim()),
-              child: Text(l10n.expenseRejectButton),
-            ),
-          ],
-        ),
-      );
-    } finally {
-      ctrl.dispose();
-    }
-    if (reason == null || reason.isEmpty) return;
-    if (widget.onRejectOverride != null) {
-      await widget.onRejectOverride!(e.id, reason);
-    } else {
-      await ref.read(expenseRepositoryProvider).rejectExpense(
-        expenseId: e.id,
-        actorAccountId: widget.args.actorAccountId,
-        deviceCode: widget.args.deviceCode,
-        reason: reason,
-      );
-      await _load();
-    }
+  Future<void> _open(Widget screen) async {
+    await Navigator.of(
+      context,
+    ).push<Object?>(MaterialPageRoute(builder: (_) => screen));
+    if (mounted) await _load();
   }
+
+  Future<void> _approve(PlotExpense e) => _run(() async {
+    if (widget.onApproveOverride != null) {
+      await widget.onApproveOverride!(e.id);
+    } else {
+      await ref
+          .read(expenseRepositoryProvider)
+          .approveExpense(
+            expenseId: e.id,
+            actorAccountId: widget.args.actorAccountId,
+            deviceCode: widget.args.deviceCode,
+          );
+    }
+  });
+
+  Future<void> _reject(PlotExpense e) async {
+    final l10n = AppLocalizations.of(context)!;
+    final reason = await askForText(
+      context,
+      title: l10n.costRejectQuestion,
+      label: l10n.expenseRejectReasonLabel,
+      missing: l10n.costReasonMissing,
+      button: l10n.expenseRejectButton,
+      fieldKey: const Key('reject_expense_reason_field'),
+    );
+    if (reason == null || !mounted) return;
+    await _run(() async {
+      if (widget.onRejectOverride != null) {
+        await widget.onRejectOverride!(e.id, reason);
+      } else {
+        await ref
+            .read(expenseRepositoryProvider)
+            .rejectExpense(
+              expenseId: e.id,
+              actorAccountId: widget.args.actorAccountId,
+              deviceCode: widget.args.deviceCode,
+              reason: reason,
+            );
+      }
+    });
+  }
+
+  Future<void> _answerPermission(PlotExpense e, {required bool allow}) async {
+    final l10n = AppLocalizations.of(context)!;
+    final reason = allow
+        ? null
+        : await askForText(
+            context,
+            title: l10n.costDenyQuestion,
+            label: l10n.costDenyReasonLabel,
+            missing: l10n.costReasonMissing,
+            button: l10n.costDenyButton,
+            fieldKey: const Key('deny_spending_reason_field'),
+          );
+    if (!mounted || (!allow && reason == null)) return;
+    await _run(
+      () => ref
+          .read(expenseControlsRepositoryProvider)
+          .answerSpending(
+            expenseId: e.id,
+            actorAccountId: widget.args.actorAccountId,
+            deviceCode: widget.args.deviceCode,
+            denyReason: reason,
+          ),
+    );
+  }
+
+  bool _isMine(PlotExpense e) => e.createdBy == widget.args.actorAccountId;
+
+  bool _needsMe(PlotExpense e) => widget.args.isOwner
+      ? e.stage == ExpenseStage.waitingApproval ||
+            e.stage == ExpenseStage.askingPermission
+      : e.stage == ExpenseStage.permissionGranted && _isMine(e);
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final scheme = Theme.of(context).colorScheme;
+    final args = widget.args;
+    final waiting = _expenses.where(_needsMe).toList();
+    final others = _expenses.where((e) => !_needsMe(e)).toList();
 
     return Scaffold(
       key: const Key('expenses_screen'),
-      appBar: AppBar(
-        title: Text(l10n.expenseScreenTitle),
-        actions: [
-          if (widget.args.isOwner)
-            IconButton(
-              key: const Key('open_budget_actual_button'),
-              icon: const Icon(Icons.bar_chart),
-              tooltip: l10n.expenseBudgetScreenTitle,
-              onPressed: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => BudgetActualScreen(
-                      args: BudgetActualArgs(
-                        plotId: widget.args.plotId,
-                        plotName: widget.args.plotName,
-                        year: ref.read(clockProvider).nowUtc().year,
-                        actorAccountId: widget.args.actorAccountId,
-                        deviceCode: widget.args.deviceCode,
-                      ),
-                    ),
-                  ),
-                );
-              },
-            ),
-        ],
+      appBar: AppBar(title: Text(l10n.expenseScreenTitle)),
+      bottomNavigationBar: AppBottomButtons(
+        primaryKey: const Key('add_expense_button'),
+        primaryLabel: l10n.costRecordButton,
+        onPrimary: () => _open(AddExpenseScreen(args: args.forForms)),
+        secondaryKey: const Key('ask_spending_button'),
+        secondaryLabel: !args.isOwner && args.tenancyId != null
+            ? l10n.costAskPermissionButton
+            : null,
+        onSecondary: () => _open(RequestSpendingScreen(args: args.forForms)),
       ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : ListView(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(AppTheme.screenPadding),
               children: [
-                if (_reimbursementBalance > 0) ...[
-                  Card(
-                    color: scheme.secondaryContainer,
-                    child: ListTile(
-                      title: Text(l10n.expenseReimbursementBalanceLabel),
-                      subtitle: Text(
-                        formatRupiah(_reimbursementBalance),
-                        style: Theme.of(context).textTheme.titleLarge,
-                      ),
-                      trailing: widget.args.isOwner &&
-                              widget.args.tenancyId != null
-                          ? FilledButton(
-                              key: const Key('open_pay_reimbursement_button'),
-                              style: FilledButton.styleFrom(
-                                minimumSize: const Size(0, 48),
-                              ),
-                              onPressed: () async {
-                                final paid = await Navigator.of(context).push<bool>(
-                                  MaterialPageRoute<bool>(
-                                    builder: (_) => PayReimbursementScreen(
-                                      args: PayReimbursementArgs(
-                                        plotId: widget.args.plotId,
-                                        tenancyId: widget.args.tenancyId!,
-                                        outstandingRupiah:
-                                            _reimbursementBalance,
-                                        actorAccountId:
-                                            widget.args.actorAccountId,
-                                        deviceCode: widget.args.deviceCode,
-                                      ),
-                                    ),
-                                  ),
-                                );
-                                if (paid == true) await _load();
-                              },
-                              child: Text(l10n.expensePayReimbursementButton),
-                            )
-                          : null,
-                    ),
+                Text(
+                  args.plotName,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+                const SizedBox(height: 8),
+                if (!args.isOwner) ...[
+                  Text(
+                    l10n.expenseWorkerCannotApproveNote,
+                    key: const Key('worker_cannot_approve_note'),
                   ),
-                  const SizedBox(height: 12),
-                ],
-                if (!widget.args.isOwner) ...[
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: Text(
-                      l10n.expenseWorkerCannotApproveNote,
-                      key: const Key('worker_cannot_approve_note'),
-                      style: Theme.of(context).textTheme.bodySmall,
+                  if (_limit != null)
+                    Text(
+                      l10n.costLimitForWorker(formatRupiah(_limit!)),
+                      key: const Key('spending_limit_note'),
                     ),
-                  ),
+                  const SizedBox(height: 8),
                 ],
+                if (_reimbursementBalance > 0) _reimbursementCard(l10n),
                 if (_expenses.isEmpty)
                   Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 32),
-                    child: Center(child: Text(l10n.expenseEmptyList)),
-                  )
-                else
-                  for (final e in _expenses)
-                    Card(
-                      key: Key('expense_card_${e.id}'),
-                      child: Padding(
-                        padding: const EdgeInsets.all(12),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  e.category,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .titleMedium,
-                                ),
-                                Text(
-                                  formatRupiah(e.amountRupiah),
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .titleMedium,
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              '${e.payDateYmd} • ${e.paidBy == ExpensePayer.owner ? l10n.expensePayerOwner : l10n.expensePayerWorker}',
-                            ),
-                            const SizedBox(height: 6),
-                            Wrap(
-                              spacing: 6,
-                              runSpacing: 6,
-                              children: [
-                                Chip(
-                                  label: Text(
-                                    e.isApproved
-                                        ? l10n.expenseStatusApproved
-                                        : e.isRejected
-                                            ? l10n.expenseStatusRejected
-                                            : l10n.expenseStatusPending,
-                                  ),
-                                ),
-                                if (e.hasDuplicatePhotoFlag)
-                                  Chip(
-                                    key: Key('expense_dup_badge_${e.id}'),
-                                    backgroundColor: scheme.errorContainer,
-                                    label: Text(l10n.expenseDuplicatePhotoBadge),
-                                  ),
-                                if (e.hasHighUnitPriceFlag)
-                                  Chip(
-                                    key: Key('expense_price_badge_${e.id}'),
-                                    backgroundColor: scheme.tertiaryContainer,
-                                    label: Text(
-                                      l10n.expenseHighUnitPriceBadge,
-                                    ),
-                                  ),
-                              ],
-                            ),
-                            if (e.isRejected &&
-                                e.rejectedReason != null &&
-                                e.rejectedReason!.isNotEmpty) ...[
-                              const SizedBox(height: 4),
-                              Text(
-                                e.rejectedReason!,
-                                style: TextStyle(color: scheme.error),
-                              ),
-                            ],
-                            if (widget.args.isOwner &&
-                                !e.isApproved &&
-                                !e.isRejected &&
-                                !e.isCancelled) ...[
-                              const SizedBox(height: 10),
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: FilledButton(
-                                      key: Key('approve_expense_${e.id}'),
-                                      onPressed: () => _approve(e),
-                                      child: Text(l10n.expenseApproveButton),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Expanded(
-                                    child: OutlinedButton(
-                                      key: Key('reject_expense_${e.id}'),
-                                      onPressed: () => _reject(e),
-                                      child: Text(l10n.expenseRejectButton),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ],
+                    padding: const EdgeInsets.symmetric(vertical: 24),
+                    child: Text(l10n.costEmptyHint),
+                  ),
+                if (waiting.isNotEmpty) ...[
+                  AppSectionTitle(
+                    args.isOwner
+                        ? l10n.costNeedsAnswerTitle
+                        : l10n.costNeedsReceiptTitle,
+                  ),
+                  for (final e in waiting) _expenseCard(l10n, e),
+                ],
+                if (others.isNotEmpty) ...[
+                  AppSectionTitle(l10n.costAllTitle),
+                  for (final e in others) _expenseCard(l10n, e),
+                ],
+                AppSectionTitle(l10n.costMoreTitle),
+                AppLinkRow(
+                  key: const Key('open_work_rates_button'),
+                  icon: Icons.sell_outlined,
+                  title: l10n.costRatesTitle,
+                  onTap: () => _open(WorkRatesScreen(args: args.forForms)),
+                ),
+                if (args.tenancyId != null)
+                  AppLinkRow(
+                    key: const Key('open_tools_button'),
+                    icon: Icons.handyman_outlined,
+                    title: l10n.toolsTitle,
+                    onTap: () => _open(ToolsScreen(args: args.forForms)),
+                  ),
+                if (args.isOwner)
+                  AppLinkRow(
+                    key: const Key('open_budget_actual_button'),
+                    icon: Icons.bar_chart,
+                    title: l10n.costBudgetTitle,
+                    onTap: () => _open(
+                      BudgetActualScreen(
+                        args: BudgetActualArgs(
+                          plotId: args.plotId,
+                          plotName: args.plotName,
+                          year: ref
+                              .read(clockProvider)
+                              .nowUtc()
+                              .toLocal()
+                              .year,
+                          actorAccountId: args.actorAccountId,
+                          deviceCode: args.deviceCode,
                         ),
                       ),
                     ),
-                const SizedBox(height: 20),
-                SizedBox(
-                  height: 56,
-                  child: FilledButton.icon(
-                    key: const Key('add_expense_button'),
-                    onPressed: () async {
-                      final added = await Navigator.of(context).push<bool>(
-                        MaterialPageRoute<bool>(
-                          builder: (_) => AddExpenseScreen(
-                            args: AddExpenseArgs(
-                              plotId: widget.args.plotId,
-                              tenancyId: widget.args.tenancyId,
-                              plotShareOwnerBp: widget.args.plotShareOwnerBp,
-                              isOwner: widget.args.isOwner,
-                              actorAccountId: widget.args.actorAccountId,
-                              deviceCode: widget.args.deviceCode,
-                            ),
-                          ),
-                        ),
-                      );
-                      if (added == true) await _load();
-                    },
-                    icon: const Icon(Icons.add),
-                    label: Text(l10n.expenseAddScreenTitle),
                   ),
-                ),
               ],
             ),
     );
   }
+
+  Widget _reimbursementCard(AppLocalizations l10n) {
+    final args = widget.args;
+    return AppListCard(
+      children: [
+        Text(l10n.expenseReimbursementBalanceLabel),
+        Text(
+          formatRupiah(_reimbursementBalance),
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+        if (args.isOwner && args.tenancyId != null) ...[
+          const SizedBox(height: 8),
+          OutlinedButton(
+            key: const Key('open_pay_reimbursement_button'),
+            onPressed: () => _open(
+              PayReimbursementScreen(
+                args: PayReimbursementArgs(
+                  plotId: args.plotId,
+                  tenancyId: args.tenancyId!,
+                  outstandingRupiah: _reimbursementBalance,
+                  actorAccountId: args.actorAccountId,
+                  deviceCode: args.deviceCode,
+                ),
+              ),
+            ),
+            child: Text(l10n.expensePayReimbursementButton),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _expenseCard(AppLocalizations l10n, PlotExpense e) {
+    final theme = Theme.of(context);
+    final args = widget.args;
+    final reason = e.stage == ExpenseStage.rejected
+        ? e.rejectedReason
+        : e.stage == ExpenseStage.permissionDenied
+        ? e.permissionDeniedReason
+        : null;
+    return AppListCard(
+      key: Key('expense_card_${e.id}'),
+      children: [
+        Text(e.category, style: theme.textTheme.titleMedium),
+        Text(
+          e.isPaid
+              ? formatRupiah(e.amountRupiah)
+              : l10n.costEstimateWas(formatRupiah(e.amountRupiah)),
+          style: theme.textTheme.titleLarge,
+        ),
+        const SizedBox(height: 4),
+        Text(
+          [
+            formatDateForPeople(e.dateForList),
+            if (e.isPaid)
+              e.paidBy == ExpensePayer.owner
+                  ? l10n.expensePayerOwner
+                  : l10n.expensePayerWorker,
+          ].join(' • '),
+        ),
+        Text(
+          expenseStageText(l10n, e.stage),
+          key: Key('expense_stage_${e.id}'),
+          style: const TextStyle(fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          expenseShareSentence(
+            l10n,
+            amountRupiah: e.amountRupiah,
+            ownerPortionBp: e.ownerPortionBp,
+            isOwner: args.isOwner,
+          ),
+          key: Key('expense_share_${e.id}'),
+        ),
+        if (reason != null && reason.isNotEmpty)
+          Text(l10n.costReasonGiven(reason)),
+        ...expenseQuestionNotes(l10n, e),
+        const SizedBox(height: 4),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: TextButton(
+            key: Key('expense_detail_${e.id}'),
+            onPressed: () =>
+                _open(ExpenseDetailScreen(args: args.forForms, expense: e)),
+            child: Text(l10n.costDetailButton),
+          ),
+        ),
+        if (args.isOwner && e.stage == ExpenseStage.waitingApproval)
+          _twoButtons(
+            mainKey: Key('approve_expense_${e.id}'),
+            mainLabel: l10n.expenseApproveButton,
+            onMain: () => _approve(e),
+            otherKey: Key('reject_expense_${e.id}'),
+            otherLabel: l10n.expenseRejectButton,
+            onOther: () => _reject(e),
+          ),
+        if (args.isOwner && e.stage == ExpenseStage.askingPermission)
+          _twoButtons(
+            mainKey: Key('allow_spending_${e.id}'),
+            mainLabel: l10n.costAllowButton,
+            onMain: () => _answerPermission(e, allow: true),
+            otherKey: Key('deny_spending_${e.id}'),
+            otherLabel: l10n.costDenyButton,
+            onOther: () => _answerPermission(e, allow: false),
+          ),
+        if (_isMine(e) &&
+            (e.stage == ExpenseStage.permissionGranted ||
+                e.stage == ExpenseStage.askingPermission))
+          FilledButton.tonal(
+            key: Key('complete_spending_${e.id}'),
+            style: FilledButton.styleFrom(
+              minimumSize: const Size.fromHeight(56),
+            ),
+            onPressed: () =>
+                _open(CompleteSpendingScreen(args: args.forForms, expense: e)),
+            child: Text(l10n.costCompleteButton),
+          ),
+        // The owner answers first, so one card never shows three buttons.
+        if (e.canConfirmArrival && !_needsMe(e))
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: OutlinedButton(
+              key: Key('goods_arrived_${e.id}'),
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size.fromHeight(56),
+              ),
+              onPressed: () =>
+                  _open(GoodsArrivedScreen(args: args.forForms, expense: e)),
+              child: Text(l10n.costArrivalButton),
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _twoButtons({
+    required Key mainKey,
+    required String mainLabel,
+    required VoidCallback onMain,
+    required Key otherKey,
+    required String otherLabel,
+    required VoidCallback onOther,
+  }) => Row(
+    children: [
+      Expanded(
+        child: OutlinedButton(
+          key: otherKey,
+          style: OutlinedButton.styleFrom(
+            minimumSize: const Size.fromHeight(56),
+          ),
+          onPressed: _busy ? null : onOther,
+          child: Text(otherLabel, textAlign: TextAlign.center),
+        ),
+      ),
+      const SizedBox(width: 8),
+      Expanded(
+        child: FilledButton(
+          key: mainKey,
+          style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
+          onPressed: _busy ? null : onMain,
+          child: Text(mainLabel, textAlign: TextAlign.center),
+        ),
+      ),
+    ],
+  );
 }
+
+/// Every question about an expense, each written once.
+List<Widget> expenseQuestionNotes(AppLocalizations l10n, PlotExpense e) => [
+  if (e.hasDuplicatePhotoFlag)
+    AppQuestionNote(
+      l10n.costDuplicatePhotoQuestion,
+      key: Key('expense_dup_badge_${e.id}'),
+    ),
+  if (e.hasHighUnitPriceFlag)
+    AppQuestionNote(
+      l10n.costHighPriceQuestion,
+      key: Key('expense_price_badge_${e.id}'),
+    ),
+  for (final q in e.questions)
+    if (q.type != 'biaya_foto_ganda' && q.type != 'biaya_harga_satuan_tinggi')
+      AppQuestionNote(
+        [
+          q.message,
+          if (q.explanation?.isNotEmpty ?? false)
+            l10n.costReasonGiven(q.explanation!),
+        ].join('\n'),
+        key: Key('expense_question_${e.id}_${q.type}'),
+      ),
+];

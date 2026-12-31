@@ -249,8 +249,11 @@ void main() {
 
     testWidgets('expense saves the photo and its fingerprint', (tester) async {
       await show(tester, _expenseScreen);
-      await tap(tester, 'expense_photo_button');
+      await tap(tester, 'expense_category_pupuk');
       await type(tester, 'expense_amount_field', '150000');
+      await tap(tester, 'expense_next_button');
+      await tap(tester, 'expense_photo_button');
+      expect(picker.fromCameraCalls, [true]);
       await tap(tester, 'expense_save_button');
       expect(repo.saves.single[#photoPath], '/photos/real.jpg');
       expect(repo.saves.single[#photoSha256], computePhotoSha256Hex(_bytes));
@@ -346,16 +349,18 @@ void main() {
       expect(find.text('Isi nama pengepul dan berat bersih dulu.'), findsOneWidget);
     });
 
-    testWidgets('expense without amount, then with an impossible date', (
+    testWidgets('expense without a name, then without an amount', (
       tester,
     ) async {
       await show(tester, _expenseScreen);
-      await tap(tester, 'expense_save_button');
-      expect(find.textContaining('Isi jenis biaya'), findsOneWidget);
-      await type(tester, 'expense_amount_field', '150000');
-      await type(tester, 'expense_pay_date_field', '2026-13-45');
-      await tap(tester, 'expense_save_button');
-      expect(find.textContaining('Tanggal belum benar'), findsOneWidget);
+      await tap(tester, 'expense_other_button');
+      expect(
+        find.text('Tulis dulu barang atau keperluannya.'),
+        findsOneWidget,
+      );
+      await tap(tester, 'expense_category_pupuk');
+      await tap(tester, 'expense_next_button');
+      expect(find.text('Jumlah rupiah belum diisi.'), findsOneWidget);
       expect(repo.saves, isEmpty);
     });
 

@@ -7728,6 +7728,1410 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'{count} setoran menunggu Anda periksa'**
   String checkRemitCardCount(int count);
+
+  /// No description provided for @photoTakenRetake.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto sudah diambil. Tekan untuk ganti'**
+  String get photoTakenRetake;
+
+  /// No description provided for @costAddWorker.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah nama'**
+  String get costAddWorker;
+
+  /// No description provided for @costAllTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Semua biaya'**
+  String get costAllTitle;
+
+  /// No description provided for @costAllowButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Izinkan'**
+  String get costAllowButton;
+
+  /// No description provided for @costAmountLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah rupiah'**
+  String get costAmountLabel;
+
+  /// No description provided for @costAmountMissing.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah rupiah belum diisi.'**
+  String get costAmountMissing;
+
+  /// No description provided for @costAmountQuestion.
+  ///
+  /// In id, this message translates to:
+  /// **'Berapa rupiah?'**
+  String get costAmountQuestion;
+
+  /// No description provided for @costApproveOtherShare.
+  ///
+  /// In id, this message translates to:
+  /// **'Setujui dengan pembagian lain'**
+  String get costApproveOtherShare;
+
+  /// No description provided for @costArrivalButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Barang sudah datang'**
+  String get costArrivalButton;
+
+  /// No description provided for @costArrivalPhotoButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto barang yang datang'**
+  String get costArrivalPhotoButton;
+
+  /// No description provided for @costArrivalPhotoHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Jajarkan barangnya supaya bisa dihitung di foto.'**
+  String get costArrivalPhotoHint;
+
+  /// No description provided for @costArrivalPhotoLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto barang datang'**
+  String get costArrivalPhotoLabel;
+
+  /// No description provided for @costArrivalPhotoMissing.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto barang belum diambil.'**
+  String get costArrivalPhotoMissing;
+
+  /// No description provided for @costArrivalQuestion.
+  ///
+  /// In id, this message translates to:
+  /// **'Apakah {barang} datang semua?'**
+  String costArrivalQuestion(String barang);
+
+  /// No description provided for @costArrivalSave.
+  ///
+  /// In id, this message translates to:
+  /// **'Semua datang'**
+  String get costArrivalSave;
+
+  /// No description provided for @costArrivalSaved.
+  ///
+  /// In id, this message translates to:
+  /// **'Barang datang sudah dicatat.'**
+  String get costArrivalSaved;
+
+  /// No description provided for @costArrivedQuantityLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah yang datang'**
+  String get costArrivedQuantityLabel;
+
+  /// No description provided for @costArrivedQuantityMissing.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah yang datang belum diisi.'**
+  String get costArrivedQuantityMissing;
+
+  /// No description provided for @costAskPermissionButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Minta izin belanja'**
+  String get costAskPermissionButton;
+
+  /// No description provided for @costBearOwner.
+  ///
+  /// In id, this message translates to:
+  /// **'Saya semua'**
+  String get costBearOwner;
+
+  /// No description provided for @costBearSplit.
+  ///
+  /// In id, this message translates to:
+  /// **'Dibagi seperti hasil kebun'**
+  String get costBearSplit;
+
+  /// No description provided for @costBearWorker.
+  ///
+  /// In id, this message translates to:
+  /// **'Penggarap semua'**
+  String get costBearWorker;
+
+  /// No description provided for @costBilledAbove.
+  ///
+  /// In id, this message translates to:
+  /// **'Tagihan lebih besar dari hitungan. Pemilik akan ditanya soal ini.'**
+  String get costBilledAbove;
+
+  /// No description provided for @costBilledLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah yang ditagih'**
+  String get costBilledLabel;
+
+  /// No description provided for @costBilledQuestion.
+  ///
+  /// In id, this message translates to:
+  /// **'Berapa yang ditagih?'**
+  String get costBilledQuestion;
+
+  /// No description provided for @costBudgetTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Anggaran tahun ini'**
+  String get costBudgetTitle;
+
+  /// No description provided for @costCalculated.
+  ///
+  /// In id, this message translates to:
+  /// **'Menurut hasil kerja: {jumlah}'**
+  String costCalculated(String jumlah);
+
+  /// No description provided for @costCancelButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Batalkan biaya'**
+  String get costCancelButton;
+
+  /// No description provided for @costCancelQuestion.
+  ///
+  /// In id, this message translates to:
+  /// **'Batalkan biaya ini?'**
+  String get costCancelQuestion;
+
+  /// No description provided for @costCancelReasonLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Alasan dibatalkan'**
+  String get costCancelReasonLabel;
+
+  /// No description provided for @costCategoryChemical.
+  ///
+  /// In id, this message translates to:
+  /// **'Obat'**
+  String get costCategoryChemical;
+
+  /// No description provided for @costCategoryTool.
+  ///
+  /// In id, this message translates to:
+  /// **'Alat'**
+  String get costCategoryTool;
+
+  /// No description provided for @costCategoryTransport.
+  ///
+  /// In id, this message translates to:
+  /// **'Ongkos angkut'**
+  String get costCategoryTransport;
+
+  /// No description provided for @costCategoryWage.
+  ///
+  /// In id, this message translates to:
+  /// **'Upah kerja'**
+  String get costCategoryWage;
+
+  /// No description provided for @costCompleteButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi nota belanja'**
+  String get costCompleteButton;
+
+  /// No description provided for @costCompleteQuestion.
+  ///
+  /// In id, this message translates to:
+  /// **'Berapa harga sebenarnya?'**
+  String get costCompleteQuestion;
+
+  /// No description provided for @costDenyButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Jangan dulu'**
+  String get costDenyButton;
+
+  /// No description provided for @costDenyQuestion.
+  ///
+  /// In id, this message translates to:
+  /// **'Kenapa jangan dulu?'**
+  String get costDenyQuestion;
+
+  /// No description provided for @costDenyReasonLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Alasan untuk penggarap'**
+  String get costDenyReasonLabel;
+
+  /// No description provided for @costDetailButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Lihat foto dan rincian'**
+  String get costDetailButton;
+
+  /// No description provided for @costDuplicatePhotoQuestion.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto notanya sama dengan biaya lain. Apakah tercatat dua kali?'**
+  String get costDuplicatePhotoQuestion;
+
+  /// No description provided for @costEmptyHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada biaya. Tekan Catat biaya untuk mulai.'**
+  String get costEmptyHint;
+
+  /// No description provided for @costEstimateLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Perkiraan harga'**
+  String get costEstimateLabel;
+
+  /// No description provided for @costEstimateWas.
+  ///
+  /// In id, this message translates to:
+  /// **'Perkiraan {jumlah}'**
+  String costEstimateWas(String jumlah);
+
+  /// No description provided for @costHighPriceQuestion.
+  ///
+  /// In id, this message translates to:
+  /// **'Harganya naik lebih dari 20% dari pembelian lalu. Apakah harganya memang naik?'**
+  String get costHighPriceQuestion;
+
+  /// No description provided for @costHowMuchWork.
+  ///
+  /// In id, this message translates to:
+  /// **'Berapa banyak hasil kerjanya?'**
+  String get costHowMuchWork;
+
+  /// No description provided for @costInvestmentSwitch.
+  ///
+  /// In id, this message translates to:
+  /// **'Untuk tanam ulang atau alat mahal'**
+  String get costInvestmentSwitch;
+
+  /// No description provided for @costLimitChange.
+  ///
+  /// In id, this message translates to:
+  /// **'Ubah batas'**
+  String get costLimitChange;
+
+  /// No description provided for @costLimitForWorker.
+  ///
+  /// In id, this message translates to:
+  /// **'Belanja di atas {jumlah} perlu izin dulu.'**
+  String costLimitForWorker(String jumlah);
+
+  /// No description provided for @costLimitNone.
+  ///
+  /// In id, this message translates to:
+  /// **'Semua belanja boleh tanpa izin dulu. Pemilik tetap harus menyetujui.'**
+  String get costLimitNone;
+
+  /// No description provided for @costLimitNotice.
+  ///
+  /// In id, this message translates to:
+  /// **'Belanja di atas {jumlah} perlu izin pemilik dulu.'**
+  String costLimitNotice(String jumlah);
+
+  /// No description provided for @costLimitQuestion.
+  ///
+  /// In id, this message translates to:
+  /// **'Belanja di atas berapa perlu izin?'**
+  String get costLimitQuestion;
+
+  /// No description provided for @costLimitRemove.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus batas'**
+  String get costLimitRemove;
+
+  /// No description provided for @costLimitSave.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan batas'**
+  String get costLimitSave;
+
+  /// No description provided for @costLimitTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Batas belanja'**
+  String get costLimitTitle;
+
+  /// No description provided for @costMismatchNoteLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Apa yang berbeda?'**
+  String get costMismatchNoteLabel;
+
+  /// No description provided for @costMismatchNoteMissing.
+  ///
+  /// In id, this message translates to:
+  /// **'Tulis apa yang berbeda.'**
+  String get costMismatchNoteMissing;
+
+  /// No description provided for @costMismatchSave.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan, tidak sesuai'**
+  String get costMismatchSave;
+
+  /// No description provided for @costMismatchSwitch.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak sesuai'**
+  String get costMismatchSwitch;
+
+  /// No description provided for @costMoreButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah rincian lain'**
+  String get costMoreButton;
+
+  /// No description provided for @costMoreTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Lainnya'**
+  String get costMoreTitle;
+
+  /// No description provided for @costNeedsAnswerTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Menunggu jawaban Anda'**
+  String get costNeedsAnswerTitle;
+
+  /// No description provided for @costNeedsReceiptTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Sudah diizinkan, isi notanya'**
+  String get costNeedsReceiptTitle;
+
+  /// No description provided for @costNextButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Lanjut'**
+  String get costNextButton;
+
+  /// No description provided for @costNoIdCard.
+  ///
+  /// In id, this message translates to:
+  /// **'Cukup nama. Tidak perlu KTP.'**
+  String get costNoIdCard;
+
+  /// No description provided for @costNoPhotoAtAll.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak ada foto.'**
+  String get costNoPhotoAtAll;
+
+  /// No description provided for @costNoPhotoNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanpa nota juga bisa disimpan.'**
+  String get costNoPhotoNote;
+
+  /// No description provided for @costOtherButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Pakai yang saya tulis'**
+  String get costOtherButton;
+
+  /// No description provided for @costOtherLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Tulis barang atau keperluannya'**
+  String get costOtherLabel;
+
+  /// No description provided for @costOtherMissing.
+  ///
+  /// In id, this message translates to:
+  /// **'Tulis dulu barang atau keperluannya.'**
+  String get costOtherMissing;
+
+  /// No description provided for @costOwnerMayChange.
+  ///
+  /// In id, this message translates to:
+  /// **'Pemilik bisa mengubah pembagian ini saat menyetujui.'**
+  String get costOwnerMayChange;
+
+  /// No description provided for @costPaidPer.
+  ///
+  /// In id, this message translates to:
+  /// **'Dibayar per apa?'**
+  String get costPaidPer;
+
+  /// No description provided for @costPayDateLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal bayar'**
+  String get costPayDateLabel;
+
+  /// No description provided for @costPayerStoreDirect.
+  ///
+  /// In id, this message translates to:
+  /// **'Saya bayar toko langsung'**
+  String get costPayerStoreDirect;
+
+  /// No description provided for @costPriceLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga per {satuan}'**
+  String costPriceLabel(String satuan);
+
+  /// No description provided for @costPriceMissing.
+  ///
+  /// In id, this message translates to:
+  /// **'Harganya belum diisi.'**
+  String get costPriceMissing;
+
+  /// No description provided for @costProofQuestion.
+  ///
+  /// In id, this message translates to:
+  /// **'Ada nota belanjanya?'**
+  String get costProofQuestion;
+
+  /// No description provided for @costQuantityInvalid.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah barang belum benar. Contoh: 10 atau 2,5.'**
+  String get costQuantityInvalid;
+
+  /// No description provided for @costQuantityLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah barang'**
+  String get costQuantityLabel;
+
+  /// No description provided for @costQuantityLine.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah barang: {barang}'**
+  String costQuantityLine(String barang);
+
+  /// No description provided for @costRateAdd.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah tarif'**
+  String get costRateAdd;
+
+  /// No description provided for @costRateAgreeButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Saya setuju tarif ini'**
+  String get costRateAgreeButton;
+
+  /// No description provided for @costRateAgreed.
+  ///
+  /// In id, this message translates to:
+  /// **'Penggarap sudah setuju.'**
+  String get costRateAgreed;
+
+  /// No description provided for @costRateFrom.
+  ///
+  /// In id, this message translates to:
+  /// **'Berlaku mulai {tanggal}'**
+  String costRateFrom(String tanggal);
+
+  /// No description provided for @costRateFromLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Berlaku mulai'**
+  String get costRateFromLabel;
+
+  /// No description provided for @costRateNotAgreed.
+  ///
+  /// In id, this message translates to:
+  /// **'Menunggu persetujuan penggarap.'**
+  String get costRateNotAgreed;
+
+  /// No description provided for @costRatePer.
+  ///
+  /// In id, this message translates to:
+  /// **'{harga} per {satuan}'**
+  String costRatePer(String harga, String satuan);
+
+  /// No description provided for @costRateQuestion.
+  ///
+  /// In id, this message translates to:
+  /// **'Berapa tarif yang disepakati?'**
+  String get costRateQuestion;
+
+  /// No description provided for @costRateSave.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan tarif'**
+  String get costRateSave;
+
+  /// No description provided for @costRateSaved.
+  ///
+  /// In id, this message translates to:
+  /// **'Tarif tersimpan.'**
+  String get costRateSaved;
+
+  /// No description provided for @costRatesEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Pemilik belum mengisi tarif.'**
+  String get costRatesEmpty;
+
+  /// No description provided for @costRatesEmptyOwner.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada tarif. Tanyakan harga setempat, lalu isi di sini.'**
+  String get costRatesEmptyOwner;
+
+  /// No description provided for @costRatesListTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Tarif kerja'**
+  String get costRatesListTitle;
+
+  /// No description provided for @costRatesTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Tarif kerja dan batas belanja'**
+  String get costRatesTitle;
+
+  /// No description provided for @costReasonGiven.
+  ///
+  /// In id, this message translates to:
+  /// **'Alasan: {alasan}'**
+  String costReasonGiven(String alasan);
+
+  /// No description provided for @costReasonMissing.
+  ///
+  /// In id, this message translates to:
+  /// **'Alasannya belum diisi.'**
+  String get costReasonMissing;
+
+  /// No description provided for @costReceiptPhotoButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto nota belanja'**
+  String get costReceiptPhotoButton;
+
+  /// No description provided for @costReceiptPhotoLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto nota'**
+  String get costReceiptPhotoLabel;
+
+  /// No description provided for @costReceiptPhotoMissing.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto nota belum diambil.'**
+  String get costReceiptPhotoMissing;
+
+  /// No description provided for @costRecordButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Catat biaya'**
+  String get costRecordButton;
+
+  /// No description provided for @costRejectQuestion.
+  ///
+  /// In id, this message translates to:
+  /// **'Tolak biaya ini?'**
+  String get costRejectQuestion;
+
+  /// No description provided for @costRemoveWorker.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus nama'**
+  String get costRemoveWorker;
+
+  /// No description provided for @costRequestQuestion.
+  ///
+  /// In id, this message translates to:
+  /// **'Mau belanja apa?'**
+  String get costRequestQuestion;
+
+  /// No description provided for @costRequestSend.
+  ///
+  /// In id, this message translates to:
+  /// **'Kirim permintaan izin'**
+  String get costRequestSend;
+
+  /// No description provided for @costRequestSent.
+  ///
+  /// In id, this message translates to:
+  /// **'Permintaan izin tersimpan. Dikirim saat ada sinyal.'**
+  String get costRequestSent;
+
+  /// No description provided for @costSaveFailed.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum tersimpan. Coba sekali lagi.'**
+  String get costSaveFailed;
+
+  /// No description provided for @costSavedMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Biaya tersimpan di HP. Dikirim saat ada sinyal.'**
+  String get costSavedMessage;
+
+  /// No description provided for @costShareForOwner.
+  ///
+  /// In id, this message translates to:
+  /// **'Anda menanggung {pemilik}, penggarap {penggarap}.'**
+  String costShareForOwner(String pemilik, String penggarap);
+
+  /// No description provided for @costShareForWorker.
+  ///
+  /// In id, this message translates to:
+  /// **'Pemilik menanggung {pemilik}, Anda {penggarap}.'**
+  String costShareForWorker(String pemilik, String penggarap);
+
+  /// No description provided for @costSplitButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Nota ini untuk beberapa kebun'**
+  String get costSplitButton;
+
+  /// No description provided for @costSplitMismatch.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah semua kebun harus {jumlah}.'**
+  String costSplitMismatch(String jumlah);
+
+  /// No description provided for @costSplitOnlyOne.
+  ///
+  /// In id, this message translates to:
+  /// **'Anda baru punya satu kebun di aplikasi ini.'**
+  String get costSplitOnlyOne;
+
+  /// No description provided for @costSplitTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Untuk kebun mana saja?'**
+  String get costSplitTitle;
+
+  /// No description provided for @costStageAsking.
+  ///
+  /// In id, this message translates to:
+  /// **'Menunggu izin pemilik'**
+  String get costStageAsking;
+
+  /// No description provided for @costStageCancelled.
+  ///
+  /// In id, this message translates to:
+  /// **'Dibatalkan'**
+  String get costStageCancelled;
+
+  /// No description provided for @costStageDenied.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum diizinkan'**
+  String get costStageDenied;
+
+  /// No description provided for @costStageGranted.
+  ///
+  /// In id, this message translates to:
+  /// **'Boleh dibeli'**
+  String get costStageGranted;
+
+  /// No description provided for @costStatePhotoButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto keadaannya'**
+  String get costStatePhotoButton;
+
+  /// No description provided for @costStatePhotoLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto keadaan'**
+  String get costStatePhotoLabel;
+
+  /// No description provided for @costStatePhotoMissing.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto keadaannya belum diambil.'**
+  String get costStatePhotoMissing;
+
+  /// No description provided for @costUnitHectare.
+  ///
+  /// In id, this message translates to:
+  /// **'hektare'**
+  String get costUnitHectare;
+
+  /// No description provided for @costUnitKg.
+  ///
+  /// In id, this message translates to:
+  /// **'kg'**
+  String get costUnitKg;
+
+  /// No description provided for @costUnitLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Satuan'**
+  String get costUnitLabel;
+
+  /// No description provided for @costUnitPersonDay.
+  ///
+  /// In id, this message translates to:
+  /// **'orang per hari'**
+  String get costUnitPersonDay;
+
+  /// No description provided for @costUnitTree.
+  ///
+  /// In id, this message translates to:
+  /// **'pohon'**
+  String get costUnitTree;
+
+  /// No description provided for @costUrgentReasonLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Kalau mendesak, tulis alasannya'**
+  String get costUrgentReasonLabel;
+
+  /// No description provided for @costUrgentReasonMissing.
+  ///
+  /// In id, this message translates to:
+  /// **'Minta izin dulu, atau tulis alasan mendesaknya.'**
+  String get costUrgentReasonMissing;
+
+  /// No description provided for @costUseDateHelper.
+  ///
+  /// In id, this message translates to:
+  /// **'Kosongkan bila barangnya belum dipakai.'**
+  String get costUseDateHelper;
+
+  /// No description provided for @costUseDateLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal dipakai'**
+  String get costUseDateLabel;
+
+  /// No description provided for @costWageSave.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan upah'**
+  String get costWageSave;
+
+  /// No description provided for @costWhatQuestion.
+  ///
+  /// In id, this message translates to:
+  /// **'Beli apa?'**
+  String get costWhatQuestion;
+
+  /// No description provided for @costWhoBears.
+  ///
+  /// In id, this message translates to:
+  /// **'Siapa yang menanggung?'**
+  String get costWhoBears;
+
+  /// No description provided for @costWhoWorked.
+  ///
+  /// In id, this message translates to:
+  /// **'Siapa yang bekerja?'**
+  String get costWhoWorked;
+
+  /// No description provided for @costWorkAmountLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah hasil kerja'**
+  String get costWorkAmountLabel;
+
+  /// No description provided for @costWorkAmountMissing.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah hasil kerja belum diisi.'**
+  String get costWorkAmountMissing;
+
+  /// No description provided for @costWorkDate.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal kerja'**
+  String get costWorkDate;
+
+  /// No description provided for @costWorkNameLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama pekerjaan, misalnya semprot'**
+  String get costWorkNameLabel;
+
+  /// No description provided for @costWorkNameMissing.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama pekerjaan belum diisi.'**
+  String get costWorkNameMissing;
+
+  /// No description provided for @costWorkPhotoButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto saat bekerja'**
+  String get costWorkPhotoButton;
+
+  /// No description provided for @costWorkPhotoMissing.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto saat bekerja belum diambil.'**
+  String get costWorkPhotoMissing;
+
+  /// No description provided for @costWorkQuestion.
+  ///
+  /// In id, this message translates to:
+  /// **'Upah untuk kerja apa?'**
+  String get costWorkQuestion;
+
+  /// No description provided for @costWorkerDays.
+  ///
+  /// In id, this message translates to:
+  /// **'Hari'**
+  String get costWorkerDays;
+
+  /// No description provided for @costWorkerLine.
+  ///
+  /// In id, this message translates to:
+  /// **'{nama}, {hari} hari'**
+  String costWorkerLine(String nama, int hari);
+
+  /// No description provided for @costWorkerName.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama'**
+  String get costWorkerName;
+
+  /// No description provided for @costWorkersMissing.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi nama dan jumlah hari tiap orang.'**
+  String get costWorkersMissing;
+
+  /// No description provided for @costWorkersTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Yang bekerja'**
+  String get costWorkersTitle;
+
+  /// No description provided for @budgetUsedSentence.
+  ///
+  /// In id, this message translates to:
+  /// **'Sudah terpakai {terpakai} dari {rencana}.'**
+  String budgetUsedSentence(String terpakai, String rencana);
+
+  /// No description provided for @budgetNotSetSentence.
+  ///
+  /// In id, this message translates to:
+  /// **'Sudah terpakai {terpakai}. Anggaran belum diisi.'**
+  String budgetNotSetSentence(String terpakai);
+
+  /// No description provided for @budgetSetButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Atur anggaran'**
+  String get budgetSetButton;
+
+  /// No description provided for @budgetSetQuestion.
+  ///
+  /// In id, this message translates to:
+  /// **'Berapa anggaran setahun?'**
+  String get budgetSetQuestion;
+
+  /// No description provided for @budgetCategoryLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Untuk apa?'**
+  String get budgetCategoryLabel;
+
+  /// No description provided for @budgetAmountLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Anggaran setahun'**
+  String get budgetAmountLabel;
+
+  /// No description provided for @budgetSave.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan anggaran'**
+  String get budgetSave;
+
+  /// No description provided for @budgetSaved.
+  ///
+  /// In id, this message translates to:
+  /// **'Anggaran tersimpan.'**
+  String get budgetSaved;
+
+  /// No description provided for @pointAdd.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah titik'**
+  String get pointAdd;
+
+  /// No description provided for @pointAddHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Pasang papan nomor di pohon, lalu tekan simpan di sebelahnya.'**
+  String get pointAddHint;
+
+  /// No description provided for @pointAddQuestion.
+  ///
+  /// In id, this message translates to:
+  /// **'Nomor berapa di papannya?'**
+  String get pointAddQuestion;
+
+  /// No description provided for @pointAnswerSaved.
+  ///
+  /// In id, this message translates to:
+  /// **'Tersimpan di HP. Dikirim saat ada sinyal.'**
+  String get pointAnswerSaved;
+
+  /// No description provided for @pointAskButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanyakan'**
+  String get pointAskButton;
+
+  /// No description provided for @pointAskLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Pertanyaan Anda'**
+  String get pointAskLabel;
+
+  /// No description provided for @pointAskMissing.
+  ///
+  /// In id, this message translates to:
+  /// **'Tulis dulu pertanyaannya.'**
+  String get pointAskMissing;
+
+  /// No description provided for @pointAskSend.
+  ///
+  /// In id, this message translates to:
+  /// **'Kirim pertanyaan'**
+  String get pointAskSend;
+
+  /// No description provided for @pointAskTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Apa yang ingin ditanyakan?'**
+  String get pointAskTitle;
+
+  /// No description provided for @pointBoardMissing.
+  ///
+  /// In id, this message translates to:
+  /// **'Papan tidak ada atau tidak terbaca'**
+  String get pointBoardMissing;
+
+  /// No description provided for @pointCannotReachButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak bisa ke titik ini'**
+  String get pointCannotReachButton;
+
+  /// No description provided for @pointCannotReachQuestion.
+  ///
+  /// In id, this message translates to:
+  /// **'Kenapa tidak bisa ke sana?'**
+  String get pointCannotReachQuestion;
+
+  /// No description provided for @pointDangerous.
+  ///
+  /// In id, this message translates to:
+  /// **'Berbahaya'**
+  String get pointDangerous;
+
+  /// No description provided for @pointDeadline.
+  ///
+  /// In id, this message translates to:
+  /// **'Paling lambat {tanggal}'**
+  String pointDeadline(String tanggal);
+
+  /// No description provided for @pointFirstPhoto.
+  ///
+  /// In id, this message translates to:
+  /// **'Ini foto pertama dari titik ini.'**
+  String get pointFirstPhoto;
+
+  /// No description provided for @pointFlooded.
+  ///
+  /// In id, this message translates to:
+  /// **'Terendam air'**
+  String get pointFlooded;
+
+  /// No description provided for @pointGoodButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Baik'**
+  String get pointGoodButton;
+
+  /// No description provided for @pointLocationFound.
+  ///
+  /// In id, this message translates to:
+  /// **'Lokasi titik ikut disimpan.'**
+  String get pointLocationFound;
+
+  /// No description provided for @pointLocationNone.
+  ///
+  /// In id, this message translates to:
+  /// **'Lokasi tidak terbaca. Nomornya tetap bisa disimpan.'**
+  String get pointLocationNone;
+
+  /// No description provided for @pointMissedLine.
+  ///
+  /// In id, this message translates to:
+  /// **'Titik {nomor} belum difoto sampai {tanggal}. Ada kendala apa?'**
+  String pointMissedLine(int nomor, String tanggal);
+
+  /// No description provided for @pointNeedsBoard.
+  ///
+  /// In id, this message translates to:
+  /// **'Papannya perlu dipasang lagi.'**
+  String get pointNeedsBoard;
+
+  /// No description provided for @pointNewPhoto.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto baru, {tanggal}'**
+  String pointNewPhoto(String tanggal);
+
+  /// No description provided for @pointNoLocation.
+  ///
+  /// In id, this message translates to:
+  /// **'Lokasinya belum tersimpan.'**
+  String get pointNoLocation;
+
+  /// No description provided for @pointNotProof.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto ini menunjukkan keadaan kebun. Foto tidak bisa memastikan jumlah pupuk.'**
+  String get pointNotProof;
+
+  /// No description provided for @pointNotReviewed.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum dilihat'**
+  String get pointNotReviewed;
+
+  /// No description provided for @pointNumber.
+  ///
+  /// In id, this message translates to:
+  /// **'Titik nomor {nomor}'**
+  String pointNumber(int nomor);
+
+  /// No description provided for @pointNumberLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nomor papan'**
+  String get pointNumberLabel;
+
+  /// No description provided for @pointNumberMissing.
+  ///
+  /// In id, this message translates to:
+  /// **'Nomor papan belum diisi.'**
+  String get pointNumberMissing;
+
+  /// No description provided for @pointNumberUsed.
+  ///
+  /// In id, this message translates to:
+  /// **'Nomor {nomor} sudah dipakai. Pilih nomor lain.'**
+  String pointNumberUsed(int nomor);
+
+  /// No description provided for @pointOldPhoto.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto sebelumnya'**
+  String get pointOldPhoto;
+
+  /// No description provided for @pointOldPhotoOn.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto sebelumnya, {tanggal}'**
+  String pointOldPhotoOn(String tanggal);
+
+  /// No description provided for @pointPhotoButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Ambil foto titik'**
+  String get pointPhotoButton;
+
+  /// No description provided for @pointPhotoHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Nomor papannya harus terlihat di foto.'**
+  String get pointPhotoHint;
+
+  /// No description provided for @pointPhotoMissing.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto titik belum diambil.'**
+  String get pointPhotoMissing;
+
+  /// No description provided for @pointPhotoQuestion.
+  ///
+  /// In id, this message translates to:
+  /// **'Pergi ke papan nomor ini'**
+  String get pointPhotoQuestion;
+
+  /// No description provided for @pointPhotoSave.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan foto titik'**
+  String get pointPhotoSave;
+
+  /// No description provided for @pointPhotoTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto titik'**
+  String get pointPhotoTitle;
+
+  /// No description provided for @pointRemoveBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Titik ini tidak akan diminta lagi. Foto lamanya tetap ada.'**
+  String get pointRemoveBody;
+
+  /// No description provided for @pointRemoveButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Berhenti pakai titik ini'**
+  String get pointRemoveButton;
+
+  /// No description provided for @pointRemoveQuestion.
+  ///
+  /// In id, this message translates to:
+  /// **'Berhenti pakai titik nomor {nomor}?'**
+  String pointRemoveQuestion(int nomor);
+
+  /// No description provided for @pointReviewSaved.
+  ///
+  /// In id, this message translates to:
+  /// **'Jawaban Anda tersimpan.'**
+  String get pointReviewSaved;
+
+  /// No description provided for @pointReviewed.
+  ///
+  /// In id, this message translates to:
+  /// **'Sudah dilihat'**
+  String get pointReviewed;
+
+  /// No description provided for @pointSave.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan titik'**
+  String get pointSave;
+
+  /// No description provided for @pointSaved.
+  ///
+  /// In id, this message translates to:
+  /// **'Titik nomor {nomor} tersimpan.'**
+  String pointSaved(int nomor);
+
+  /// No description provided for @pointTreeHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto pohonnya saja. Pemilik akan tahu papannya hilang.'**
+  String get pointTreeHint;
+
+  /// No description provided for @pointTreePhotoMissing.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto pohonnya belum diambil.'**
+  String get pointTreePhotoMissing;
+
+  /// No description provided for @pointsBoards.
+  ///
+  /// In id, this message translates to:
+  /// **'Papan nomor: {jumlah}'**
+  String pointsBoards(int jumlah);
+
+  /// No description provided for @pointsMissed.
+  ///
+  /// In id, this message translates to:
+  /// **'Terlewat'**
+  String get pointsMissed;
+
+  /// No description provided for @pointsNothingToDo.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada titik yang perlu difoto.'**
+  String get pointsNothingToDo;
+
+  /// No description provided for @pointsPhotos.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto dari titik'**
+  String get pointsPhotos;
+
+  /// No description provided for @pointsSuggestion.
+  ///
+  /// In id, this message translates to:
+  /// **'Sebaiknya ada {jumlah} titik: 3 di dalam, 2 di batas, 1 di tempat kumpul hasil.'**
+  String pointsSuggestion(int jumlah);
+
+  /// No description provided for @pointsTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Titik kebun'**
+  String get pointsTitle;
+
+  /// No description provided for @pointsToPhotograph.
+  ///
+  /// In id, this message translates to:
+  /// **'Perlu difoto'**
+  String get pointsToPhotograph;
+
+  /// No description provided for @pointsUnreachable.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak bisa didatangi'**
+  String get pointsUnreachable;
+
+  /// No description provided for @pointsWaiting.
+  ///
+  /// In id, this message translates to:
+  /// **'Menunggu foto'**
+  String get pointsWaiting;
+
+  /// No description provided for @toolAdd.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah alat'**
+  String get toolAdd;
+
+  /// No description provided for @toolAddQuestion.
+  ///
+  /// In id, this message translates to:
+  /// **'Alat apa yang dititipkan?'**
+  String get toolAddQuestion;
+
+  /// No description provided for @toolBroken.
+  ///
+  /// In id, this message translates to:
+  /// **'Rusak'**
+  String get toolBroken;
+
+  /// No description provided for @toolCheckButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Cek alat ini'**
+  String get toolCheckButton;
+
+  /// No description provided for @toolCheckQuestion.
+  ///
+  /// In id, this message translates to:
+  /// **'Bagaimana keadaan alat ini?'**
+  String get toolCheckQuestion;
+
+  /// No description provided for @toolCheckSave.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan keadaan alat'**
+  String get toolCheckSave;
+
+  /// No description provided for @toolLastChecked.
+  ///
+  /// In id, this message translates to:
+  /// **'Terakhir dicek {tanggal}'**
+  String toolLastChecked(String tanggal);
+
+  /// No description provided for @toolLost.
+  ///
+  /// In id, this message translates to:
+  /// **'Hilang'**
+  String get toolLost;
+
+  /// No description provided for @toolNameLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama alat, misalnya mesin potong rumput'**
+  String get toolNameLabel;
+
+  /// No description provided for @toolNameMissing.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama alat belum diisi.'**
+  String get toolNameMissing;
+
+  /// No description provided for @toolNeverChecked.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum pernah dicek'**
+  String get toolNeverChecked;
+
+  /// No description provided for @toolPhotoButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto alat'**
+  String get toolPhotoButton;
+
+  /// No description provided for @toolPhotoMissing.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto alat belum diambil.'**
+  String get toolPhotoMissing;
+
+  /// No description provided for @toolPresent.
+  ///
+  /// In id, this message translates to:
+  /// **'Ada dan bisa dipakai'**
+  String get toolPresent;
+
+  /// No description provided for @toolPurchaseTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Dibeli dengan biaya yang mana?'**
+  String get toolPurchaseTitle;
+
+  /// No description provided for @toolReplaceButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Catat alat pengganti'**
+  String get toolReplaceButton;
+
+  /// No description provided for @toolReplaceQuestion.
+  ///
+  /// In id, this message translates to:
+  /// **'Apa pengganti {alat}?'**
+  String toolReplaceQuestion(String alat);
+
+  /// No description provided for @toolReplaces.
+  ///
+  /// In id, this message translates to:
+  /// **'Pengganti {alat} yang lama'**
+  String toolReplaces(String alat);
+
+  /// No description provided for @toolReturned.
+  ///
+  /// In id, this message translates to:
+  /// **'Sudah dikembalikan'**
+  String get toolReturned;
+
+  /// No description provided for @toolSave.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan alat'**
+  String get toolSave;
+
+  /// No description provided for @toolSaved.
+  ///
+  /// In id, this message translates to:
+  /// **'Alat tersimpan.'**
+  String get toolSaved;
+
+  /// No description provided for @toolsDue.
+  ///
+  /// In id, this message translates to:
+  /// **'{jumlah} alat perlu dicek dan difoto lagi.'**
+  String toolsDue(int jumlah);
+
+  /// No description provided for @toolsEmptyOwner.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada alat. Catat alat milik Anda yang dititipkan.'**
+  String get toolsEmptyOwner;
+
+  /// No description provided for @toolsEmptyWorker.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada alat yang dititipkan.'**
+  String get toolsEmptyWorker;
+
+  /// No description provided for @toolsTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Daftar alat'**
+  String get toolsTitle;
 }
 
 class _AppLocalizationsDelegate

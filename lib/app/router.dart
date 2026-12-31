@@ -5,6 +5,7 @@ import 'package:bukutimbang/core/time/clock.dart';
 import 'package:bukutimbang/features/account/domain/consent_policy.dart';
 import 'package:bukutimbang/features/account/domain/user_session.dart';
 import 'package:bukutimbang/features/monitoring/data/monitoring_repository.dart';
+import 'package:bukutimbang/features/plot_points/ui/plot_points_screen.dart';
 import 'package:bukutimbang/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:bukutimbang/features/account/ui/consent_screen.dart';
@@ -32,6 +33,7 @@ import 'package:bukutimbang/features/members/ui/members_list_screen.dart';
 import 'package:bukutimbang/features/payments/ui/duplicate_payments_screen.dart';
 import 'package:bukutimbang/features/payments/ui/multi_pay_screen.dart';
 import 'package:bukutimbang/features/payments/ui/pay_receipt_screen.dart';
+import 'package:bukutimbang/features/calendar/domain/calendar_models.dart' show formatYmdUtc;
 import 'package:bukutimbang/features/calendar/ui/calendar_screen.dart';
 import 'package:bukutimbang/features/calendar/ui/schedule_settings_screen.dart';
 import 'package:bukutimbang/features/calendar/ui/task_detail_screen.dart';
@@ -127,6 +129,7 @@ const String calendarRoute = '/garden/calendar';
 const String taskDetailRoute = '/garden/calendar/task';
 const String scheduleSettingsRoute = '/garden/calendar/settings';
 const String expensesRoute = '/garden/expenses';
+const String plotPointsRoute = '/garden/points-check';
 const String addExpenseRoute = '/garden/expenses/add';
 const String budgetActualRoute = '/garden/expenses/budget';
 const String payReimbursementRoute = '/garden/expenses/reimbursement';
@@ -526,6 +529,40 @@ GoRouter createRouter({
         builder: (context, state) => _withExtra<ExpensesScreenArgs>(
           state.extra,
           (args) => ExpensesScreen(args: args),
+          orElse: () => _TenancyByLinkScreen(
+            tenancyId: state.uri.queryParameters['tenancyId'],
+            builder: (tenancy, session) => ExpensesScreen(
+              args: ExpensesScreenArgs(
+                plotId: tenancy.plotId,
+                tenancyId: tenancy.tenancyId,
+                plotName: tenancy.plotName,
+                plotShareOwnerBp: tenancy.ownerShareBp,
+                isOwner: tenancy.ownerAccountId == session.accountId,
+                actorAccountId: session.accountId,
+                deviceCode: session.deviceCode,
+              ),
+            ),
+          ),
+        ),
+      ),
+      GoRoute(
+        path: plotPointsRoute,
+        builder: (context, state) => _withExtra<PlotPointsArgs>(
+          state.extra,
+          (args) => PlotPointsScreen(args: args),
+          orElse: () => _TenancyByLinkScreen(
+            tenancyId: state.uri.queryParameters['tenancyId'],
+            builder: (tenancy, session) => PlotPointsScreen(
+              args: PlotPointsArgs(
+                plotId: tenancy.plotId,
+                plotName: tenancy.plotName,
+                tenancyId: tenancy.tenancyId,
+                isOwner: tenancy.ownerAccountId == session.accountId,
+                actorAccountId: session.accountId,
+                deviceCode: session.deviceCode,
+              ),
+            ),
+          ),
         ),
       ),
       GoRoute(
@@ -838,6 +875,7 @@ typedef _LinkedTenancy = ({
   String workerName,
   String ownerAccountId,
   int maxIdleDays,
+  int ownerShareBp,
   String? stopRequestedAt,
 });
 
@@ -861,12 +899,20 @@ class _TenancyByLinkScreenState extends ConsumerState<_TenancyByLinkScreen> {
     final rows = await ref.read(databaseProvider).getAll(
       '''
       SELECT g.id, g.lahan_id, g.nama_penggarap, g.diajukan_berhenti_pada,
-             l.nama, l.pemilik_akun_id, l.batas_hari_kosong
+             l.nama, l.pemilik_akun_id, l.batas_hari_kosong,
+             (SELECT a.bagian_pemilik_bp FROM aturan_bagi a
+              WHERE a.garapan_id = g.id
+                AND a.disetujui_pemilik_pada IS NOT NULL
+                AND a.disetujui_penggarap_pada IS NOT NULL
+                AND a.berlaku_dari <= ?
+              ORDER BY a.berlaku_dari DESC, a.dibuat_pada DESC
+              LIMIT 1) AS bagian_pemilik_bp
       FROM garapan g
       JOIN lahan l ON l.id = g.lahan_id
       WHERE ${id.isEmpty ? "g.penggarap_akun_id = ? AND g.status = 'aktif'" : 'g.id = ?'}
       ''',
       [
+        formatYmdUtc(ref.read(clockProvider).nowUtc().toLocal()),
         if (id.isEmpty)
           ref.read(sessionControllerProvider)?.accountId ?? ''
         else
@@ -882,6 +928,7 @@ class _TenancyByLinkScreenState extends ConsumerState<_TenancyByLinkScreen> {
       workerName: (row['nama_penggarap'] as String?) ?? '',
       ownerAccountId: row['pemilik_akun_id'] as String,
       maxIdleDays: (row['batas_hari_kosong'] as int?) ?? 14,
+      ownerShareBp: (row['bagian_pemilik_bp'] as int?) ?? 5000,
       stopRequestedAt: row['diajukan_berhenti_pada'] as String?,
     );
   }
