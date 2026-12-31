@@ -72,7 +72,7 @@ Semua pekerjaan harian selesai tanpa internet, lalu terkirim sendiri tanpa hilan
 - [x] **UC-02-T4** Buat penanda jumlah belum terkirim.
     - Tempat: `lib/inti/sinkron/`
     - Selesai bila: uji widget: angka naik saat menulis dan turun saat terkirim.
-- [ ] **UC-02-T5** Tulis aturan sinkron per peran.
+- [x] **UC-02-T5** Tulis aturan sinkron per peran.
     - Tempat: `powersync/`
     - Selesai bila: uji dengan 3 akun: pemilik lahan tidak menerima `nota`, `timbangan`, atau `buku_kas` pengepul.
 - [x] **UC-02-T6** Buat pemeriksaan jam HP dan sisa memori.
@@ -90,3 +90,6 @@ Semua pekerjaan harian selesai tanpa internet, lalu terkirim sendiri tanpa hilan
 - Semua folder, nama file, class, fungsi, dan variabel memakai bahasa Inggris universal di dalam `lib/core/{sync,photo,time}/` dan `lib/features/sync/ui/`.
 - **UC-02-T5**: `powersync/sync-rules.yaml` dan uji statis 3 peran (`test/powersync/sync_rules_test.dart`) sudah selesai dan lulus. Pengujian end-to-end dengan 3 akun di server PowerSync menunggu proyek PowerSync & Supabase aktif, sehingga T5 dan T8 akan dicentang penuh bersama tugas server lainnya.
 - Seluruh kriteria penerimaan aplikasi (K1–K4) sudah diuji dan lulus; prasyarat aplikasi untuk `UC-04` dan `UC-15` sudah terpenuhi.
+
+- Uji SQL dan aturan sinkron berjalan di Postgres sungguhan lewat `supabase/tests/jalankan.sh` dan `powersync/periksa.sh`.
+- Sebelum migrasi 26, setiap akun yang masuk bisa membuka dan menimpa foto bukti siapa pun. Kini foto mengikuti hak baca barisnya.

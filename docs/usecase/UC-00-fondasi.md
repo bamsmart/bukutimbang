@@ -48,7 +48,7 @@ Proyek punya kerangka, database di HP, fungsi uang, dan alat uji yang dipakai se
 - [x] **UC-00-T10** Buat sumber waktu, `id`, dan `kode_hp` yang bisa diganti saat uji.
     - Tempat: `lib/inti/waktu/`, `lib/inti/identitas/`
     - Selesai bila: uji memakai waktu tetap.
-- [ ] **UC-00-T11** Siapkan migrasi Supabase awal: semua tabel tahap 1, `diterima_server_pada`, dan aturan baris menolak semuanya.
+- [x] **UC-00-T11** Siapkan migrasi Supabase awal: semua tabel tahap 1, `diterima_server_pada`, dan aturan baris menolak semuanya.
     - Tempat: `supabase/migrations/`
     - Selesai bila: migrasi berjalan di Supabase lokal; tanpa aturan khusus, semua akses ditolak.
 - [x] **UC-00-T12** Tulis cara mengisi alamat server lewat `--dart-define`.
@@ -64,3 +64,5 @@ Proyek punya kerangka, database di HP, fungsi uang, dan alat uji yang dipakai se
 - Warna, ukuran, dan sudut komponen di `lib/app/theme.dart` mengikuti `docs/desain/README.md` (versi 2).
 - `sqlite_async` dipromosikan dari transitive dependency menjadi direct dependency di `pubspec.yaml` karena `PowerSyncDatabase.writeTransaction` memakai `SqliteWriteContext` dari `sqlite_async` (re-export di `powersync/sqlite_async.dart` sudah deprecated).
 - **UC-00-T11**: file migrasi `supabase/migrations/20261228000000_initial_schema.sql` dan uji statisnya (`test/supabase/initial_migration_test.dart`) sudah selesai, tetapi belum dijalankan di Supabase lokal karena Docker dan Supabase CLI belum terpasang di mesin ini. Sesuai aturan UC-00, T11 dan T13 akan dicentang penuh setelah migrasi diuji di Supabase lokal; seluruh prasyarat aplikasi untuk `UC-01` sudah terpenuhi.
+
+- Uji SQL dan aturan sinkron berjalan di Postgres sungguhan lewat `supabase/tests/jalankan.sh` dan `powersync/periksa.sh`. Migrasi belum dicoba di proyek Supabase sungguhan dari cabang ini.

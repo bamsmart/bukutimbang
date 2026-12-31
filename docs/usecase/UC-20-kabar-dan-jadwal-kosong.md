@@ -83,3 +83,5 @@ Kabar penting sampai ke HP, dan masa tanpa penjualan cepat terlihat.
 Membuat proyek Firebase memerlukan akun Bams. Jangan mengaktifkan paket berbayar.
 
 - `NotificationTokenManager` (`lib/core/notifications/notification_token_manager.dart`) dan `AccountRepository.signOut` sudah mengelola siklus `perangkat.token_kabar` (simpan, perbarui saat refresh, hapus `NULL` saat keluar) lewat antarmuka `PushMessagingAdapter`. Pemasangan `firebase_messaging` + `google-services.json` di `android/` tinggal diikat ke `PushMessagingAdapter` setelah proyek Firebase dibuat dengan akun Bams.
+
+- Kabar tentang setoran, kalender, berhenti, dan jadwal kosong sebelumnya membuka halaman "tidak ditemukan" atau formulir tanpa kebun. Kini membawa id dan ada ujinya di `test/app/notification_links_test.dart`.

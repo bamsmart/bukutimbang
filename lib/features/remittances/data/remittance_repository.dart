@@ -256,7 +256,7 @@ class RemittanceRepository {
           resolvedOwnerIds.first,
           'Setoran bagi hasil dikirim',
           'Penggarap mencatat kiriman bagi hasil. Mohon periksa rekening Anda.',
-          '/garden/inspect',
+          '/remittances/check/${created.first.id}',
         ],
       );
     });
@@ -499,7 +499,7 @@ class RemittanceRepository {
             workerAccountId,
             'Konfirmasi setoran dibatalkan',
             'Pemilik kebun membatalkan konfirmasi penerimaan setoran. Silakan cek rinciannya.',
-            '/garden/inspect',
+            '/remittances/check/$remittanceId',
           ],
         );
       }

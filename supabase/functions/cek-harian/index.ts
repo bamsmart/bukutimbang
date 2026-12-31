@@ -158,7 +158,7 @@ Deno.serve(async (req: Request) => {
         nama_kebun: lahan.nama,
         judul: "Kabar panen kebun",
         isi: `${lahan.nama} belum ada penjualan ${maxIdle} hari. Apakah panen ditunda?`,
-        rute: "/garden/answer-idle",
+        rute: `/garden/answer-idle?tenancyId=${g.id}`,
       });
       if (ok) sentCount++;
     } else {

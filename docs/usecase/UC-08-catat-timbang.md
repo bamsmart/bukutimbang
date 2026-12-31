@@ -92,7 +92,7 @@ Satu setoran tercatat cepat dan benar, termasuk beberapa timbangan dan beberapa 
 - [x] **UC-08-T7** Buat Daftar sesi: tempat dan tanggal.
     - Tempat: `lib/fitur/timbang/ui/`
     - Selesai bila: uji urutan dan total per sesi.
-- [ ] **UC-08-T8** Tulis aturan baris dan aturan sinkron untuk tabel use case ini.
+- [x] **UC-08-T8** Tulis aturan baris dan aturan sinkron untuk tabel use case ini.
     - Tempat: `supabase/migrations/`, `powersync/`
     - Selesai bila: bisnis lain tidak terbaca.
 - [x] **UC-08-T9** Tambahkan harga khusus dan penyesuaian rupiah.
@@ -112,3 +112,5 @@ Satu setoran tercatat cepat dan benar, termasuk beberapa timbangan dan beberapa 
 - **UC-08-T2, T6, T9, T10 (domain)**: `calculateWeighing`, `calculateReceiptTotals` (`R2_R3_timbangan` & `R3_total_nota` lulus termasuk penyesuaian wajib keterangan), `isUnusualWeight` (> 3x median 10 timbangan terakhir K4), `isDuplicateRapidWeighing`, `isValidBackdatedEventDate` (maks 30 hari K8), dan `findDuplicateDeviceReceiptIds` (deteksi dua `kode_hp` tanpa hapus otomatis K7).
 - **UC-08-T3, T5, T7**: `WeighingRepository` (simpan `timbangan` + `potongan_timbangan` + `antrean_foto` + total `nota` dalam satu transaksi, pemulihan draf K3, sesi kemarin, daftar sesi dengan total) dan layar `WeighingScreen` (papan angka ≥ 56 dp, K1 Rp1.330.000, K4 izin ubah potongan) + `SessionsListScreen`.
 - **UC-08-T8**: migrasi RLS `supabase/migrations/20261229000003_uc08_weighing_rls.sql` dan uji statis `test/supabase/uc08_weighing_rls_test.dart` selesai; eksekusi SQL langsung menunggu Docker & Supabase CLI. Prasyarat aplikasi untuk `UC-09` terpenuhi.
+
+- Uji SQL dan aturan sinkron berjalan di Postgres sungguhan lewat `supabase/tests/jalankan.sh` dan `powersync/periksa.sh`.

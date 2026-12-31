@@ -4210,4 +4210,108 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get plotNoReportToInspect =>
       'Belum ada laporan penjualan untuk diperiksa.';
+
+  @override
+  String get evidencePhotoLoading => 'Membuka foto…';
+
+  @override
+  String get evidencePhotoNeedsSignal =>
+      'Foto belum bisa dibuka. Coba lagi saat ada sinyal.';
+
+  @override
+  String get evidencePhotoNotSent =>
+      'Foto masih di HP pengirim dan belum terkirim.';
+
+  @override
+  String get inspectReceiptPhotoLabel => 'Foto nota';
+
+  @override
+  String get checkRemitTitle => 'Cek uang masuk';
+
+  @override
+  String checkRemitFrom(String worker, String plot) {
+    return 'Dari $worker, $plot';
+  }
+
+  @override
+  String checkRemitSentTransfer(String date) {
+    return 'Ditransfer $date';
+  }
+
+  @override
+  String checkRemitSentCash(String date) {
+    return 'Dibayar tunai $date';
+  }
+
+  @override
+  String checkRemitLoanPart(String amount) {
+    return 'Termasuk cicilan pinjaman $amount';
+  }
+
+  @override
+  String get checkRemitSalesTitle => 'Untuk penjualan';
+
+  @override
+  String get checkRemitProofLabel => 'Bukti kirim';
+
+  @override
+  String get checkRemitNoProof => 'Tidak ada foto bukti kirim.';
+
+  @override
+  String get checkRemitBankReminder =>
+      'Buka rekening Anda dulu. Apakah uangnya sudah masuk?';
+
+  @override
+  String get checkRemitCashReminder =>
+      'Apakah uang tunainya sudah Anda pegang?';
+
+  @override
+  String get checkRemitQuestionButton => 'Belum masuk, tanyakan';
+
+  @override
+  String get checkRemitQuestionTitle => 'Tanyakan ke penggarap';
+
+  @override
+  String get checkRemitQuestionHint => 'Misalnya: belum masuk sampai hari ini';
+
+  @override
+  String get checkRemitReasonMissing => 'Tulis dulu keterangannya.';
+
+  @override
+  String get checkRemitReasonSave => 'Simpan';
+
+  @override
+  String get checkRemitStatusSent => 'Menunggu pemilik memeriksa uangnya';
+
+  @override
+  String get checkRemitStatusReceived => 'Uang sudah diterima pemilik';
+
+  @override
+  String get checkRemitStatusDisputed => 'Pemilik bilang uangnya belum masuk';
+
+  @override
+  String get checkRemitStatusCancelled => 'Setoran ini dibatalkan';
+
+  @override
+  String get checkRemitCancelExplain => 'Salah isi? Batalkan lalu catat lagi.';
+
+  @override
+  String get checkRemitCancelButton => 'Batalkan setoran';
+
+  @override
+  String get checkRemitFailed => 'Belum tersimpan. Coba sekali lagi.';
+
+  @override
+  String get checkRemitNotFound =>
+      'Setoran ini belum ada di HP Anda. Coba lagi saat ada sinyal.';
+
+  @override
+  String checkRemitCardTitle(String amount) {
+    return 'Cek uang masuk $amount';
+  }
+
+  @override
+  String checkRemitCardCount(int count) {
+    return '$count setoran menunggu Anda periksa';
+  }
 }

@@ -12,6 +12,7 @@ import 'package:bukutimbang/features/owner_reports/ui/owner_net_report_screen.da
 import 'package:bukutimbang/features/plots/data/plot_repository.dart';
 import 'package:bukutimbang/features/plots/domain/plot_models.dart';
 import 'package:bukutimbang/features/plots/ui/plot_settings_screen.dart';
+import 'package:bukutimbang/features/remittances/ui/check_remittance_screen.dart';
 import 'package:bukutimbang/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -103,6 +104,7 @@ class OwnerPlotsScreen extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const SyncStatusBadge(),
+              const RemittancesToCheckCard(),
               if (summary != null && cards.isNotEmpty) ...[
                 const SizedBox(height: AppTheme.cardGap),
                 _OwnerTotalsHeader(summary: summary, l10n: l10n),

@@ -70,10 +70,10 @@ Pengguna masuk dengan akun Google, lalu langsung melihat mode yang sesuai dengan
 - [x] **UC-01-T4** Buat menu profil dengan ganti mode dan keluar.
     - Tempat: `lib/fitur/akun/ui/`
     - Selesai bila: keluar dengan catatan belum terkirim menampilkan peringatan.
-- [ ] **UC-01-T5** Tulis aturan baris untuk `akun` dan `perangkat`: hanya pemiliknya.
+- [x] **UC-01-T5** Tulis aturan baris untuk `akun` dan `perangkat`: hanya pemiliknya.
     - Tempat: `supabase/migrations/`
     - Selesai bila: uji SQL: akun A tidak bisa membaca akun B.
-- [ ] **UC-01-T6** Buat daftar HP yang dipakai dan tombol Keluarkan.
+- [x] **UC-01-T6** Buat daftar HP yang dipakai dan tombol Keluarkan.
     - Tempat: `lib/fitur/akun/`, `supabase/migrations/`
     - Selesai bila: ada uji SQL bahwa HP dengan `dikeluarkan_pada` tidak bisa menulis atau menerima data.
 - [x] **UC-01-T7** Buat penautan akun Google cadangan.
@@ -88,3 +88,6 @@ Pengguna masuk dengan akun Google, lalu langsung melihat mode yang sesuai dengan
 - Seluruh folder, nama file, dan simbol memakai bahasa Inggris universal (`lib/features/account/{domain,data,ui}/`, `UserSession`, `AccountRepository`, `SignInScreen`, `RolePickerScreen`, `ProfileScreen`, `DevicesScreen`), sedangkan tabel/kolom SQL tetap bahasa Indonesia (`akun`, `perangkat`) dan teks layar di `lib/l10n/app_id.arb`. Tampilan `RolePickerScreen` mengikuti acuan `docs/desain/gambar/01-pengepul-Mulai.png`.
 - **UC-01-T5 & UC-01-T6**: seluruh bagian aplikasi (`DevicesScreen`, `revokeDevice`, redirect HP yang dikeluarkan) dan file migrasi RLS `supabase/migrations/20261228000001_uc01_account_device_rls.sql` beserta uji statisnya sudah selesai. Uji eksekusi SQL langsung di Postgres lokal menunggu Docker dan Supabase CLI terpasang, sehingga T5, T6, dan T8 akan dicentang penuh bersama tugas server lainnya.
 - Seluruh kriteria penerimaan aplikasi (K1–K5) sudah memiliki uji otomatis dan lulus; prasyarat aplikasi untuk `UC-02` dan `UC-03` sudah terpenuhi.
+
+- Uji SQL dan aturan sinkron berjalan di Postgres sungguhan lewat `supabase/tests/jalankan.sh` dan `powersync/periksa.sh`.
+- HP yang dikeluarkan ternyata masih bisa membaca dan menulis tabel kebun. Migrasi 26 menutupnya untuk semua tabel.

@@ -71,7 +71,7 @@ Pengepul mengatur sendiri potongan berat, tanpa ada angka yang ditanam di kode.
 - [x] **UC-07-T5** Buat pengaturan pembulatan, izin ubah, dan batas.
     - Tempat: `lib/fitur/potongan/ui/`
     - Selesai bila: uji widget izin mati dan hidup.
-- [ ] **UC-07-T6** Tulis aturan baris dan aturan sinkron untuk tabel use case ini.
+- [x] **UC-07-T6** Tulis aturan baris dan aturan sinkron untuk tabel use case ini.
     - Tempat: `supabase/migrations/`, `powersync/`
     - Selesai bila: hanya pemilik bisnis bisa mengubah aturan.
 - [ ] **UC-07-T7** Periksa seluruh use case.
@@ -85,3 +85,5 @@ Pengepul mengatur sendiri potongan berat, tanpa ada angka yang ditanam di kode.
 - **UC-07-T3**: `DeductionRepository` di `lib/features/deductions/data/deduction_repository.dart` (menutup aturan lama sehari sebelumnya tanpa menghapus, menulis `riwayat_perubahan`, dan menyimpan pengaturan pembulatan/izin ubah/batas) selesai beserta uji SQLite.
 - **UC-07-T4 & T5**: `DeductionsScreen` dan `DeductionFormScreen` di `lib/features/deductions/ui/` dengan contoh hitungan 100 kg langsung berubah saat diketik serta pengaturan pembulatan dan izin ubah selesai beserta uji widget.
 - **UC-07-T6**: migrasi RLS `supabase/migrations/20261229000002_uc07_deductions_rls.sql` dan uji statis `test/supabase/uc07_deductions_rls_test.dart` selesai; eksekusi SQL langsung menunggu Docker & Supabase CLI. Seluruh prasyarat aplikasi untuk `UC-08` terpenuhi.
+
+- Uji SQL dan aturan sinkron berjalan di Postgres sungguhan lewat `supabase/tests/jalankan.sh` dan `powersync/periksa.sh`.

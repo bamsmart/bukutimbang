@@ -1,18 +1,19 @@
 import 'package:bukutimbang/app/router.dart';
 import 'package:bukutimbang/core/db/database.dart';
 import 'package:bukutimbang/core/photo/photo_capture_service.dart';
+import 'package:bukutimbang/core/time/clock.dart';
 import 'package:bukutimbang/core/weight/weight.dart';
 import 'package:bukutimbang/features/account/ui/session_controller.dart';
 import 'package:bukutimbang/features/calendar/ui/calendar_screen.dart';
 import 'package:bukutimbang/features/expenses/ui/expenses_screen.dart';
-import 'package:bukutimbang/features/garden/domain/proof_status.dart';
-import 'package:bukutimbang/features/garden/ui/inspect_report_screen.dart';
+import 'package:bukutimbang/features/garden/data/report_inspection_loader.dart';
 import 'package:bukutimbang/features/kasbon/ui/plot_kasbon_screen.dart';
 import 'package:bukutimbang/features/monitoring/data/monitoring_repository.dart';
 import 'package:bukutimbang/features/monitoring/domain/yield_monitoring.dart';
 import 'package:bukutimbang/features/oversight/ui/oversight_summary_screen.dart';
 import 'package:bukutimbang/features/plots/domain/plot_models.dart';
 import 'package:bukutimbang/features/points/ui/points_screen.dart';
+import 'package:bukutimbang/features/remittances/ui/check_remittance_screen.dart';
 import 'package:bukutimbang/features/settlement/ui/plot_status_screen.dart';
 import 'package:bukutimbang/features/settlement/ui/settlement_screen.dart';
 import 'package:bukutimbang/features/settlement/ui/stop_tenancy_screen.dart';
@@ -282,7 +283,7 @@ class _PlotDetailScreenState extends ConsumerState<PlotDetailScreen> {
       final db = ref.read(databaseProvider);
       final row = await db.getOptional(
         '''
-        SELECT id, label_sumber, foto_path, nilai, bagian_pemilik, ganda_dari_id
+        SELECT id
         FROM nota_lahan
         WHERE lahan_id = ? AND dibatalkan_pada IS NULL
         ORDER BY tanggal DESC, dibuat_pada DESC
@@ -297,28 +298,14 @@ class _PlotDetailScreenState extends ConsumerState<PlotDetailScreen> {
         );
         return;
       }
-      final plotReceiptId = row['id'] as String;
-      final value = row['nilai'] as int?;
-      final photoPath = row['foto_path'] as String?;
-      final sourceLabel = (row['label_sumber'] as String?) ?? 'dicatat_sendiri';
-      final proofStatus = calculateProofStatus(
-        sourceLabel: sourceLabel,
-        photoPath: photoPath,
-        checks: const [],
-        valueRupiah: value,
-        ownerShareRupiah: (row['bagian_pemilik'] as int?) ?? 0,
-        confirmedRemittedForReceiptRupiah: 0,
+      final args = await loadInspectReportArgs(
+        db,
+        plotReceiptId: row['id'] as String,
+        accountId: ref.read(sessionControllerProvider)?.accountId ?? '',
+        nowUtc: ref.read(clockProvider).nowUtc(),
       );
-      await context.push(
-        inspectReportRoute,
-        extra: InspectReportArgs(
-          plotReceiptId: plotReceiptId,
-          plotName: plot.name,
-          isOwner: widget.args.isOwner,
-          proofStatus: proofStatus,
-          isMarkedDuplicate: row['ganda_dari_id'] != null,
-        ),
-      );
+      if (args == null || !context.mounted) return;
+      await context.push(inspectReportRoute, extra: args);
     } catch (_) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -354,6 +341,10 @@ class _PlotDetailScreenState extends ConsumerState<PlotDetailScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          if (widget.args.isOwner) ...[
+            RemittancesToCheckCard(plotId: plot.id),
+            const SizedBox(height: 16),
+          ],
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),

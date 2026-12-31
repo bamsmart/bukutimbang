@@ -64,7 +64,7 @@ Pengepul membuat bisnis dan tempat timbang, dan bisa mengubahnya kapan saja.
 - [x] **UC-04-T4** Buat Pengaturan bisnis dengan riwayat perubahan.
     - Tempat: `lib/fitur/bisnis/ui/`
     - Selesai bila: ada uji untuk ubah nama menulis `riwayat_perubahan`.
-- [ ] **UC-04-T5** Tulis aturan baris dan aturan sinkron untuk tabel use case ini.
+- [x] **UC-04-T5** Tulis aturan baris dan aturan sinkron untuk tabel use case ini.
     - Tempat: `supabase/migrations/`, `powersync/`
     - Selesai bila: pengepul A tidak bisa membaca bisnis B.
 - [ ] **UC-04-T6** Periksa seluruh use case.
@@ -76,3 +76,5 @@ Pengepul membuat bisnis dan tempat timbang, dan bisa mengubahnya kapan saja.
 - Seluruh kode memakai penamaan bahasa Inggris universal di `lib/features/business/` dan `lib/features/collector_home/`. Kerangka `CollectorHomeScreen` mengikuti acuan `docs/desain/gambar/02-pengepul-BerandaPengepul.png`.
 - **UC-04-T5**: file migrasi RLS `supabase/migrations/20261228000002_uc04_business_rls.sql`, aturan sinkron di `powersync/sync-rules.yaml`, dan uji statis `test/supabase/uc04_business_rls_test.dart` sudah selesai. Pengujian SQL langsung menunggu Docker & Supabase CLI, sehingga T5 dan T6 akan dicentang penuh bersama tugas server lainnya.
 - Seluruh kriteria penerimaan aplikasi (K1–K3) sudah diuji dan lulus; prasyarat aplikasi untuk `UC-05`, `UC-06`, dan `UC-07` sudah terpenuhi.
+
+- Uji SQL dan aturan sinkron berjalan di Postgres sungguhan lewat `supabase/tests/jalankan.sh` dan `powersync/periksa.sh`.

@@ -86,4 +86,6 @@ Pemupukan, penyiangan, dan perawatan lain dikerjakan tepat waktu dan terbukti.
 
 Jarak jadwal bawaan berasal dari rentang di rancangan. Tanggal pertama wajib dipilih pemilik, karena bergantung pada musim setempat.
 
+- Android sebelumnya tidak pernah menampilkan pengingat karena penerimanya tidak terdaftar di `AndroidManifest.xml`. Pengingat kini juga mengikuti jadwal yang diubah pemilik dari HP lain. Belum dicoba di HP sungguhan.
+
 Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.

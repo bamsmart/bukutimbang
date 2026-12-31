@@ -1,3 +1,4 @@
+import 'package:bukutimbang/core/photo/evidence_photo.dart';
 import 'package:bukutimbang/core/money/money.dart';
 import 'package:bukutimbang/features/account/ui/session_controller.dart';
 import 'package:bukutimbang/features/garden/domain/auto_checks.dart';
@@ -22,6 +23,9 @@ class InspectReportArgs {
   final bool isMarkedDuplicate;
   final RemittanceDeadlineEvaluation? deadline;
 
+  /// Receipt photo, still on this phone or already in the private bucket.
+  final String? photoPath;
+
   const InspectReportArgs({
     required this.plotReceiptId,
     required this.plotName,
@@ -33,6 +37,7 @@ class InspectReportArgs {
     this.hasWorkerEnteredCollectorPhone = false,
     this.isMarkedDuplicate = false,
     this.deadline,
+    this.photoPath,
   });
 }
 
@@ -270,6 +275,13 @@ class _InspectReportScreenState extends ConsumerState<InspectReportScreen> {
               ),
             ),
           ),
+          if (args.photoPath?.trim().isNotEmpty ?? false) ...[
+            const SizedBox(height: 8),
+            EvidencePhoto(
+              path: args.photoPath!.trim(),
+              label: l10n.inspectReceiptPhotoLabel,
+            ),
+          ],
           if (args.hasWorkerEnteredCollectorPhone) ...[
             const SizedBox(height: 8),
             Card(
