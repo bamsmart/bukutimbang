@@ -75,6 +75,19 @@ abstract interface class SyncTransport {
   });
 }
 
+/// Tells the server that this phone is online right now (`UC-26-T3`).
+///
+/// Must run before queued rows are uploaded: the server refuses staff rows from
+/// a phone that has not been marked as connected within 7 days.
+abstract interface class DeviceConnectionMarker {
+  /// Returns the server clock, or `null` when the phone could not be marked
+  /// (offline, not registered yet, or removed from the account).
+  Future<DateTime?> markDeviceConnected();
+}
+
+/// How often a connected phone refreshes its "last connected" mark.
+const Duration deviceConnectionMarkInterval = Duration(hours: 6);
+
 /// PowerSync backend connector that uploads per transaction with idempotent
 /// upsert by `id`, routes 4xx rejections to `kiriman_ditolak`, and retries 5xx.
 class BukuTimbangConnector extends PowerSyncBackendConnector {
@@ -85,6 +98,9 @@ class BukuTimbangConnector extends PowerSyncBackendConnector {
   final IdGenerator _idGenerator;
   final String Function() _currentAccountId;
   final String Function() _currentDeviceCode;
+  final DeviceConnectionMarker? _connectionMarker;
+  final Future<void> Function(DateTime serverNowUtc)? _onDeviceConnected;
+  DateTime? _lastMarkedAtUtc;
 
   BukuTimbangConnector({
     required SyncTransport transport,
@@ -94,17 +110,44 @@ class BukuTimbangConnector extends PowerSyncBackendConnector {
     required IdGenerator idGenerator,
     required String Function() currentAccountId,
     required String Function() currentDeviceCode,
+    DeviceConnectionMarker? connectionMarker,
+    Future<void> Function(DateTime serverNowUtc)? onDeviceConnected,
   }) : _transport = transport,
        _rejectedRepo = rejectedRepo,
        _healthTracker = healthTracker,
        _clock = clock,
        _idGenerator = idGenerator,
        _currentAccountId = currentAccountId,
-       _currentDeviceCode = currentDeviceCode;
+       _currentDeviceCode = currentDeviceCode,
+       _connectionMarker = connectionMarker,
+       _onDeviceConnected = onDeviceConnected;
 
   @override
-  Future<PowerSyncCredentials?> fetchCredentials() {
-    return _transport.fetchCredentials();
+  Future<PowerSyncCredentials?> fetchCredentials() async {
+    final credentials = await _transport.fetchCredentials();
+    if (credentials != null) await markDeviceConnected();
+    return credentials;
+  }
+
+  /// Marks this phone as connected, at most once per
+  /// [deviceConnectionMarkInterval]. Never blocks or fails an upload.
+  Future<void> markDeviceConnected() async {
+    final marker = _connectionMarker;
+    if (marker == null) return;
+    final now = _clock.nowUtc();
+    final last = _lastMarkedAtUtc;
+    if (last != null &&
+        now.difference(last).abs() < deviceConnectionMarkInterval) {
+      return;
+    }
+    try {
+      final serverNow = await marker.markDeviceConnected();
+      if (serverNow == null) return;
+      _lastMarkedAtUtc = now;
+      await _onDeviceConnected?.call(serverNow);
+    } catch (_) {
+      // Tried again on the next upload or reconnect.
+    }
   }
 
   @override
@@ -125,6 +168,7 @@ class BukuTimbangConnector extends PowerSyncBackendConnector {
     PowerSyncDatabase database,
     CrudTransaction transaction,
   ) async {
+    await markDeviceConnected();
     for (final entry in transaction.crud) {
       final response = await _sendEntry(entry);
 

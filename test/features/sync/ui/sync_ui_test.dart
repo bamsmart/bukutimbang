@@ -50,6 +50,18 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Semua catatan sudah terkirim'), findsOneWidget);
       expect(find.byKey(const Key('sync_server_degraded_text')), findsNothing);
+
+      // Phone clock is wrong and records have waited for more than a day.
+      final indicator = container.read(syncIndicatorProvider.notifier);
+      indicator
+        ..setClockSkewed(true)
+        ..setPendingOverOneDay(true);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('sync_clock_skewed_text')), findsOneWidget);
+      expect(
+        find.byKey(const Key('sync_pending_over_one_day_text')),
+        findsOneWidget,
+      );
     },
   );
 

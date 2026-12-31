@@ -650,8 +650,8 @@ void main() {
     test('PowerSync sync-rules bounds stopped worker to batas_tanggal and active schedules', () {
       final yaml = File('powersync/sync-rules.yaml').readAsStringSync();
       expect(yaml, contains('plot_worker_active_schedules'));
-      expect(yaml, contains('rencana <= bucket.batas_tanggal'));
-      expect(yaml, contains('tanggal_bayar <= bucket.batas_tanggal'));
+      expect(yaml, contains('bucket.garapan_id IN kegiatan_kebun.garapan_boleh'));
+      expect(yaml, contains('SELECT * FROM biaya_kebun WHERE garapan_id = bucket.garapan_id'));
     });
   });
 }

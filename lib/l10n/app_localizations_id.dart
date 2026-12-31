@@ -208,6 +208,14 @@ class AppLocalizationsId extends AppLocalizations {
       'Server sedang bermasalah, catatan aman di HP ini';
 
   @override
+  String get syncPendingOverOneDayMessage =>
+      'Ada catatan yang lebih dari sehari belum terkirim. Sambungkan HP ke internet.';
+
+  @override
+  String get syncClockSkewedMessage =>
+      'Jam HP ini tidak tepat. Perbaiki di pengaturan tanggal dan waktu HP.';
+
+  @override
   String syncActionRequiredCount(int count) {
     return 'Perlu tindakan ($count)';
   }

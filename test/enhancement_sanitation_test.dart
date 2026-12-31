@@ -488,9 +488,14 @@ void main() {
       }
 
       final syncRules = File('powersync/sync-rules.yaml').readAsStringSync();
-      expect(syncRules, contains('mulai AS mulai_tanggal'));
-      expect(syncRules, contains('dibuat_pada >= bucket.mulai_waktu'));
-      expect(syncRules, contains('rencana >= bucket.mulai_tanggal'));
+      // The tenancy period is applied by the server column `garapan_boleh`;
+      // `supabase/tests/uji_02_batas_data.sql` checks the rows it lets through.
+      for (final table in ['panen_nota', 'setoran_nota', 'kegiatan_kebun']) {
+        expect(
+          syncRules,
+          contains('bucket.garapan_id IN $table.garapan_boleh'),
+        );
+      }
     });
 
     test('ENH-04 & ENH-22: Edge Functions avoid PostgREST embedded joins and invalid calendar statuses', () {

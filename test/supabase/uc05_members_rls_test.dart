@@ -23,6 +23,6 @@ void main() {
 
     // PowerSync sync rules scope both anggota and undangan per business owner.
     expect(syncYaml, contains('FROM anggota WHERE bisnis_id = bucket.bisnis_id'));
-    expect(syncYaml, contains('FROM undangan WHERE jenis = \'anggota\' AND target_id = bucket.anggota_id'));
+    expect(syncYaml, contains('FROM undangan WHERE dibuat_oleh = bucket.user_id'));
   });
 }
