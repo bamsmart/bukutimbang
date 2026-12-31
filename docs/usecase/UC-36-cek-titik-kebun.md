@@ -61,7 +61,7 @@ Pemilik melihat keadaan di dalam kebun, bukan hanya bagian yang dekat jalan.
 
 ## Tasklist
 
-- [ ] **UC-36-T1** Buat pemilihan titik, batas waktu, dan pemeriksaan jarak.
+- [x] **UC-36-T1** Buat pemilihan titik, batas waktu, dan pemeriksaan jarak.
     - Tempat: `lib/fitur/titik/domain/`, `supabase/functions/`
     - Selesai bila: uji kurang dari 3 titik, giliran titik, dan kedua contoh jarak.
 - [ ] **UC-36-T2** Buat layar pasang titik dan foto titik.
@@ -70,7 +70,7 @@ Pemilik melihat keadaan di dalam kebun, bukan hanya bagian yang dekat jalan.
 - [ ] **UC-36-T3** Buat layar perbandingan foto untuk pemilik.
     - Tempat: `lib/fitur/titik/ui/`
     - Selesai bila: foto pertama dan titik yang terlewat tampil benar.
-- [ ] **UC-36-T4** Tulis aturan baris, aturan sinkron, dan jadwal permintaan.
+- [x] **UC-36-T4** Tulis aturan baris, aturan sinkron, dan jadwal permintaan.
     - Tempat: `supabase/migrations/`, `powersync/`
     - Selesai bila: satu permintaan per bulan; titik terpilih tidak terbaca sebelum dikirim; lahan istirahat dilewati.
 - [ ] **UC-36-T5** Periksa seluruh use case.
@@ -82,3 +82,16 @@ Pemilik melihat keadaan di dalam kebun, bukan hanya bagian yang dekat jalan.
 Jumlah 3 titik, batas 3 hari, dan jarak 50 meter adalah usulan awal. Simpan sebagai konstanta bernama supaya mudah diganti setelah uji lapangan.
 
 Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.
+
+Keputusan saat mengerjakan T1 dan T4:
+
+- Pemilihan titik ditulis sebagai fungsi database, bukan `supabase/functions/`, supaya berjalan dengan penjadwal yang sudah ada tanpa biaya tambahan. Uji servernya ada di `supabase/tests/uc22_uc36_expense_controls.sql`.
+- Baik dan Tanyakan disimpan di `riwayat_perubahan` (`tabel` = `cek_titik`, `kolom` = `penilaian`), karena tabel `cek_titik` tidak punya kolom untuk itu.
+- Titik perlu dipasang ulang bila jawaban terakhirnya `papan_tidak_ada`. Tandanya hilang setelah titik itu difoto lagi dengan papannya.
+
+Pertanyaan:
+
+- Batas 3 hari dihitung sejak permintaan dibuat di server, karena server tidak tahu kapan HP menerimanya. Apakah batasnya perlu lebih panjang untuk penggarap yang jarang mendapat sinyal?
+- Alur utama nomor 1 menyebut memotret papan saat dipasang, tetapi `titik_kebun` tidak punya kolom foto. Yang tersimpan sekarang hanya nomor dan lokasinya.
+
+Belum selesai: layar (T2, T3) dan pemeriksaan akhir (T5).

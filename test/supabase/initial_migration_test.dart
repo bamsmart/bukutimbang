@@ -13,10 +13,13 @@ void main() {
       final uc27Sql = File(
         'supabase/migrations/20261229000018_uc27_factory_sales.sql',
       ).readAsStringSync();
+      final uc22Sql = File(
+        'supabase/migrations/20261231000025_uc22_uc35_uc36_expense_controls.sql',
+      ).readAsStringSync();
       final clientUploadSql = File(
         'supabase/migrations/20261231000026_fix_rejected_client_uploads.sql',
       ).readAsStringSync();
-      final allSchemaSql = '$initialSql\n$uc27Sql\n$clientUploadSql';
+      final allSchemaSql = '$initialSql\n$uc27Sql\n$uc22Sql\n$clientUploadSql';
 
       final syncedTables = appSchema.tables
           .where((table) => !table.localOnly)
@@ -25,7 +28,7 @@ void main() {
           .where((table) => table.localOnly)
           .toList();
 
-      expect(syncedTables.length, 49);
+      expect(syncedTables.length, 55);
       expect(localTables.length, 2);
 
       for (final table in syncedTables) {
