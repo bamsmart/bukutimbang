@@ -45,6 +45,9 @@ enum ReceiptPhotoSource {
 enum QualityPenaltyReason {
   wet('basah'),
   contaminated('tercampur'),
+
+  /// Unripe oil palm bunches returned or paid less.
+  unripe('mentah'),
   other('lainnya');
 
   final String dbValue;
@@ -74,6 +77,9 @@ class HarvestRecord {
   final String timeIso;
   final String? photoPath;
   final int? fieldWeightGram;
+
+  /// Optional photo of the garden scale display together with the harvest.
+  final String? scalePhotoPath;
   final int? unitCount;
   final double? lat;
   final double? lng;
@@ -91,6 +97,7 @@ class HarvestRecord {
     required this.timeIso,
     this.photoPath,
     this.fieldWeightGram,
+    this.scalePhotoPath,
     this.unitCount,
     this.lat,
     this.lng,
@@ -103,6 +110,11 @@ class HarvestRecord {
   });
 
   bool get isWithoutPhoto => photoPath == null || photoPath!.trim().isEmpty;
+
+  /// The owner sees whether the claimed garden weight has a scale photo.
+  bool get isWeightWithoutScalePhoto =>
+      fieldWeightGram != null &&
+      (scalePhotoPath == null || scalePhotoPath!.trim().isEmpty);
 
   bool get isLocationUnavailable => lat == null || lng == null;
 

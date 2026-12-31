@@ -11,6 +11,7 @@ import 'package:bukutimbang/features/monitoring/ui/plot_detail_screen.dart';
 import 'package:bukutimbang/features/owner_reports/ui/owner_net_report_screen.dart';
 import 'package:bukutimbang/features/plots/data/plot_repository.dart';
 import 'package:bukutimbang/features/plots/domain/plot_models.dart';
+import 'package:bukutimbang/features/plots/ui/plot_settings_screen.dart';
 import 'package:bukutimbang/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -157,9 +158,20 @@ class OwnerPlotsScreen extends ConsumerWidget {
                 child: FilledButton.icon(
                   key: const Key('owner_add_plot_button'),
                   onPressed: () async {
-                    await context.push(registerPlotRoute);
+                    final result = await context.push<PlotRegistrationResult>(
+                      registerPlotRoute,
+                    );
                     ref.invalidate(ownerPlotsProvider);
                     ref.invalidate(ownerHomeMonitoringProvider);
+                    final inviteUrl = result?.inviteUrl;
+                    if (result == null || inviteUrl == null) return;
+                    await shareWorkerInvite(
+                      ref,
+                      l10n,
+                      workerName: result.tenancy.workerName,
+                      plotName: result.plot.name,
+                      inviteUrl: inviteUrl,
+                    );
                   },
                   icon: const Icon(Icons.add),
                   label: Text(l10n.plotsAddButton),

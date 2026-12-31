@@ -794,6 +794,7 @@ void main() {
         tenancyId: tenancy,
         photoPath: '/tmp/panen.jpg',
         fieldWeightGram: 100000,
+        scalePhotoPath: '/tmp/timbangan.jpg',
         lat: -1.5,
         lng: 103.5,
         actorAccountId: worker.accountId,

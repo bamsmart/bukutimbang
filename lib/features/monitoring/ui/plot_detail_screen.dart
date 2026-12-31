@@ -576,6 +576,17 @@ class _PlotDetailScreenState extends ConsumerState<PlotDetailScreen> {
             SizedBox(
               height: 56,
               child: OutlinedButton.icon(
+                key: const Key('open_plot_settings_button'),
+                onPressed: () =>
+                    context.push(plotSettingsRoute, extra: plot.id),
+                icon: const Icon(Icons.tune_outlined),
+                label: Text(l10n.plotSettingsOpenButton),
+              ),
+            ),
+            const SizedBox(height: 12),
+            SizedBox(
+              height: 56,
+              child: OutlinedButton.icon(
                 key: const Key('open_plot_status_button'),
                 onPressed: () {
                   final session = ref.read(sessionControllerProvider);

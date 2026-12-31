@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math';
 
+import 'package:bukutimbang/features/members/domain/invitation.dart';
 import 'package:crypto/crypto.dart';
 
 /// Unambiguous uppercase alphanumeric alphabet (excludes `0`, `O`, `1`, `I`)
@@ -44,13 +45,11 @@ String hashWorkerInviteToken(String rawToken) {
   return sha256.convert(utf8.encode(rawToken)).toString();
 }
 
-/// Builds the shareable worker invitation deep link.
+/// Builds the shareable worker invitation link. Members, workers, and staff all
+/// confirm on the same page, `web_nota/undangan.html`.
 String buildWorkerInviteUrl({
-  String baseUrl = 'https://bukutimbang.id/undang',
+  String baseUrl = defaultWebNotaBaseUrl,
   required String rawToken,
 }) {
-  final cleanBase = baseUrl.endsWith('/')
-      ? baseUrl.substring(0, baseUrl.length - 1)
-      : baseUrl;
-  return '$cleanBase?token=$rawToken';
+  return buildInvitationUrl(baseWebUrl: baseUrl, rawToken: rawToken).toString();
 }

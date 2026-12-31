@@ -1998,6 +1998,171 @@ class AppLocalizationsId extends AppLocalizations {
   String get plotsPaperAgreementBadge => 'Disetujui di kertas';
 
   @override
+  String get plotSettingsTitle => 'Atur kebun';
+
+  @override
+  String get plotSettingsOpenButton => 'Atur luas dan penggarap';
+
+  @override
+  String get plotSettingsAreaTitle => 'Luas kebun';
+
+  @override
+  String get plotSettingsAreaQuestion => 'Berapa luas kebun sekarang?';
+
+  @override
+  String plotSettingsAreaExplain(String area) {
+    return 'Sekarang tercatat $area. Luas baru berlaku mulai bulan ini. Bulan yang lalu tidak berubah.';
+  }
+
+  @override
+  String get plotSettingsAreaReasonTypo => 'Dulu salah isi';
+
+  @override
+  String get plotSettingsAreaReasonAdded => 'Kebun bertambah';
+
+  @override
+  String get plotSettingsAreaReasonSold => 'Sebagian kebun dijual';
+
+  @override
+  String get plotSettingsAreaMissing => 'Luas belum diisi. Contoh: 2 atau 1,5.';
+
+  @override
+  String get plotSettingsAreaReasonMissing =>
+      'Pilih dulu kenapa luasnya berubah.';
+
+  @override
+  String get plotSettingsAreaSave => 'Simpan luas baru';
+
+  @override
+  String get plotSettingsAreaSaved => 'Luas kebun sudah diubah.';
+
+  @override
+  String plotSettingsShareLine(String share) {
+    return 'Bagian Anda sekarang $share';
+  }
+
+  @override
+  String plotSettingsShareWaiting(String share, String name) {
+    return 'Usulan $share menunggu persetujuan $name';
+  }
+
+  @override
+  String plotSettingsShareWorkerAsks(String share) {
+    return 'Penggarap mengusulkan bagian Anda $share';
+  }
+
+  @override
+  String plotSettingsApproveShare(String share) {
+    return 'Setujui bagian Anda $share';
+  }
+
+  @override
+  String plotSettingsShareExplain(String name) {
+    return 'Bagian yang lama tetap berlaku sampai $name setuju.';
+  }
+
+  @override
+  String plotSettingsPaperExplain(String name) {
+    return '$name belum punya akun. Potret perjanjian baru yang sudah ditandatangani.';
+  }
+
+  @override
+  String get plotSettingsPaperPhotoButton => 'Potret perjanjian';
+
+  @override
+  String get plotSettingsPaperPhotoRequired =>
+      'Bagi hasil belum berubah, karena perjanjiannya belum dipotret.';
+
+  @override
+  String get plotSettingsShareSame =>
+      'Bagian ini sama dengan yang sekarang. Pilih yang lain.';
+
+  @override
+  String plotSettingsShareSend(String name) {
+    return 'Kirim usulan ke $name';
+  }
+
+  @override
+  String plotSettingsShareProposed(String name) {
+    return 'Usulan dikirim. Bagian lama berlaku sampai $name setuju.';
+  }
+
+  @override
+  String get plotSettingsShareSaved => 'Bagi hasil baru sudah berlaku.';
+
+  @override
+  String get plotSettingsResendInviteButton => 'Kirim ulang undangan WA';
+
+  @override
+  String get plotSettingsInviteToAppButton => 'Undang ke aplikasi lewat WA';
+
+  @override
+  String get plotSettingsDetachButton => 'Ganti akun penggarap';
+
+  @override
+  String plotSettingsDetachTitle(String name) {
+    return 'Ganti akun $name?';
+  }
+
+  @override
+  String get plotSettingsDetachBody =>
+      'Akun yang lama tidak bisa membuka kebun ini lagi. Catatan dan uangnya tetap. Undangan baru dikirim lewat WA.';
+
+  @override
+  String get plotSettingsDetachConfirm => 'Ganti dan undang ulang';
+
+  @override
+  String get plotSettingsReinviteReason => 'Diundang ulang oleh pemilik';
+
+  @override
+  String get plotSettingsAddWorkerButton => 'Tambah penggarap';
+
+  @override
+  String get plotSettingsWorkerNameMissing => 'Nama penggarap belum diisi.';
+
+  @override
+  String get plotSettingsSaveWorkerButton => 'Simpan penggarap';
+
+  @override
+  String plotSettingsWorkerAdded(String name) {
+    return '$name sudah ditambahkan.';
+  }
+
+  @override
+  String plotSettingsInviteWaMessage(String name, String plotName, String url) {
+    return 'Halo $name, Anda diundang menggarap $plotName lewat BukuTimbang. Buka tautan ini untuk membaca pembagian hasil dan menyetujuinya: $url';
+  }
+
+  @override
+  String get plotsShareChangeTitle => 'Bagi hasil baru';
+
+  @override
+  String get plotsShareChangeQuestion => 'Pemilik mengusulkan bagi hasil baru';
+
+  @override
+  String plotsShareChangeNow(String workerShare, String ownerShare) {
+    return 'Sekarang: Anda $workerShare, pemilik $ownerShare';
+  }
+
+  @override
+  String plotsShareChangeNew(String workerShare, String ownerShare) {
+    return 'Usulan: Anda $workerShare, pemilik $ownerShare';
+  }
+
+  @override
+  String get plotsShareChangeAccept => 'Setuju bagi hasil baru';
+
+  @override
+  String get plotsShareChangeDecline => 'Belum setuju';
+
+  @override
+  String get plotsShareChangeAccepted => 'Bagi hasil baru sudah berlaku.';
+
+  @override
+  String get plotsShareChangeDeclined =>
+      'Bagian lama tetap berlaku. Pemilik diberi kabar.';
+
+  @override
   String get plotsWageBadge => 'Upah (100% pemilik)';
 
   @override

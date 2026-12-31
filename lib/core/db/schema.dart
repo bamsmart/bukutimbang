@@ -461,6 +461,7 @@ final Schema appSchema = Schema([
       Column.text('waktu'),
       Column.text('foto_path'),
       Column.integer('berat_kebun_gram'),
+      Column.text('foto_timbangan_path'),
       Column.integer('jumlah_satuan'),
       Column.real('lat'),
       Column.real('lng'),

@@ -491,7 +491,7 @@ class _WorkerHomeScreenState extends ConsumerState<WorkerHomeScreen> {
     final needsAttention = sync.rejectedCount > 0 || sync.isServerDegraded;
     final todo = <Widget>[
       for (final t in tenancies)
-        if (t.tenancy.status == TenancyStatus.waiting)
+        if (t.tenancy.status == TenancyStatus.waiting || t.hasShareRuleToAnswer)
           _ActionRow(
             key: Key('worker_todo_agreement_${t.tenancy.id}'),
             icon: Icons.handshake_outlined,
@@ -659,7 +659,8 @@ class _WorkerHomeScreenState extends ConsumerState<WorkerHomeScreen> {
           key: Key('worker_tenancy_${item.tenancy.id}'),
           margin: EdgeInsets.zero,
           child: ListTile(
-            onTap: item.tenancy.status == TenancyStatus.waiting
+            onTap: item.tenancy.status == TenancyStatus.waiting ||
+                    item.hasShareRuleToAnswer
                 ? () => _openAgreement(item)
                 : null,
             title: Text(item.plot.name, style: theme.textTheme.titleMedium),

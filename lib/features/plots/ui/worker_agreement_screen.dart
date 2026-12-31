@@ -88,12 +88,56 @@ class _WorkerAgreementScreenState extends ConsumerState<WorkerAgreementScreen> {
     }
   }
 
+  /// Answers a new share proposed on a tenancy that is already active (`K3`).
+  Future<void> _answerShareChange({required bool accept}) async {
+    final session = ref.read(sessionControllerProvider);
+    final rule = _overview?.pendingRule;
+    if (session == null || rule == null || _busy) return;
+    setState(() => _busy = true);
+    try {
+      final repo = ref.read(plotRepositoryProvider);
+      if (accept) {
+        await repo.approveShareRuleChange(
+          shareRuleId: rule.id,
+          approvedByOwner: false,
+        );
+      } else {
+        await repo.declineShareRuleChange(
+          tenancyId: widget.tenancyId,
+          workerAccountId: session.accountId,
+          deviceCode: session.deviceCode,
+        );
+      }
+      if (!mounted) return;
+      final l10n = AppLocalizations.of(context)!;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            accept
+                ? l10n.plotsShareChangeAccepted
+                : l10n.plotsShareChangeDeclined,
+          ),
+        ),
+      );
+      Navigator.of(context).pop();
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final overview = _overview;
     final rule = overview?.pendingRule ?? overview?.activeRule;
+    if (overview != null && overview.hasShareRuleToAnswer) {
+      return _ShareChangeView(
+        overview: overview,
+        busy: _busy,
+        onAnswer: (accept) => _answerShareChange(accept: accept),
+      );
+    }
 
     return Scaffold(
       key: const Key('worker_agreement_screen'),
@@ -205,6 +249,84 @@ class _WorkerAgreementScreenState extends ConsumerState<WorkerAgreementScreen> {
                       ),
                     ],
                   ),
+      ),
+    );
+  }
+}
+
+class _ShareChangeView extends StatelessWidget {
+  final WorkerTenancyOverview overview;
+  final bool busy;
+  final ValueChanged<bool> onAnswer;
+
+  const _ShareChangeView({
+    required this.overview,
+    required this.busy,
+    required this.onAnswer,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final active = overview.activeRule;
+    final proposed = overview.pendingRule!;
+    String worker(int ownerBp) => formatShareBp(10000 - ownerBp);
+
+    return Scaffold(
+      key: const Key('worker_share_change_screen'),
+      appBar: AppBar(title: Text(l10n.plotsShareChangeTitle)),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(AppTheme.screenPadding),
+          children: [
+            Text(overview.plot.name, style: theme.textTheme.headlineSmall),
+            const SizedBox(height: 8),
+            Text(
+              l10n.plotsShareChangeQuestion,
+              style: theme.textTheme.bodyLarge,
+            ),
+            const SizedBox(height: AppTheme.cardGap),
+            if (active != null)
+              Text(
+                l10n.plotsShareChangeNow(
+                  worker(active.ownerShareBp),
+                  formatShareBp(active.ownerShareBp),
+                ),
+                style: theme.textTheme.bodyLarge,
+              ),
+            const SizedBox(height: 8),
+            Text(
+              l10n.plotsShareChangeNew(
+                worker(proposed.ownerShareBp),
+                formatShareBp(proposed.ownerShareBp),
+              ),
+              style: theme.textTheme.titleLarge?.copyWith(
+                color: AppTheme.primaryColor,
+              ),
+            ),
+          ],
+        ),
+      ),
+      bottomNavigationBar: SafeArea(
+        minimum: const EdgeInsets.all(AppTheme.screenPadding),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            FilledButton(
+              key: const Key('share_change_accept'),
+              onPressed: busy ? null : () => onAnswer(true),
+              child: Text(l10n.plotsShareChangeAccept),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton(
+              key: const Key('share_change_decline'),
+              onPressed: busy ? null : () => onAnswer(false),
+              child: Text(l10n.plotsShareChangeDecline),
+            ),
+          ],
+        ),
       ),
     );
   }
