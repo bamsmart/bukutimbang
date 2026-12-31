@@ -6,6 +6,24 @@ import 'package:bukutimbang/core/time/clock.dart';
 import 'package:path/path.dart' as p;
 import 'package:powersync/powersync.dart';
 
+/// Strict allowlist mapping synced table names to their photo path column so
+/// uploaded local paths are rewritten to canonical server storage paths.
+const Map<String, String> photoColumnByTable = {
+  'timbangan': 'foto_path',
+  'panen': 'foto_path',
+  'nota_luar': 'foto_path',
+  'nota_lahan': 'foto_path',
+  'biaya_kebun': 'foto_path',
+  'kegiatan_kebun': 'foto_path',
+  'foto_kesepakatan': 'foto_path',
+  'cek_lapangan': 'foto_path',
+  'setoran': 'bukti_path',
+  'kasbon': 'bukti_path',
+  'patokan_hasil': 'foto_alasan_path',
+  'aturan_bagi': 'foto_persetujuan_path',
+  'penyelesaian': 'foto_persetujuan_path',
+};
+
 /// Represents a row in the device-only `antrean_foto` table.
 class QueuedPhoto {
   final String id;
@@ -158,7 +176,10 @@ class PhotoQueueService {
   /// Attempts to upload all pending photos sequentially.
   ///
   /// Failed uploads increment `percobaan` and remain in `antrean_foto` so they
-  /// automatically resume on the next run or after app restart.
+  /// automatically resume on the next run or after app restart. When an upload
+  /// succeeds and the parent synced row still references [QueuedPhoto.localPath],
+  /// its photo column is updated to [QueuedPhoto.serverPath] so Supabase rows
+  /// always carry valid `foto-bukti` storage keys.
   Future<int> processPending() async {
     final pending = await listPending();
     var uploadedCount = 0;
@@ -169,14 +190,24 @@ class PhotoQueueService {
           localPath: item.localPath,
           serverPath: item.serverPath,
         );
-        await _db.execute(
-          '''
-          UPDATE antrean_foto
-          SET percobaan = percobaan + 1, terkirim_pada = ?
-          WHERE id = ?
-          ''',
-          [_clock.nowIsoUtc(), item.id],
-        );
+        final uploadedAt = _clock.nowIsoUtc();
+        await _db.writeTransaction((tx) async {
+          await tx.execute(
+            '''
+            UPDATE antrean_foto
+            SET path_server = ?, percobaan = percobaan + 1, terkirim_pada = ?
+            WHERE id = ?
+            ''',
+            [item.serverPath, uploadedAt, item.id],
+          );
+          final photoCol = photoColumnByTable[item.table];
+          if (photoCol != null && item.localPath != item.serverPath) {
+            await tx.execute(
+              'UPDATE ${item.table} SET $photoCol = ? WHERE id = ? AND $photoCol = ?',
+              [item.serverPath, item.rowId, item.localPath],
+            );
+          }
+        });
         uploadedCount++;
       } on Object {
         await _db.execute(
@@ -190,12 +221,18 @@ class PhotoQueueService {
   }
 
   QueuedPhoto _fromRow(Map<String, dynamic> row) {
+    final id = row['id'] as String;
+    final table = row['tabel'] as String;
+    final rawServerPath = (row['path_server'] as String?)?.trim();
+    final serverPath = (rawServerPath != null && rawServerPath.isNotEmpty)
+        ? rawServerPath
+        : '$table/$id.jpg';
     return QueuedPhoto(
-      id: row['id'] as String,
-      table: row['tabel'] as String,
+      id: id,
+      table: table,
       rowId: row['baris_id'] as String,
       localPath: row['path_hp'] as String,
-      serverPath: row['path_server'] as String,
+      serverPath: serverPath,
       attempts: (row['percobaan'] as int?) ?? 0,
       uploadedAt: row['terkirim_pada'] as String?,
     );

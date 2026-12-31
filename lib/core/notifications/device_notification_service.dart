@@ -132,7 +132,7 @@ Future<void> saveDevicePushToken(
 final fcmTokenLifecycleProvider = Provider<void>((ref) {
   final serverConfig = ref.watch(serverConfigProvider);
   final session = ref.watch(sessionControllerProvider);
-  if (!serverConfig.hasServerEndpoints ||
+  if (!serverConfig.hasSupabaseConfig ||
       serverConfig.useLocalDemoAccount ||
       session == null ||
       session.isDeviceRevoked) {

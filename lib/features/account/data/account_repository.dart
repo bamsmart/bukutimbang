@@ -89,25 +89,9 @@ class AccountRepository {
     final deviceId = await getOrCreateDeviceId();
 
     await _db.writeTransaction((tx) async {
-      final existingAccount = await tx.getOptional(
-        'SELECT id FROM akun WHERE id = ?',
-        [result.accountId],
-      );
-      if (existingAccount == null) {
-        await tx.execute(
-          '''
-          INSERT INTO akun (id, dibuat_pada, dibuat_oleh, kode_hp, nama)
-          VALUES (?, ?, ?, ?, ?)
-          ''',
-          [result.accountId, now, result.accountId, deviceCode, result.name],
-        );
-      } else {
-        await tx.execute(
-          'UPDATE akun SET nama = ? WHERE id = ?',
-          [result.name, result.accountId],
-        );
-      }
-
+      // Write `perangkat` BEFORE `akun` so registering a second phone for an
+      // existing account passes Supabase's `perangkat_pemanggil_aktif()` check
+      // before `akun` (and all subsequent mutations) are uploaded.
       final existingDevice = await tx.getOptional(
         'SELECT id FROM perangkat WHERE id = ?',
         [deviceId],
@@ -139,6 +123,25 @@ class AccountRepository {
           WHERE id = ?
           ''',
           [result.accountId, _deviceName, now, deviceId],
+        );
+      }
+
+      final existingAccount = await tx.getOptional(
+        'SELECT id FROM akun WHERE id = ?',
+        [result.accountId],
+      );
+      if (existingAccount == null) {
+        await tx.execute(
+          '''
+          INSERT INTO akun (id, dibuat_pada, dibuat_oleh, kode_hp, nama)
+          VALUES (?, ?, ?, ?, ?)
+          ''',
+          [result.accountId, now, result.accountId, deviceCode, result.name],
+        );
+      } else {
+        await tx.execute(
+          'UPDATE akun SET nama = ? WHERE id = ?',
+          [result.name, result.accountId],
         );
       }
     });

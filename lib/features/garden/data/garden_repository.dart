@@ -99,13 +99,23 @@ class GardenRepository {
       );
 
       if (cleanPhoto != null) {
+        final photoQueueId = _idGenerator.nextId();
         await tx.execute(
           '''
           INSERT INTO antrean_foto (
-            id, tabel, baris_id, path_hp, path_server, percobaan, terkirim_pada
-          ) VALUES (?, 'panen', ?, ?, NULL, 0, NULL)
+            id, dibuat_pada, dibuat_oleh, kode_hp,
+            tabel, baris_id, path_hp, path_server, percobaan, terkirim_pada
+          ) VALUES (?, ?, ?, ?, 'panen', ?, ?, ?, 0, NULL)
           ''',
-          [_idGenerator.nextId(), id, cleanPhoto],
+          [
+            photoQueueId,
+            now,
+            actorAccountId,
+            deviceCode,
+            id,
+            cleanPhoto,
+            'panen/$photoQueueId.jpg',
+          ],
         );
       }
 
@@ -472,13 +482,23 @@ class GardenRepository {
         }
 
         if (cleanPhoto != null) {
+          final photoQueueId = _idGenerator.nextId();
           await tx.execute(
             '''
             INSERT INTO antrean_foto (
-              id, tabel, baris_id, path_hp, path_server, percobaan, terkirim_pada
-            ) VALUES (?, 'nota_luar', ?, ?, NULL, 0, NULL)
+              id, dibuat_pada, dibuat_oleh, kode_hp,
+              tabel, baris_id, path_hp, path_server, percobaan, terkirim_pada
+            ) VALUES (?, ?, ?, ?, 'nota_luar', ?, ?, ?, 0, NULL)
             ''',
-            [_idGenerator.nextId(), extId, cleanPhoto],
+            [
+              photoQueueId,
+              now,
+              actorAccountId,
+              deviceCode,
+              extId,
+              cleanPhoto,
+              'nota_luar/$photoQueueId.jpg',
+            ],
           );
         }
       }

@@ -202,13 +202,23 @@ class RemittanceRepository {
         }
 
         if (cleanProof != null) {
+          final photoQueueId = _idGenerator.nextId();
           await tx.execute(
             '''
             INSERT INTO antrean_foto (
-              id, tabel, baris_id, path_hp, path_server, percobaan, terkirim_pada
-            ) VALUES (?, 'setoran', ?, ?, NULL, 0, NULL)
+              id, dibuat_pada, dibuat_oleh, kode_hp,
+              tabel, baris_id, path_hp, path_server, percobaan, terkirim_pada
+            ) VALUES (?, ?, ?, ?, 'setoran', ?, ?, ?, 0, NULL)
             ''',
-            [_idGenerator.nextId(), remittanceId, cleanProof],
+            [
+              photoQueueId,
+              now,
+              actorAccountId,
+              deviceCode,
+              remittanceId,
+              cleanProof,
+              'setoran/$photoQueueId.jpg',
+            ],
           );
         }
 

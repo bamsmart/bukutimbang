@@ -14,13 +14,71 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:powersync/powersync.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+/// Synced tables that are strictly append-only in Postgres (no `UPDATE` RLS
+/// policy or protected by immutability triggers).
+///
+/// Uploading these with `ignoreDuplicates: true` (`ON CONFLICT (id) DO NOTHING`)
+/// avoids PostgreSQL `UPDATE` RLS evaluation and keeps duplicate retries
+/// idempotent.
+const Set<String> appendOnlySyncedTables = {
+  'buku_kas',
+  'foto_kesepakatan',
+  'riwayat_perubahan',
+  'panen_nota',
+  'setoran_nota',
+  'kabar_panen',
+  'aturan_bonus',
+  'potongan_timbangan',
+};
+
+bool _isTransientPostgrestOrPgCode(String? code) {
+  if (code == null || code.isEmpty) return false;
+  if (code == 'PGRST000' ||
+      code == 'PGRST001' ||
+      code == 'PGRST002' ||
+      code == 'PGRST003') {
+    return true;
+  }
+  if (code == '40001' || code == '40P01') return true;
+  return code.startsWith('08') ||
+      code.startsWith('53') ||
+      code.startsWith('57');
+}
+
+bool _isJwtAuthPostgrestCode(String? code) {
+  return code == 'PGRST301' || code == 'PGRST303';
+}
+
+String _formatDiagnosticMessage({
+  required String message,
+  String? code,
+  Object? details,
+  String? hint,
+}) {
+  final parts = <String>[message];
+  if (code != null && code.isNotEmpty) {
+    parts.add('[$code]');
+  }
+  final detailsStr = details?.toString().trim();
+  if (detailsStr != null && detailsStr.isNotEmpty && detailsStr != 'null') {
+    parts.add(detailsStr);
+  }
+  final hintStr = hint?.trim();
+  if (hintStr != null && hintStr.isNotEmpty) {
+    parts.add('($hintStr)');
+  }
+  return parts.join(' ');
+}
+
 /// Pure PostgREST / HTTP error mapper for `SupabaseSyncTransport` (`ENH-01`).
 ///
 /// - HTTP `409` or Postgres `23505` (duplicate primary key `id`) is treated as
 ///   idempotent [SyncUploadSuccess].
-/// - HTTP `401`, `408`, `429` are returned as [SyncUploadClientRejected] with
-///   their status code so [BukuTimbangConnector] retries them as transient.
-/// - HTTP `5xx` returns [SyncUploadServerFailure] (retryable).
+/// - HTTP `401`, `408`, `429` or PostgREST JWT codes (`PGRST301`/`PGRST303`)
+///   are returned as [SyncUploadClientRejected] with retryable status codes so
+///   [BukuTimbangConnector] retries them as transient.
+/// - HTTP `5xx` and transient Postgres/PostgREST codes (`08*`, `53*`, `57*`,
+///   `40001`, `40P01`, `PGRST000..003`) return [SyncUploadServerFailure].
 /// - Other `4xx` / RLS (`42501`) / check (`23514`) / FK (`23503`) / trigger
 ///   errors (`P0001`) return [SyncUploadClientRejected] so the row moves to
 ///   `kiriman_ditolak` ("Perlu tindakan").
@@ -28,26 +86,49 @@ SyncUploadResponse mapPostgrestErrorToSyncResponse({
   String? code,
   String? statusCode,
   required String message,
+  Object? details,
+  String? hint,
 }) {
   final parsedStatus = int.tryParse(statusCode ?? '');
+  final diagnostic = _formatDiagnosticMessage(
+    message: message,
+    code: code,
+    details: details,
+    hint: hint,
+  );
   if (parsedStatus == 409 || code == '23505') {
     return const SyncUploadSuccess();
   }
-  if (parsedStatus != null && parsedStatus >= 500) {
-    return SyncUploadServerFailure(statusCode: parsedStatus, message: message);
+  if (_isJwtAuthPostgrestCode(code) || parsedStatus == 401) {
+    return SyncUploadClientRejected(statusCode: 401, reason: diagnostic);
   }
-  if (parsedStatus == 401 || parsedStatus == 408 || parsedStatus == 429) {
-    return SyncUploadClientRejected(statusCode: parsedStatus!, reason: message);
+  if (parsedStatus != null && parsedStatus >= 500) {
+    return SyncUploadServerFailure(
+      statusCode: parsedStatus,
+      message: diagnostic,
+    );
+  }
+  if (_isTransientPostgrestOrPgCode(code)) {
+    return SyncUploadServerFailure(
+      statusCode: parsedStatus ?? 503,
+      message: diagnostic,
+    );
+  }
+  if (parsedStatus == 408 || parsedStatus == 429) {
+    return SyncUploadClientRejected(
+      statusCode: parsedStatus!,
+      reason: diagnostic,
+    );
   }
   if (code == '42501') {
     return SyncUploadClientRejected(
       statusCode: parsedStatus ?? 403,
-      reason: message,
+      reason: diagnostic,
     );
   }
   return SyncUploadClientRejected(
     statusCode: parsedStatus ?? 400,
-    reason: message,
+    reason: diagnostic,
   );
 }
 
@@ -68,8 +149,27 @@ class SupabaseSyncTransport implements SyncTransport {
   void _attachDeviceHeader() {
     final code = _deviceCodeProvider?.call().trim();
     if (code != null && code.isNotEmpty) {
-      _client.rest.headers['x-kode-hp'] = code;
+      if (_client.headers['x-kode-hp'] != code) {
+        _client.headers = {..._client.headers, 'x-kode-hp': code};
+      }
     }
+  }
+
+  Future<SyncUploadResponse> _handlePostgrestError(PostgrestException e) async {
+    if (_isJwtAuthPostgrestCode(e.code)) {
+      try {
+        await _client.auth.refreshSession();
+      } catch (_) {
+        // Ignore refresh failures offline; connector retries with backoff.
+      }
+    }
+    return mapPostgrestErrorToSyncResponse(
+      code: e.code,
+      statusCode: e.code == '42501' ? '403' : null,
+      message: e.message,
+      details: e.details,
+      hint: e.hint,
+    );
   }
 
   @override
@@ -98,14 +198,13 @@ class SupabaseSyncTransport implements SyncTransport {
   }) async {
     try {
       _attachDeviceHeader();
-      await _client.from(table).upsert(data, onConflict: 'id');
+      final isAppendOnly = appendOnlySyncedTables.contains(table);
+      await _client
+          .from(table)
+          .upsert(data, onConflict: 'id', ignoreDuplicates: isAppendOnly);
       return const SyncUploadSuccess();
     } on PostgrestException catch (e) {
-      return mapPostgrestErrorToSyncResponse(
-        code: e.code,
-        statusCode: e.code == '42501' ? '403' : null,
-        message: e.message,
-      );
+      return _handlePostgrestError(e);
     } on SocketException catch (e) {
       return SyncUploadServerFailure(message: e.message);
     } on TimeoutException catch (e) {
@@ -129,11 +228,7 @@ class SupabaseSyncTransport implements SyncTransport {
       await _client.from(table).update(payload).eq('id', id);
       return const SyncUploadSuccess();
     } on PostgrestException catch (e) {
-      return mapPostgrestErrorToSyncResponse(
-        code: e.code,
-        statusCode: e.code == '42501' ? '403' : null,
-        message: e.message,
-      );
+      return _handlePostgrestError(e);
     } on SocketException catch (e) {
       return SyncUploadServerFailure(message: e.message);
     } on TimeoutException catch (e) {
@@ -153,11 +248,7 @@ class SupabaseSyncTransport implements SyncTransport {
       await _client.from(table).delete().eq('id', id);
       return const SyncUploadSuccess();
     } on PostgrestException catch (e) {
-      return mapPostgrestErrorToSyncResponse(
-        code: e.code,
-        statusCode: e.code == '42501' ? '403' : null,
-        message: e.message,
-      );
+      return _handlePostgrestError(e);
     } on SocketException catch (e) {
       return SyncUploadServerFailure(message: e.message);
     } on TimeoutException catch (e) {
@@ -165,6 +256,90 @@ class SupabaseSyncTransport implements SyncTransport {
     } catch (e) {
       return SyncUploadServerFailure(message: e.toString());
     }
+  }
+}
+
+/// Drains local `ps_crud` transactions sequentially directly to Supabase when
+/// `SUPABASE_URL` is configured without a `POWERSYNC_URL`.
+///
+/// Reuses [BukuTimbangConnector] so idempotency, 4xx rejection routing to
+/// `kiriman_ditolak`, and 5xx/offline exponential backoff behave identically
+/// with or without PowerSync.
+class DirectSupabaseSyncRunner {
+  final PowerSyncDatabase _db;
+  final BukuTimbangConnector _connector;
+  final ServerHealthTracker _healthTracker;
+  final void Function(bool degraded)? _onServerDegradedChanged;
+
+  bool _disposed = false;
+  bool _draining = false;
+  bool _needsAnotherPass = false;
+  Timer? _retryTimer;
+
+  DirectSupabaseSyncRunner({
+    required PowerSyncDatabase db,
+    required BukuTimbangConnector connector,
+    required ServerHealthTracker healthTracker,
+    void Function(bool degraded)? onServerDegradedChanged,
+  }) : _db = db,
+       _connector = connector,
+       _healthTracker = healthTracker,
+       _onServerDegradedChanged = onServerDegradedChanged;
+
+  /// Triggers an asynchronous drain of all queued `ps_crud` transactions.
+  Future<void> triggerSync() async {
+    if (_disposed) return;
+    if (_draining) {
+      _needsAnotherPass = true;
+      return;
+    }
+    _retryTimer?.cancel();
+    _retryTimer = null;
+    _draining = true;
+
+    try {
+      do {
+        _needsAnotherPass = false;
+        while (!_disposed) {
+          final tx = await _db.getNextCrudTransaction();
+          if (tx == null) break;
+          try {
+            await _connector.uploadTransaction(_db, tx);
+            _onServerDegradedChanged?.call(
+              _healthTracker.state.isServerDegraded,
+            );
+          } on TransientSyncException {
+            _onServerDegradedChanged?.call(
+              _healthTracker.state.isServerDegraded,
+            );
+            _scheduleRetry();
+            return;
+          }
+        }
+      } while (_needsAnotherPass && !_disposed);
+    } finally {
+      _draining = false;
+    }
+  }
+
+  void _scheduleRetry() {
+    if (_disposed) return;
+    _retryTimer?.cancel();
+    final delay = _healthTracker.state.nextRetryDelay;
+    final effectiveDelay = delay > Duration.zero
+        ? delay
+        : const Duration(seconds: 10);
+    _retryTimer = Timer(effectiveDelay, () {
+      if (!_disposed) {
+        unawaited(triggerSync());
+      }
+    });
+  }
+
+  void dispose() {
+    _disposed = true;
+    _retryTimer?.cancel();
+    _retryTimer = null;
   }
 }
 
@@ -179,9 +354,10 @@ final syncConnectedProvider = StreamProvider<bool>((ref) {
   return db.statusStream.map((status) => status.connected).distinct();
 });
 
-/// Coordinates `PowerSyncDatabase.connect` / `disconnect` with the active
-/// [UserSession] and keeps [syncIndicatorProvider] live from `ps_crud` and
-/// `kiriman_ditolak` (`ENH-01`).
+/// Coordinates data uploads to Supabase (via full PowerSync bidirectional sync
+/// when `POWERSYNC_URL` is configured, or via [DirectSupabaseSyncRunner] when
+/// only Supabase is configured) and keeps [syncIndicatorProvider] live from
+/// `ps_crud` and `kiriman_ditolak` (`ENH-01`).
 final syncLifecycleProvider = Provider<void>((ref) {
   final serverConfig = ref.watch(serverConfigProvider);
   final session = ref.watch(sessionControllerProvider);
@@ -197,6 +373,56 @@ final syncLifecycleProvider = Provider<void>((ref) {
   final idGenerator = ref.watch(idGeneratorProvider);
   var disposed = false;
 
+  DirectSupabaseSyncRunner? directRunner;
+
+  if (serverConfig.hasSupabaseConfig && !serverConfig.useLocalDemoAccount) {
+    if (session == null || session.isDeviceRevoked) {
+      unawaited(db.disconnect());
+    } else {
+      final transport = SupabaseSyncTransport(
+        client: Supabase.instance.client,
+        powerSyncUrl: serverConfig.powerSyncUrl,
+        deviceCodeProvider: () =>
+            ref.read(sessionControllerProvider)?.deviceCode ??
+            session.deviceCode,
+      );
+      final connector = BukuTimbangConnector(
+        transport: transport,
+        rejectedRepo: rejectedRepo,
+        healthTracker: healthTracker,
+        clock: clock,
+        idGenerator: idGenerator,
+        currentAccountId: () =>
+            ref.read(sessionControllerProvider)?.accountId ?? session.accountId,
+        currentDeviceCode: () =>
+            ref.read(sessionControllerProvider)?.deviceCode ??
+            session.deviceCode,
+      );
+
+      if (serverConfig.hasServerEndpoints) {
+        unawaited(db.connect(connector: connector));
+      } else {
+        directRunner = DirectSupabaseSyncRunner(
+          db: db,
+          connector: connector,
+          healthTracker: healthTracker,
+          onServerDegradedChanged: (degraded) {
+            if (!disposed) {
+              Future.microtask(() {
+                if (!disposed) {
+                  ref
+                      .read(syncIndicatorProvider.notifier)
+                      .setServerDegraded(degraded);
+                }
+              });
+            }
+          },
+        );
+        unawaited(directRunner.triggerSync());
+      }
+    }
+  }
+
   // Watch local pending uploads and rejected uploads so SyncStatusBadge stays live.
   final crudSub = db
       .watch('SELECT COUNT(*) AS total FROM ps_crud')
@@ -211,6 +437,9 @@ final syncLifecycleProvider = Provider<void>((ref) {
               ref.read(syncIndicatorProvider.notifier).setPendingCount(total);
             }
           });
+          if (total > 0 && directRunner != null) {
+            unawaited(directRunner.triggerSync());
+          }
         },
         onError: (_) {},
       );
@@ -237,36 +466,8 @@ final syncLifecycleProvider = Provider<void>((ref) {
 
   ref.onDispose(() {
     disposed = true;
+    directRunner?.dispose();
     crudSub.cancel();
     rejectedSub.cancel();
   });
-
-  if (!serverConfig.hasServerEndpoints || serverConfig.useLocalDemoAccount) {
-    return;
-  }
-
-  if (session == null || session.isDeviceRevoked) {
-    unawaited(db.disconnect());
-    return;
-  }
-
-  final transport = SupabaseSyncTransport(
-    client: Supabase.instance.client,
-    powerSyncUrl: serverConfig.powerSyncUrl,
-    deviceCodeProvider: () =>
-        ref.read(sessionControllerProvider)?.deviceCode ?? session.deviceCode,
-  );
-  final connector = BukuTimbangConnector(
-    transport: transport,
-    rejectedRepo: rejectedRepo,
-    healthTracker: healthTracker,
-    clock: clock,
-    idGenerator: idGenerator,
-    currentAccountId: () =>
-        ref.read(sessionControllerProvider)?.accountId ?? session.accountId,
-    currentDeviceCode: () =>
-        ref.read(sessionControllerProvider)?.deviceCode ?? session.deviceCode,
-  );
-
-  unawaited(db.connect(connector: connector));
 });

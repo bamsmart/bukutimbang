@@ -275,13 +275,23 @@ class MonitoringRepository {
       }
 
       if (cleanPhoto != null) {
+        final photoQueueId = _idGenerator.nextId();
         await tx.execute(
           '''
           INSERT INTO antrean_foto (
-            id, tabel, baris_id, path_hp, path_server, percobaan, terkirim_pada
-          ) VALUES (?, 'patokan_hasil', ?, ?, NULL, 0, NULL)
+            id, dibuat_pada, dibuat_oleh, kode_hp,
+            tabel, baris_id, path_hp, path_server, percobaan, terkirim_pada
+          ) VALUES (?, ?, ?, ?, 'patokan_hasil', ?, ?, ?, 0, NULL)
           ''',
-          [_idGenerator.nextId(), rowId, cleanPhoto],
+          [
+            photoQueueId,
+            now,
+            actorAccountId,
+            deviceCode,
+            rowId,
+            cleanPhoto,
+            'patokan_hasil/$photoQueueId.jpg',
+          ],
         );
       }
     });

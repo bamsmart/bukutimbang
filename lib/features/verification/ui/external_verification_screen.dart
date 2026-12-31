@@ -139,6 +139,7 @@ class _ExternalVerificationScreenState
             plotReceiptId: item.plotReceiptId,
             collectorPhone: item.collectorWhatsapp,
             actorAccountId: session?.accountId ?? 'owner-local',
+            deviceCode: session?.deviceCode ?? '',
           );
       final totalText = item.totalRupiah == null
           ? l10n.gardenPricePendingLabel

@@ -164,20 +164,22 @@ class ExpenseRepository {
       );
 
       if (cleanPhoto != null) {
+        final photoQueueId = _idGenerator.nextId();
         await tx.execute(
           '''
           INSERT INTO antrean_foto (
             id, dibuat_pada, dibuat_oleh, kode_hp,
             tabel, baris_id, path_hp, path_server, percobaan, terkirim_pada
-          ) VALUES (?, ?, ?, ?, 'biaya_kebun', ?, ?, NULL, 0, NULL)
+          ) VALUES (?, ?, ?, ?, 'biaya_kebun', ?, ?, ?, 0, NULL)
           ''',
           [
-            _idGenerator.nextId(),
+            photoQueueId,
             now,
             actorAccountId,
             deviceCode,
             id,
             cleanPhoto,
+            'biaya_kebun/$photoQueueId.jpg',
           ],
         );
       }

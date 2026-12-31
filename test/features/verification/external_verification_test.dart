@@ -60,6 +60,7 @@ class _FakeVerificationRepository implements ExternalVerificationRepository {
     required String plotReceiptId,
     required String collectorPhone,
     required String actorAccountId,
+    String deviceCode = '',
     String webBaseUrl = 'https://nota.bukutimbang.id/pembenaran.html',
   }) async {
     const policy = ExternalVerificationPolicy();

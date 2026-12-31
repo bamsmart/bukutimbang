@@ -1,6 +1,7 @@
 import 'package:bukutimbang/app/router.dart';
 import 'package:bukutimbang/app/theme.dart';
 import 'package:bukutimbang/core/notifications/device_notification_service.dart';
+import 'package:bukutimbang/core/photo/photo_capture_service.dart';
 import 'package:bukutimbang/core/sync/supabase_sync_transport.dart';
 import 'package:bukutimbang/features/account/ui/session_controller.dart';
 import 'package:bukutimbang/l10n/app_localizations.dart';
@@ -14,6 +15,7 @@ class BukuTimbangApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     ref.watch(authStateSyncProvider);
     ref.watch(syncLifecycleProvider);
+    ref.watch(photoSyncLifecycleProvider);
     ref.watch(fcmTokenLifecycleProvider);
     final router = ref.watch(routerProvider);
 

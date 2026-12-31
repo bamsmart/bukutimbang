@@ -1,11 +1,19 @@
 import 'dart:convert';
 
+import 'package:bukutimbang/core/config/server_config.dart';
 import 'package:bukutimbang/core/db/database.dart';
 import 'package:bukutimbang/core/time/clock.dart';
 import 'package:bukutimbang/features/verification/domain/external_verification_policy.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:powersync/powersync.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:uuid/uuid.dart';
+
+typedef VerificationLinkServerWriter = Future<void> Function(
+  ExternalVerificationLink link, {
+  required String actorAccountId,
+  required String deviceCode,
+});
 
 /// Offline-first repository for UC-29 (`Pembenaran nota oleh pengepul luar`).
 ///
@@ -23,6 +31,7 @@ class ExternalVerificationRepository {
   final ExternalVerificationPolicy _policy;
   final Uuid _uuid;
   final DateTime Function() _now;
+  final VerificationLinkServerWriter? _persistLinkToServer;
 
   ExternalVerificationRepository(
     this._db, {
@@ -30,9 +39,11 @@ class ExternalVerificationRepository {
     Uuid? uuid,
     DateTime Function()? now,
     Clock clock = const SystemClock(),
+    VerificationLinkServerWriter? persistLinkToServer,
   })  : _policy = policy,
         _uuid = uuid ?? const Uuid(),
-        _now = now ?? clock.nowUtc;
+        _now = now ?? clock.nowUtc,
+        _persistLinkToServer = persistLinkToServer;
 
   /// Returns whether [actorAccountId] is the registered owner of [plotId].
   Future<bool> isPlotOwner({
@@ -234,6 +245,7 @@ class ExternalVerificationRepository {
     required String plotReceiptId,
     required String collectorPhone,
     required String actorAccountId,
+    String deviceCode = '',
     String webBaseUrl = 'https://nota.bukutimbang.id/pembenaran.html',
   }) async {
     final owner = await isPlotOwner(
@@ -244,7 +256,7 @@ class ExternalVerificationRepository {
       plotId: plotId,
       whatsappNumber: collectorPhone,
     );
-    return _policy.issueLink(
+    final issued = _policy.issueLink(
       linkId: _uuid.v4(),
       plotId: plotId,
       plotReceiptId: plotReceiptId,
@@ -254,6 +266,15 @@ class ExternalVerificationRepository {
       nowUtc: _now().toUtc(),
       webBaseUrl: webBaseUrl,
     );
+    final writer = _persistLinkToServer;
+    if (writer != null) {
+      await writer(
+        issued.link,
+        actorAccountId: actorAccountId,
+        deviceCode: deviceCode,
+      );
+    }
+    return issued;
   }
 
   /// Applies a verification answer locally (e.g. synced result or deterministic
@@ -318,8 +339,33 @@ class ExternalVerificationRepository {
 
 final externalVerificationRepositoryProvider =
     Provider<ExternalVerificationRepository>((ref) {
+  final serverConfig = ref.watch(serverConfigProvider);
+  VerificationLinkServerWriter? serverWriter;
+  if (serverConfig.hasSupabaseConfig && !serverConfig.useLocalDemoAccount) {
+    serverWriter = (link, {required actorAccountId, required deviceCode}) async {
+      final client = Supabase.instance.client;
+      final trimmedCode = deviceCode.trim();
+      if (trimmedCode.isNotEmpty && client.headers['x-kode-hp'] != trimmedCode) {
+        client.headers = {...client.headers, 'x-kode-hp': trimmedCode};
+      }
+      await client.from('tautan_pembenaran').upsert(
+        {
+          'id': link.id,
+          'dibuat_pada': link.createdAtUtc.toUtc().toIso8601String(),
+          'dibuat_oleh': actorAccountId,
+          'lahan_id': link.plotId,
+          'nota_lahan_id': link.plotReceiptId,
+          'nomor_wa_pengepul': link.collectorPhone,
+          'token_hash': link.tokenHash,
+          'kedaluwarsa_pada': link.expiresAtUtc.toUtc().toIso8601String(),
+        },
+        onConflict: 'id',
+      );
+    };
+  }
   return ExternalVerificationRepository(
     ref.watch(databaseProvider),
     clock: ref.watch(clockProvider),
+    persistLinkToServer: serverWriter,
   );
 });

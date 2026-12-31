@@ -109,9 +109,11 @@ bool computeIsOnline({
   required bool useLocalDemoAccount,
   required bool powerSyncConnected,
   required bool isServerDegraded,
+  bool hasPowerSyncEndpoint = true,
 }) {
   if (isServerDegraded) return false;
   if (useLocalDemoAccount) return true;
+  if (!hasPowerSyncEndpoint) return true;
   return powerSyncConnected;
 }
 
@@ -136,6 +138,7 @@ final isOnlineProvider = Provider<bool>((ref) {
     useLocalDemoAccount: serverConfig.useLocalDemoAccount,
     powerSyncConnected: connected,
     isServerDegraded: healthTracker.state.isServerDegraded,
+    hasPowerSyncEndpoint: serverConfig.hasServerEndpoints,
   );
 });
 
