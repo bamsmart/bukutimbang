@@ -1,5 +1,6 @@
 import 'package:bukutimbang/core/money/money.dart';
 import 'package:bukutimbang/core/time/clock.dart';
+import 'package:bukutimbang/core/time/date_display.dart';
 import 'package:bukutimbang/features/account/ui/session_controller.dart';
 import 'package:bukutimbang/features/oversight/data/oversight_repository.dart';
 import 'package:bukutimbang/features/oversight/domain/oversight_models.dart';
@@ -156,7 +157,7 @@ class _OversightSummaryScreenState
                         if (_priceRef != null) ...[
                           const SizedBox(height: 6),
                           Text(
-                            '${formatRupiah(_priceRef!.pricePerKg)}/kg (${_priceRef!.dateYmd})',
+                            '${formatRupiah(_priceRef!.pricePerKg)}/kg (${formatDateForPeople(_priceRef!.dateYmd)})',
                           ),
                         ],
                         const SizedBox(height: 8),

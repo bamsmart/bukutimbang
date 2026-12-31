@@ -1,4 +1,5 @@
 import 'package:bukutimbang/app/theme.dart';
+import 'package:bukutimbang/app/widgets/app_date_field.dart';
 import 'package:bukutimbang/features/account/ui/session_controller.dart';
 import 'package:bukutimbang/features/staff/data/staff_repository.dart';
 import 'package:bukutimbang/features/staff/domain/staff_models.dart';
@@ -67,7 +68,12 @@ class _ScaleCalibrationScreenState
   Future<void> _save() async {
     final l10n = AppLocalizations.of(context)!;
     final validUntil = _validUntilController.text.trim();
-    if (validUntil.isEmpty) return;
+    if (validUntil.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.datePickerMissingError)),
+      );
+      return;
+    }
 
     final reminderDays = int.tryParse(_reminderDaysController.text.trim()) ?? 30;
     final session = ref.read(sessionControllerProvider);
@@ -144,23 +150,18 @@ class _ScaleCalibrationScreenState
                     ),
                   ),
                   const SizedBox(height: 16),
-                  TextField(
+                  AppDateField(
                     key: const Key('scale_calibration_date_field'),
                     controller: _calibratedOnController,
-                    decoration: InputDecoration(
-                      labelText: l10n.staffCalibrationDateLabel,
-                      border: const OutlineInputBorder(),
-                    ),
+                    label: l10n.staffCalibrationDateLabel,
+                    canClear: true,
                   ),
                   const SizedBox(height: 12),
-                  TextField(
+                  AppDateField(
                     key: const Key('scale_calibration_valid_until_field'),
                     controller: _validUntilController,
-                    decoration: InputDecoration(
-                      labelText: l10n.staffCalibrationValidUntilLabel,
-                      helperText: l10n.staffCalibrationValidUntilHint,
-                      border: const OutlineInputBorder(),
-                    ),
+                    label: l10n.staffCalibrationValidUntilLabel,
+                    helperText: l10n.staffCalibrationValidUntilHint,
                   ),
                   const SizedBox(height: 12),
                   TextField(

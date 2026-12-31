@@ -1,6 +1,6 @@
 # Pemeriksaan kemudahan pakai
 
-Diperiksa 31 Desember 2026 memakai skill `uiux-mudah-dipakai`. Yang diperiksa: kode empat layar harian dan layar biaya kebun di `main` (`d58aa00`), tombol foto di semua layar, dan teks 25 layar desain versi 2. Kode belum diubah.
+Diperiksa 31 Desember 2026 memakai skill `uiux-mudah-dipakai`. Yang diperiksa: kode empat layar harian dan layar biaya kebun di `main` (`d58aa00`), tombol foto di semua layar, dan teks 25 layar desain versi 2. Yang sudah diperbaiki ditandai **Selesai**.
 
 **Kesimpulan:** desainnya sudah sederhana, tetapi layar aplikasinya belum mengikuti desain itu. Perbaikan utamanya adalah menyamakan aplikasi dengan desain.
 
@@ -12,7 +12,7 @@ Diperiksa 31 Desember 2026 memakai skill `uiux-mudah-dipakai`. Yang diperiksa: k
 | Catat penjualan | 6 isian, 4 pilihan, 3 tombol | Tombol foto kamera dan galeri juga belum disambungkan. Bila berat atau nama pengepul kosong, pesannya "Jumlah kg kebun harus sama dengan netto di nota (0 kg)" | Sambungkan foto. Beri pesan sendiri untuk berat kosong dan untuk pengepul kosong | P1 |
 | Catat penjualan | Sama | Semua pertanyaan tampil sekaligus | Dua langkah seperti desain 14 dan 15. Ongkos, brondolan, mutu, dan kebun lain masuk "Ada yang lain di nota" | P2 |
 | Catat panen | Sama | Berat, jumlah, keadaan, dan catatan ditanyakan sebelum disimpan | Foto lalu simpan, seperti desain 12 dan 13. "Isi beratnya juga" sesudah tersimpan. Hasil hilang masuk tombol sendiri | P2 |
-| Beranda penggarap | 10 tombol dan 2 ikon di atas | Panen dan Jual tidak menonjol di antara 8 tombol lain. Pekerjaan berikutnya terdesak ke bawah dan tidak bisa ditekan | Dua tombol besar "Saya baru panen" dan "Saya sudah jual", daftar "Yang harus dikerjakan", lalu menu Beranda, Uang, Riwayat, seperti desain 10 | P2 |
+| Beranda penggarap | 2 tombol besar, daftar pekerjaan, dan menu Beranda, Uang, Kebun, Riwayat | Dulu 10 tombol berderet | **Selesai** di cabang `sederhanakan-layar`. Menu lama pindah ke Uang dan Kebun | P2 |
 | Tambah biaya kebun | 6 isian, 2 pilihan ganda, 4 pilihan penanggung, 2 tombol | Tombol "Lampirkan foto nota belanja" tidak membuka kamera, tetapi menulis "Foto nota terlampir". Pemilik mengira ada bukti, padahal tidak ada | Sambungkan ke layanan foto. Tulis "terlampir" hanya bila fotonya benar-benar ada | P1 |
 | Tambah biaya kebun | Sama | Bila jumlah kosong, tombol Simpan diam tanpa pesan | Tulis "Jumlah belum diisi" di dekat isiannya | P1 |
 | Pekerjaan kebun, Penyelesaian akhir, Daftar kebun | Tombol foto | Sama seperti biaya: foto dianggap ada tanpa kamera dibuka | Sambungkan ke layanan foto | P1 |
@@ -24,8 +24,9 @@ Diperiksa 31 Desember 2026 memakai skill `uiux-mudah-dipakai`. Yang diperiksa: k
 
 ## Tanggal dan kata
 
-- Ada 16 isian yang meminta tanggal diketik sebagai `YYYY-MM-DD`, misalnya di harga, potongan, utang, kasbon, dan jadwal. Ganti dengan pemilih tanggal. **P2**
-- Sebagian daftar menampilkan tanggal mentah seperti `2027-01-10`, termasuk pekerjaan di beranda penggarap dan riwayat. Tulis "10 Januari 2027". **P2**
+- **Selesai** di cabang `sederhanakan-layar`: 12 isian tanggal di 9 formulir memakai `AppDateField` (harga, potongan, utang, jawaban kebun kosong, jadwal, pekerjaan baru, tera, jual ke pabrik, status kebun). Pakai widget ini untuk isian tanggal baru.
+- Masih ada 4 label yang meminta tanggal diketik sebagai `YYYY-MM-DD`, yaitu di tunda pekerjaan, tanggal bayar biaya, berhenti garapan, dan kasbon. Ganti dengan pemilih tanggal. **P2**
+- Sebagian daftar menampilkan tanggal mentah seperti `2027-01-10`, termasuk riwayat. Pakai `formatDateForPeople` supaya tertulis "10 Januari 2027". **P2**
 - Kata bruto, netto, tara, sesi, draf, dan penyesuaian masih muncul di layar. Gantinya ada di skill. **P3**
 
 ## Desain versi 2

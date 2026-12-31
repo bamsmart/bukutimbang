@@ -355,6 +355,30 @@ abstract class AppLocalizations {
   /// **'Batal'**
   String get actionCancel;
 
+  /// No description provided for @datePickerUseButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Pakai'**
+  String get datePickerUseButton;
+
+  /// No description provided for @datePickerClearTooltip.
+  ///
+  /// In id, this message translates to:
+  /// **'Kosongkan tanggal'**
+  String get datePickerClearTooltip;
+
+  /// No description provided for @datePickerEmptyHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih tanggal'**
+  String get datePickerEmptyHint;
+
+  /// No description provided for @datePickerMissingError.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih tanggalnya dulu.'**
+  String get datePickerMissingError;
+
   /// No description provided for @actionForceSignOut.
   ///
   /// In id, this message translates to:
@@ -714,6 +738,162 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Buat bisnis pertama'**
   String get collectorHomeSetupButton;
+
+  /// No description provided for @workerGreetingNoName.
+  ///
+  /// In id, this message translates to:
+  /// **'Halo'**
+  String get workerGreetingNoName;
+
+  /// No description provided for @workerGreeting.
+  ///
+  /// In id, this message translates to:
+  /// **'Halo, {name}'**
+  String workerGreeting(String name);
+
+  /// No description provided for @workerHarvestCardTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Saya baru panen'**
+  String get workerHarvestCardTitle;
+
+  /// No description provided for @workerHarvestCardHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto hasilnya'**
+  String get workerHarvestCardHint;
+
+  /// No description provided for @workerSaleCardTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Saya sudah jual'**
+  String get workerSaleCardTitle;
+
+  /// No description provided for @workerSaleCardHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto notanya'**
+  String get workerSaleCardHint;
+
+  /// No description provided for @workerTodoTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Yang harus dikerjakan'**
+  String get workerTodoTitle;
+
+  /// No description provided for @workerListUnreadable.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum bisa dibaca. Tutup lalu buka lagi aplikasinya.'**
+  String get workerListUnreadable;
+
+  /// No description provided for @workerTodoEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak ada. Semua sudah beres.'**
+  String get workerTodoEmpty;
+
+  /// No description provided for @workerTodoSend.
+  ///
+  /// In id, this message translates to:
+  /// **'Kirim {amount} ke {owner}'**
+  String workerTodoSend(String amount, String owner);
+
+  /// No description provided for @workerOwnerOfPlot.
+  ///
+  /// In id, this message translates to:
+  /// **'pemilik {plot}'**
+  String workerOwnerOfPlot(String plot);
+
+  /// No description provided for @workerSaleOn.
+  ///
+  /// In id, this message translates to:
+  /// **'{plot}, dijual {date}'**
+  String workerSaleOn(String plot, String date);
+
+  /// No description provided for @workerLateDays.
+  ///
+  /// In id, this message translates to:
+  /// **'{plot}, terlambat {days} hari'**
+  String workerLateDays(String plot, int days);
+
+  /// No description provided for @workerDueToday.
+  ///
+  /// In id, this message translates to:
+  /// **'{plot}, hari ini'**
+  String workerDueToday(String plot);
+
+  /// No description provided for @workerDueTomorrow.
+  ///
+  /// In id, this message translates to:
+  /// **'{plot}, besok'**
+  String workerDueTomorrow(String plot);
+
+  /// No description provided for @workerDueOn.
+  ///
+  /// In id, this message translates to:
+  /// **'{plot}, {date}'**
+  String workerDueOn(String plot, String date);
+
+  /// No description provided for @workerTodoWeekly.
+  ///
+  /// In id, this message translates to:
+  /// **'Kabari hasil minggu lalu'**
+  String get workerTodoWeekly;
+
+  /// No description provided for @workerTodoAgreement.
+  ///
+  /// In id, this message translates to:
+  /// **'Lihat aturan {plot}'**
+  String workerTodoAgreement(String plot);
+
+  /// No description provided for @workerTodoAgreementHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Pemilik menunggu jawaban Anda'**
+  String get workerTodoAgreementHint;
+
+  /// No description provided for @workerNavMoney.
+  ///
+  /// In id, this message translates to:
+  /// **'Uang'**
+  String get workerNavMoney;
+
+  /// No description provided for @workerNavPlots.
+  ///
+  /// In id, this message translates to:
+  /// **'Kebun'**
+  String get workerNavPlots;
+
+  /// No description provided for @workerMoneyShareTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Bagian Anda dari semua penjualan'**
+  String get workerMoneyShareTitle;
+
+  /// No description provided for @workerMoneyOwedTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum dikirim ke pemilik'**
+  String get workerMoneyOwedTitle;
+
+  /// No description provided for @workerMoneyOwedEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Semua uang pemilik sudah dikirim.'**
+  String get workerMoneyOwedEmpty;
+
+  /// No description provided for @workerMoneyMoreTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Lainnya'**
+  String get workerMoneyMoreTitle;
+
+  /// No description provided for @workerPlotsMoreTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Pekerjaan dan catatan'**
+  String get workerPlotsMoreTitle;
 
   /// No description provided for @navHome.
   ///
@@ -1186,13 +1366,13 @@ abstract class AppLocalizations {
   /// No description provided for @priceFormStartDateLabel.
   ///
   /// In id, this message translates to:
-  /// **'Mulai (YYYY-MM-DD)'**
+  /// **'Mulai'**
   String get priceFormStartDateLabel;
 
   /// No description provided for @priceFormEndDateLabel.
   ///
   /// In id, this message translates to:
-  /// **'Sampai (YYYY-MM-DD)'**
+  /// **'Sampai'**
   String get priceFormEndDateLabel;
 
   /// No description provided for @priceFormLocationLabel.
@@ -1240,7 +1420,7 @@ abstract class AppLocalizations {
   /// No description provided for @priceRangeInvalidDateError.
   ///
   /// In id, this message translates to:
-  /// **'Format tanggal tidak valid. Gunakan YYYY-MM-DD.'**
+  /// **'Pilih tanggalnya dulu.'**
   String get priceRangeInvalidDateError;
 
   /// No description provided for @priceValueRequiredError.
@@ -1486,7 +1666,7 @@ abstract class AppLocalizations {
   /// No description provided for @deductionFormValidFromLabel.
   ///
   /// In id, this message translates to:
-  /// **'Mulai berlaku (YYYY-MM-DD)'**
+  /// **'Mulai berlaku'**
   String get deductionFormValidFromLabel;
 
   /// No description provided for @deductionFormExampleTitle.
@@ -2320,7 +2500,7 @@ abstract class AppLocalizations {
   /// No description provided for @debtDueDateFieldLabel.
   ///
   /// In id, this message translates to:
-  /// **'Jatuh tempo (opsional, YYYY-MM-DD)'**
+  /// **'Jatuh tempo (boleh dikosongkan)'**
   String get debtDueDateFieldLabel;
 
   /// No description provided for @debtNoteFieldLabel.
@@ -3847,6 +4027,12 @@ abstract class AppLocalizations {
   /// **'Pilih dari galeri'**
   String get gardenSaleGalleryPhotoButton;
 
+  /// No description provided for @gardenSaleRequiredError.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi nama pengepul dan berat bersih dulu.'**
+  String get gardenSaleRequiredError;
+
   /// No description provided for @gardenPhotoFromGalleryBadge.
   ///
   /// In id, this message translates to:
@@ -4207,11 +4393,17 @@ abstract class AppLocalizations {
   /// **'Tunai'**
   String get remitMethodCash;
 
-  /// No description provided for @remitProofPathLabel.
+  /// No description provided for @remitProofCameraButton.
   ///
   /// In id, this message translates to:
-  /// **'Bukti kirim'**
-  String get remitProofPathLabel;
+  /// **'Foto bukti kirim (kamera)'**
+  String get remitProofCameraButton;
+
+  /// No description provided for @remitProofGalleryButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih bukti dari galeri'**
+  String get remitProofGalleryButton;
 
   /// No description provided for @remitSendButton.
   ///
@@ -4732,7 +4924,7 @@ abstract class AppLocalizations {
   /// No description provided for @notifIdleNewTargetDateLabel.
   ///
   /// In id, this message translates to:
-  /// **'Perkiraan tanggal jual (YYYY-MM-DD)'**
+  /// **'Perkiraan tanggal jual'**
   String get notifIdleNewTargetDateLabel;
 
   /// No description provided for @notifIdleNoteLabel.
@@ -4834,7 +5026,7 @@ abstract class AppLocalizations {
   /// No description provided for @calendarNextDateLabel.
   ///
   /// In id, this message translates to:
-  /// **'Tanggal berikutnya (YYYY-MM-DD)'**
+  /// **'Tanggal berikutnya'**
   String get calendarNextDateLabel;
 
   /// No description provided for @calendarEstimatedCostLabel.
@@ -4884,6 +5076,12 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Alasan penundaan (misalnya hujan / kemarau)'**
   String get calendarPostponeReasonLabel;
+
+  /// No description provided for @calendarPostponeReasonRequired.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi alasan penundaan dulu.'**
+  String get calendarPostponeReasonRequired;
 
   /// No description provided for @calendarPostponeNewDateLabel.
   ///
@@ -4990,7 +5188,7 @@ abstract class AppLocalizations {
   /// No description provided for @calendarAdHocTaskDateLabel.
   ///
   /// In id, this message translates to:
-  /// **'Tanggal rencana (YYYY-MM-DD)'**
+  /// **'Tanggal rencana'**
   String get calendarAdHocTaskDateLabel;
 
   /// No description provided for @calendarReminderUnapprovedPrefix.
@@ -5142,6 +5340,30 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Satuan (karung / liter / kg)'**
   String get expenseUnitLabel;
+
+  /// No description provided for @expenseRequiredError.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi jenis biaya dan jumlahnya dulu. Jumlah harus lebih dari Rp0.'**
+  String get expenseRequiredError;
+
+  /// No description provided for @dateFormatError.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal belum benar. Contoh: 2026-12-31.'**
+  String get dateFormatError;
+
+  /// No description provided for @photoAttachedLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto sudah terlampir'**
+  String get photoAttachedLabel;
+
+  /// No description provided for @photoCaptureFailedMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Foto belum terambil. Periksa izin kamera BukuTimbang di pengaturan HP, lalu coba lagi.'**
+  String get photoCaptureFailedMessage;
 
   /// No description provided for @expensePhotoButton.
   ///
@@ -5674,7 +5896,7 @@ abstract class AppLocalizations {
   /// No description provided for @plotRestingUntilLabel.
   ///
   /// In id, this message translates to:
-  /// **'Istirahat sampai tanggal (YYYY-MM-DD)'**
+  /// **'Istirahat sampai tanggal'**
   String get plotRestingUntilLabel;
 
   /// No description provided for @plotTransferConsentLabel.
@@ -5698,7 +5920,7 @@ abstract class AppLocalizations {
   /// No description provided for @plotTempReplacementEndDateLabel.
   ///
   /// In id, this message translates to:
-  /// **'Berakhir pada (YYYY-MM-DD)'**
+  /// **'Berakhir pada'**
   String get plotTempReplacementEndDateLabel;
 
   /// No description provided for @plotTempReplacementSaveButton.
@@ -5914,13 +6136,13 @@ abstract class AppLocalizations {
   /// No description provided for @staffCalibrationDateLabel.
   ///
   /// In id, this message translates to:
-  /// **'Tanggal tera terakhir (YYYY-MM-DD)'**
+  /// **'Tanggal tera terakhir'**
   String get staffCalibrationDateLabel;
 
   /// No description provided for @staffCalibrationValidUntilLabel.
   ///
   /// In id, this message translates to:
-  /// **'Masa berlaku tera sampai (YYYY-MM-DD)'**
+  /// **'Masa berlaku tera sampai'**
   String get staffCalibrationValidUntilLabel;
 
   /// No description provided for @staffCalibrationValidUntilHint.
@@ -6076,7 +6298,7 @@ abstract class AppLocalizations {
   /// No description provided for @factorySalesDateLabel.
   ///
   /// In id, this message translates to:
-  /// **'Tanggal jual (YYYY-MM-DD)'**
+  /// **'Tanggal jual'**
   String get factorySalesDateLabel;
 
   /// No description provided for @factorySalesAcceptedKgLabel.

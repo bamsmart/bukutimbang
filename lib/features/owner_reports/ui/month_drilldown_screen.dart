@@ -1,4 +1,5 @@
 import 'package:bukutimbang/core/money/money.dart';
+import 'package:bukutimbang/core/time/date_display.dart';
 import 'package:bukutimbang/core/weight/weight.dart';
 import 'package:bukutimbang/features/owner_reports/domain/net_income.dart';
 import 'package:bukutimbang/l10n/app_localizations.dart';
@@ -54,7 +55,7 @@ class MonthDrilldownScreen extends StatelessWidget {
                 child: ListTile(
                   title: Text('${r.plotName} • ${r.collectorName}'),
                   subtitle: Text(
-                    '${r.dateYmd} • ${formatKg(r.nettoGram)}',
+                    '${formatDateForPeople(r.dateYmd)} • ${formatKg(r.nettoGram)}',
                   ),
                   trailing: Text(formatRupiah(r.ownerShareRupiah ?? 0)),
                 ),

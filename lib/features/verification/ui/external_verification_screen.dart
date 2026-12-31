@@ -1,5 +1,6 @@
 import 'package:bukutimbang/app/theme.dart';
 import 'package:bukutimbang/core/money/money.dart';
+import 'package:bukutimbang/core/time/date_display.dart';
 import 'package:bukutimbang/core/weight/weight.dart';
 import 'package:bukutimbang/features/account/ui/session_controller.dart';
 import 'package:bukutimbang/features/members/domain/invitation.dart';
@@ -296,7 +297,7 @@ class _ExternalReceiptCard extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              '${item.dateYmd} • ${formatKg(item.nettoGram)} • '
+              '${formatDateForPeople(item.dateYmd)} • ${formatKg(item.nettoGram)} • '
               '${item.totalRupiah == null ? l10n.gardenPricePendingLabel : formatRupiah(item.totalRupiah!)}',
               style: theme.textTheme.bodyMedium,
             ),

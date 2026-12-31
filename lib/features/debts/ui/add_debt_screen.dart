@@ -1,4 +1,5 @@
 import 'package:bukutimbang/app/theme.dart';
+import 'package:bukutimbang/app/widgets/app_date_field.dart';
 import 'package:bukutimbang/core/photo/photo_capture_service.dart';
 import 'package:bukutimbang/features/account/ui/session_controller.dart';
 import 'package:bukutimbang/features/debts/data/debt_repository.dart';
@@ -155,17 +156,11 @@ class _AddDebtScreenState extends ConsumerState<AddDebtScreen> {
                       ),
                     ),
                     const SizedBox(height: 14),
-                    TextField(
+                    AppDateField(
                       key: const Key('debt_due_date_field'),
                       controller: _dueDateController,
-                      decoration: InputDecoration(
-                        labelText: l10n.debtDueDateFieldLabel,
-                        filled: true,
-                        fillColor: AppTheme.surfaceColor,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                      ),
+                      label: l10n.debtDueDateFieldLabel,
+                      canClear: true,
                     ),
                     const SizedBox(height: 14),
                     TextField(

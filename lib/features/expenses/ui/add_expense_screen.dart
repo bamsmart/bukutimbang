@@ -1,7 +1,10 @@
+import 'package:bukutimbang/core/photo/evidence_photo_picker.dart';
 import 'package:bukutimbang/core/time/clock.dart';
 import 'package:bukutimbang/features/calendar/domain/calendar_models.dart';
 import 'package:bukutimbang/features/expenses/data/expense_repository.dart';
 import 'package:bukutimbang/features/expenses/domain/expense_models.dart';
+import 'package:bukutimbang/features/garden/domain/harvest_models.dart'
+    show computePhotoSha256Hex;
 import 'package:bukutimbang/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -44,7 +47,8 @@ class _AddExpenseScreenState extends ConsumerState<AddExpenseScreen> {
   late ExpensePayer _paidBy;
   ExpenseGroup _group = ExpenseGroup.operational;
   ExpenseResponsibilityMode _respMode = ExpenseResponsibilityMode.ownerAll;
-  String? _photoPath;
+  TakenPhoto? _photo;
+  String? _errorText;
   bool _saving = false;
   bool _defaultsInitialized = false;
 
@@ -81,14 +85,33 @@ class _AddExpenseScreenState extends ConsumerState<AddExpenseScreen> {
     super.dispose();
   }
 
+  Future<void> _takePhoto() async {
+    final photo = await pickPhotoOrExplain(
+      context,
+      () => ref.read(evidencePhotoPickerProvider).pick(fromCamera: true),
+    );
+    if (photo != null && mounted) setState(() => _photo = photo);
+  }
+
   Future<void> _save() async {
+    final l10n = AppLocalizations.of(context)!;
     final amount = int.tryParse(
       _amountCtrl.text.replaceAll(RegExp(r'[^0-9]'), ''),
     );
     if (amount == null || amount <= 0 || _categoryCtrl.text.trim().isEmpty) {
+      setState(() => _errorText = l10n.expenseRequiredError);
       return;
     }
-    setState(() => _saving = true);
+    final useDate = _useDateCtrl.text.trim();
+    if (!isValidYmd(_payDateCtrl.text.trim()) ||
+        (useDate.isNotEmpty && !isValidYmd(useDate))) {
+      setState(() => _errorText = l10n.dateFormatError);
+      return;
+    }
+    setState(() {
+      _saving = true;
+      _errorText = null;
+    });
     try {
       final split = calculateExpenseSplitR8(
         amountRupiah: amount,
@@ -114,12 +137,14 @@ class _AddExpenseScreenState extends ConsumerState<AddExpenseScreen> {
             ? null
             : _useDateCtrl.text.trim(),
         group: _group,
-        photoPath: _photoPath,
+        photoPath: _photo?.localPath,
+        photoSha256: _photo == null
+            ? null
+            : computePhotoSha256Hex(_photo!.bytes),
         quantityBought: qty,
         unit: qty != null ? _unitCtrl.text.trim() : null,
       );
       if (!mounted) return;
-      final l10n = AppLocalizations.of(context)!;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.expenseSavedMessage)),
       );
@@ -255,14 +280,23 @@ class _AddExpenseScreenState extends ConsumerState<AddExpenseScreen> {
           ),
           const SizedBox(height: 12),
           OutlinedButton.icon(
-            onPressed: () => setState(() => _photoPath = 'kamera/nota_biaya.jpg'),
+            key: const Key('expense_photo_button'),
+            onPressed: _saving ? null : _takePhoto,
             icon: const Icon(Icons.receipt_long),
             label: Text(
-              _photoPath != null
+              _photo != null
                   ? l10n.expensePhotoAttachedBadge
                   : l10n.expensePhotoButton,
             ),
           ),
+          if (_errorText != null) ...[
+            const SizedBox(height: 12),
+            Text(
+              _errorText!,
+              key: const Key('expense_error_text'),
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
+          ],
           const SizedBox(height: 20),
           SizedBox(
             height: 56,

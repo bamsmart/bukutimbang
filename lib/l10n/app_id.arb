@@ -58,6 +58,10 @@
     }
   },
   "actionCancel": "Batal",
+  "datePickerUseButton": "Pakai",
+  "datePickerClearTooltip": "Kosongkan tanggal",
+  "datePickerEmptyHint": "Pilih tanggal",
+  "datePickerMissingError": "Pilih tanggalnya dulu.",
   "actionForceSignOut": "Tetap keluar",
   "devicesTitle": "HP yang dipakai",
   "devicesLostPhoneAdvice": "Jika HP hilang atau dicuri, keluarkan dari daftar di bawah lalu kunci HP lewat layanan Temukan Perangkat Saya dari Google.",
@@ -163,6 +167,107 @@
     }
   },
   "collectorHomeSetupButton": "Buat bisnis pertama",
+  "workerGreetingNoName": "Halo",
+  "workerGreeting": "Halo, {name}",
+  "@workerGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "workerHarvestCardTitle": "Saya baru panen",
+  "workerHarvestCardHint": "Foto hasilnya",
+  "workerSaleCardTitle": "Saya sudah jual",
+  "workerSaleCardHint": "Foto notanya",
+  "workerTodoTitle": "Yang harus dikerjakan",
+  "workerListUnreadable": "Belum bisa dibaca. Tutup lalu buka lagi aplikasinya.",
+  "workerTodoEmpty": "Tidak ada. Semua sudah beres.",
+  "workerTodoSend": "Kirim {amount} ke {owner}",
+  "@workerTodoSend": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "owner": {
+        "type": "String"
+      }
+    }
+  },
+  "workerOwnerOfPlot": "pemilik {plot}",
+  "@workerOwnerOfPlot": {
+    "placeholders": {
+      "plot": {
+        "type": "String"
+      }
+    }
+  },
+  "workerSaleOn": "{plot}, dijual {date}",
+  "@workerSaleOn": {
+    "placeholders": {
+      "plot": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "workerLateDays": "{plot}, terlambat {days} hari",
+  "@workerLateDays": {
+    "placeholders": {
+      "plot": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "workerDueToday": "{plot}, hari ini",
+  "@workerDueToday": {
+    "placeholders": {
+      "plot": {
+        "type": "String"
+      }
+    }
+  },
+  "workerDueTomorrow": "{plot}, besok",
+  "@workerDueTomorrow": {
+    "placeholders": {
+      "plot": {
+        "type": "String"
+      }
+    }
+  },
+  "workerDueOn": "{plot}, {date}",
+  "@workerDueOn": {
+    "placeholders": {
+      "plot": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "workerTodoWeekly": "Kabari hasil minggu lalu",
+  "workerTodoAgreement": "Lihat aturan {plot}",
+  "@workerTodoAgreement": {
+    "placeholders": {
+      "plot": {
+        "type": "String"
+      }
+    }
+  },
+  "workerTodoAgreementHint": "Pemilik menunggu jawaban Anda",
+  "workerNavMoney": "Uang",
+  "workerNavPlots": "Kebun",
+  "workerMoneyShareTitle": "Bagian Anda dari semua penjualan",
+  "workerMoneyOwedTitle": "Belum dikirim ke pemilik",
+  "workerMoneyOwedEmpty": "Semua uang pemilik sudah dikirim.",
+  "workerMoneyMoreTitle": "Lainnya",
+  "workerPlotsMoreTitle": "Pekerjaan dan catatan",
   "navHome": "Beranda",
   "navMembers": "Orang",
   "navReports": "Laporan",
@@ -292,8 +397,8 @@
   "priceFormPeriodLabel": "Masa berlaku",
   "priceFormTodayOption": "Hari ini",
   "priceFormRangeOption": "Minimal 7 hari",
-  "priceFormStartDateLabel": "Mulai (YYYY-MM-DD)",
-  "priceFormEndDateLabel": "Sampai (YYYY-MM-DD)",
+  "priceFormStartDateLabel": "Mulai",
+  "priceFormEndDateLabel": "Sampai",
   "priceFormLocationLabel": "Tempat timbang",
   "priceFormQualitiesLabel": "Harga per kg",
   "priceFormLastPriceHint": "Harga terakhir: {price}/kg",
@@ -308,7 +413,7 @@
   "priceFormSaveButton": "Simpan harga",
   "priceRangeShortError": "Rentang 2 sampai 6 hari tidak diperbolehkan. Pilih 1 hari (Hari ini) atau minimal 7 hari.",
   "priceRangeOrderError": "Tanggal selesai harus sama atau setelah tanggal mulai.",
-  "priceRangeInvalidDateError": "Format tanggal tidak valid. Gunakan YYYY-MM-DD.",
+  "priceRangeInvalidDateError": "Pilih tanggalnya dulu.",
   "priceValueRequiredError": "Isi minimal satu harga per kg lebih dari Rp0.",
   "priceValueInvalidError": "Harga harus berupa angka rupiah bulat lebih dari 0.",
   "priceOverlapWarningTitle": "Rentang tanggal bertabrakan",
@@ -356,7 +461,7 @@
   "deductionScopeLocation": "Tempat",
   "deductionScopeQuality": "Kualitas",
   "deductionScopeMember": "Anggota",
-  "deductionFormValidFromLabel": "Mulai berlaku (YYYY-MM-DD)",
+  "deductionFormValidFromLabel": "Mulai berlaku",
   "deductionFormExampleTitle": "Contoh untuk 100 kg (2 karung)",
   "deductionFormExampleLine": "Potongan {deduction}, bersih {netto}",
   "@deductionFormExampleLine": {
@@ -633,7 +738,7 @@
   "debtOpeningBalanceToggle": "Utang lama sebelum pakai aplikasi (saldo awal)",
   "debtAmountLabel": "Jumlah (Rp)",
   "debtAmountInvalidError": "Masukkan jumlah lebih dari Rp0.",
-  "debtDueDateFieldLabel": "Jatuh tempo (opsional, YYYY-MM-DD)",
+  "debtDueDateFieldLabel": "Jatuh tempo (boleh dikosongkan)",
   "debtNoteFieldLabel": "Catatan (opsional)",
   "debtAttachPhotoButton": "Tambah foto kesepakatan (opsional)",
   "debtPhotoAttachedLabel": "Foto kesepakatan siap disimpan",
@@ -1082,6 +1187,7 @@
   "gardenSaleScreenTitle": "Catat penjualan",
   "gardenSaleCameraPhotoButton": "Foto nota (kamera)",
   "gardenSaleGalleryPhotoButton": "Pilih dari galeri",
+  "gardenSaleRequiredError": "Isi nama pengepul dan berat bersih dulu.",
   "gardenPhotoFromGalleryBadge": "Dari galeri",
   "gardenMultiPlotPhotoNotice": "Foto nota menampilkan angka seluruh nota. Pastikan sebelum mengirim.",
   "gardenCollectorNameLabel": "Nama pengepul",
@@ -1172,7 +1278,8 @@
   "remitForLoanLabel": "Untuk cicilan pinjaman (Rp, opsional)",
   "remitMethodTransfer": "Transfer",
   "remitMethodCash": "Tunai",
-  "remitProofPathLabel": "Bukti kirim",
+  "remitProofCameraButton": "Foto bukti kirim (kamera)",
+  "remitProofGalleryButton": "Pilih bukti dari galeri",
   "remitSendButton": "Kirim setoran",
   "remitSentSuccess": "Setoran dicatat sebagai dikirim.",
   "remitDifferentOwnersError": "Setoran untuk pemilik yang berbeda tidak dapat digabung.",
@@ -1353,7 +1460,7 @@
   "notifIdleOptionNotHarvested": "Belum panen",
   "notifIdleOptionHeld": "Panen ditahan (menunggu harga / simpan)",
   "notifIdleOptionAlreadySold": "Sudah dijual",
-  "notifIdleNewTargetDateLabel": "Perkiraan tanggal jual (YYYY-MM-DD)",
+  "notifIdleNewTargetDateLabel": "Perkiraan tanggal jual",
   "notifIdleNoteLabel": "Keterangan (opsional)",
   "notifIdleSubmitButton": "Kirim jawaban",
   "notifIdleSavedMessage": "Jawaban tersimpan. Pengingat untuk pemilik dihentikan.",
@@ -1371,7 +1478,7 @@
   "calendarStatusDone": "Selesai",
   "calendarStatusOverdue": "Terlambat",
   "calendarIntervalDaysLabel": "Jarak ulang (hari)",
-  "calendarNextDateLabel": "Tanggal berikutnya (YYYY-MM-DD)",
+  "calendarNextDateLabel": "Tanggal berikutnya",
   "calendarEstimatedCostLabel": "Perkiraan biaya (Rp, opsional)",
   "calendarActiveToggle": "Jadwal aktif",
   "calendarSaveScheduleButton": "Simpan jadwal",
@@ -1380,6 +1487,7 @@
   "calendarPostponeButton": "Tunda",
   "calendarSkipButton": "Lewati",
   "calendarPostponeReasonLabel": "Alasan penundaan (misalnya hujan / kemarau)",
+  "calendarPostponeReasonRequired": "Isi alasan penundaan dulu.",
   "calendarPostponeNewDateLabel": "Tanggal baru (YYYY-MM-DD)",
   "calendarCompleteButton": "Selesai",
   "calendarPhotoCameraButton": "Ambil foto pekerjaan (kamera)",
@@ -1397,7 +1505,7 @@
   "calendarNoTasksEmpty": "Belum ada pekerjaan kebun terjadwal.",
   "calendarFirstDatePendingLabel": "Pilih tanggal pertama",
   "calendarAdHocTaskNameLabel": "Nama pekerjaan",
-  "calendarAdHocTaskDateLabel": "Tanggal rencana (YYYY-MM-DD)",
+  "calendarAdHocTaskDateLabel": "Tanggal rencana",
   "calendarReminderUnapprovedPrefix": "Belum disetujui pemilik",
 
   "expenseScreenTitle": "Biaya kebun",
@@ -1424,6 +1532,10 @@
   "expenseShareBeforeSplit": "Dipotong sebelum bagi hasil",
   "expenseQuantityBoughtLabel": "Jumlah dibeli (pupuk / obat)",
   "expenseUnitLabel": "Satuan (karung / liter / kg)",
+  "expenseRequiredError": "Isi jenis biaya dan jumlahnya dulu. Jumlah harus lebih dari Rp0.",
+  "dateFormatError": "Tanggal belum benar. Contoh: 2026-12-31.",
+  "photoAttachedLabel": "Foto sudah terlampir",
+  "photoCaptureFailedMessage": "Foto belum terambil. Periksa izin kamera BukuTimbang di pengaturan HP, lalu coba lagi.",
   "expensePhotoButton": "Lampirkan foto nota belanja",
   "expensePhotoAttachedBadge": "Foto nota terlampir",
   "expenseSaveButton": "Simpan biaya",
@@ -1569,11 +1681,11 @@
   "plotLifecycleResting": "Istirahat",
   "plotLifecycleClosed": "Berhenti",
   "plotLifecycleTransferred": "Pindah pemilik",
-  "plotRestingUntilLabel": "Istirahat sampai tanggal (YYYY-MM-DD)",
+  "plotRestingUntilLabel": "Istirahat sampai tanggal",
   "plotTransferConsentLabel": "Izinkan riwayat lama ikut ke pemilik baru",
   "plotTempReplacementTitle": "Penggarap pengganti sementara",
   "plotTempReplacementNameLabel": "Nama penggarap pengganti",
-  "plotTempReplacementEndDateLabel": "Berakhir pada (YYYY-MM-DD)",
+  "plotTempReplacementEndDateLabel": "Berakhir pada",
   "plotTempReplacementSaveButton": "Aktifkan penggarap pengganti",
   "plotNewWorkerButton": "Undang penggarap baru",
   "plotSaveStatusButton": "Simpan status kebun",
@@ -1672,8 +1784,8 @@
     }
   },
   "staffCalibrationScreenTitle": "Tera timbangan",
-  "staffCalibrationDateLabel": "Tanggal tera terakhir (YYYY-MM-DD)",
-  "staffCalibrationValidUntilLabel": "Masa berlaku tera sampai (YYYY-MM-DD)",
+  "staffCalibrationDateLabel": "Tanggal tera terakhir",
+  "staffCalibrationValidUntilLabel": "Masa berlaku tera sampai",
   "staffCalibrationValidUntilHint": "Isi tanggal habis tera sesuai surat tera Anda.",
   "staffCalibrationReminderDaysLabel": "Ingatkan sebelum habis (hari)",
   "staffCalibrationNoteLabel": "Catatan tera (opsional)",
@@ -1756,7 +1868,7 @@
   },
   "factorySalesRecordTitle": "Catat penjualan pabrik",
   "factorySalesFactoryNameLabel": "Nama pabrik",
-  "factorySalesDateLabel": "Tanggal jual (YYYY-MM-DD)",
+  "factorySalesDateLabel": "Tanggal jual",
   "factorySalesAcceptedKgLabel": "Berat diterima pabrik (kg)",
   "factorySalesSellPriceLabel": "Harga jual per kg (Rp)",
   "factorySalesSelectSessionsTitle": "Pilih sesi yang dijual (isi kg)",

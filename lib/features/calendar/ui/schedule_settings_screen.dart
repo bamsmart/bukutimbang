@@ -1,3 +1,4 @@
+import 'package:bukutimbang/app/widgets/app_date_field.dart';
 import 'package:bukutimbang/features/calendar/data/calendar_repository.dart';
 import 'package:bukutimbang/features/calendar/domain/calendar_models.dart';
 import 'package:bukutimbang/l10n/app_localizations.dart';
@@ -115,14 +116,12 @@ class _ScheduleSettingsScreenState
             ),
           ),
           const SizedBox(height: 12),
-          TextField(
+          AppDateField(
             key: const Key('schedule_next_date_field'),
             controller: _nextDateCtrl,
+            label: l10n.calendarNextDateLabel,
             enabled: canEdit,
-            decoration: InputDecoration(
-              labelText: l10n.calendarNextDateLabel,
-              border: const OutlineInputBorder(),
-            ),
+            canClear: true,
           ),
           const SizedBox(height: 12),
           TextField(

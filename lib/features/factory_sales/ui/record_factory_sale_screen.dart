@@ -1,5 +1,7 @@
 import 'package:bukutimbang/app/theme.dart';
+import 'package:bukutimbang/app/widgets/app_date_field.dart';
 import 'package:bukutimbang/core/time/clock.dart';
+import 'package:bukutimbang/core/time/date_display.dart';
 import 'package:bukutimbang/core/weight/weight.dart';
 import 'package:bukutimbang/features/account/ui/session_controller.dart';
 import 'package:bukutimbang/features/factory_sales/data/factory_sales_repository.dart';
@@ -167,13 +169,10 @@ class _RecordFactorySaleScreenState
                     ),
                   ),
                   const SizedBox(height: 12),
-                  TextField(
+                  AppDateField(
                     key: const Key('factory_sale_date_field'),
                     controller: _dateController,
-                    decoration: InputDecoration(
-                      labelText: l10n.factorySalesDateLabel,
-                      border: const OutlineInputBorder(),
-                    ),
+                    label: l10n.factorySalesDateLabel,
                   ),
                   const SizedBox(height: 12),
                   TextField(
@@ -212,7 +211,7 @@ class _RecordFactorySaleScreenState
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              '${stock.dateYmd} • ${l10n.factorySalesStockRemainingLabel(formatKg(stock.remainingGram))}',
+                              '${formatDateForPeople(stock.dateYmd)} • ${l10n.factorySalesStockRemainingLabel(formatKg(stock.remainingGram))}',
                               style: theme.textTheme.bodyLarge,
                             ),
                             const SizedBox(height: 8),

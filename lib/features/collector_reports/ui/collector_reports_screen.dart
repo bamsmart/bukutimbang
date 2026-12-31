@@ -2,6 +2,7 @@ import 'package:bukutimbang/app/router.dart';
 import 'package:bukutimbang/app/theme.dart';
 import 'package:bukutimbang/core/money/money.dart';
 import 'package:bukutimbang/core/time/clock.dart';
+import 'package:bukutimbang/core/time/date_display.dart';
 import 'package:bukutimbang/core/weight/weight.dart';
 import 'package:bukutimbang/features/collector_reports/data/collector_report_repository.dart';
 import 'package:bukutimbang/features/collector_reports/domain/report_models.dart';
@@ -260,7 +261,7 @@ class _CollectorReportsScreenState extends ConsumerState<CollectorReportsScreen>
                 for (final s in _sessions)
                   DropdownMenuItem(
                     value: s.id,
-                    child: Text('${s.dateYmd} • ${s.locationName}'),
+                    child: Text('${formatDateForPeople(s.dateYmd)} • ${s.locationName}'),
                   ),
               ],
               onChanged: (val) {
