@@ -453,6 +453,13 @@ class WorkerTenancyOverview {
     this.pendingRule,
     this.activeCode,
   });
+
+  /// The owner proposed a new share and the worker has not answered (`K3`).
+  bool get hasShareRuleToAnswer =>
+      tenancy.status == TenancyStatus.active &&
+      pendingRule != null &&
+      pendingRule!.ownerApprovedAt != null &&
+      pendingRule!.workerApprovedAt == null;
 }
 
 /// Known worker previously registered by the same owner (`UC-15`, K6).

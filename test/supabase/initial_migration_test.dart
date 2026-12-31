@@ -13,7 +13,10 @@ void main() {
       final uc27Sql = File(
         'supabase/migrations/20261229000018_uc27_factory_sales.sql',
       ).readAsStringSync();
-      final allSchemaSql = '$initialSql\n$uc27Sql';
+      final clientUploadSql = File(
+        'supabase/migrations/20261231000026_fix_rejected_client_uploads.sql',
+      ).readAsStringSync();
+      final allSchemaSql = '$initialSql\n$uc27Sql\n$clientUploadSql';
 
       final syncedTables = appSchema.tables
           .where((table) => !table.localOnly)
@@ -36,7 +39,10 @@ void main() {
           reason: 'Missing CREATE TABLE public.${table.name}',
         );
 
-        final body = match!.group(1)!;
+        final addedColumns = RegExp(
+          'ALTER TABLE public\\.${table.name}\\s+([^;]*ADD COLUMN[^;]+);',
+        ).allMatches(allSchemaSql).map((m) => m.group(1)).join('\n');
+        final body = '${match!.group(1)!}\n$addedColumns';
         expect(
           body,
           contains('diterima_server_pada timestamptz NOT NULL DEFAULT now()'),

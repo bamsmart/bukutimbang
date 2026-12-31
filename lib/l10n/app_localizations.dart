@@ -3637,6 +3637,270 @@ abstract class AppLocalizations {
   /// **'Disetujui di kertas'**
   String get plotsPaperAgreementBadge;
 
+  /// No description provided for @plotSettingsTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Atur kebun'**
+  String get plotSettingsTitle;
+
+  /// No description provided for @plotSettingsOpenButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Atur luas dan penggarap'**
+  String get plotSettingsOpenButton;
+
+  /// No description provided for @plotSettingsAreaTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Luas kebun'**
+  String get plotSettingsAreaTitle;
+
+  /// No description provided for @plotSettingsAreaQuestion.
+  ///
+  /// In id, this message translates to:
+  /// **'Berapa luas kebun sekarang?'**
+  String get plotSettingsAreaQuestion;
+
+  /// No description provided for @plotSettingsAreaExplain.
+  ///
+  /// In id, this message translates to:
+  /// **'Sekarang tercatat {area}. Luas baru berlaku mulai bulan ini. Bulan yang lalu tidak berubah.'**
+  String plotSettingsAreaExplain(String area);
+
+  /// No description provided for @plotSettingsAreaReasonTypo.
+  ///
+  /// In id, this message translates to:
+  /// **'Dulu salah isi'**
+  String get plotSettingsAreaReasonTypo;
+
+  /// No description provided for @plotSettingsAreaReasonAdded.
+  ///
+  /// In id, this message translates to:
+  /// **'Kebun bertambah'**
+  String get plotSettingsAreaReasonAdded;
+
+  /// No description provided for @plotSettingsAreaReasonSold.
+  ///
+  /// In id, this message translates to:
+  /// **'Sebagian kebun dijual'**
+  String get plotSettingsAreaReasonSold;
+
+  /// No description provided for @plotSettingsAreaMissing.
+  ///
+  /// In id, this message translates to:
+  /// **'Luas belum diisi. Contoh: 2 atau 1,5.'**
+  String get plotSettingsAreaMissing;
+
+  /// No description provided for @plotSettingsAreaReasonMissing.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih dulu kenapa luasnya berubah.'**
+  String get plotSettingsAreaReasonMissing;
+
+  /// No description provided for @plotSettingsAreaSave.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan luas baru'**
+  String get plotSettingsAreaSave;
+
+  /// No description provided for @plotSettingsAreaSaved.
+  ///
+  /// In id, this message translates to:
+  /// **'Luas kebun sudah diubah.'**
+  String get plotSettingsAreaSaved;
+
+  /// No description provided for @plotSettingsShareLine.
+  ///
+  /// In id, this message translates to:
+  /// **'Bagian Anda sekarang {share}'**
+  String plotSettingsShareLine(String share);
+
+  /// No description provided for @plotSettingsShareWaiting.
+  ///
+  /// In id, this message translates to:
+  /// **'Usulan {share} menunggu persetujuan {name}'**
+  String plotSettingsShareWaiting(String share, String name);
+
+  /// No description provided for @plotSettingsShareWorkerAsks.
+  ///
+  /// In id, this message translates to:
+  /// **'Penggarap mengusulkan bagian Anda {share}'**
+  String plotSettingsShareWorkerAsks(String share);
+
+  /// No description provided for @plotSettingsApproveShare.
+  ///
+  /// In id, this message translates to:
+  /// **'Setujui bagian Anda {share}'**
+  String plotSettingsApproveShare(String share);
+
+  /// No description provided for @plotSettingsShareExplain.
+  ///
+  /// In id, this message translates to:
+  /// **'Bagian yang lama tetap berlaku sampai {name} setuju.'**
+  String plotSettingsShareExplain(String name);
+
+  /// No description provided for @plotSettingsPaperExplain.
+  ///
+  /// In id, this message translates to:
+  /// **'{name} belum punya akun. Potret perjanjian baru yang sudah ditandatangani.'**
+  String plotSettingsPaperExplain(String name);
+
+  /// No description provided for @plotSettingsPaperPhotoButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Potret perjanjian'**
+  String get plotSettingsPaperPhotoButton;
+
+  /// No description provided for @plotSettingsPaperPhotoRequired.
+  ///
+  /// In id, this message translates to:
+  /// **'Bagi hasil belum berubah, karena perjanjiannya belum dipotret.'**
+  String get plotSettingsPaperPhotoRequired;
+
+  /// No description provided for @plotSettingsShareSame.
+  ///
+  /// In id, this message translates to:
+  /// **'Bagian ini sama dengan yang sekarang. Pilih yang lain.'**
+  String get plotSettingsShareSame;
+
+  /// No description provided for @plotSettingsShareSend.
+  ///
+  /// In id, this message translates to:
+  /// **'Kirim usulan ke {name}'**
+  String plotSettingsShareSend(String name);
+
+  /// No description provided for @plotSettingsShareProposed.
+  ///
+  /// In id, this message translates to:
+  /// **'Usulan dikirim. Bagian lama berlaku sampai {name} setuju.'**
+  String plotSettingsShareProposed(String name);
+
+  /// No description provided for @plotSettingsShareSaved.
+  ///
+  /// In id, this message translates to:
+  /// **'Bagi hasil baru sudah berlaku.'**
+  String get plotSettingsShareSaved;
+
+  /// No description provided for @plotSettingsResendInviteButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Kirim ulang undangan WA'**
+  String get plotSettingsResendInviteButton;
+
+  /// No description provided for @plotSettingsInviteToAppButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Undang ke aplikasi lewat WA'**
+  String get plotSettingsInviteToAppButton;
+
+  /// No description provided for @plotSettingsDetachButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Ganti akun penggarap'**
+  String get plotSettingsDetachButton;
+
+  /// No description provided for @plotSettingsDetachTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Ganti akun {name}?'**
+  String plotSettingsDetachTitle(String name);
+
+  /// No description provided for @plotSettingsDetachBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Akun yang lama tidak bisa membuka kebun ini lagi. Catatan dan uangnya tetap. Undangan baru dikirim lewat WA.'**
+  String get plotSettingsDetachBody;
+
+  /// No description provided for @plotSettingsDetachConfirm.
+  ///
+  /// In id, this message translates to:
+  /// **'Ganti dan undang ulang'**
+  String get plotSettingsDetachConfirm;
+
+  /// No description provided for @plotSettingsReinviteReason.
+  ///
+  /// In id, this message translates to:
+  /// **'Diundang ulang oleh pemilik'**
+  String get plotSettingsReinviteReason;
+
+  /// No description provided for @plotSettingsAddWorkerButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah penggarap'**
+  String get plotSettingsAddWorkerButton;
+
+  /// No description provided for @plotSettingsWorkerNameMissing.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama penggarap belum diisi.'**
+  String get plotSettingsWorkerNameMissing;
+
+  /// No description provided for @plotSettingsSaveWorkerButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan penggarap'**
+  String get plotSettingsSaveWorkerButton;
+
+  /// No description provided for @plotSettingsWorkerAdded.
+  ///
+  /// In id, this message translates to:
+  /// **'{name} sudah ditambahkan.'**
+  String plotSettingsWorkerAdded(String name);
+
+  /// No description provided for @plotSettingsInviteWaMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Halo {name}, Anda diundang menggarap {plotName} lewat BukuTimbang. Buka tautan ini untuk membaca pembagian hasil dan menyetujuinya: {url}'**
+  String plotSettingsInviteWaMessage(String name, String plotName, String url);
+
+  /// No description provided for @plotsShareChangeTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Bagi hasil baru'**
+  String get plotsShareChangeTitle;
+
+  /// No description provided for @plotsShareChangeQuestion.
+  ///
+  /// In id, this message translates to:
+  /// **'Pemilik mengusulkan bagi hasil baru'**
+  String get plotsShareChangeQuestion;
+
+  /// No description provided for @plotsShareChangeNow.
+  ///
+  /// In id, this message translates to:
+  /// **'Sekarang: Anda {workerShare}, pemilik {ownerShare}'**
+  String plotsShareChangeNow(String workerShare, String ownerShare);
+
+  /// No description provided for @plotsShareChangeNew.
+  ///
+  /// In id, this message translates to:
+  /// **'Usulan: Anda {workerShare}, pemilik {ownerShare}'**
+  String plotsShareChangeNew(String workerShare, String ownerShare);
+
+  /// No description provided for @plotsShareChangeAccept.
+  ///
+  /// In id, this message translates to:
+  /// **'Setuju bagi hasil baru'**
+  String get plotsShareChangeAccept;
+
+  /// No description provided for @plotsShareChangeDecline.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum setuju'**
+  String get plotsShareChangeDecline;
+
+  /// No description provided for @plotsShareChangeAccepted.
+  ///
+  /// In id, this message translates to:
+  /// **'Bagi hasil baru sudah berlaku.'**
+  String get plotsShareChangeAccepted;
+
+  /// No description provided for @plotsShareChangeDeclined.
+  ///
+  /// In id, this message translates to:
+  /// **'Bagian lama tetap berlaku. Pemilik diberi kabar.'**
+  String get plotsShareChangeDeclined;
+
   /// No description provided for @plotsWageBadge.
   ///
   /// In id, this message translates to:

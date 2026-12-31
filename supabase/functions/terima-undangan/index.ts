@@ -244,10 +244,10 @@ Deno.serve(async (req: Request) => {
   } else if (invite.jenis === "penggarap") {
     const { data: tenancy } = await adminClient
       .from("garapan")
-      .select("id, lahan_id, penggarap_akun_id")
+      .select("id, lahan_id, penggarap_akun_id, status")
       .eq("id", invite.target_id)
       .maybeSingle();
-    if (!tenancy) {
+    if (!tenancy || !["menunggu", "aktif"].includes(tenancy.status)) {
       return jsonResponse(
         { status: "not_found", error: "Garapan tidak ditemukan." },
         404,
@@ -313,8 +313,10 @@ Deno.serve(async (req: Request) => {
         status: "aktif",
       })
       .eq("id", invite.target_id)
+      // Undangan lama tidak boleh menghidupkan garapan yang sudah berhenti.
+      .in("status", ["menunggu", "aktif"])
       .select("id, lahan_id")
-      .single();
+      .maybeSingle();
 
     if (tenancyError || !updatedTenancy) {
       return jsonResponse(

@@ -156,6 +156,7 @@
       display: none;
     }
   </style>
+  <script src="pengaturan.js"></script>
 </head>
 <body>
   <main class="container">
@@ -165,11 +166,21 @@
       <p id="page-subtitle">Memeriksa tautan undangan Anda...</p>
 
       <div id="invite-details" class="info-box hidden">
-        <div class="info-label">Nama anggota</div>
+        <div id="member-label" class="info-label">Nama anggota</div>
         <div id="member-name" class="info-value">-</div>
-        <div class="info-label" style="margin-top: 10px;">Pengepul / Bisnis</div>
+        <div id="business-label" class="info-label" style="margin-top: 10px;">Pengepul / Bisnis</div>
         <div id="business-name" class="info-value">-</div>
+        <div id="worker-terms" class="hidden">
+          <div class="info-label" style="margin-top: 10px;">Kebun</div>
+          <div id="plot-size" class="info-value">-</div>
+          <div class="info-label" style="margin-top: 10px;">Pembagian hasil</div>
+          <div id="plot-share" class="info-value">-</div>
+          <div class="info-label" style="margin-top: 10px;">Cara bayar</div>
+          <div id="plot-payment" class="info-value">-</div>
+        </div>
       </div>
+
+      <div id="worker-rules" class="status-banner status-warning hidden"></div>
 
       <div id="status-banner" class="status-banner hidden"></div>
 
@@ -199,6 +210,56 @@
       const signInBtn = document.getElementById("sign-in-btn");
       const confirmBtn = document.getElementById("confirm-btn");
 
+      const memberLabelEl = document.getElementById("member-label");
+      const businessLabelEl = document.getElementById("business-label");
+      const workerRulesEl = document.getElementById("worker-rules");
+
+      // Tulisan per jenis undangan (`undangan.jenis`).
+      const COPY = {
+        anggota: {
+          subtitle: "Periksa nama Anda lalu tekan Konfirmasi untuk mengaktifkan akun anggota.",
+          person: "Nama anggota", place: "Pengepul / Bisnis", button: "Konfirmasi",
+          done: "Status Anda kini AKTIF. Nota timbangan dapat dilihat setelah pengepul mengirim tautan."
+        },
+        penggarap: {
+          subtitle: "Baca pembagian hasil dan aturannya. Tekan Setuju bila Anda menerimanya.",
+          person: "Nama penggarap", place: "Nama kebun", button: "Setuju",
+          done: "Garapan Anda aktif. Buka aplikasi BukuTimbang, lalu masuk dengan akun Google yang sama."
+        },
+        petugas: {
+          subtitle: "Tekan Terima untuk menjadi petugas timbang di tempat ini.",
+          person: "Tugas", place: "Pengepul / Bisnis", button: "Terima",
+          done: "Anda sudah menjadi petugas timbang. Buka aplikasi BukuTimbang, lalu masuk dengan akun Google yang sama."
+        }
+      };
+      let copy = COPY.anggota;
+
+      function formatPercent(bp) {
+        if (bp === 3333) return "1/3";
+        if (bp === 6667) return "2/3";
+        return (bp / 100).toLocaleString("id-ID", { maximumFractionDigits: 2 }) + "%";
+      }
+
+      // UC-15: penggarap membaca pembagian hasil dan pemantauan sebelum setuju.
+      function showWorkerTerms(terms) {
+        const crop = terms.komoditas === "sawit" ? "Sawit" : "Karet";
+        const size = (Number(terms.luas_m2) / 10000).toLocaleString("id-ID", { maximumFractionDigits: 4 });
+        document.getElementById("plot-size").textContent = crop + ", " + size + " ha";
+
+        const ownerBp = terms.bagian_pemilik_bp;
+        document.getElementById("plot-share").textContent = terms.cara_upah === "upah"
+          ? "Anda dibayar dengan upah"
+          : "Anda " + formatPercent(10000 - ownerBp) + ", pemilik kebun " + formatPercent(ownerBp);
+        document.getElementById("plot-payment").textContent = terms.cara_bayar === "terpisah"
+          ? "Pengepul membayar Anda dan pemilik secara terpisah"
+          : "Uang diterima Anda, lalu bagian pemilik Anda kirim";
+        workerRulesEl.textContent = "Aturan kebun ini: uang bagian pemilik dikirim paling lama " +
+          terms.batas_hari_setor + " hari, dan kebun tidak kosong lebih dari " + terms.batas_hari_kosong +
+          " hari. Lokasi diambil saat Anda memotret panen atau pekerjaan. Ada pemeriksaan otomatis, dan pemilik bisa memeriksa secara acak.";
+        document.getElementById("worker-terms").classList.remove("hidden");
+        workerRulesEl.classList.remove("hidden");
+      }
+
       function showBanner(text, variant) {
         bannerEl.textContent = text;
         bannerEl.className = "status-banner status-" + variant;
@@ -213,7 +274,7 @@
       async function loadInvitation() {
         if (!token) {
           subtitleEl.textContent = "";
-          showBanner("Tautan undangan tidak lengkap. Minta pengepul mengirim ulang.", "error");
+          showBanner("Tautan undangan tidak lengkap. Minta pengirimnya mengirim ulang.", "error");
           return;
         }
 
@@ -222,7 +283,20 @@
           const data = await res.json();
 
           if (res.status === 200 && data.status === "valid") {
-            subtitleEl.textContent = "Periksa nama Anda lalu tekan Konfirmasi untuk mengaktifkan akun anggota.";
+            copy = COPY[data.jenis] || COPY.anggota;
+            // Tanpa pembagian hasil yang jelas, penggarap tidak boleh diminta setuju.
+            if (data.jenis === "penggarap") {
+              if (!data.penggarap || data.penggarap.bagian_pemilik_bp == null) {
+                subtitleEl.textContent = "";
+                showBanner("Pembagian hasil belum lengkap. Minta pemilik kebun mengirim ulang undangan.", "error");
+                return;
+              }
+              showWorkerTerms(data.penggarap);
+            }
+            subtitleEl.textContent = copy.subtitle;
+            memberLabelEl.textContent = copy.person;
+            businessLabelEl.textContent = copy.place;
+            confirmBtn.textContent = copy.button;
             memberNameEl.textContent = data.target_name || "Anggota";
             businessNameEl.textContent = data.business_name || "BukuTimbang";
             detailsEl.classList.remove("hidden");
@@ -235,10 +309,10 @@
             }
           } else if (res.status === 410 || data.status === "expired") {
             subtitleEl.textContent = "";
-            showBanner("Undangan sudah kedaluwarsa. Minta pengepul mengirim ulang.", "warning");
+            showBanner("Undangan sudah kedaluwarsa. Minta pengirimnya mengirim ulang.", "warning");
           } else if (res.status === 409 || data.status === "used") {
             subtitleEl.textContent = "";
-            showBanner("Undangan ini sudah dipakai. Minta pengepul mengirim ulang jika perlu.", "error");
+            showBanner("Undangan ini sudah dipakai. Minta pengirimnya mengirim ulang jika perlu.", "error");
           } else {
             subtitleEl.textContent = "";
             showBanner(data.error || "Undangan tidak ditemukan.", "error");
@@ -281,7 +355,7 @@
 
           if (res.status === 200 && data.status === "accepted") {
             titleEl.textContent = "Undangan diterima";
-            subtitleEl.textContent = "Status Anda kini AKTIF. Nota timbangan dapat dilihat setelah pengepul mengirim tautan.";
+            subtitleEl.textContent = copy.done;
             confirmBtn.classList.add("hidden");
             showBanner("AKTIF — Akun Anda berhasil terhubung.", "success");
           } else if (res.status === 409 || data.status === "used") {
@@ -289,7 +363,7 @@
             showBanner("Undangan ini sudah dipakai oleh akun lain.", "error");
           } else if (res.status === 410 || data.status === "expired") {
             confirmBtn.classList.add("hidden");
-            showBanner("Undangan sudah kedaluwarsa. Minta pengepul mengirim ulang.", "warning");
+            showBanner("Undangan sudah kedaluwarsa. Minta pengirimnya mengirim ulang.", "warning");
           } else {
             confirmBtn.disabled = false;
             showBanner(data.error || "Konfirmasi gagal. Coba lagi.", "error");

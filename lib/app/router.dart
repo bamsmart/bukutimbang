@@ -50,6 +50,7 @@ import 'package:bukutimbang/features/oversight/ui/oversight_summary_screen.dart'
 import 'package:bukutimbang/features/owner_reports/ui/owner_net_report_screen.dart';
 import 'package:bukutimbang/features/plots/ui/owner_plots_screen.dart';
 import 'package:bukutimbang/features/plots/ui/plot_qr_screen.dart';
+import 'package:bukutimbang/features/plots/ui/plot_settings_screen.dart';
 import 'package:bukutimbang/features/plots/ui/register_plot_screen.dart';
 import 'package:bukutimbang/features/plots/ui/worker_agreement_screen.dart';
 import 'package:bukutimbang/features/plots/ui/worker_home_screen.dart';
@@ -111,6 +112,7 @@ const String sendRemittanceRoute = '/remittances/send';
 const String inspectReportRoute = '/garden/inspect';
 const String oversightSummaryRoute = '/oversight/summary';
 const String plotDetailRoute = '/owner/plots/detail';
+const String plotSettingsRoute = '/owner/plots/settings';
 const String notificationsRoute = '/notifications';
 const String answerIdleRoute = '/garden/answer-idle';
 const String calendarRoute = '/garden/calendar';
@@ -396,6 +398,13 @@ GoRouter createRouter({
       GoRoute(
         path: registerPlotRoute,
         builder: (context, state) => const RegisterPlotScreen(),
+      ),
+      GoRoute(
+        path: plotSettingsRoute,
+        builder: (context, state) => _withExtra<String>(
+          state.extra,
+          (plotId) => PlotSettingsScreen(plotId: plotId),
+        ),
       ),
       GoRoute(
         path: workerHomeRoute,

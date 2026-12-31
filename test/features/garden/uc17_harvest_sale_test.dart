@@ -61,6 +61,7 @@ class _FakeGardenRepo implements GardenRepository {
     required String deviceCode,
     String? timeIso,
     String? photoPath,
+    String? scalePhotoPath,
     int? fieldWeightGram,
     int? unitCount,
     double? lat,
@@ -570,6 +571,70 @@ void main() {
       );
       expect(k9Row.qualityReason, QualityPenaltyReason.contaminated);
       expect(k9Row.isBrondolan, isTrue);
+
+      // UC-17-T11: unripe bunches, and an optional photo of the garden scale.
+      final unripeSale = await gardenRepo.recordExternalSale(
+        collectorName: 'Toke Ahmad',
+        dateYmd: '2026-05-13',
+        receiptTotalNettoGram: 1000,
+        pricePerKg: 14000,
+        totalOnReceiptRupiah: 14000,
+        qualityReason: QualityPenaltyReason.unripe,
+        plotSlices: [
+          ExternalSalePlotSlice(
+            plotId: reg1.plot.id,
+            tenancyId: reg1.tenancy.id,
+            plotName: reg1.plot.name,
+            commodity: PlotCommodity.rubber,
+            ownerShareBp: 5000,
+            nettoGram: 1000,
+          ),
+        ],
+        actorAccountId: 'acc-worker',
+        deviceCode: 'WRK1',
+      );
+      final withScale = await gardenRepo.recordHarvest(
+        plotId: reg1.plot.id,
+        tenancyId: reg1.tenancy.id,
+        photoPath: '/tmp/panen.jpg',
+        fieldWeightGram: 20000,
+        scalePhotoPath: '/tmp/timbangan.jpg',
+        actorAccountId: 'acc-worker',
+        deviceCode: 'WRK1',
+      );
+      final withoutScale = await gardenRepo.recordHarvest(
+        plotId: reg1.plot.id,
+        tenancyId: reg1.tenancy.id,
+        photoPath: '/tmp/panen2.jpg',
+        fieldWeightGram: 20000,
+        actorAccountId: 'acc-worker',
+        deviceCode: 'WRK1',
+      );
+      final t11 = await gardenRepo.loadWorkerHistory(
+        tenancyIds: [reg1.tenancy.id],
+        plotIdFilter: reg1.plot.id,
+      );
+      HarvestRecord stored(String id) =>
+          t11.harvests.firstWhere((h) => h.harvest.id == id).harvest;
+      expect(
+        t11.sales
+            .firstWhere(
+              (r) => r.plotReceiptId == unripeSale.plotReceiptIds.first,
+            )
+            .qualityReason,
+        QualityPenaltyReason.unripe,
+      );
+      expect(stored(withScale.id).scalePhotoPath, '/tmp/timbangan.jpg');
+      expect(stored(withScale.id).isWeightWithoutScalePhoto, isFalse);
+      expect(stored(withoutScale.id).isWeightWithoutScalePhoto, isTrue);
+      final queuedPhotos = await db.getAll(
+        'SELECT path_hp FROM antrean_foto WHERE baris_id = ? ORDER BY path_hp',
+        [withScale.id],
+      );
+      expect(queuedPhotos.map((r) => r['path_hp']), [
+        '/tmp/panen.jpg',
+        '/tmp/timbangan.jpg',
+      ]);
 
       // Wrong plot cancellation reverses buku_kas!
       await gardenRepo.cancelWrongPlotSale(

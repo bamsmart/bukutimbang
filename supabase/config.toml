@@ -2,3 +2,19 @@
 # Nilai proyek target (remote) disuplai melalui argumen `--remote=<project-ref>`
 # atau variabel lingkungan `SUPABASE_PROJECT_ID` saat menjalankan migrasi.
 project_id = "bukutimbang"
+
+# Halaman web di `web_nota/` memanggil fungsi ini tanpa akun. Bawaan Supabase
+# menolak panggilan tanpa JWT, sehingga nota dan undangan tidak bisa dibuka.
+# Fungsinya memeriksa token acak sendiri; `terima-undangan` juga memeriksa akun
+# sebelum menerima undangan.
+[functions.baca-nota]
+verify_jwt = false
+
+[functions.tanggapi-nota]
+verify_jwt = false
+
+[functions.terima-undangan]
+verify_jwt = false
+
+[functions.pembenaran-nota-luar]
+verify_jwt = false

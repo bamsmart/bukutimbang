@@ -347,6 +347,7 @@ class PlotRepository {
     SharePaymentMethod paymentMethod = SharePaymentMethod.viaWorker,
     String? agreementPhotoPath,
     String? startDateYmd,
+    String? shareRuleId,
     Random? random,
   }) async {
     final cleanWorkerName = workerName.trim();
@@ -367,7 +368,7 @@ class PlotRepository {
     final now = _clock.nowIsoUtc();
     final effectiveStartYmd = startDateYmd ?? _todayYmd();
     final tenancyId = _idGenerator.nextId();
-    final ruleId = _idGenerator.nextId();
+    final ruleId = shareRuleId ?? _idGenerator.nextId();
     final isWaiting = workerSetupMode == WorkerSetupMode.withApp;
     final tenancyStatus =
         isWaiting ? TenancyStatus.waiting : TenancyStatus.active;
@@ -634,13 +635,14 @@ class PlotRepository {
     required String deviceCode,
     AgreementMethod? paperAgreementMethod,
     String? agreementPhotoPath,
+    String? shareRuleId,
   }) async {
     if (newOwnerShareBp < 0 || newOwnerShareBp > 10000) {
       throw RangeError.range(newOwnerShareBp, 0, 10000, 'newOwnerShareBp');
     }
 
     final now = _clock.nowIsoUtc();
-    final ruleId = _idGenerator.nextId();
+    final ruleId = shareRuleId ?? _idGenerator.nextId();
     final ownerApproved = proposedByOwner ? now : null;
     // If owner records a paper-signed agreement for a worker without phone,
     // both timestamps are stamped with `cara_setuju_penggarap = 'kertas'`.
@@ -656,7 +658,8 @@ class PlotRepository {
             ? null
             : agreementPhotoPath!.trim();
 
-    await _db.execute(
+    await _db.writeTransaction((tx) async {
+      await tx.execute(
       '''
       INSERT INTO aturan_bagi (
         id, dibuat_pada, dibuat_oleh, kode_hp,
@@ -679,7 +682,23 @@ class PlotRepository {
         method?.dbValue,
         cleanPhoto,
       ],
-    );
+      );
+      if (!isPaperMutual) {
+        await _notifyTenancyCounterpart(
+          tx,
+          tenancyId: tenancyId,
+          toOwner: !proposedByOwner,
+          type: 'bagi_hasil_diusulkan',
+          title: 'Bagi hasil baru diusulkan',
+          body: (_, plotName) =>
+              'Ada usulan bagi hasil baru untuk $plotName. '
+              'Buka aplikasi untuk memeriksanya.',
+          actorAccountId: actorAccountId,
+          deviceCode: deviceCode,
+          nowIso: now,
+        );
+      }
+    });
 
     return ShareRule(
       id: ruleId,
@@ -692,6 +711,72 @@ class PlotRepository {
       workerAgreementMethod: method,
       agreementPhotoPath: cleanPhoto,
       createdAt: now,
+    );
+  }
+
+  /// Tells the owner that the worker does not agree yet. The proposal stays
+  /// open and the previous rule stays in force (`UC-15`, K3).
+  Future<void> declineShareRuleChange({
+    required String tenancyId,
+    required String workerAccountId,
+    required String deviceCode,
+  }) => _db.writeTransaction(
+    (tx) => _notifyTenancyCounterpart(
+      tx,
+      tenancyId: tenancyId,
+      toOwner: true,
+      type: 'bagi_hasil_belum_disetujui',
+      title: 'Bagi hasil baru belum disetujui',
+      body: (workerName, plotName) =>
+          '$workerName belum setuju bagi hasil baru untuk $plotName. '
+          'Aturan lama tetap berlaku.',
+      actorAccountId: workerAccountId,
+      deviceCode: deviceCode,
+      nowIso: _clock.nowIsoUtc(),
+    ),
+  );
+
+  Future<void> _notifyTenancyCounterpart(
+    SqliteWriteContext tx, {
+    required String tenancyId,
+    required bool toOwner,
+    required String type,
+    required String title,
+    required String Function(String workerName, String plotName) body,
+    required String actorAccountId,
+    required String deviceCode,
+    required String nowIso,
+  }) async {
+    final row = await tx.getOptional(
+      '''
+      SELECT g.nama_penggarap, g.penggarap_akun_id, l.pemilik_akun_id, l.nama
+      FROM garapan g
+      JOIN lahan l ON l.id = g.lahan_id
+      WHERE g.id = ?
+      ''',
+      [tenancyId],
+    );
+    final recipient =
+        row?[toOwner ? 'pemilik_akun_id' : 'penggarap_akun_id'] as String?;
+    if (row == null || recipient == null || recipient == actorAccountId) return;
+    await tx.execute(
+      '''
+      INSERT INTO pemberitahuan (
+        id, dibuat_pada, dibuat_oleh, kode_hp,
+        akun_id, jenis, judul, isi, rute, dibaca_pada
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NULL)
+      ''',
+      [
+        _idGenerator.nextId(),
+        nowIso,
+        actorAccountId,
+        deviceCode,
+        recipient,
+        type,
+        title,
+        body(row['nama_penggarap'] as String, row['nama'] as String),
+        toOwner ? '/owner' : '/worker',
+      ],
     );
   }
 

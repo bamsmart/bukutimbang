@@ -36,6 +36,7 @@ class GardenRepository {
     String? timeIso,
     String? photoPath,
     int? fieldWeightGram,
+    String? scalePhotoPath,
     int? unitCount,
     double? lat,
     double? lng,
@@ -64,6 +65,10 @@ class GardenRepository {
         : timeIso.trim();
     final cleanPhoto =
         (photoPath == null || photoPath.trim().isEmpty) ? null : photoPath.trim();
+    final cleanScalePhoto =
+        (scalePhotoPath == null || scalePhotoPath.trim().isEmpty)
+        ? null
+        : scalePhotoPath.trim();
     final cleanLateReason =
         (lateReason == null || lateReason.trim().isEmpty) ? null : lateReason.trim();
     final combinedNote = _combineBlurryNote(note, isPhotoBlurry);
@@ -74,9 +79,9 @@ class GardenRepository {
         INSERT INTO panen (
           id, dibuat_pada, dibuat_oleh, kode_hp,
           lahan_id, garapan_id, waktu, foto_path,
-          berat_kebun_gram, jumlah_satuan, lat, lng,
+          berat_kebun_gram, foto_timbangan_path, jumlah_satuan, lat, lng,
           lokasi_tiruan, keadaan, alasan_belakangan, catatan
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ''',
         [
           id,
@@ -88,6 +93,7 @@ class GardenRepository {
           eventTime,
           cleanPhoto,
           fieldWeightGram,
+          cleanScalePhoto,
           unitCount,
           lat,
           lng,
@@ -98,7 +104,7 @@ class GardenRepository {
         ],
       );
 
-      if (cleanPhoto != null) {
+      for (final path in [?cleanPhoto, ?cleanScalePhoto]) {
         final photoQueueId = _idGenerator.nextId();
         await tx.execute(
           '''
@@ -113,7 +119,7 @@ class GardenRepository {
             actorAccountId,
             deviceCode,
             id,
-            cleanPhoto,
+            path,
             'panen/$photoQueueId.jpg',
           ],
         );
@@ -178,6 +184,7 @@ class GardenRepository {
       timeIso: eventTime,
       photoPath: cleanPhoto,
       fieldWeightGram: fieldWeightGram,
+      scalePhotoPath: cleanScalePhoto,
       unitCount: unitCount,
       lat: lat,
       lng: lng,
@@ -905,6 +912,7 @@ class GardenRepository {
       timeIso: r['waktu'] as String,
       photoPath: r['foto_path'] as String?,
       fieldWeightGram: r['berat_kebun_gram'] as int?,
+      scalePhotoPath: r['foto_timbangan_path'] as String?,
       unitCount: r['jumlah_satuan'] as int?,
       lat: (r['lat'] as num?)?.toDouble(),
       lng: (r['lng'] as num?)?.toDouble(),

@@ -37,6 +37,29 @@ void main() {
   });
 
   group('UC-05-T5 web_nota/undangan.html confirmation page', () {
+    test('shows the worker the share before agreeing (UC-15 K3)', () {
+      final html = File('web_nota/undangan.html').readAsStringSync();
+      expect(html, contains('penggarap'));
+      expect(html, contains('petugas'));
+      expect(html, contains('pengaturan.js'));
+    });
+
+    test('works without an account token and ignores stopped tenancies', () {
+      final config = File('supabase/config.toml').readAsStringSync();
+      for (final name in [
+        'baca-nota',
+        'tanggapi-nota',
+        'terima-undangan',
+        'pembenaran-nota-luar',
+      ]) {
+        expect(config, contains('[functions.$name]\nverify_jwt = false'));
+      }
+      final ts = File(
+        'supabase/functions/terima-undangan/index.ts',
+      ).readAsStringSync();
+      expect(ts, contains('.in("status", ["menunggu", "aktif"])'));
+    });
+
     test('is mobile-responsive for 360px screens and handles valid, expired, and used states', () {
       final html = File('web_nota/undangan.html').readAsStringSync();
 

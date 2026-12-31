@@ -156,6 +156,12 @@ CREATE POLICY pemberitahuan_select_pengirim
   ON public.pemberitahuan FOR SELECT TO authenticated
   USING (dibuat_oleh = auth.uid() AND public.perangkat_pemanggil_aktif());
 
+-- Sama untuk riwayat perubahan yang ditulis penggarap di lahan garapannya.
+DROP POLICY IF EXISTS riwayat_perubahan_select_penulis ON public.riwayat_perubahan;
+CREATE POLICY riwayat_perubahan_select_penulis
+  ON public.riwayat_perubahan FOR SELECT TO authenticated
+  USING (dibuat_oleh = auth.uid() AND public.perangkat_pemanggil_aktif());
+
 -- ── 5. UC-15: kode lahan terbit saat penggarap menyetujui di aplikasi ───────
 DROP POLICY IF EXISTS kode_lahan_insert_penggarap ON public.kode_lahan;
 CREATE POLICY kode_lahan_insert_penggarap
@@ -398,3 +404,6 @@ CREATE TRIGGER trg_hitung_ulang_kegiatan_garapan
 UPDATE public.panen_nota SET garapan_boleh = '[]';
 UPDATE public.setoran_nota SET garapan_boleh = '[]';
 UPDATE public.kegiatan_kebun SET garapan_boleh = '[]';
+
+-- ── 11. UC-17-T11: foto layar timbangan kebun, tidak wajib ──────────────────
+ALTER TABLE public.panen ADD COLUMN IF NOT EXISTS foto_timbangan_path text;
