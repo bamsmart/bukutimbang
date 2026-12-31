@@ -8,6 +8,7 @@ import 'package:bukutimbang/core/time/clock.dart';
 import 'package:bukutimbang/features/business/data/business_repository.dart';
 import 'package:bukutimbang/features/business/domain/business_models.dart';
 import 'package:bukutimbang/features/debts/data/debt_repository.dart';
+import 'package:bukutimbang/features/deductions/domain/deduction_models.dart';
 import 'package:bukutimbang/features/members/data/member_repository.dart';
 import 'package:bukutimbang/features/payments/data/payment_repository.dart';
 import 'package:bukutimbang/features/payments/domain/payment_models.dart';
@@ -796,6 +797,119 @@ void main() {
         ),
         400000,
       );
+    });
+  });
+
+  group('UC-13: koreksi dari layar', () {
+    Future<({String businessId, String member1Id, String member2Id, String receiptId})>
+    lockedReceipt() async {
+      final s = await seed();
+      final session = await weighingRepo.openOrContinueSession(
+        businessId: s.businessId,
+        locationId: s.locationId,
+        dateYmd: '2026-12-28',
+        actorAccountId: actorId,
+        deviceCode: deviceCode,
+      );
+      final draft = await weighingRepo.createDraftReceipt(
+        businessId: s.businessId,
+        sessionId: session.id,
+        memberId: s.member1Id,
+        actorAccountId: actorId,
+        deviceCode: deviceCode,
+      );
+      // 100 kg - 5% = 95 kg x Rp14.000 = Rp1.330.000
+      await weighingRepo.addWeighingItem(
+        businessId: s.businessId,
+        receiptId: draft.id,
+        qualityId: s.qualityAId,
+        brutoGram: 100000,
+        deductions: const [
+          DeductionInput(
+            name: 'Air',
+            method: DeductionMethod.percent,
+            value: 500,
+          ),
+        ],
+        pricePerKg: 14000,
+        actorAccountId: actorId,
+        deviceCode: deviceCode,
+      );
+      final locked = await receiptRepo.lockReceipt(
+        receiptId: draft.id,
+        actorAccountId: actorId,
+        deviceCode: deviceCode,
+      );
+      await paymentRepo.payReceipt(
+        receiptId: locked.id,
+        cashOrTransferRupiah: 1330000,
+        actorAccountId: actorId,
+        deviceCode: deviceCode,
+      );
+      return (
+        businessId: s.businessId,
+        member1Id: s.member1Id,
+        member2Id: s.member2Id,
+        receiptId: locked.id,
+      );
+    }
+
+    test('berat baru menghitung ulang potongan persen dan lebih bayar', () async {
+      final r = await lockedReceipt();
+      final items = await weighingRepo.listWeighingItems(r.receiptId);
+      final result = await receiptRepo.correctReceipt(
+        receiptId: r.receiptId,
+        reason: 'Salah baca timbangan',
+        newBrutoGramByItemId: {items.single.id: 80000},
+        actorAccountId: actorId,
+        deviceCode: deviceCode,
+      );
+      // 80 kg - 4 kg = 76 kg x Rp14.000 = Rp1.064.000
+      expect(result.newTotalRupiah, 1064000);
+      expect(result.overpaidRupiah, 266000);
+      final fresh = await weighingRepo.listWeighingItems(result.newReceipt.id);
+      expect(fresh.single.brutoGram, 80000);
+      expect(fresh.single.deductionGram, 4000);
+      expect(fresh.single.deductions.single.resultGram, 4000);
+      final old = await weighingRepo.listWeighingItems(r.receiptId);
+      expect(old.single.brutoGram, 100000);
+    });
+
+    test('K3: anggota diganti, uang lama menjadi titipan anggota lama', () async {
+      final r = await lockedReceipt();
+      final result = await receiptRepo.correctReceipt(
+        receiptId: r.receiptId,
+        reason: 'Salah pilih anggota',
+        newMemberId: r.member2Id,
+        actorAccountId: actorId,
+        deviceCode: deviceCode,
+      );
+      expect(result.newReceipt.memberId, r.member2Id);
+      expect(result.unpaidShortfallRupiah, 1330000);
+      expect(
+        await paymentRepo.getMemberDepositBalance(
+          businessId: r.businessId,
+          memberId: r.member1Id,
+        ),
+        1330000,
+      );
+    });
+
+    test('berat yang tidak masuk akal tidak meninggalkan draf', () async {
+      final r = await lockedReceipt();
+      final items = await weighingRepo.listWeighingItems(r.receiptId);
+      await expectLater(
+        receiptRepo.correctReceipt(
+          receiptId: r.receiptId,
+          reason: 'Salah',
+          newBrutoGramByItemId: {items.single.id: 0},
+          actorAccountId: actorId,
+          deviceCode: deviceCode,
+        ),
+        throwsArgumentError,
+      );
+      final notas = await db.getAll('SELECT status FROM nota');
+      expect(notas.map((n) => n['status']), ['terkunci']);
     });
   });
 }

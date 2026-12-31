@@ -1,5 +1,7 @@
 import 'package:bukutimbang/app/router.dart';
 import 'package:bukutimbang/app/theme.dart';
+import 'package:bukutimbang/app/widgets/ask_text_dialog.dart';
+import 'package:bukutimbang/core/photo/evidence_photo_picker.dart';
 import 'package:bukutimbang/core/money/money.dart';
 import 'package:bukutimbang/core/time/clock.dart';
 import 'package:bukutimbang/core/weight/weight.dart';
@@ -87,6 +89,119 @@ class _WorkerHistoryScreenState extends ConsumerState<WorkerHistoryScreen> {
       deviceCode: session.deviceCode,
     );
     await _load();
+  }
+
+  Future<void> _changeState(HarvestRecord harvest, HarvestState state) async {
+    final session = ref.read(sessionControllerProvider);
+    if (session == null) return;
+    final l10n = AppLocalizations.of(context)!;
+
+    String? note;
+    String? photoPath;
+    if (state != HarvestState.diKebun) {
+      final isLost = state == HarvestState.hilang;
+      note = await askForText(
+        context,
+        title: isLost
+            ? l10n.gardenHarvestLostTitle
+            : l10n.gardenHarvestHoldButton,
+        label: isLost
+            ? l10n.gardenHarvestLostNoteLabel
+            : l10n.gardenHarvestHoldNoteLabel,
+        missing: l10n.gardenHarvestStateNoteMissing,
+        button: l10n.gardenHarvestStateSaveButton,
+        fieldKey: const Key('harvest_state_note_field'),
+      );
+      if (note == null || !mounted) return;
+      if (isLost && harvest.photoPath == null) {
+        photoPath = await _askLossPhoto();
+        if (!mounted) return;
+      }
+    }
+
+    await ref
+        .read(gardenRepositoryProvider)
+        .updateHarvestState(
+          harvestId: harvest.id,
+          newState: state,
+          note: note,
+          photoPath: photoPath,
+          actorAccountId: session.accountId,
+          deviceCode: session.deviceCode,
+        );
+    await _load();
+    if (!mounted) return;
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l10n.gardenHarvestStateSaved)));
+  }
+
+  Future<String?> _askLossPhoto() async {
+    final l10n = AppLocalizations.of(context)!;
+    final take = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.gardenAddLossPhotoTitle),
+        content: Text(l10n.gardenAddLossPhotoBody),
+        actions: [
+          TextButton(
+            key: const Key('harvest_loss_no_photo'),
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(l10n.gardenAddLossPhotoSkip),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(l10n.gardenCapturePhotoButton),
+          ),
+        ],
+      ),
+    );
+    if (take != true || !mounted) return null;
+    final photo = await pickPhotoOrExplain(
+      context,
+      () => ref.read(evidencePhotoPickerProvider).pick(fromCamera: true),
+    );
+    return photo?.localPath;
+  }
+
+  Future<void> _approveOwnerSale(String externalReceiptId) async {
+    final l10n = AppLocalizations.of(context)!;
+    await ref
+        .read(gardenRepositoryProvider)
+        .approveOwnerRecordedSale(externalReceiptId);
+    await _load();
+    if (!mounted) return;
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l10n.gardenOwnerRecordedApproved)));
+  }
+
+  /// What the worker can still say about a harvest that is not sold yet.
+  Widget _harvestStateActions(HarvestRemainingSummary h) {
+    final l10n = AppLocalizations.of(context)!;
+    final isHeld = h.harvest.state == HarvestState.ditahan;
+    return Wrap(
+      spacing: 8,
+      children: [
+        TextButton(
+          key: Key('harvest_hold_${h.harvest.id}'),
+          onPressed: () => _changeState(
+            h.harvest,
+            isHeld ? HarvestState.diKebun : HarvestState.ditahan,
+          ),
+          child: Text(
+            isHeld
+                ? l10n.gardenHarvestReleaseButton
+                : l10n.gardenHarvestHoldButton,
+          ),
+        ),
+        TextButton(
+          key: Key('harvest_lost_${h.harvest.id}'),
+          onPressed: () => _changeState(h.harvest, HarvestState.hilang),
+          child: Text(l10n.gardenHarvestMarkLostButton),
+        ),
+      ],
+    );
   }
 
   @override
@@ -190,6 +305,20 @@ class _WorkerHistoryScreenState extends ConsumerState<WorkerHistoryScreen> {
                                         Wrap(
                                           spacing: 6,
                                           children: [
+                                            if (h.harvest.state ==
+                                                HarvestState.ditahan)
+                                              Chip(
+                                                label: Text(
+                                                  l10n.gardenHarvestStateHeldLabel,
+                                                ),
+                                              ),
+                                            if (h.harvest.state ==
+                                                HarvestState.hilang)
+                                              Chip(
+                                                label: Text(
+                                                  l10n.gardenHarvestStateLostLabel,
+                                                ),
+                                              ),
                                             if (h.harvest.isWithoutPhoto)
                                               Chip(
                                                 label: Text(
@@ -217,6 +346,8 @@ class _WorkerHistoryScreenState extends ConsumerState<WorkerHistoryScreen> {
                                               ),
                                             ),
                                           ),
+                                        if (h.hasUnsoldBalance)
+                                          _harvestStateActions(h),
                                       ],
                                     ),
                                   ),
@@ -281,6 +412,30 @@ class _WorkerHistoryScreenState extends ConsumerState<WorkerHistoryScreen> {
                                               ),
                                           ],
                                         ),
+                                        if (s.needsWorkerApproval &&
+                                            s.externalReceiptId != null &&
+                                            !s.isCancelled) ...[
+                                          const SizedBox(height: 6),
+                                          Text(
+                                            l10n.gardenOwnerRecordedSaleNote,
+                                            style: const TextStyle(
+                                              color: AppTheme.warningTextColor,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 6),
+                                          FilledButton(
+                                            key: Key(
+                                              'approve_owner_sale_${s.plotReceiptId}',
+                                            ),
+                                            onPressed: () => _approveOwnerSale(
+                                              s.externalReceiptId!,
+                                            ),
+                                            child: Text(
+                                              l10n.gardenOwnerRecordedApproveButton,
+                                            ),
+                                          ),
+                                        ],
                                         // A receipt made by a collector is
                                         // rejected with a reason (UC-16); only
                                         // the worker's own record is cancelled.

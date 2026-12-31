@@ -915,145 +915,271 @@ class ReceiptRepository {
     required String actorAccountId,
     required String deviceCode,
   }) async {
-    final cleanReason = validateCorrectionReason(reason);
-    final now = _clock.nowIsoUtc();
-    final cleanCode = deviceCode.trim().toUpperCase();
-    final newReceiptId = _idGenerator.nextId();
     late Receipt created;
-
     await _db.writeTransaction((tx) async {
-      final oldRow = await _selectReceiptRow(tx, oldReceiptId);
-      if (oldRow == null) {
-        throw StateError('Nota asal tidak ditemukan: $oldReceiptId');
-      }
-      final oldReceipt = _mapReceipt(oldRow);
-      if (oldReceipt.status != ReceiptStatus.locked &&
-          oldReceipt.status != ReceiptStatus.pricePending) {
-        throw ReceiptLockedException(oldReceiptId);
-      }
-
-      final targetMemberId = newMemberId ?? oldReceipt.memberId;
-      final rootId = resolveCorrectionRootReceiptId(
-        oldReceipt: oldReceipt,
-        newReceiptId: newReceiptId,
-        newMemberId: targetMemberId,
+      created = await _createCorrectionDraftInTx(
+        tx,
+        oldReceiptId: oldReceiptId,
+        cleanReason: validateCorrectionReason(reason),
+        newMemberId: newMemberId,
+        actorAccountId: actorAccountId,
+        cleanCode: deviceCode.trim().toUpperCase(),
+        now: _clock.nowIsoUtc(),
       );
+    });
+    return created;
+  }
 
+  Future<Receipt> _createCorrectionDraftInTx(
+    SqliteWriteContext tx, {
+    required String oldReceiptId,
+    required String cleanReason,
+    required String? newMemberId,
+    required String actorAccountId,
+    required String cleanCode,
+    required String now,
+  }) async {
+    final newReceiptId = _idGenerator.nextId();
+    final oldRow = await _selectReceiptRow(tx, oldReceiptId);
+    if (oldRow == null) {
+      throw StateError('Nota asal tidak ditemukan: $oldReceiptId');
+    }
+    final oldReceipt = _mapReceipt(oldRow);
+    if (oldReceipt.status != ReceiptStatus.locked &&
+        oldReceipt.status != ReceiptStatus.pricePending) {
+      throw ReceiptLockedException(oldReceiptId);
+    }
+
+    final targetMemberId = newMemberId ?? oldReceipt.memberId;
+    final rootId = resolveCorrectionRootReceiptId(
+      oldReceipt: oldReceipt,
+      newReceiptId: newReceiptId,
+      newMemberId: targetMemberId,
+    );
+
+    await tx.execute(
+      '''
+      INSERT INTO nota (
+        id, dibuat_pada, dibuat_oleh, kode_hp,
+        bisnis_id, sesi_id, anggota_id, nomor, status,
+        total_netto_gram, penyesuaian, keterangan_penyesuaian, total_nilai,
+        nota_akar_id, mengoreksi_nota_id, alasan_koreksi, pengantar, dikunci_pada
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, '', 'draf', ?, ?, ?, ?, ?, ?, ?, ?, NULL)
+      ''',
+      [
+        newReceiptId,
+        now,
+        actorAccountId,
+        cleanCode,
+        oldReceipt.businessId,
+        oldReceipt.sessionId,
+        targetMemberId,
+        oldReceipt.totalNettoGram,
+        oldReceipt.adjustmentRupiah,
+        oldReceipt.adjustmentNote,
+        oldReceipt.totalValueRupiah,
+        rootId,
+        oldReceiptId,
+        cleanReason,
+        oldReceipt.delivererName,
+      ],
+    );
+
+    final itemRows = await tx.getAll(
+      'SELECT * FROM timbangan WHERE nota_id = ? ORDER BY urutan ASC',
+      [oldReceiptId],
+    );
+    for (final ir in itemRows) {
+      final oldItemId = ir['id'] as String;
+      final newItemId = _idGenerator.nextId();
       await tx.execute(
         '''
-        INSERT INTO nota (
+        INSERT INTO timbangan (
           id, dibuat_pada, dibuat_oleh, kode_hp,
-          bisnis_id, sesi_id, anggota_id, nomor, status,
-          total_netto_gram, penyesuaian, keterangan_penyesuaian, total_nilai,
-          nota_akar_id, mengoreksi_nota_id, alasan_koreksi, pengantar, dikunci_pada
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, '', 'draf', ?, ?, ?, ?, ?, ?, ?, ?, NULL)
+          bisnis_id, nota_id, urutan, kualitas_id,
+          bruto_gram, tara_gram, jumlah_karung, potongan_gram, netto_gram,
+          harga_per_kg, alasan_harga, nilai, foto_path
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ''',
         [
-          newReceiptId,
+          newItemId,
           now,
           actorAccountId,
           cleanCode,
-          oldReceipt.businessId,
-          oldReceipt.sessionId,
-          targetMemberId,
-          oldReceipt.totalNettoGram,
-          oldReceipt.adjustmentRupiah,
-          oldReceipt.adjustmentNote,
-          oldReceipt.totalValueRupiah,
-          rootId,
-          oldReceiptId,
-          cleanReason,
-          oldReceipt.delivererName,
+          ir['bisnis_id'],
+          newReceiptId,
+          ir['urutan'],
+          ir['kualitas_id'],
+          ir['bruto_gram'],
+          ir['tara_gram'],
+          ir['jumlah_karung'],
+          ir['potongan_gram'],
+          ir['netto_gram'],
+          ir['harga_per_kg'],
+          ir['alasan_harga'],
+          ir['nilai'],
+          ir['foto_path'],
         ],
       );
 
-      final itemRows = await tx.getAll(
-        'SELECT * FROM timbangan WHERE nota_id = ? ORDER BY urutan ASC',
-        [oldReceiptId],
+      final dedRows = await tx.getAll(
+        'SELECT * FROM potongan_timbangan WHERE timbangan_id = ?',
+        [oldItemId],
       );
-      for (final ir in itemRows) {
-        final oldItemId = ir['id'] as String;
-        final newItemId = _idGenerator.nextId();
+      for (final dr in dedRows) {
         await tx.execute(
           '''
-          INSERT INTO timbangan (
+          INSERT INTO potongan_timbangan (
             id, dibuat_pada, dibuat_oleh, kode_hp,
-            bisnis_id, nota_id, urutan, kualitas_id,
-            bruto_gram, tara_gram, jumlah_karung, potongan_gram, netto_gram,
-            harga_per_kg, alasan_harga, nilai, foto_path
-          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            bisnis_id, timbangan_id, nama, cara, nilai, hasil_gram, alasan_diubah
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
           ''',
           [
-            newItemId,
+            _idGenerator.nextId(),
             now,
             actorAccountId,
             cleanCode,
-            ir['bisnis_id'],
-            newReceiptId,
-            ir['urutan'],
-            ir['kualitas_id'],
-            ir['bruto_gram'],
-            ir['tara_gram'],
-            ir['jumlah_karung'],
-            ir['potongan_gram'],
-            ir['netto_gram'],
-            ir['harga_per_kg'],
-            ir['alasan_harga'],
-            ir['nilai'],
-            ir['foto_path'],
+            dr['bisnis_id'],
+            newItemId,
+            dr['nama'],
+            dr['cara'],
+            dr['nilai'],
+            dr['hasil_gram'],
+            dr['alasan_diubah'],
           ],
         );
+      }
+    }
 
-        final dedRows = await tx.getAll(
-          'SELECT * FROM potongan_timbangan WHERE timbangan_id = ?',
-          [oldItemId],
-        );
-        for (final dr in dedRows) {
-          await tx.execute(
-            '''
-            INSERT INTO potongan_timbangan (
-              id, dibuat_pada, dibuat_oleh, kode_hp,
-              bisnis_id, timbangan_id, nama, cara, nilai, hasil_gram, alasan_diubah
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            ''',
-            [
-              _idGenerator.nextId(),
-              now,
-              actorAccountId,
-              cleanCode,
-              dr['bisnis_id'],
-              newItemId,
-              dr['nama'],
-              dr['cara'],
-              dr['nilai'],
-              dr['hasil_gram'],
-              dr['alasan_diubah'],
-            ],
-          );
-        }
+    return Receipt(
+      id: newReceiptId,
+      businessId: oldReceipt.businessId,
+      sessionId: oldReceipt.sessionId,
+      memberId: targetMemberId,
+      number: '',
+      status: ReceiptStatus.draft,
+      totalNettoGram: oldReceipt.totalNettoGram,
+      adjustmentRupiah: oldReceipt.adjustmentRupiah,
+      adjustmentNote: oldReceipt.adjustmentNote,
+      totalValueRupiah: oldReceipt.totalValueRupiah,
+      rootReceiptId: rootId,
+      correctsReceiptId: oldReceiptId,
+      correctionReason: cleanReason,
+      delivererName: oldReceipt.delivererName,
+      createdAt: now,
+      deviceCode: cleanCode,
+    );
+  }
+
+  /// Corrects one receipt's member, gross weights and prices in a single
+  /// transaction: draft, recalculation and lock succeed or fail together
+  /// (`UC-13` main flow, K1 and K3).
+  ///
+  /// Weights are keyed by `timbangan.id` of the old receipt, prices by
+  /// `kualitas_id`. Percentage deductions follow the new gross weight.
+  Future<CorrectionComparison> correctReceipt({
+    required String receiptId,
+    required String reason,
+    String? newMemberId,
+    Map<String, int> newBrutoGramByItemId = const {},
+    Map<String, int> newPricePerKgByQualityId = const {},
+    required String actorAccountId,
+    required String deviceCode,
+  }) async {
+    final cleanReason = validateCorrectionReason(reason);
+    if (newPricePerKgByQualityId.values.any((price) => price <= 0)) {
+      throw ArgumentError('Harga baru harus lebih dari 0');
+    }
+    final now = _clock.nowIsoUtc();
+    final cleanCode = deviceCode.trim().toUpperCase();
+    late CorrectionComparison result;
+
+    await _db.writeTransaction((tx) async {
+      final draft = await _createCorrectionDraftInTx(
+        tx,
+        oldReceiptId: receiptId,
+        cleanReason: cleanReason,
+        newMemberId: newMemberId,
+        actorAccountId: actorAccountId,
+        cleanCode: cleanCode,
+        now: now,
+      );
+      final business = await tx.get(
+        'SELECT pembulatan_gram FROM bisnis WHERE id = ?',
+        [draft.businessId],
+      );
+      final newBrutoBySequence = <int, int>{};
+      for (final row in await tx.getAll(
+        'SELECT id, urutan FROM timbangan WHERE nota_id = ?',
+        [receiptId],
+      )) {
+        final bruto = newBrutoGramByItemId[row['id']];
+        if (bruto != null) newBrutoBySequence[row['urutan'] as int] = bruto;
       }
 
-      created = Receipt(
-        id: newReceiptId,
-        businessId: oldReceipt.businessId,
-        sessionId: oldReceipt.sessionId,
-        memberId: targetMemberId,
-        number: '',
-        status: ReceiptStatus.draft,
-        totalNettoGram: oldReceipt.totalNettoGram,
-        adjustmentRupiah: oldReceipt.adjustmentRupiah,
-        adjustmentNote: oldReceipt.adjustmentNote,
-        totalValueRupiah: oldReceipt.totalValueRupiah,
-        rootReceiptId: rootId,
-        correctsReceiptId: oldReceiptId,
-        correctionReason: cleanReason,
-        delivererName: oldReceipt.delivererName,
-        createdAt: now,
+      for (final item in await tx.getAll(
+        'SELECT * FROM timbangan WHERE nota_id = ? ORDER BY urutan ASC',
+        [draft.id],
+      )) {
+        final itemId = item['id'] as String;
+        final bruto = newBrutoBySequence[item['urutan']];
+        final newPrice = newPricePerKgByQualityId[item['kualitas_id']];
+        final price = newPrice ?? item['harga_per_kg'] as int?;
+        var netto = item['netto_gram'] as int;
+
+        if (bruto != null && bruto != item['bruto_gram']) {
+          final deductionRows = await tx.getAll(
+            'SELECT * FROM potongan_timbangan WHERE timbangan_id = ?',
+            [itemId],
+          );
+          final calc = calculateWeighing(
+            brutoGram: bruto,
+            taraGram: (item['tara_gram'] as int?) ?? 0,
+            sackCount: (item['jumlah_karung'] as int?) ?? 0,
+            deductions: [
+              for (final d in deductionRows)
+                DeductionInput(
+                  name: d['nama'] as String,
+                  method: DeductionMethod.fromDbValue(d['cara'] as String),
+                  value: d['nilai'] as int,
+                  overrideReason: d['alasan_diubah'] as String?,
+                ),
+            ],
+            roundingGram: (business['pembulatan_gram'] as int?) ?? 0,
+            pricePerKg: price,
+          );
+          netto = calc.nettoGram;
+          for (final (i, d) in calc.deduction.items.indexed) {
+            await tx.execute(
+              'UPDATE potongan_timbangan SET hasil_gram = ? WHERE id = ?',
+              [d.resultGram, deductionRows[i]['id']],
+            );
+          }
+          await tx.execute(
+            'UPDATE timbangan SET bruto_gram = ?, potongan_gram = ?, '
+            'netto_gram = ? WHERE id = ?',
+            [bruto, calc.deductionGram, netto, itemId],
+          );
+        }
+        await tx.execute(
+          'UPDATE timbangan SET harga_per_kg = ?, nilai = ? WHERE id = ?',
+          [
+            price,
+            price == null ? null : roundHalfUp(netto * price, 1000),
+            itemId,
+          ],
+        );
+      }
+
+      result = await _lockCorrectionInTx(
+        tx,
+        draftReceiptId: draft.id,
+        actorAccountId: actorAccountId,
         deviceCode: cleanCode,
+        nowIso: now,
       );
     });
-
-    return created;
+    return result;
   }
 
   /// Atomically locks a correction draft and cancels the original receipt (`UC-13-T1`, `T6`).

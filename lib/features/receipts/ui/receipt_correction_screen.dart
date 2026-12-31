@@ -3,7 +3,10 @@ import 'package:bukutimbang/core/money/money.dart';
 import 'package:bukutimbang/core/weight/weight.dart';
 import 'package:bukutimbang/features/account/ui/session_controller.dart';
 import 'package:bukutimbang/features/collector_home/ui/collector_home_screen.dart';
+import 'package:bukutimbang/features/members/data/member_repository.dart';
+import 'package:bukutimbang/features/members/domain/member_models.dart';
 import 'package:bukutimbang/features/receipts/data/receipt_repository.dart';
+import 'package:bukutimbang/features/receipts/domain/correction.dart';
 import 'package:bukutimbang/features/receipts/domain/receipt_models.dart';
 import 'package:bukutimbang/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
@@ -32,6 +35,11 @@ class _ReceiptCorrectionScreenState
   final _reasonController = TextEditingController();
   final _priceByQuality = <String, TextEditingController>{};
   final _qualityNames = <String, String>{};
+  final _weightByItem = <String, TextEditingController>{};
+
+  List<Member> _members = const [];
+  String? _memberId;
+  String? _error;
 
   ReceiptDetail? _detail;
   _CorrectionMode _mode = _CorrectionMode.fix;
@@ -48,7 +56,7 @@ class _ReceiptCorrectionScreenState
   @override
   void dispose() {
     _reasonController.dispose();
-    for (final c in _priceByQuality.values) {
+    for (final c in [..._priceByQuality.values, ..._weightByItem.values]) {
       c.dispose();
     }
     super.dispose();
@@ -58,12 +66,29 @@ class _ReceiptCorrectionScreenState
     final detail = await ref
         .read(receiptRepositoryProvider)
         .getReceiptDetail(widget.receiptId);
+    var members = const <Member>[];
+    if (detail != null) {
+      try {
+        members = await ref
+            .read(memberRepositoryProvider)
+            .listMembers(businessId: detail.receipt.businessId);
+      } catch (_) {
+        // Weights and prices can still be corrected without the member list.
+      }
+    }
     if (!mounted) return;
     setState(() {
       _detail = detail;
+      _memberId = detail?.receipt.memberId;
+      _members = members
+          .where((m) => m.isActive || m.id == detail?.receipt.memberId)
+          .toList(growable: false);
       _loading = false;
       for (final line in detail?.lines ?? const <ReceiptWeighingLine>[]) {
         final id = line.item.qualityId;
+        _weightByItem[line.item.id] = TextEditingController(
+          text: formatKg(line.item.brutoGram, withUnit: false),
+        );
         _qualityNames[id] = line.qualityName;
         _priceByQuality.putIfAbsent(
           id,
@@ -75,10 +100,10 @@ class _ReceiptCorrectionScreenState
     });
   }
 
-  /// Prices to apply, or null while a field is empty or zero. When only some
-  /// changed, the rest are left out so a special price on one weighing survives.
-  Map<String, int>? _newPrices() {
-    final all = <String, int>{};
+  /// Prices that differ from the receipt, or null while a field is empty or
+  /// zero. Unchanged ones are left out so a special price on one weighing
+  /// survives.
+  Map<String, int>? _changedPrices() {
     final changed = <String, int>{};
     for (final entry in _priceByQuality.entries) {
       final price = int.tryParse(entry.value.text) ?? 0;
@@ -87,10 +112,20 @@ class _ReceiptCorrectionScreenState
           .firstWhere((l) => l.item.qualityId == entry.key)
           .item
           .pricePerKg;
-      all[entry.key] = price;
       if (price != old) changed[entry.key] = price;
     }
-    return changed.isEmpty ? all : changed;
+    return changed;
+  }
+
+  /// Gross weights that differ from the receipt, or null while one is invalid.
+  Map<String, int>? _changedWeights() {
+    final changed = <String, int>{};
+    for (final line in _detail?.lines ?? const <ReceiptWeighingLine>[]) {
+      final gram = parseKgToGram(_weightByItem[line.item.id]?.text ?? '') ?? 0;
+      if (gram <= 0) return null;
+      if (gram != line.item.brutoGram) changed[line.item.id] = gram;
+    }
+    return changed;
   }
 
   Future<void> _submit() async {
@@ -100,7 +135,10 @@ class _ReceiptCorrectionScreenState
     final session = ref.read(sessionControllerProvider);
     if (reason.isEmpty || detail == null || session == null || _busy) return;
 
-    setState(() => _busy = true);
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
     try {
       final repo = ref.read(receiptRepositoryProvider);
       if (_mode == _CorrectionMode.cancelOnly) {
@@ -118,12 +156,21 @@ class _ReceiptCorrectionScreenState
         );
         Navigator.of(context).pop(true);
       } else {
-        final prices = _newPrices();
-        if (prices == null || prices.isEmpty) return;
-        await repo.correctMultipleReceipts(
-          businessId: detail.receipt.businessId,
-          receiptIds: [detail.receipt.id],
+        final prices = _changedPrices();
+        final weights = _changedWeights();
+        if (prices == null || weights == null) return;
+        final l10nNow = AppLocalizations.of(context)!;
+        if (prices.isEmpty &&
+            weights.isEmpty &&
+            _memberId == detail.receipt.memberId) {
+          setState(() => _error = l10nNow.correctionNothingChangedError);
+          return;
+        }
+        await repo.correctReceipt(
+          receiptId: detail.receipt.id,
           reason: reason,
+          newMemberId: _memberId,
+          newBrutoGramByItemId: weights,
           newPricePerKgByQualityId: prices,
           actorAccountId: session.accountId,
           deviceCode: session.deviceCode,
@@ -136,6 +183,14 @@ class _ReceiptCorrectionScreenState
         );
         Navigator.of(context).pop(true);
       }
+    } on DuplicateCorrectionException {
+      if (!mounted) return;
+      final l10n = AppLocalizations.of(context)!;
+      setState(() => _error = l10n.correctionAlreadyCorrectedError);
+    } on ArgumentError {
+      if (!mounted) return;
+      final l10n = AppLocalizations.of(context)!;
+      setState(() => _error = l10n.correctionFailedError);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -147,11 +202,11 @@ class _ReceiptCorrectionScreenState
     final theme = Theme.of(context);
     final detail = _detail;
     final reasonEmpty = _reasonController.text.trim().isEmpty;
-    final hasNewPrice = _newPrices()?.isNotEmpty ?? false;
+    final fieldsValid = _changedPrices() != null && _changedWeights() != null;
     final canSubmit =
         !_busy &&
         !reasonEmpty &&
-        (_mode == _CorrectionMode.cancelOnly || hasNewPrice);
+        (_mode == _CorrectionMode.cancelOnly || fieldsValid);
 
     return Scaffold(
       key: const Key('receipt_correction_screen'),
@@ -226,7 +281,80 @@ class _ReceiptCorrectionScreenState
                                   ),
                                 ),
                               ),
-                              if (_mode == _CorrectionMode.fix)
+                              if (_mode == _CorrectionMode.fix) ...[
+                                if (_members.length > 1) ...[
+                                  const SizedBox(height: AppTheme.cardGap),
+                                  DropdownButtonFormField<String>(
+                                    key: const Key('correction_member_field'),
+                                    initialValue: _memberId,
+                                    isExpanded: true,
+                                    decoration: InputDecoration(
+                                      labelText: l10n.correctionNewMemberLabel,
+                                      filled: true,
+                                      fillColor: AppTheme.surfaceColor,
+                                    ),
+                                    items: [
+                                      for (final m in _members)
+                                        DropdownMenuItem(
+                                          value: m.id,
+                                          child: Text(
+                                            m.nickname == null
+                                                ? m.name
+                                                : '${m.name} (${m.nickname})',
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ),
+                                    ],
+                                    onChanged: (id) => setState(() {
+                                      _memberId = id;
+                                      _error = null;
+                                    }),
+                                  ),
+                                  if (_memberId != detail.receipt.memberId) ...[
+                                    const SizedBox(height: 6),
+                                    Text(
+                                      l10n.correctionMemberChangedNote(
+                                        detail.memberName,
+                                      ),
+                                      key: const Key(
+                                        'correction_member_changed_note',
+                                      ),
+                                      style: theme.textTheme.bodyMedium,
+                                    ),
+                                  ],
+                                ],
+                                const SizedBox(height: AppTheme.cardGap),
+                                Text(
+                                  l10n.correctionWeightSectionTitle,
+                                  style: theme.textTheme.titleMedium,
+                                ),
+                                for (final line in detail.lines) ...[
+                                  const SizedBox(height: 8),
+                                  TextField(
+                                    key: Key(
+                                      'correction_weight_field_${line.item.id}',
+                                    ),
+                                    controller: _weightByItem[line.item.id],
+                                    keyboardType:
+                                        const TextInputType.numberWithOptions(
+                                          decimal: true,
+                                        ),
+                                    onChanged: (_) =>
+                                        setState(() => _error = null),
+                                    decoration: InputDecoration(
+                                      labelText: l10n.correctionWeightFieldLabel(
+                                        line.item.sequence,
+                                        line.qualityName,
+                                      ),
+                                      suffixText: 'kg',
+                                      filled: true,
+                                      fillColor: AppTheme.surfaceColor,
+                                      border: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(14),
+                                      ),
+                                    ),
+                                  ),
+                                ],
                                 for (final (i, id)
                                     in _priceByQuality.keys.indexed) ...[
                                   const SizedBox(height: AppTheme.cardGap),
@@ -254,6 +382,18 @@ class _ReceiptCorrectionScreenState
                                     ),
                                   ),
                                 ],
+                              ],
+                              if (_error != null) ...[
+                                const SizedBox(height: AppTheme.cardGap),
+                                Text(
+                                  _error!,
+                                  key: const Key('correction_error_text'),
+                                  style: const TextStyle(
+                                    color: AppTheme.errorColor,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ],
                             ],
                           ),
                         ),
