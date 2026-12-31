@@ -8,7 +8,7 @@
 #   `tanggapan_nota`, or collector-member `buku_kas`/`kasbon`/`foto_kesepakatan`.
 # - Worker (penggarap): all tables scoped to their `garapan_id` and non-garapan
 #   tables for plots they work, NEVER receiving `acuan_harga`, `cek_lapangan`,
-#   or collector-member `kasbon`/`foto_kesepakatan`.
+#   `kejadian_alat`, or collector-member `kasbon`/`foto_kesepakatan`.
 
 bucket_definitions:
   user_account:
@@ -92,8 +92,14 @@ bucket_definitions:
       - SELECT * FROM jadwal_kebun WHERE lahan_id = bucket.lahan_id
       - SELECT * FROM kegiatan_kebun WHERE lahan_id = bucket.lahan_id
       - SELECT * FROM biaya_kebun WHERE lahan_id = bucket.lahan_id
+      - SELECT * FROM tarif_kerja WHERE lahan_id = bucket.lahan_id
+      - SELECT * FROM pekerja_biaya WHERE lahan_id = bucket.lahan_id
       - SELECT * FROM anggaran_kebun WHERE lahan_id = bucket.lahan_id
       - SELECT * FROM barang_kebun WHERE lahan_id = bucket.lahan_id
+      - SELECT * FROM alat_kebun WHERE lahan_id = bucket.lahan_id
+      - SELECT * FROM kejadian_alat WHERE lahan_id = bucket.lahan_id
+      - SELECT * FROM titik_kebun WHERE lahan_id = bucket.lahan_id
+      - SELECT * FROM cek_titik WHERE lahan_id = bucket.lahan_id
       - SELECT * FROM acuan_harga WHERE lahan_id = bucket.lahan_id
       - SELECT * FROM rekening_pemilik WHERE lahan_id = bucket.lahan_id
       - SELECT * FROM cek_lapangan WHERE lahan_id = bucket.lahan_id
@@ -127,6 +133,8 @@ bucket_definitions:
       - SELECT * FROM panen WHERE garapan_id = bucket.garapan_id
       - SELECT * FROM biaya_kebun WHERE garapan_id = bucket.garapan_id
       - SELECT * FROM barang_kebun WHERE garapan_id = bucket.garapan_id
+      - SELECT * FROM pekerja_biaya WHERE garapan_id = bucket.garapan_id
+      - SELECT * FROM cek_titik WHERE garapan_id = bucket.garapan_id
       - SELECT * FROM kabar_panen WHERE garapan_id = bucket.garapan_id
       - SELECT * FROM aturan_bonus WHERE garapan_id = bucket.garapan_id
       - SELECT * FROM pengecualian_poin WHERE garapan_id = bucket.garapan_id
@@ -154,3 +162,7 @@ bucket_definitions:
       - SELECT lahan_id FROM garapan WHERE penggarap_akun_id = request.user_id() AND status = 'aktif'
     data:
       - SELECT * FROM jadwal_kebun WHERE lahan_id = bucket.lahan_id
+      - SELECT * FROM tarif_kerja WHERE lahan_id = bucket.lahan_id
+      # Penggarap tahu alat apa yang terpasang, tetapi tidak menerima `kejadian_alat`.
+      - SELECT * FROM alat_kebun WHERE lahan_id = bucket.lahan_id
+      - SELECT * FROM titik_kebun WHERE lahan_id = bucket.lahan_id

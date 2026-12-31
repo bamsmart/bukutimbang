@@ -93,6 +93,6 @@ Tugas UC-13-T4 dikerjakan setelah UC-16, karena membutuhkan data lahan. Penanda 
 | [UC-31: Akses pemilik lahan dari iPhone](UC-31-akses-iphone.md) | UC-19, UC-23 | 4 | Selesai |
 | [UC-34: Anggota mengajukan kasbon ke pengepul](UC-34-kasbon-ke-pengepul.md) | UC-10, UC-11, UC-25 | 4 | Selesai |
 | [UC-35: Alat kebun dan kejadian yang terekam](UC-35-alat-kebun.md) | UC-17, UC-18, UC-20 | 5 | Belum |
-| [UC-36: Cek titik kebun secara acak](UC-36-cek-titik-kebun.md) | UC-15, UC-21 | 5 | Belum |
+| [UC-36: Cek titik kebun secara acak](UC-36-cek-titik-kebun.md) | UC-15, UC-21 | 5 | Dikerjakan |
 
 Status yang dipakai: Belum, Dikerjakan, Selesai, Terhambat.
