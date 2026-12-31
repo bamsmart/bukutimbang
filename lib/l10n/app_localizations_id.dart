@@ -2354,14 +2354,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get gardenHarvestScreenTitle => 'Catat panen';
 
   @override
-  String get gardenCapturePhotoButton => 'Potret hasil panen';
+  String get gardenCapturePhotoButton => 'Ambil foto';
 
   @override
   String get gardenPhotoBlurryWarning =>
       'Foto terlihat buram. Potret ulang atau kirim dengan tanda buram?';
 
   @override
-  String get gardenPhotoRetakeButton => 'Potret ulang';
+  String get gardenPhotoRetakeButton => 'Foto ulang';
 
   @override
   String get gardenPhotoKeepBlurryButton => 'Tetap pakai foto ini';
@@ -2371,10 +2371,10 @@ class AppLocalizationsId extends AppLocalizations {
       'Potret getah dari dekat agar kebersihan terlihat jelas.';
 
   @override
-  String get gardenNoPhotoToggle => 'Catat tanpa foto (kamera bermasalah)';
+  String get gardenNoPhotoToggle => 'Kamera tidak bisa dipakai';
 
   @override
-  String get gardenNoPhotoReasonLabel => 'Alasan tanpa foto';
+  String get gardenNoPhotoReasonLabel => 'Kenapa tidak ada foto?';
 
   @override
   String get gardenNoPhotoReasonRequired =>
@@ -2393,10 +2393,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get gardenMockLocationBadge => 'Lokasi tiruan terdeteksi';
 
   @override
-  String get gardenFieldWeightLabel => 'Berat di kebun (kg, opsional)';
+  String get gardenFieldWeightLabel => 'Berat (kg)';
 
   @override
-  String get gardenUnitCountLabel => 'Jumlah keping / tandan (opsional)';
+  String get gardenUnitCountLabel => 'Jumlah keping atau tandan';
 
   @override
   String get gardenHarvestStateLabel => 'Keadaan panen';
@@ -2414,15 +2414,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get gardenStateLost => 'Hilang';
 
   @override
-  String get gardenLostCarrierLabel =>
-      'Nama pengangkut / keterangan kehilangan';
+  String get gardenLostCarrierLabel => 'Nama pengangkut dan ceritanya';
 
   @override
   String get gardenLostRequiresEvidence =>
       'Panen hilang wajib disertai foto atau catatan kejadian.';
 
   @override
-  String get gardenHarvestNoteLabel => 'Catatan panen (opsional)';
+  String get gardenHarvestNoteLabel => 'Catatan';
 
   @override
   String get gardenHarvestSaveButton => 'Simpan panen';
@@ -2434,7 +2433,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get gardenSaleScreenTitle => 'Catat penjualan';
 
   @override
-  String get gardenSaleCameraPhotoButton => 'Foto nota (kamera)';
+  String get gardenSaleCameraPhotoButton => 'Foto notanya';
 
   @override
   String get gardenSaleGalleryPhotoButton => 'Pilih dari galeri';
@@ -2462,27 +2461,25 @@ class AppLocalizationsId extends AppLocalizations {
   String get gardenBrutoKgLabel => 'Berat kotor / bruto (kg)';
 
   @override
-  String get gardenDeductionKgLabel => 'Potongan (kg)';
+  String get gardenDeductionKgLabel => 'Potongan berat (kg)';
 
   @override
-  String get gardenNettoKgLabel => 'Berat bersih / netto (kg)';
+  String get gardenNettoKgLabel => 'Berat bersih (kg)';
 
   @override
-  String get gardenPricePerKgLabel =>
-      'Harga per kg (kosongkan jika menunggu harga)';
+  String get gardenPricePerKgLabel => 'Harga per kg';
 
   @override
   String get gardenPricePendingLabel => 'Menunggu harga';
 
   @override
-  String get gardenAdjustmentRupiahLabel =>
-      'Ongkos / bonus (Rp, pakai minus untuk ongkos)';
+  String get gardenAdjustmentRupiahLabel => 'Jumlahnya';
 
   @override
-  String get gardenAdjustmentNoteLabel => 'Keterangan ongkos / bonus';
+  String get gardenAdjustmentNoteLabel => 'Untuk apa?';
 
   @override
-  String get gardenTotalOnReceiptLabel => 'Total di nota (Rp)';
+  String get gardenTotalOnReceiptLabel => 'Total di nota';
 
   @override
   String get gardenCalculationMismatchBadge => 'Hitungan tidak cocok';
@@ -2494,10 +2491,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get gardenBrondolanBadge => 'Brondolan';
 
   @override
-  String get gardenQualityReasonLabel => 'Alasan potongan mutu (opsional)';
+  String get gardenQualityReasonLabel => 'Harga dipotong karena mutu?';
 
   @override
-  String get gardenQualityNone => 'Normal';
+  String get gardenQualityNone => 'Tidak dipotong';
 
   @override
   String get gardenQualityWet => 'Basah';
@@ -2517,24 +2514,24 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get gardenMultiPlotSplitToggle => 'Bagi ke beberapa kebun';
+  String get gardenMultiPlotSplitToggle => 'Nota ini dari beberapa kebun';
 
   @override
   String get gardenHasOtherUnregisteredPlotToggle =>
-      'Sebagian dari kebun lain (di luar aplikasi)';
+      'Sebagian dari kebun yang tidak ada di aplikasi';
 
   @override
   String get gardenOtherPlotRemainderBadge => 'Nota ini juga memuat kebun lain';
 
   @override
-  String get gardenSuggestEstimatedKgButton => 'Usulkan pembagian kg';
+  String get gardenSuggestEstimatedKgButton => 'Bantu bagi beratnya';
 
   @override
   String get gardenEstimatedKgBadge => 'Kg perkiraan';
 
   @override
   String gardenSplitKgMismatchError(String expectedKg) {
-    return 'Jumlah kg kebun harus sama dengan netto di nota ($expectedKg).';
+    return 'Jumlah kg semua kebun harus sama dengan berat bersih di nota ($expectedKg).';
   }
 
   @override
@@ -5150,4 +5147,124 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get toolsTitle => 'Daftar alat';
+
+  @override
+  String get gardenHarvestPhotoTitle => 'Foto hasil panennya';
+
+  @override
+  String get gardenHarvestPhotoTimeHint =>
+      'Jam ikut tersimpan. Pemilik kebun bisa melihatnya.';
+
+  @override
+  String get gardenHarvestReadyTitle => 'Fotonya sudah jelas?';
+
+  @override
+  String get gardenHarvestMoreTitle => 'Isi beratnya juga';
+
+  @override
+  String get gardenOptionalHint => 'Boleh dilewati';
+
+  @override
+  String get gardenHarvestHeldToggle => 'Belum mau dijual dulu';
+
+  @override
+  String get gardenHarvestLostButton => 'Hasilnya hilang di jalan?';
+
+  @override
+  String get gardenHarvestLostTitle => 'Apa yang terjadi?';
+
+  @override
+  String get gardenHarvestLostHint =>
+      'Foto atau ceritanya wajib diisi. Pemilik kebun akan melihatnya.';
+
+  @override
+  String get gardenHarvestUseCameraButton => 'Kembali ke foto';
+
+  @override
+  String get gardenWeightUnreadableError =>
+      'Beratnya belum terbaca. Contoh: 52,4';
+
+  @override
+  String get gardenUnitsUnreadableError =>
+      'Jumlah keping atau tandan harus angka.';
+
+  @override
+  String get gardenSaleNumbersTitle => 'Berapa angka di nota?';
+
+  @override
+  String get gardenSalePhotoOptionalHint =>
+      'Tidak ada nota? Lewati saja, nanti pemilik memeriksanya.';
+
+  @override
+  String get gardenSaleDateLabel => 'Tanggal jual';
+
+  @override
+  String get gardenPriceEmptyHint => 'Kosongkan bila harganya belum keluar';
+
+  @override
+  String get gardenSaleCollectorMissingError => 'Isi nama pengepulnya dulu.';
+
+  @override
+  String get gardenSaleWeightMissingError =>
+      'Isi berat bersihnya dulu. Contoh: 52,4';
+
+  @override
+  String get gardenSaleDeductionUnreadableError =>
+      'Potongan beratnya belum terbaca. Contoh: 2,5';
+
+  @override
+  String get gardenSaleOtherTitle => 'Ada yang lain di nota?';
+
+  @override
+  String get gardenSaleOtherHint => 'Ongkos, bonus, potongan, atau mutu';
+
+  @override
+  String get gardenAdjustmentCostOption => 'Ongkos';
+
+  @override
+  String get gardenAdjustmentBonusOption => 'Bonus';
+
+  @override
+  String get gardenCalculationMatchLabel => 'Hitungan di nota ini cocok.';
+
+  @override
+  String get gardenSaleNextButton => 'Lanjut';
+
+  @override
+  String get gardenSaleSplitTitle => 'Berapa kilo dari tiap kebun?';
+
+  @override
+  String get gardenSaleConfirmTitle => 'Sudah benar?';
+
+  @override
+  String get gardenSaleWorkerShareLabel => 'Untuk Anda';
+
+  @override
+  String gardenSaleOwnerShareLabel(String plot) {
+    return 'Untuk pemilik $plot';
+  }
+
+  @override
+  String gardenSplitShortLabel(String kg) {
+    return 'Masih kurang $kg';
+  }
+
+  @override
+  String gardenSplitOverLabel(String kg) {
+    return 'Kelebihan $kg';
+  }
+
+  @override
+  String gardenSplitRestLabel(String kg) {
+    return 'Sisanya $kg dari kebun lain';
+  }
+
+  @override
+  String gardenSplitExactLabel(String kg) {
+    return 'Pas $kg';
+  }
+
+  @override
+  String get gardenCalculationMismatchHint =>
+      'Hitungan tidak cocok. Periksa lagi berat, harga, dan totalnya.';
 }
