@@ -1,4 +1,5 @@
 import 'package:bukutimbang/app/theme.dart';
+import 'package:bukutimbang/core/photo/evidence_photo_picker.dart';
 import 'package:bukutimbang/core/time/clock.dart';
 import 'package:bukutimbang/core/weight/weight.dart';
 import 'package:bukutimbang/features/account/ui/session_controller.dart';
@@ -24,15 +25,22 @@ abstract class HarvestCameraCapture {
   Future<CapturedHarvestPhoto?> captureFromCamera();
 }
 
-class _UnavailableHarvestCamera implements HarvestCameraCapture {
-  const _UnavailableHarvestCamera();
+class _DeviceHarvestCamera implements HarvestCameraCapture {
+  final EvidencePhotoPicker _picker;
+
+  const _DeviceHarvestCamera(this._picker);
 
   @override
-  Future<CapturedHarvestPhoto?> captureFromCamera() async => null;
+  Future<CapturedHarvestPhoto?> captureFromCamera() async {
+    final photo = await _picker.pick(fromCamera: true);
+    return photo == null
+        ? null
+        : CapturedHarvestPhoto(localPath: photo.localPath);
+  }
 }
 
 final harvestCameraCaptureProvider = Provider<HarvestCameraCapture>(
-  (_) => const _UnavailableHarvestCamera(),
+  (ref) => _DeviceHarvestCamera(ref.watch(evidencePhotoPickerProvider)),
 );
 
 /// One-shot location reading taken only at photo capture time (`UC-17-T2`).
@@ -121,9 +129,10 @@ class _RecordHarvestScreenState extends ConsumerState<RecordHarvestScreen> {
 
   Future<void> _capturePhoto() async {
     final l10n = AppLocalizations.of(context)!;
-    final captured = await ref
-        .read(harvestCameraCaptureProvider)
-        .captureFromCamera();
+    final captured = await pickPhotoOrExplain(
+      context,
+      ref.read(harvestCameraCaptureProvider).captureFromCamera,
+    );
     if (!mounted) return;
     if (captured == null) return;
 
@@ -274,6 +283,18 @@ class _RecordHarvestScreenState extends ConsumerState<RecordHarvestScreen> {
                       label: Text(l10n.gardenCapturePhotoButton),
                     ),
                     const SizedBox(height: 8),
+
+                    if (_photoPath != null && !_withoutPhoto) ...[
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Chip(
+                          key: const Key('harvest_photo_attached_badge'),
+                          avatar: const Icon(Icons.check, size: 18),
+                          label: Text(l10n.photoAttachedLabel),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                    ],
 
                     if (_location != null) ...[
                       Wrap(

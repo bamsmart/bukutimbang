@@ -1,4 +1,5 @@
 import 'package:bukutimbang/core/money/money.dart';
+import 'package:bukutimbang/core/photo/evidence_photo_picker.dart';
 import 'package:bukutimbang/core/time/clock.dart';
 import 'package:bukutimbang/features/account/ui/session_controller.dart';
 import 'package:bukutimbang/features/kasbon/data/kasbon_repository.dart';
@@ -56,7 +57,7 @@ class _SendRemittanceScreenState extends ConsumerState<SendRemittanceScreen> {
   late final TextEditingController _amountController;
   late final TextEditingController _loanController;
   final _zeroReasonController = TextEditingController();
-  final _proofController = TextEditingController();
+  String? _proofPath;
   RemittanceMethod _method = RemittanceMethod.transfer;
   OwnerBankAccount? _bankAccount;
   bool _loadingBank = true;
@@ -146,8 +147,15 @@ class _SendRemittanceScreenState extends ConsumerState<SendRemittanceScreen> {
     _amountController.dispose();
     _loanController.dispose();
     _zeroReasonController.dispose();
-    _proofController.dispose();
     super.dispose();
+  }
+
+  Future<void> _pickProof({required bool fromCamera}) async {
+    final photo = await pickPhotoOrExplain(
+      context,
+      () => ref.read(evidencePhotoPickerProvider).pick(fromCamera: fromCamera),
+    );
+    if (photo != null && mounted) setState(() => _proofPath = photo.localPath);
   }
 
   Future<void> _submit() async {
@@ -192,9 +200,7 @@ class _SendRemittanceScreenState extends ConsumerState<SendRemittanceScreen> {
             amountRupiah: amount,
             forLoanRupiah: forLoan,
             method: _method,
-            proofPath: _proofController.text.trim().isEmpty
-                ? null
-                : _proofController.text.trim(),
+            proofPath: _proofPath,
             note: zeroReason.isNotEmpty ? zeroReason : null,
             receiptAllocations:
                 (forShare > 0 && widget.args.plotReceiptId.isNotEmpty)
@@ -363,14 +369,30 @@ class _SendRemittanceScreenState extends ConsumerState<SendRemittanceScreen> {
             ),
           ],
           const SizedBox(height: 12),
-          TextField(
-            key: const Key('remit_proof_field'),
-            controller: _proofController,
-            decoration: InputDecoration(
-              labelText: l10n.remitProofPathLabel,
-              border: const OutlineInputBorder(),
-            ),
+          OutlinedButton.icon(
+            key: const Key('remit_proof_camera_button'),
+            onPressed: _submitting ? null : () => _pickProof(fromCamera: true),
+            icon: const Icon(Icons.camera_alt_outlined),
+            label: Text(l10n.remitProofCameraButton),
           ),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            key: const Key('remit_proof_gallery_button'),
+            onPressed: _submitting ? null : () => _pickProof(fromCamera: false),
+            icon: const Icon(Icons.photo_library_outlined),
+            label: Text(l10n.remitProofGalleryButton),
+          ),
+          if (_proofPath != null) ...[
+            const SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Chip(
+                key: const Key('remit_proof_attached_badge'),
+                avatar: const Icon(Icons.check, size: 18),
+                label: Text(l10n.photoAttachedLabel),
+              ),
+            ),
+          ],
           if (_errorText != null) ...[
             const SizedBox(height: 12),
             Text(

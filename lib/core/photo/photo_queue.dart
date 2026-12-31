@@ -5,6 +5,7 @@ import 'package:bukutimbang/core/identity/id_generator.dart';
 import 'package:bukutimbang/core/time/clock.dart';
 import 'package:path/path.dart' as p;
 import 'package:powersync/powersync.dart';
+import 'package:sqlite_async/sqlite_async.dart';
 
 /// Strict allowlist mapping synced table names to their photo path column so
 /// uploaded local paths are rewritten to canonical server storage paths.
@@ -207,6 +208,14 @@ class PhotoQueueService {
               [item.serverPath, item.rowId, item.localPath],
             );
           }
+          // One receipt photo is shown on both rows but uploaded only once.
+          if (item.table == 'nota_luar') {
+            await tx.execute(
+              'UPDATE nota_lahan SET foto_path = ? '
+              'WHERE nota_luar_id = ? AND foto_path = ?',
+              [item.serverPath, item.rowId, item.localPath],
+            );
+          }
         });
         uploadedCount++;
       } on Object {
@@ -238,3 +247,24 @@ class PhotoQueueService {
     );
   }
 }
+
+/// Queues the upload of a photo already kept at [localPath], inside the same
+/// transaction that saves the record it belongs to.
+Future<void> queueRecordPhoto(
+  SqliteWriteContext tx, {
+  required String id,
+  required String createdAt,
+  required String createdBy,
+  required String deviceCode,
+  required String table,
+  required String rowId,
+  required String localPath,
+}) => tx.execute(
+  '''
+  INSERT INTO antrean_foto (
+    id, dibuat_pada, dibuat_oleh, kode_hp,
+    tabel, baris_id, path_hp, path_server, percobaan, terkirim_pada
+  ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, NULL)
+  ''',
+  [id, createdAt, createdBy, deviceCode, table, rowId, localPath, '$table/$id.jpg'],
+);
