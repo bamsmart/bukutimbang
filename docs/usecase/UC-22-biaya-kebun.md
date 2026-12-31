@@ -35,6 +35,14 @@ Semua biaya operasional tercatat dengan bukti dan jelas siapa yang menanggungnya
 | Salah catat setelah disetujui | Batalkan dengan pembalik dan catat ulang. |
 | Penggarap diberi upah | Catat jenis "Upah" untuk masa kerja atau kg tertentu. Porsi pemilik 100%, tanpa dipotong lagi dari bagi hasil. |
 | Pemilik memberi bonus rajin | UC-32 mencatat jenis "Bonus" dengan porsi pemilik 100%. |
+| Pemilik membayar toko langsung | Pemilik mencatat biaya dan foto bukti bayar. Penggarap memotret barang yang datang, dengan merek dan jumlah karung terlihat, lalu menekan Barang diterima. |
+| Barang yang datang kurang atau mereknya berbeda | Penggarap menekan Tidak sesuai dan mengisi jumlah yang datang. Pemilik mendapat kabar, dan stok memakai jumlah yang datang. |
+| Belanja di atas batas | Penggarap menekan Minta izin dan mengisi perkiraan biaya serta foto keadaannya. Setelah dibayar, ia melengkapi tanggal bayar dan foto nota, lalu pemilik menyetujui. |
+| Belanja mendesak tanpa izin | Tetap bisa dicatat dengan alasan. Diberi label "tanpa izin dulu", dan pemilik yang memutuskan. |
+| Upah borongan, misalnya semprot atau tebas | Isi luas, kg, atau jumlah pokok. Aplikasi mengalikannya dengan tarif yang disepakati. |
+| Upah harian | Isi nama dan hari kerja tiap orang, dan lampirkan foto saat bekerja. |
+| Ongkos panen atau angkut sudah dipotong di nota | Tampilkan nota itu dan tanyakan "Ongkos ini sudah dipotong di nota?". |
+| Alat rusak, hilang, atau diganti | Ubah keadaan alat dengan foto. Biaya alat pengganti menunjuk ke alat lama. |
 
 ## Aturan
 
@@ -45,11 +53,19 @@ Semua biaya operasional tercatat dengan bukti dan jelas siapa yang menanggungnya
 - Biaya menulis `buku_kas` hanya setelah disetujui. Biaya yang dicatat pemilik langsung disetujui.
 - Dibayar pemilik: tulis `biaya_ditanggung_penggarap` sebesar jumlah − porsi pemilik. Dibayar penggarap: tulis `penggantian` sebesar porsi pemilik. Lewati bila nol.
 - Realisasi yang lebih kecil ditampilkan bersama jumlah pekerjaan yang selesai.
+- Layar Tambah biaya milik pemilik menawarkan "Saya bayar toko langsung" sebagai pilihan pertama untuk pupuk, obat, dan alat.
+- `batas_belanja_tanpa_izin` diisi pemilik per garapan dan ditampilkan ke penggarap. Tidak ada angka bawaan. Bila kosong, semua belanja boleh tanpa izin dulu tetapi tetap perlu disetujui.
+- Izin bukan persetujuan biaya. Biaya baru dihitung setelah dibayar, dilengkapi nota, dan disetujui.
+- Upah mengikuti R18 dan `tarif_kerja`. Tarif diisi pemilik setelah menanyakan harga setempat; aplikasi tidak memberi angka bawaan.
+- Biaya jenis panen atau angkut ditanyakan bila ada `nota_lahan` dengan `penyesuaian` minus dalam 3 hari sebelum atau sesudah tanggalnya.
+- Alat dicek tiap enam bulan: penggarap memotret alat yang ada di daftar.
+- Setiap tanda berupa pertanyaan di `pemeriksaan` dengan `biaya_kebun_id`. Pemilik tetap bisa menyetujui biaya yang ditandai.
+- Hanya nama pekerja yang disimpan. Jangan meminta KTP.
 
 ## Data dan layar
 
-- **Tabel:** `biaya_kebun`, `anggaran_kebun`, `buku_kas`
-- **Layar:** Biaya kebun; Tambah biaya; Anggaran dan realisasi; Bayar penggantian
+- **Tabel:** `biaya_kebun`, `anggaran_kebun`, `buku_kas`, `tarif_kerja`, `pekerja_biaya`, `barang_kebun`, `pemeriksaan`
+- **Layar:** Biaya kebun; Tambah biaya; Minta izin belanja; Barang diterima; Tarif kerja; Daftar alat; Anggaran dan realisasi; Bayar penggantian
 
 ## Kriteria penerimaan
 
@@ -60,6 +76,12 @@ Semua biaya operasional tercatat dengan bukti dan jelas siapa yang menanggungnya
 | K3 | biaya belum disetujui | membuka laporan bersih | biaya itu tidak dihitung |
 | K4 | dibeli 10 karung pupuk dan ditebar 7 | 30 hari setelah pemupukan | muncul pertanyaan tentang 3 karung sisanya |
 | K5 | satu foto nota belanja dipakai untuk dua biaya | biaya kedua dicatat | keduanya ditandai |
+| K6 | luas kebun 2 ha dan semprot ditagih 3 ha | biaya dikirim | ditandai "luas kerja lebih besar dari luas kebun" |
+| K7 | tarif panen Rp250 per kg, 1.250 kg, ditagih Rp400.000 | biaya dikirim | hitungan Rp312.500 tampil di samping tagihan, dan biayanya ditandai |
+| K8 | batas belanja Rp300.000 dan perkiraan Rp800.000 | penggarap meminta izin | pemilik mendapat kabar, dan jumlah itu belum masuk laporan bersih atau saldo |
+| K9 | nota 10 Juni memotong ongkos angkut Rp150.000 | biaya angkut tanggal 11 Juni dicatat | muncul pertanyaan apakah ongkos itu sudah dipotong |
+| K10 | pemilik membayar 10 karung dan yang datang 8 | penggarap menekan Tidak sesuai | stok bertambah 8 dan pemilik mendapat kabar |
+| K11 | upah harian 6 hari kerja, tetapi nama yang diisi hanya berjumlah 4 hari | menekan Kirim | tidak bisa dikirim sampai jumlahnya sama |
 
 ## Tasklist
 
@@ -81,10 +103,30 @@ Semua biaya operasional tercatat dengan bukti dan jelas siapa yang menanggungnya
 - [x] **UC-22-T6** Tulis aturan baris dan aturan sinkron untuk tabel use case ini.
     - Tempat: `supabase/migrations/`, `powersync/`
     - Selesai bila: persetujuan dijaga di server.
-- [x] **UC-22-T7** Periksa seluruh use case.
+- [ ] **UC-22-T7** Buat tarif kerja, upah borongan dan harian, serta tandanya.
+    - Tempat: `lib/fitur/biaya/`
+    - Selesai bila: semua baris `R18_upah_kerja` lulus; uji nama pekerja yang jumlah harinya tidak sama, dan ongkos yang sudah dipotong di nota.
+- [ ] **UC-22-T8** Buat izin belanja, bayar toko langsung, dan serah terima barang.
+    - Tempat: `lib/fitur/biaya/`, `supabase/migrations/`
+    - Selesai bila: penggarap tidak bisa mengisi `izin_pada`; biaya tanpa `tanggal_bayar` tidak bisa disetujui dan tidak masuk laporan; stok memakai jumlah yang datang.
+- [ ] **UC-22-T9** Buat daftar alat dan cek enam bulanan.
+    - Tempat: `lib/fitur/biaya/`
+    - Selesai bila: uji alat ada, rusak, hilang, dan diganti; alat pengganti menunjuk ke alat lama.
+- [ ] **UC-22-T10** Periksa seluruh use case.
     - Tempat: `test/`
     - Selesai bila: semua kriteria penerimaan punya uji, `flutter analyze` dan `flutter test` bersih, dan status di `docs/usecase/README.md` diganti menjadi Selesai.
 
 ## Catatan pengerjaan
+
+Tugas T7 sampai T9 ditambahkan 31 Desember 2026 untuk menekan kecurangan biaya. Tugas pemeriksaan yang dulu bernomor T7 sekarang T10.
+
+Semua tugas memakai kamera HP, SQLite, dan server yang sudah ada. Jangan menambah layanan berbayar, misalnya pembaca nota otomatis atau pembayaran digital. Izin, foto, dan serah terima tetap bisa dicatat tanpa sinyal, lalu terkirim belakangan.
+
+Hasil membaca kode `main` (`84a4c1a`), 31 Desember 2026. Tugasnya bertanda selesai, tetapi bagian ini belum bisa dipakai dari layar:
+
+- Isi anggaran tahunan: `saveAnnualBudget` ada, tetapi belum ada layar yang memanggilnya (T4).
+- Batalkan biaya yang sudah disetujui: `cancelApprovedExpense` ada, tetapi belum ada tombolnya (T3).
+- Bagi satu nota ke beberapa kebun: `splitExpenseByPlotArea` ada, tetapi belum dipakai layar (T3).
+- Foto nota: tombolnya mengisi path palsu dan `foto_sha256` tidak pernah dikirim, sehingga tanda foto ganda (K5) tidak muncul. Ditangani di branch `perbaikan-kesiapan-uat-2`.
 
 Tulis pertanyaan, keputusan, dan hal yang belum selesai di sini.

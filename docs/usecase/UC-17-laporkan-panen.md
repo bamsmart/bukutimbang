@@ -36,6 +36,7 @@ Penggarap mencatat panen dan penjualan ke pengepul mana pun, disertai bukti.
 | Hasil hilang, dirampas, atau dibawa orang yang mengangkut | Isi kg, waktu, nama yang mengangkut, dan foto atau surat laporan. Panen tetap dihitung sebagai hasil yang hilang, dan pemilik mendapat kabar hari itu juga. |
 | Brondolan sawit dijual terpisah | Catat sebagai penjualan sendiri dengan catatan "brondolan". |
 | Pengepul menolak atau memotong harga karena getah basah atau tercampur | Pilih alasannya di nota: basah, tercampur tanah atau kayu, atau lainnya. Pemilik melihat alasan dan foto getahnya. |
+| Buah sawit mentah dikembalikan atau dipotong harganya | Pilih alasan "mentah" di nota. Foto panen memperlihatkan tandannya, dan pemilik melihat keduanya. |
 | Satu nota memuat hasil beberapa kebun yang ia garap | Pilih semua kebunnya, lalu isi kg tiap kebun. Jumlahnya harus sama dengan netto di nota. |
 | Satu nota juga memuat hasil kebun di luar aplikasi | Isi kg kebun yang tercatat saja. Sisanya ditandai "kebun lain". |
 | Salah pilih kebun | Batalkan catatan dengan alasan, lalu catat ulang di kebun yang benar. Baris `buku_kas` memakai pembalik. |
@@ -54,6 +55,7 @@ Penggarap mencatat panen dan penjualan ke pengepul mana pun, disertai bukti.
 - Penggarap boleh mengisi jumlah tandan atau keping. Angka ini membantu pemilik membandingkan panen dan nota.
 - Panen yang belum dijual lebih dari 7 hari ditanyakan ke penggarap: belum dijual, ditahan, atau hilang.
 - Lokasi diambil sekali saat memotret, tidak pernah di latar belakang.
+- Bila berat kebun diisi, tawarkan foto layar timbangan bersama hasilnya. Simpan di `foto_timbangan_path`. Tidak wajib, tetapi pemilik melihat apakah fotonya ada.
 - Bila hanya ada satu garapan aktif, kebunnya terpilih otomatis. Bila lebih, tawarkan kebun terdekat menurut lokasi, tetapi penggarap tetap harus menekannya.
 - Nama kebun selalu tampil besar di layar Panen dan Jual.
 - Pembagian nilai ke beberapa kebun mengikuti R5, lalu bagi hasil tiap kebun mengikuti R4 dengan aturannya sendiri.
@@ -117,6 +119,10 @@ Penggarap mencatat panen dan penjualan ke pengepul mana pun, disertai bukti.
 - [x] **UC-17-T10** Periksa seluruh use case.
     - Tempat: `test/`
     - Selesai bila: semua kriteria penerimaan punya uji, `flutter analyze` dan `flutter test` bersih, dan status di `docs/usecase/README.md` diganti menjadi Selesai.
+
+- [ ] **UC-17-T11** Tambahkan alasan mutu "mentah" dan foto layar timbangan.
+    - Tempat: `lib/fitur/kebun/`, `supabase/migrations/`
+    - Selesai bila: uji keduanya; panen tetap bisa disimpan tanpa foto timbangan.
 
 ## Catatan pengerjaan
 

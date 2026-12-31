@@ -49,20 +49,26 @@ File ini adalah acuan tunggal untuk nama tabel, kolom, pilihan status, dan rumus
 | Tabel | Kolom |
 | --- | --- |
 | `lahan` | `pemilik_akun_id`, `nama`, `komoditas`, `luas_m2`, `tahun_tanam?`, `sudah_menghasilkan`, `batas_hari_kosong`, `batas_hari_setor`, `status` (aktif, istirahat, berhenti, pindah_pemilik), `istirahat_sampai?`, `lat?`, `lng?`, `lat_kumpul?`, `lng_kumpul?` |
-| `garapan` | `lahan_id`, `penggarap_akun_id?`, `nama_penggarap`, `luas_m2?`, `cara_upah` (bagi_hasil, upah), `cara_bayar` (lewat_penggarap, terpisah), `batas_kasbon?`, `mulai`, `diajukan_berhenti_pada?`, `berhenti?`, `status` (menunggu, aktif, penyelesaian, belum_sepakat, selesai), `cara_berhenti?` (mundur, diberhentikan, meninggal, lahan_berhenti) |
+| `garapan` | `lahan_id`, `penggarap_akun_id?`, `nama_penggarap`, `luas_m2?`, `cara_upah` (bagi_hasil, upah), `cara_bayar` (lewat_penggarap, terpisah), `batas_kasbon?`, `batas_belanja_tanpa_izin?`, `mulai`, `diajukan_berhenti_pada?`, `berhenti?`, `status` (menunggu, aktif, penyelesaian, belum_sepakat, selesai), `cara_berhenti?` (mundur, diberhentikan, meninggal, lahan_berhenti) |
 | `aturan_bagi` | `lahan_id`, `garapan_id`, `bagian_pemilik_bp`, `berlaku_dari`, `disetujui_pemilik_pada?`, `disetujui_penggarap_pada?`, `cara_setuju_penggarap?` (aplikasi, kertas), `foto_persetujuan_path?` |
 | `kode_lahan` | `lahan_id`, `garapan_id`, `kode`, `aktif`, `dimatikan_pada?` |
-| `nota_luar` | `lahan_id`, `garapan_id`, `nama_pengepul`, `nomor_wa_pengepul?`, `tanggal`, `bruto_gram?`, `potongan_gram?`, `netto_gram`, `harga_per_kg?`, `penyesuaian`, `keterangan_penyesuaian?`, `total_di_nota?`, `foto_path?`, `disetujui_penggarap_pada?`, `alasan_mutu?` (basah, tercampur, lainnya), `kelompok_nota_id?`, `netto_nota_gram?`, `foto_asal?` (kamera, galeri), `foto_sha256?` |
+| `nota_luar` | `lahan_id`, `garapan_id`, `nama_pengepul`, `nomor_wa_pengepul?`, `tanggal`, `bruto_gram?`, `potongan_gram?`, `netto_gram`, `harga_per_kg?`, `penyesuaian`, `keterangan_penyesuaian?`, `total_di_nota?`, `foto_path?`, `disetujui_penggarap_pada?`, `alasan_mutu?` (basah, tercampur, mentah, lainnya), `kelompok_nota_id?`, `netto_nota_gram?`, `foto_asal?` (kamera, galeri), `foto_sha256?` |
 | `nota_lahan` | `lahan_id`, `garapan_id`, `nota_id?`, `nota_luar_id?`, `tanggal`, `nama_pengepul`, `bruto_gram?`, `potongan_gram?`, `netto_gram`, `kg_perkiraan`, `harga_per_kg?`, `penyesuaian`, `keterangan_penyesuaian?`, `nilai?`, `bagian_pemilik?`, `bagian_penggarap?`, `label_sumber` (dari_pengepul, dibenarkan_pengepul, dicatat_sendiri), `pihak_sama`, `dihubungkan_susulan`, `ganda_dari_id?`, `uang_diterima_pada?`, `alasan_mutu?`, `foto_path?`, `ditolak_penggarap_pada?`, `dibatalkan_pada?` |
-| `pemeriksaan` | `lahan_id`, `garapan_id`, `nota_lahan_id?`, `kabar_panen_id?`, `jenis`, `pesan`, `dijelaskan_pada?`, `penjelasan?`, `penjelasan_ditolak_pada?`, `alasan_ditolak?` |
-| `panen` | `lahan_id`, `garapan_id`, `waktu`, `foto_path?`, `berat_kebun_gram?`, `jumlah_satuan?` (tandan atau keping), `lat?`, `lng?`, `lokasi_tiruan`, `keadaan` (tersedia, ditahan, hilang), `alasan_belakangan?`, `catatan?` |
+| `pemeriksaan` | `lahan_id`, `garapan_id`, `nota_lahan_id?`, `kabar_panen_id?`, `biaya_kebun_id?`, `cek_titik_id?`, `jenis`, `pesan`, `dijelaskan_pada?`, `penjelasan?`, `penjelasan_ditolak_pada?`, `alasan_ditolak?` |
+| `panen` | `lahan_id`, `garapan_id`, `waktu`, `foto_path?`, `berat_kebun_gram?`, `foto_timbangan_path?`, `jumlah_satuan?` (tandan atau keping), `lat?`, `lng?`, `lokasi_tiruan`, `keadaan` (tersedia, ditahan, hilang), `alasan_belakangan?`, `catatan?` |
 | `panen_nota` | `lahan_id`, `panen_id`, `nota_lahan_id`, `gram` |
 | `patokan_hasil` | `lahan_id`, `bulan` (YYYY-MM), `wajar_gram?`, `asal` (awal, rata_kebun, tahun_lalu, diisi_pemilik), `alasan_rendah?`, `foto_alasan_path?`, `alasan_diterima` |
 | `jadwal_kebun` | `lahan_id`, `pekerjaan`, `jarak_hari`, `tanggal_berikutnya`, `perkiraan_biaya?`, `aktif` |
 | `kegiatan_kebun` | `lahan_id`, `jadwal_id?`, `pekerjaan`, `rencana`, `selesai?`, `status` (rencana, disetujui, selesai, ditunda, dilewati), `foto_path?`, `lat?`, `lng?`, `lokasi_tiruan`, `jumlah_pakai?`, `satuan?`, `alasan?` |
-| `biaya_kebun` | `lahan_id`, `garapan_id?`, `kegiatan_id?`, `jenis`, `jumlah`, `porsi_pemilik_bp`, `dibayar_oleh` (pemilik, penggarap), `tanggal_bayar`, `tanggal_pakai?`, `golongan` (operasional, investasi), `foto_path?`, `foto_sha256?`, `jumlah_beli?`, `satuan?`, `disetujui_pada?` |
+| `biaya_kebun` | `lahan_id`, `garapan_id?`, `kegiatan_id?`, `jenis`, `jumlah`, `porsi_pemilik_bp`, `dibayar_oleh` (pemilik, penggarap), `tanggal_bayar?`, `tanggal_pakai?`, `golongan` (operasional, investasi), `foto_path?`, `foto_sha256?`, `jumlah_beli?`, `satuan?`, `izin_pada?`, `ditolak_pada?`, `foto_terima_path?`, `diterima_barang_pada?`, `jumlah_kerja?`, `satuan_kerja?` (m2, gram, hari_orang, pokok), `harga_satuan?`, `disetujui_pada?`. `tanggal_bayar` kosong berarti baru minta izin: belum bisa disetujui dan tidak dihitung di mana pun |
+| `tarif_kerja` | `lahan_id`, `pekerjaan`, `satuan_kerja` (m2, gram, hari_orang, pokok), `harga_satuan`, `berlaku_dari`, `disetujui_penggarap_pada?`. Hanya pemilik lahan yang boleh menulis, kecuali kolom persetujuan. Untuk m2 harganya per hektare, untuk gram per kg |
+| `pekerja_biaya` | `lahan_id`, `garapan_id?`, `biaya_kebun_id`, `nama`, `hari_kerja`. Hanya untuk upah harian. Jangan menyimpan NIK atau foto KTP |
 | `anggaran_kebun` | `lahan_id`, `tahun`, `jenis`, `jumlah` |
-| `barang_kebun` | `lahan_id`, `garapan_id`, `nama`, `kembali_pada?` |
+| `barang_kebun` | `lahan_id`, `garapan_id`, `nama`, `foto_path?`, `keadaan` (ada, rusak, hilang), `terakhir_dicek?`, `pengganti_dari_id?`, `biaya_kebun_id?`, `kembali_pada?` |
+| `alat_kebun` (tahap 2) | `lahan_id`, `jenis` (kamera, pelacak_kendaraan, timbangan, lainnya), `nama`, `letak?`, `terpasang_pada`, `diberitahukan_pada`, `kuota_habis_pada?`, `terakhir_hidup?`, `dilepas_pada?` |
+| `kejadian_alat` (tahap 2) | `lahan_id`, `alat_id`, `waktu`, `jenis` (hasil_keluar, kendaraan, orang, tidak_jelas), `foto_path?`, `catatan?`, `panen_id?`, `nota_lahan_id?`, `selesai_pada?`. Hanya untuk pemilik lahan |
+| `titik_kebun` (tahap 2) | `lahan_id`, `nomor`, `lat?`, `lng?`, `aktif` |
+| `cek_titik` (tahap 2) | `lahan_id`, `garapan_id`, `titik_id`, `kegiatan_id?`, `diminta_pada`, `batas_pada`, `waktu?`, `foto_path?`, `lat?`, `lng?`, `lokasi_tiruan`, `alasan?` |
 | `acuan_harga` | `lahan_id`, `tanggal`, `harga_per_kg`, `catatan?`. Hanya untuk pemilik lahan |
 | `rekening_pemilik` | `lahan_id`, `bank`, `nomor`, `atas_nama`. Hanya ditambah, dan baris terbaru yang berlaku. Hanya pemilik lahan yang boleh menulis |
 | `cek_lapangan` | `lahan_id`, `nota_lahan_id?`, `jenis` (telepon_pengepul, kunjungan), `dipilih_pada`, `dikerjakan_pada?`, `hasil?` (cocok, beda, tidak_terhubung), `foto_path?`, `catatan?`. Hanya untuk pemilik lahan |
@@ -192,6 +198,12 @@ Bulan merah tidak dipakai untuk poin 3 dan 4, kecuali pemilik menerima alasannya
 
 **R17. Tawaran cicilan kasbon** = yang terkecil dari: `cicilan` yang disepakati, sisa kasbon, dan jumlah `bagian_penggarap` dari nota yang sedang disetor. Sisa kasbon ke pemilik = jumlah `efek_pinjam` untuk garapan itu.
 
+**R18. Upah menurut hasil kerja.** Hitungan upah = `bulat(jumlah_kerja × harga_satuan, pembagi)`. Pembagi: m2 = 10000 (harga per hektare), gram = 1000 (harga per kg), hari_orang dan pokok = 1. Tandai biaya bila `jumlah` lebih besar dari hitungan itu, `harga_satuan` lebih besar dari `tarif_kerja` yang berlaku pada tanggal kerja, atau `jumlah_kerja` m2 lebih besar dari `luas_m2` lahan. Untuk hari_orang, `jumlah_kerja` harus sama dengan jumlah `hari_kerja` di `pekerja_biaya`.
+
+**R19. Kejadian alat dan panen (tahap 2).** `kejadian_alat` jenis hasil_keluar dianggap cocok bila ada `panen` atau `nota_lahan` di lahan itu dari 2 hari sebelum sampai 2 hari sesudah tanggal kejadian. Bila tidak ada setelah 2 hari, tawarkan pertanyaan ke penggarap. Tanggal memakai waktu lokasi lahan.
+
+**Batas biaya aplikasi** (keputusan Bams, 31 Desember 2026): pencatatan biaya kebun dibuat lengkap, tetapi tidak ada tabel, fungsi, atau kolom yang boleh bergantung pada layanan berbayar. `alat_kebun` dan `kejadian_alat` hanya dipakai UC-35, dan fitur lain harus berjalan tanpa keduanya.
+
 ## Penjualan ke pabrik (Tahap 2)
 
 Tabel berikut hanya boleh dibaca dan ditulis oleh pemilik bisnis (`pemilik_bisnis`). Petugas, anggota, penggarap, dan pemilik lahan tidak pernah menerimanya.
@@ -218,7 +230,7 @@ Tabel ini tidak pernah dikirim ke server.
 | Pemilik bisnis | Semua tabel dengan `bisnis_id` miliknya |
 | Petugas (tahap 2) | Tabel bisnis itu, kecuali penjualan dan laba |
 | Anggota (tahap 2) | Nota, timbangan, dan buku kas atas namanya sendiri |
-| Penggarap | Semua tabel dengan `garapan_id` miliknya, dan tabel tanpa `garapan_id` untuk setiap lahan yang digarapnya. Hanya untuk masa garapannya, dan tanpa `acuan_harga` serta `cek_lapangan`. Baris `kasbon` dan `foto_kesepakatan` hanya untuk kasbon ke pemilik lahan |
+| Penggarap | Semua tabel dengan `garapan_id` miliknya, dan tabel tanpa `garapan_id` untuk setiap lahan yang digarapnya. Hanya untuk masa garapannya, dan tanpa `acuan_harga`, `cek_lapangan`, serta `kejadian_alat`. `alat_kebun` tetap turun, supaya penggarap tahu alat apa yang terpasang. Baris `kasbon` dan `foto_kesepakatan` hanya untuk kasbon ke pemilik lahan |
 | Pemilik lahan | Semua tabel dengan `lahan_id` miliknya, tanpa `kasbon` dan `foto_kesepakatan` antara anggota dan pengepul |
 
 Pengepul yang memindai kode hanya mengirim `nota_lahan`. Ia tidak menerima riwayat lahan itu.

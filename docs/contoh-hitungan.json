@@ -782,5 +782,63 @@
         "tawaran": 120000
       }
     }
+  ],
+  "R18_upah_kerja": [
+    {
+      "masukan": {
+        "satuan_kerja": "m2",
+        "jumlah_kerja": 20000,
+        "harga_satuan": 350000,
+        "tarif_berlaku": 350000,
+        "luas_m2": 20000,
+        "jumlah": 700000
+      },
+      "hasil": {
+        "hitungan": 700000,
+        "ditandai": false
+      }
+    },
+    {
+      "masukan": {
+        "satuan_kerja": "m2",
+        "jumlah_kerja": 30000,
+        "harga_satuan": 350000,
+        "tarif_berlaku": 350000,
+        "luas_m2": 20000,
+        "jumlah": 1050000
+      },
+      "hasil": {
+        "hitungan": 1050000,
+        "ditandai": true
+      }
+    },
+    {
+      "masukan": {
+        "satuan_kerja": "gram",
+        "jumlah_kerja": 1250000,
+        "harga_satuan": 250,
+        "tarif_berlaku": 250,
+        "luas_m2": 20000,
+        "jumlah": 400000
+      },
+      "hasil": {
+        "hitungan": 312500,
+        "ditandai": true
+      }
+    },
+    {
+      "masukan": {
+        "satuan_kerja": "hari_orang",
+        "jumlah_kerja": 6,
+        "harga_satuan": 120000,
+        "tarif_berlaku": 120000,
+        "luas_m2": 20000,
+        "jumlah": 720000
+      },
+      "hasil": {
+        "hitungan": 720000,
+        "ditandai": false
+      }
+    }
   ]
 }

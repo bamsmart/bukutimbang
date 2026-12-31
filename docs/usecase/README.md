@@ -1,6 +1,6 @@
 # BukuTimbang: daftar use case
 
-Ada 34 use case dan satu fondasi: 26 use case untuk rilis pertama dan 8 untuk tahap 2. Seluruhnya berisi 241 tugas kecil. Delapan ide tahap 3 ada di [tahap-3.md](tahap-3.md), dan pasangan edge case dengan use case ada di [peta-edge-case.md](peta-edge-case.md). Penanganan kecurangan penggarap ada di [kecurangan-penggarap.md](../kecurangan-penggarap.md).
+Ada 36 use case dan satu fondasi: 26 use case untuk rilis pertama dan 10 untuk tahap 2. Seluruhnya berisi 255 tugas kecil. UC-35 (alat kebun) dikerjakan paling akhir, hanya bila Bams sudah memiliki alatnya. Sembilan ide tahap 3 ada di [tahap-3.md](tahap-3.md), dan pasangan edge case dengan use case ada di [peta-edge-case.md](peta-edge-case.md). Penanganan kecurangan penggarap ada di [kecurangan-penggarap.md](../kecurangan-penggarap.md), dan saran alat ada di [alat-pemantauan.md](../alat-pemantauan.md).
 
 ## Cara memakainya dengan LLM
 
@@ -69,12 +69,12 @@ Tugas UC-13-T4 dikerjakan setelah UC-16, karena membutuhkan data lahan. Penanda 
 | --- | --- | --- | --- |
 | [UC-15: Daftarkan lahan dan undang penggarap](UC-15-daftarkan-lahan.md) | UC-01, UC-02 | 8 | Selesai |
 | [UC-16: Pindai kode dan hubungkan nota ke lahan](UC-16-hubungkan-nota-ke-lahan.md) | UC-09, UC-15 | 8 | Selesai |
-| [UC-17: Laporkan panen dan penjualan](UC-17-laporkan-panen.md) | UC-15 | 10 | Selesai |
+| [UC-17: Laporkan panen dan penjualan](UC-17-laporkan-panen.md) | UC-15 | 11 | Dikerjakan |
 | [UC-18: Periksa laporan dan konfirmasi uang](UC-18-periksa-laporan-dan-uang.md) | UC-16, UC-17 | 12 | Selesai |
 | [UC-19: Bandingkan hasil wajar dan realita](UC-19-hasil-wajar-dan-realita.md) | UC-18 | 7 | Selesai |
 | [UC-20: Kabar dan pengingat jadwal kosong](UC-20-kabar-dan-jadwal-kosong.md) | UC-17, UC-18 | 6 | Selesai |
 | [UC-21: Kalender dan pengingat perawatan kebun](UC-21-kalender-kebun.md) | UC-15, UC-20 | 7 | Selesai |
-| [UC-22: Catat biaya kebun dan anggaran tahunan](UC-22-biaya-kebun.md) | UC-15, UC-21 | 7 | Selesai |
+| [UC-22: Catat biaya kebun dan anggaran tahunan](UC-22-biaya-kebun.md) | UC-15, UC-21 | 10 | Dikerjakan |
 | [UC-23: Laporan penghasilan bersih pemilik](UC-23-laporan-penghasilan-bersih.md) | UC-18, UC-22 | 6 | Selesai |
 | [UC-24: Lahan berhenti dan penggarap diganti](UC-24-lahan-berhenti-dan-ganti-penggarap.md) | UC-18, UC-22, UC-33 | 9 | Selesai |
 | [UC-32: Poin rajin dan bonus penggarap](UC-32-poin-rajin-penggarap.md) | UC-17, UC-18, UC-20, UC-21, UC-22 | 7 | Selesai |
@@ -92,5 +92,7 @@ Tugas UC-13-T4 dikerjakan setelah UC-16, karena membutuhkan data lahan. Penanda 
 | [UC-30: Ekspor PDF dan Excel](UC-30-ekspor-laporan.md) | UC-14, UC-23 | 4 | Selesai |
 | [UC-31: Akses pemilik lahan dari iPhone](UC-31-akses-iphone.md) | UC-19, UC-23 | 4 | Selesai |
 | [UC-34: Anggota mengajukan kasbon ke pengepul](UC-34-kasbon-ke-pengepul.md) | UC-10, UC-11, UC-25 | 4 | Selesai |
+| [UC-35: Alat kebun dan kejadian yang terekam](UC-35-alat-kebun.md) | UC-17, UC-18, UC-20 | 5 | Belum |
+| [UC-36: Cek titik kebun secara acak](UC-36-cek-titik-kebun.md) | UC-15, UC-21 | 5 | Belum |
 
 Status yang dipakai: Belum, Dikerjakan, Selesai, Terhambat.

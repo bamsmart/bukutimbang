@@ -126,6 +126,7 @@ Rilis pertama memuat **Mode Pengepul dan Mode Kebun sekaligus**, dalam satu apli
 - Pengingat jadwal kosong (baru)
 - Kalender kebun: pengingat pemupukan, penyiangan, dan perawatan lain (baru)
 - Biaya operasional tahunan per lahan, anggaran dan realisasi, dengan foto nota (baru)
+- Izin belanja, bayar toko langsung, serah terima barang, dan tarif upah (baru)
 - Status lahan, penggarap diganti atau diberhentikan, dan penyelesaian akhir (baru)
 - Laporan penghasilan bersih per kebun, dengan grafik pemasukan dan pengeluaran per bulan (baru)
 - Kasbon penggarap ke pemilik lahan: diajukan, dijawab, diterima, lalu dicicil, dengan foto kesepakatan bila ada (baru)
@@ -148,6 +149,7 @@ Bila waktunya mepet, yang digeser lebih dulu adalah printer, lalu grafik Mode Pe
 - Pembenaran nota lewat WA oleh pengepul yang tidak memakai aplikasi, tautannya dikirim pemilik lahan (baru)
 - Akses pemilik lahan dari iPhone (baru)
 - Laporan bulanan PDF dan ekspor Excel (baru)
+- Foto titik kebun yang dipilih acak, setiap bulan dan setelah pekerjaan kebun (baru)
 
 ### Tahap 3: setelah dipakai rutin
 
@@ -157,6 +159,7 @@ Bila waktunya mepet, yang digeser lebih dulu adalah printer, lalu grafik Mode Pe
 - Timbangan digital Bluetooth (baru)
 - Lokasi dan legalitas kebun untuk ketelusuran (baru)
 - Patokan hasil dari kebun sekitar yang setuju berbagi data (baru)
+- Peta kehijauan kebun dari satelit (baru)
 
 **Tunda dulu:** pembayaran digital di dalam aplikasi, pinjaman berbunga, dan pasar jual beli. Ketiganya menambah urusan izin dan risiko uang sebelum pencatatan dasarnya terbukti dipakai.
 
@@ -439,7 +442,7 @@ Selain pemeriksaan di atas, ada tujuh alat tambahan:
 - **Poin rajin.** Laporan yang tepat waktu diberi nilai 0 sampai 100 tiap bulan, dan pemilik boleh memasang bonus. Kg dan harga tidak dinilai, dan poin tidak membuktikan semua hasil sudah dilaporkan.
 - **Kasbon terbuka.** Penggarap mengajukan, pemilik menjawab, dan sisa kasbon sama di HP keduanya. Tidak ada bunga atau potongan otomatis.
 
-Daftar 29 modus, penanganannya, dan yang tetap bisa lolos ada di [kecurangan-penggarap.md](kecurangan-penggarap.md).
+Daftar 41 modus, penanganannya, dan yang tetap bisa lolos ada di [kecurangan-penggarap.md](kecurangan-penggarap.md). Alat yang perlu dibeli hanya menjadi saran di [alat-pemantauan.md](alat-pemantauan.md).
 
 **Batas Mode Kebun**
 

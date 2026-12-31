@@ -14,6 +14,7 @@ BukuTimbang mencatat timbangan karet dan sawit. Ide besarnya: **setiap kilogram 
 4. `docs/contoh-hitungan.json`: angka masukan dan hasil yang wajib dipakai sebagai uji.
 5. `docs/edge-cases.md` dan `docs/rancangan-aplikasi.md`: latar belakang, dibaca bila perlu.
 6. `docs/desain/README.md`: warna, ukuran, dan gambar tiap layar. Baca sebelum membuat layar.
+7. `.agents/skills/uiux-mudah-dipakai/SKILL.md` dan `references/periksa-kemudahan.md` di folder yang sama: wajib dibaca setiap kali mendesain atau mengubah fitur yang punya layar.
 
 ## Cara mengerjakan
 
@@ -94,6 +95,8 @@ web_nota/         halaman nota untuk anggota
 - Tombol utama minimal setinggi 56 dp. Angka timbang tampil besar dan terbaca di bawah matahari.
 - Nama tabel, kolom, dan istilah usaha memakai bahasa Indonesia, sama persis dengan `docs/skema-data.md`.
 - Jangan mengaktifkan layanan berbayar, menghapus data, atau menerbitkan aplikasi tanpa persetujuan Bams.
+- Layanan dan alat yang menimbulkan biaya hanya boleh ditulis sebagai saran. Fitur aplikasi tidak boleh bergantung padanya. Aturan ini tentang biaya menjalankan aplikasi, bukan tentang fitur biaya kebun (UC-22), yang tetap dibuat.
+- Kebun tidak punya sinyal 4G. Semua yang dicatat di kebun harus bisa disimpan dulu di HP.
 - Jangan mengubah file di `docs/`, kecuali centang tugas, "Catatan pengerjaan", dan status di daftar use case.
 
 ## Istilah
