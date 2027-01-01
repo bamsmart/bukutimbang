@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:bukutimbang/core/time/clock.dart';
 import 'package:bukutimbang/core/money/money.dart';
 import 'package:bukutimbang/features/plots/domain/plot_allocation.dart';
 import 'package:bukutimbang/features/plots/domain/plot_models.dart';
@@ -122,7 +123,7 @@ class HarvestRecord {
   /// (`dibuat_pada`) — displayed as "dicatat belakangan" (`UC-17`).
   bool get isRecordedLate {
     if (timeIso.length < 10 || createdAt.length < 10) return false;
-    return timeIso.substring(0, 10) != createdAt.substring(0, 10);
+    return localDayOf(timeIso) != localDayOf(createdAt);
   }
 }
 

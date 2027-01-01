@@ -34,7 +34,10 @@ class AppDateField extends ConsumerWidget {
   final VoidCallback? onChanged;
 
   Future<void> _pick(BuildContext context, WidgetRef ref) async {
-    FocusScope.of(context).unfocus();
+    // Unfocus the field itself, not its scope: the scope would give the field
+    // its focus back after the calendar closes, and the keyboard would cover
+    // the save button.
+    FocusManager.instance.primaryFocus?.unfocus();
     final l10n = AppLocalizations.of(context)!;
     final now = ref.read(clockProvider).nowUtc().toLocal();
     final current = DateTime.tryParse(controller.text.trim());

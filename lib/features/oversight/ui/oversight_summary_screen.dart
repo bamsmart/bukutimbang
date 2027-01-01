@@ -201,7 +201,7 @@ class _OversightSummaryScreenState
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(c.selectedAt.substring(0, 10)),
+                                Text(localDayOf(c.selectedAt)),
                                 const SizedBox(height: 6),
                                 Wrap(
                                   spacing: 8,

@@ -3,6 +3,7 @@ import 'package:bukutimbang/app/theme.dart';
 import 'package:bukutimbang/core/money/cash_ledger.dart';
 import 'package:bukutimbang/core/money/money.dart';
 import 'package:bukutimbang/core/photo/photo_capture_service.dart';
+import 'package:bukutimbang/core/time/clock.dart';
 import 'package:bukutimbang/features/account/ui/session_controller.dart';
 import 'package:bukutimbang/features/business/data/business_repository.dart';
 import 'package:bukutimbang/features/debts/data/debt_repository.dart';
@@ -415,7 +416,7 @@ class _DebtHistoryScreenState extends ConsumerState<DebtHistoryScreen> {
       memberName: member.name,
       entryType: entry.type,
       entryAmountRupiah: entry.amountRupiah,
-      dateYmd: extractYmdDate(entry.createdAt),
+      dateYmd: localDayOf(entry.createdAt),
       remainingDebtRupiah: _debtBalance,
       dueDateYmd: entry.dueDateYmd,
       note: entry.note,
@@ -651,7 +652,7 @@ class _DebtHistoryScreenState extends ConsumerState<DebtHistoryScreen> {
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
-                                  extractYmdDate(entry.createdAt),
+                                  localDayOf(entry.createdAt),
                                   style: theme.textTheme.bodySmall,
                                 ),
                                 if (entry.dueDateYmd != null &&

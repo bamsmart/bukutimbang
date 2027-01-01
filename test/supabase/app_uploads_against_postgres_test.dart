@@ -277,7 +277,7 @@ void main() {
         idGenerator: ids,
       ),
     );
-    final today = clock.nowIsoUtc().substring(0, 10);
+    final today = localDayOf(clock.nowIsoUtc());
 
     await step(
       boss,
@@ -720,7 +720,7 @@ void main() {
         adapter: NoopLocalNotificationAdapter(),
       ),
     );
-    final today = clock.nowIsoUtc().substring(0, 10);
+    final today = localDayOf(clock.nowIsoUtc());
     final month = today.substring(0, 7);
 
     await step(

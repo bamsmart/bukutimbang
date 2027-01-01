@@ -88,6 +88,7 @@ class _WeighingScreenState extends ConsumerState<WeighingScreen> {
   String? _errorMessage;
   bool _isLoading = true;
   bool _isSubmitting = false;
+  bool _taraRejected = false;
 
   // Locks the effective price per quality after the first weighing of that quality
   // on this receipt ("Harga satu nota terkunci sejak timbangan pertamanya").
@@ -284,7 +285,10 @@ class _WeighingScreenState extends ConsumerState<WeighingScreen> {
         ? 0
         : (parseKgToGram(_taraController.text) ?? -1);
     if (taraGram < 0 || taraGram >= brutoGram) {
-      setState(() => _errorMessage = l10n.weighingTaraExceedsBrutoError);
+      setState(() {
+        _errorMessage = l10n.weighingTaraExceedsBrutoError;
+        _taraRejected = true;
+      });
       return;
     }
 
@@ -339,6 +343,7 @@ class _WeighingScreenState extends ConsumerState<WeighingScreen> {
     setState(() {
       _isSubmitting = true;
       _errorMessage = null;
+      _taraRejected = false;
     });
 
     try {
@@ -400,8 +405,32 @@ class _WeighingScreenState extends ConsumerState<WeighingScreen> {
   }
 
   Future<void> _finishToReview() async {
-    if (_draft == null || _items.isEmpty) return;
+    if (_draft == null || _items.isEmpty || _isSubmitting) return;
     final l10n = AppLocalizations.of(context)!;
+
+    // A weight still on the keypad is not on the receipt yet. Never leave it
+    // behind silently: the member would be paid for less than was weighed.
+    if (_weightInput.isNotEmpty) {
+      final pendingGram = parseKgToGram(_weightInput);
+      if (pendingGram == null || pendingGram <= 0) {
+        setState(() => _errorMessage = l10n.weighingInvalidWeightError);
+        return;
+      }
+      final addIt = await _confirmDialog(
+        dialogKey: const Key('weighing_pending_dialog'),
+        title: l10n.weighingPendingTitle(formatKg(pendingGram)),
+        body: l10n.weighingPendingBody,
+        confirmLabel: l10n.weighingPendingConfirm,
+      );
+      if (!addIt || !mounted) return;
+      await _addWeighing();
+      // Still there: the weight was refused or the user backed out.
+      if (!mounted || _weightInput.isNotEmpty) return;
+    } else if (_taraController.text.trim().isNotEmpty ||
+        _sackController.text.trim().isNotEmpty) {
+      setState(() => _errorMessage = l10n.weighingPendingTaraError);
+      return;
+    }
 
     // Enforce requirePhotoAboveGram if configured on business.
     final photoLimit = _business?.requirePhotoAboveGram;
@@ -462,6 +491,14 @@ class _WeighingScreenState extends ConsumerState<WeighingScreen> {
     final theme = Theme.of(context);
     final parsedGram = parseKgToGram(_weightInput);
     final canOverride = _business?.canOverrideDeduction ?? true;
+    const buttonStyle = ButtonStyle(
+      minimumSize: WidgetStatePropertyAll(
+        Size(0, AppTheme.primaryButtonMinHeight),
+      ),
+      padding: WidgetStatePropertyAll(
+        EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      ),
+    );
 
     return Scaffold(
       key: const Key('weighing_screen'),
@@ -563,12 +600,22 @@ class _WeighingScreenState extends ConsumerState<WeighingScreen> {
                                   child: TextField(
                                     key: const Key('weighing_tara_field'),
                                     controller: _taraController,
+                                    onChanged: (_) {
+                                      if (!_taraRejected) return;
+                                      setState(() {
+                                        _taraRejected = false;
+                                        _errorMessage = null;
+                                      });
+                                    },
                                     keyboardType:
                                         const TextInputType.numberWithOptions(
                                           decimal: true,
                                         ),
                                     decoration: InputDecoration(
                                       labelText: l10n.weighingTaraLabel,
+                                      errorText: _taraRejected
+                                          ? l10n.weighingTaraCheckHint
+                                          : null,
                                     ),
                                   ),
                                 ),
@@ -639,32 +686,6 @@ class _WeighingScreenState extends ConsumerState<WeighingScreen> {
                         ),
                       ),
                     ),
-                    if (_errorMessage != null) ...[
-                      const SizedBox(height: AppTheme.cardGap),
-                      Container(
-                        key: const Key('weighing_error_banner'),
-                        decoration: BoxDecoration(
-                          color: AppTheme.errorBackgroundColor,
-                          borderRadius: BorderRadius.circular(
-                            AppTheme.cardRadius,
-                          ),
-                        ),
-                        padding: const EdgeInsets.all(12),
-                        child: Text(
-                          _errorMessage!,
-                          style: const TextStyle(
-                            color: AppTheme.errorColor,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ],
-                    const SizedBox(height: AppTheme.cardGap),
-                    FilledButton(
-                      key: const Key('weighing_add_item_button'),
-                      onPressed: _isSubmitting ? null : _addWeighing,
-                      child: Text(l10n.weighingAddItemButton),
-                    ),
                     if (_items.isNotEmpty) ...[
                       const SizedBox(height: AppTheme.cardGap),
                       for (final item in _items)
@@ -699,7 +720,8 @@ class _WeighingScreenState extends ConsumerState<WeighingScreen> {
                 ),
               ),
       ),
-      bottomNavigationBar: _draft == null
+      // Always on screen: a typed weight only counts after "Tambah timbangan".
+      bottomNavigationBar: _isLoading
           ? null
           : SafeArea(
               child: Container(
@@ -709,29 +731,77 @@ class _WeighingScreenState extends ConsumerState<WeighingScreen> {
                     top: BorderSide(color: AppTheme.borderColor),
                   ),
                 ),
-                padding: const EdgeInsets.all(AppTheme.screenPadding),
+                padding: const EdgeInsets.all(12),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(
-                      l10n.weighingTotalBarLabel(
-                        formatKg(_draft!.totalNettoGram),
-                        _draft!.totalValueRupiah != null
-                            ? formatRupiah(_draft!.totalValueRupiah!)
-                            : '-',
+                    if (_errorMessage != null) ...[
+                      Container(
+                        key: const Key('weighing_error_banner'),
+                        decoration: BoxDecoration(
+                          color: AppTheme.errorBackgroundColor,
+                          borderRadius: BorderRadius.circular(
+                            AppTheme.cardRadius,
+                          ),
+                        ),
+                        padding: const EdgeInsets.all(12),
+                        child: Text(
+                          _errorMessage!,
+                          style: const TextStyle(
+                            color: AppTheme.errorColor,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                       ),
-                      key: const Key('weighing_total_bar'),
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        color: AppTheme.primaryColor,
-                        fontWeight: FontWeight.w700,
+                      const SizedBox(height: 8),
+                    ],
+                    if (_draft != null) ...[
+                      Text(
+                        l10n.weighingTotalBarLabel(
+                          formatKg(_draft!.totalNettoGram),
+                          _draft!.totalValueRupiah != null
+                              ? formatRupiah(_draft!.totalValueRupiah!)
+                              : '-',
+                        ),
+                        key: const Key('weighing_total_bar'),
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          color: AppTheme.primaryColor,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    FilledButton(
-                      key: const Key('weighing_finish_button'),
-                      onPressed: _items.isEmpty ? null : _finishToReview,
-                      child: Text(l10n.weighingFinishButton),
+                      const SizedBox(height: 8),
+                    ],
+                    Row(
+                      children: [
+                        Expanded(
+                          child: FilledButton(
+                            key: const Key('weighing_add_item_button'),
+                            style: buttonStyle,
+                            onPressed: _isSubmitting ? null : _addWeighing,
+                            child: Text(
+                              l10n.weighingAddItemButton,
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
+                        ),
+                        if (_draft != null) ...[
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: OutlinedButton(
+                              key: const Key('weighing_finish_button'),
+                              style: buttonStyle,
+                              onPressed: _items.isEmpty || _isSubmitting
+                                  ? null
+                                  : _finishToReview,
+                              child: Text(
+                                l10n.weighingFinishButton,
+                                textAlign: TextAlign.center,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
                     ),
                   ],
                 ),

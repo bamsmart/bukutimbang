@@ -196,7 +196,7 @@ class SettlementRepository {
     }
     final today = todayYmd ?? formatYmdUtc(_clock.localToday());
     final progress = evaluateStopRequestProgress(
-      requestedAtDateYmd: reqIso.substring(0, 10),
+      requestedAtDateYmd: localDayOf(reqIso),
       todayYmd: today,
     );
     if (!progress.canUnilaterallyStop) {
@@ -590,7 +590,7 @@ class SettlementRepository {
       throw StateError('Catatan panen tidak ditemukan: $harvestId');
     }
 
-    final harvestDateYmd = (hRow['waktu'] as String).substring(0, 10);
+    final harvestDateYmd = localDayOf(hRow['waktu'] as String);
     final stopDateYmd = hRow['g_berhenti'] as String?;
     final tenancyStatus = TenancyStatus.fromDbValue(hRow['g_status'] as String);
 

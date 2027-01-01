@@ -73,6 +73,23 @@ class _FakeMemberRepo implements MemberRepository {
   }) async => const [];
 
   @override
+  Future<List<Member>> listMembers({
+    required String businessId,
+    String? query,
+    bool activeOnly = false,
+  }) async => const [
+    Member(
+      id: 'mem-budi',
+      businessId: 'biz-1',
+      name: 'Budi',
+      invitationStatus: InvitationStatus.notInvited,
+      debtState: DebtState.normal,
+      isActive: true,
+      createdAt: '2026-12-01',
+    ),
+  ];
+
+  @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
@@ -178,6 +195,33 @@ void main() {
       child: const BukuTimbangApp(),
     );
   }
+
+  testWidgets('daftar potongan menyebut untuk siapa aturannya', (tester) async {
+    final businessRepo = _InMemoryBusinessRepo();
+    final deductionRepo = _InMemoryDeductionRepo(businessRepo);
+    for (final (member, value) in [(null, 500), ('mem-budi', 300)]) {
+      await deductionRepo.saveRule(
+        businessId: 'biz-1',
+        memberId: member,
+        name: 'Air',
+        method: DeductionMethod.percent,
+        value: value,
+        validFrom: '2026-12-01',
+        actorAccountId: 'acc-1',
+        deviceCode: 'K7QD',
+      );
+    }
+    await tester.pumpWidget(
+      buildApp(businessRepo: businessRepo, deductionRepo: deductionRepo),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('nav_business_settings')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('settings_open_deductions_tile')));
+    await tester.pumpAndSettle();
+    expect(find.text('Semua bisnis'), findsOneWidget);
+    expect(find.text('Anggota: Budi'), findsOneWidget);
+  });
 
   testWidgets(
     'UC-07-T4 & T5: live 100 kg example updates on typing, and override switch toggles max limit',

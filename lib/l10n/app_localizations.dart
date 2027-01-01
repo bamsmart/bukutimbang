@@ -2011,6 +2011,36 @@ abstract class AppLocalizations {
   /// **'Harga baru {quality} (Rp/kg)'**
   String correctionNewPriceForQualityLabel(String quality);
 
+  /// No description provided for @weighingPendingTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'{weight} belum ditambahkan'**
+  String weighingPendingTitle(String weight);
+
+  /// No description provided for @weighingPendingBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Berat ini sudah diketik, tetapi belum masuk nota. Tambahkan dulu? Kalau salah ketik, pilih Batal lalu hapus angkanya.'**
+  String get weighingPendingBody;
+
+  /// No description provided for @weighingPendingConfirm.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambahkan dan lanjut'**
+  String get weighingPendingConfirm;
+
+  /// No description provided for @weighingPendingTaraError.
+  ///
+  /// In id, this message translates to:
+  /// **'Tara atau jumlah karung belum masuk nota. Isi beratnya lalu tekan Tambah timbangan, atau kosongkan kolomnya.'**
+  String get weighingPendingTaraError;
+
+  /// No description provided for @weighingTaraCheckHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Periksa tara'**
+  String get weighingTaraCheckHint;
+
   /// No description provided for @weighingPhotoRequiredError.
   ///
   /// In id, this message translates to:

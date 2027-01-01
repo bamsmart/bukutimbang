@@ -277,7 +277,7 @@ class _WorkerHistoryScreenState extends ConsumerState<WorkerHistoryScreen> {
                                               MainAxisAlignment.spaceBetween,
                                           children: [
                                             Text(
-                                              '${l10n.gardenHarvestButton} • ${h.harvest.timeIso.substring(0, 10)}',
+                                              '${l10n.gardenHarvestButton} • ${localDayOf(h.harvest.timeIso)}',
                                               style:
                                                   theme.textTheme.titleMedium,
                                             ),

@@ -1,5 +1,6 @@
 import 'package:bukutimbang/core/money/cash_ledger.dart';
 import 'package:bukutimbang/core/money/money.dart';
+import 'package:bukutimbang/core/time/clock.dart';
 import 'package:bukutimbang/features/calendar/domain/calendar_models.dart';
 import 'package:bukutimbang/features/plots/domain/plot_allocation.dart';
 import 'package:bukutimbang/features/plots/domain/plot_models.dart';
@@ -488,7 +489,7 @@ class PlotExpense {
       goodsArrivedAt == null &&
       quantityBought != null;
 
-  String get dateForList => payDateYmd ?? createdAt.substring(0, 10);
+  String get dateForList => payDateYmd ?? localDayOf(createdAt);
 
   bool get isStock => useDateYmd == null || useDateYmd!.isEmpty;
 
