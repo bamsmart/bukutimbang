@@ -6,6 +6,7 @@ import 'package:bukutimbang/features/business/data/business_repository.dart';
 import 'package:bukutimbang/features/business/domain/business_models.dart';
 import 'package:bukutimbang/features/deductions/data/deduction_repository.dart';
 import 'package:bukutimbang/features/deductions/domain/deduction_models.dart';
+import 'package:bukutimbang/features/members/data/member_repository.dart';
 import 'package:bukutimbang/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,9 +17,13 @@ class DeductionsScreenData {
   final Business business;
   final List<DeductionRule> rules;
 
+  /// Names of the members, qualities and places used by [rules], by id.
+  final Map<String, String> scopeNames;
+
   const DeductionsScreenData({
     required this.business,
     required this.rules,
+    this.scopeNames = const {},
   });
 }
 
@@ -31,11 +36,30 @@ final deductionsScreenDataProvider =
       if (session == null) return null;
       final businessRepo = ref.watch(businessRepositoryProvider);
       final deductionRepo = ref.watch(deductionRepositoryProvider);
+      final memberRepo = ref.watch(memberRepositoryProvider);
 
       final business = await businessRepo.getPrimaryBusiness(session.accountId);
       if (business == null) return null;
       final rules = await deductionRepo.listRules(businessId: business.id);
-      return DeductionsScreenData(business: business, rules: rules);
+      return DeductionsScreenData(
+        business: business,
+        rules: rules,
+        scopeNames: {
+          if (rules.any((r) => r.memberId != null))
+            for (final m
+                in await memberRepo.listMembers(
+                  businessId: business.id,
+                  activeOnly: false,
+                ))
+              m.id: m.name,
+          if (rules.any((r) => r.qualityId != null))
+            for (final q in await businessRepo.listQualities(business.id))
+              q.id: q.name,
+          if (rules.any((r) => r.locationId != null))
+            for (final l in await businessRepo.listLocations(business.id))
+              l.id: l.name,
+        },
+      );
     });
 
 /// Deduction rules list + rounding/override/limit settings (`UC-07-T4`, `UC-07-T5`).
@@ -106,6 +130,24 @@ class _DeductionsScreenState extends ConsumerState<DeductionsScreen> {
       DeductionMethod.gramPerSack =>
         '${formatKg(rule.value)} (${l10n.deductionMethodPerSack})',
     };
+  }
+
+  /// Who or what the rule is for, for example `Anggota: Budi`.
+  String _scopeLabel(
+    AppLocalizations l10n,
+    DeductionRule rule,
+    Map<String, String> names,
+  ) {
+    final parts = [
+      for (final (label, id) in [
+        (l10n.deductionScopeMember, rule.memberId),
+        (l10n.deductionScopeQuality, rule.qualityId),
+        (l10n.deductionScopeLocation, rule.locationId),
+      ])
+        if (id != null)
+          names[id] == null ? label : '$label: ${names[id]}',
+    ];
+    return parts.isEmpty ? l10n.deductionScopeBusiness : parts.join(', ');
   }
 
   Future<void> _saveSettings(Business business) async {
@@ -201,6 +243,11 @@ class _DeductionsScreenState extends ConsumerState<DeductionsScreen> {
                                       style: theme.textTheme.titleMedium,
                                     ),
                                     const SizedBox(height: 2),
+                                    Text(
+                                      _scopeLabel(l10n, rule, data.scopeNames),
+                                      key: Key('deduction_scope_${rule.id}'),
+                                      style: theme.textTheme.bodyMedium,
+                                    ),
                                     Text(
                                       rule.validUntil == null
                                           ? rule.validFrom

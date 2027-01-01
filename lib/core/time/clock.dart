@@ -19,6 +19,15 @@ extension ClockLocalDay on Clock {
   }
 }
 
+/// Calendar day (`YYYY-MM-DD`) of a stored UTC timestamp in the phone's time
+/// zone. A plain `YYYY-MM-DD` date is returned unchanged.
+String localDayOf(String isoOrYmd) {
+  if (isoOrYmd.length <= 10) return isoOrYmd;
+  final parsed = DateTime.tryParse(isoOrYmd);
+  if (parsed == null) return isoOrYmd.substring(0, 10);
+  return parsed.toLocal().toIso8601String().substring(0, 10);
+}
+
 /// Shows a stored UTC timestamp as `YYYY-MM-DD HH:mm` in the phone's time zone.
 String formatLocalTimestamp(String iso) {
   final parsed = DateTime.tryParse(iso);

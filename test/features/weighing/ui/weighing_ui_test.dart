@@ -332,6 +332,84 @@ void main() {
     },
   );
 
+  testWidgets('Berat, tara, dan karung yang belum ditambahkan tidak hilang', (
+    tester,
+  ) async {
+    // Small phone with large text: the buttons must still fit.
+    tester.view.physicalSize = const Size(720, 1280);
+    tester.view.devicePixelRatio = 2;
+    tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    final repo = _InMemoryWeighingRepo();
+    await tester.pumpWidget(
+      wrap(
+        const WeighingScreen(
+          args: WeighingScreenArgs(
+            businessId: 'biz-1',
+            sessionId: 'ses-1',
+            locationId: 'loc-1',
+            sessionDateYmd: '2026-12-28',
+            memberId: 'mem-1',
+            memberName: 'Pak Darto',
+          ),
+        ),
+        repo,
+      ),
+    );
+    await tester.pumpAndSettle();
+    final add = find.byKey(const Key('weighing_add_item_button'));
+    final finish = find.byKey(const Key('weighing_finish_button'));
+    final tara = find.byKey(const Key('weighing_tara_field'));
+    Future<void> type(String keys) async {
+      for (final k in keys.split('')) {
+        await tester.ensureVisible(find.byKey(Key('keypad_$k')));
+        await tester.pump();
+        await tester.tap(find.byKey(Key('keypad_$k')));
+        await tester.pump();
+      }
+    }
+
+    // Tara above the gross weight is refused and its field is marked.
+    await type('50');
+    await tester.enterText(tara, '60');
+    await tester.tap(add);
+    await tester.pumpAndSettle();
+    expect(find.text('Periksa tara'), findsOneWidget);
+    await tester.enterText(tara, '');
+    await tester.pump();
+    expect(find.text('Periksa tara'), findsNothing);
+
+    // Both buttons stay on screen without scrolling, also after an item.
+    await tester.tap(add);
+    await tester.pumpAndSettle();
+    expect(add.hitTestable(), findsOneWidget);
+    expect(finish.hitTestable(), findsOneWidget);
+
+    // Cancelling keeps the typed weight and stays on this screen.
+    await type('30');
+    await tester.tap(finish);
+    await tester.pumpAndSettle();
+    expect(find.text('30 kg belum ditambahkan'), findsOneWidget);
+    await tester.tap(find.text('Batal'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<Text>(find.byKey(const Key('weighing_raw_display'))).data,
+      '30',
+    );
+    expect(repo._items.values.single, hasLength(1));
+
+    // Tara typed without a weight is not on the receipt either.
+    await tester.tap(add);
+    await tester.pumpAndSettle();
+    await tester.enterText(tara, '1');
+    await tester.tap(finish);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('weighing_error_banner')), findsOneWidget);
+    expect(repo._items.values.single, hasLength(2));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('UC-08-T7: SessionsListScreen displays sessions in order with totals', (tester) async {
     final repo = _InMemoryWeighingRepo(
       sessions: const [

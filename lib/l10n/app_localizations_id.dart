@@ -1095,6 +1095,25 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String weighingPendingTitle(String weight) {
+    return '$weight belum ditambahkan';
+  }
+
+  @override
+  String get weighingPendingBody =>
+      'Berat ini sudah diketik, tetapi belum masuk nota. Tambahkan dulu? Kalau salah ketik, pilih Batal lalu hapus angkanya.';
+
+  @override
+  String get weighingPendingConfirm => 'Tambahkan dan lanjut';
+
+  @override
+  String get weighingPendingTaraError =>
+      'Tara atau jumlah karung belum masuk nota. Isi beratnya lalu tekan Tambah timbangan, atau kosongkan kolomnya.';
+
+  @override
+  String get weighingTaraCheckHint => 'Periksa tara';
+
+  @override
   String get weighingPhotoRequiredError =>
       'Berat melewati batas wajib foto. Ambil foto dulu sebelum selesai.';
 

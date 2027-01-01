@@ -237,15 +237,6 @@ int suggestedAutoDebtDeduction({
   return limit > 0 ? limit : 0;
 }
 
-/// Formats an ISO-8601 UTC timestamp (or YYYY-MM-DD) as a clean Indonesian date
-/// string `YYYY-MM-DD` for WhatsApp debt details.
-String extractYmdDate(String isoTimestampOrYmd) {
-  if (isoTimestampOrYmd.length >= 10) {
-    return isoTimestampOrYmd.substring(0, 10);
-  }
-  return isoTimestampOrYmd;
-}
-
 /// Builds the WhatsApp detail message for a debt or installment entry
 /// (`UC-10-T7`, K4).
 ///

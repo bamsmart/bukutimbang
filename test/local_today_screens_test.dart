@@ -59,6 +59,45 @@ void main() {
     });
   }
 
+  test('a stored moment belongs to the phone date, a plain date stays', () {
+    expect(localDayOf(dawn.toIso8601String()), '2026-12-31');
+    expect(localDayOf('2026-12-31'), '2026-12-31');
+    expect(localDayOf(''), '');
+  });
+
+  testWidgets('closing the calendar does not bring the keyboard back', (
+    tester,
+  ) async {
+    final date = TextEditingController(text: '2026-12-31');
+    addTearDown(date.dispose);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [clockProvider.overrideWithValue(FixedClock(dawn))],
+        child: MaterialApp(
+          locale: const Locale('id'),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          home: Scaffold(
+            body: Column(
+              children: [
+                const TextField(),
+                AppDateField(controller: date, label: 'Tanggal'),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byType(TextField));
+    await tester.pump();
+    expect(tester.testTextInput.isVisible, isTrue);
+    await tester.tap(find.byType(AppDateField));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Pakai'));
+    await tester.pumpAndSettle();
+    expect(tester.testTextInput.isVisible, isFalse);
+  });
+
   // formatYmdUtc converts back to UTC, so toLocal() inside it has no effect.
   // This holds in every time zone, unlike the screen tests above.
   test('no screen formats today through formatYmdUtc(...toLocal())', () {

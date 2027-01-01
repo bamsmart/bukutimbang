@@ -130,13 +130,23 @@ void main() {
     await tap('session_member_mem');
     await tap('resume_draft_continue');
     expect(find.byType(WeighingScreen), findsOneWidget);
+
+    // A typed weight that was not added yet must never be left behind.
+    for (final k in ['1', '0']) {
+      await tap('keypad_$k');
+    }
     await tap('weighing_finish_button');
+    expect(find.byKey(const Key('weighing_pending_dialog')), findsOneWidget);
+    expect(find.byKey(const Key('receipt_review_screen')), findsNothing);
+    await tap('weighing_confirm_dialog_ok');
+    expect(find.byKey(const Key('receipt_review_screen')), findsOneWidget);
 
     // The adjustment typed before leaving is still there.
     var nota = (await rows('SELECT * FROM nota')).single;
     expect(nota['id'], id);
     expect(nota['penyesuaian'], -5000);
-    expect(nota['total_nilai'], 495000);
+    expect(nota['total_netto_gram'], 60000);
+    expect(nota['total_nilai'], 595000);
 
     await tap('lock_receipt_button');
     nota = (await rows('SELECT * FROM nota')).single;

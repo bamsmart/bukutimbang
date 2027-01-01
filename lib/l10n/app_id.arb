@@ -588,6 +588,18 @@
       "quality": {"type": "String"}
     }
   },
+  "weighingPendingTitle": "{weight} belum ditambahkan",
+  "@weighingPendingTitle": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "weighingPendingBody": "Berat ini sudah diketik, tetapi belum masuk nota. Tambahkan dulu? Kalau salah ketik, pilih Batal lalu hapus angkanya.",
+  "weighingPendingConfirm": "Tambahkan dan lanjut",
+  "weighingPendingTaraError": "Tara atau jumlah karung belum masuk nota. Isi beratnya lalu tekan Tambah timbangan, atau kosongkan kolomnya.",
+  "weighingTaraCheckHint": "Periksa tara",
   "weighingPhotoRequiredError": "Berat melewati batas wajib foto. Ambil foto dulu sebelum selesai.",
   "weighingResumeDraftTitle": "Lanjutkan draf timbangan?",
   "weighingResumeDraftBody": "Ada draf timbangan yang belum selesai ({kg}). Lanjutkan atau mulai baru?",

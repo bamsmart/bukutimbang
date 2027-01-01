@@ -195,7 +195,7 @@ class _SettlementScreenState extends ConsumerState<SettlementScreen> {
       context: context,
       builder: (_) => _OldHarvestSaleDialog(
         today: ref.read(clockProvider).localToday(),
-        harvestDateYmd: h.harvest.timeIso.substring(0, 10),
+        harvestDateYmd: localDayOf(h.harvest.timeIso),
       ),
     );
     if (sale == null || !mounted) return;
@@ -385,10 +385,10 @@ class _SettlementScreenState extends ConsumerState<SettlementScreen> {
                             Text(
                               h.harvest.fieldWeightGram == null
                                   ? l10n.settlementOldHarvestRowNoWeight(
-                                      h.harvest.timeIso.substring(0, 10),
+                                      localDayOf(h.harvest.timeIso),
                                     )
                                   : l10n.settlementOldHarvestRow(
-                                      h.harvest.timeIso.substring(0, 10),
+                                      localDayOf(h.harvest.timeIso),
                                       formatKg(h.remainingGram),
                                     ),
                             ),
